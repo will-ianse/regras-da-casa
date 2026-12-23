@@ -8,6 +8,7 @@
 import { MOD, esc, ehGMAtivo, config, elemento } from "./constantes.js";
 import { ler, gerenciado } from "./calculo.js";
 import { aplicarDano } from "./estado.js";
+import { formulaDeRolar } from "./formula.js";
 
 // ---- Frequência -------------------------------------------------------------------
 
@@ -103,7 +104,8 @@ async function rolarDanoDoGolpe(ator, arma, message) {
   const golpes = ator.system?.actions ?? [];
   const golpe = golpes.find(g => g.item?.id === arma.id) ?? golpes.find(g => g.item?.uuid === message.flags?.pf2e?.origin?.uuid);
   try {
-    const formula = await golpe?.damage?.({ getFormula: true });
+    const nomes = Object.fromEntries(Object.entries(CONFIG.PF2E?.damageTypes ?? {}).map(([k, v]) => [k, game.i18n.localize(v)]));
+    const formula = formulaDeRolar(await golpe?.damage?.({ getFormula: true }), nomes);
     if (formula) return await new (ClasseDano())(formula).evaluate();
   } catch (e) {
     console.warn(`${MOD} | não leu a fórmula do Golpe de ${arma.name}; usando a fórmula simples`, e);
