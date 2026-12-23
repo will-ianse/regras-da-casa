@@ -189,7 +189,7 @@ immunity = imunidade`;
 export const lerGlossario = (t) => String(t ?? "").split("\n").map(l => l.split("=").map(x => x.trim())).filter(([a, b]) => a && b);
 
 /** Corpo do pedido ao generateContent. itens: [{ id, tipo: "texto" | "nome", texto }] já protegidos. */
-export function pedido(itens, { glossario = GLOSSARIO, contexto = "", nomes = "" } = {}) {
+export function pedido(itens, { glossario = GLOSSARIO, contexto = "", nomes = "", leveza = "" } = {}) {
   const usado = lerGlossario(glossario).filter(([a]) => { const t = itens.map(i => i.texto).join(" ").toLowerCase(); return a.toLowerCase().split(/\s*[/(]\s*/).some(x => x && t.includes(x.replace(/\)$/, ""))); });
   return {
     system_instruction: { parts: [{ text: `Você traduz textos de Pathfinder 2e do inglês para o português do Brasil, para jogadores lerem na mesa.
@@ -206,7 +206,7 @@ Regras:
 Use estes termos:
 ${usado.map(([a, b]) => `${a} = ${b}`).join("\n")}${nomes ? `\nNomes já traduzidos nesta mesa (use iguais):\n${nomes}` : ""}` }] },
     contents: [{ role: "user", parts: [{ text: `${contexto ? `Contexto: ${contexto}\n` : ""}Traduza cada item e devolva um JSON com a lista de { "id", "t" }, na mesma ordem.\n${JSON.stringify(itens.map(({ id, tipo, texto }) => ({ id, tipo, texto })))}` }] }],
-    generationConfig: { temperature: 0.2, responseMimeType: "application/json", responseSchema: { type: "ARRAY", items: { type: "OBJECT", properties: { id: { type: "STRING" }, t: { type: "STRING" } }, required: ["id", "t"] } } }
+    generationConfig: { temperature: 0.2, ...(leveza ? { thinkingConfig: { thinkingLevel: leveza } } : {}), responseMimeType: "application/json", responseSchema: { type: "ARRAY", items: { type: "OBJECT", properties: { id: { type: "STRING" }, t: { type: "STRING" } }, required: ["id", "t"] } } }
   };
 }
 /** Resposta do Gemini → Map id → texto. */
@@ -229,7 +229,7 @@ export const SO_TEXTO = (n) => /^gemini/.test(n) && !/image|tts|live|audio|nativ
 /** Modelos sem uso grátis (dezembro de 2026): nunca são escolhidos sozinhos, para não gerar cobrança numa chave com pagamento ligado. */
 const PAGOS = /argon|carbon|neon|pro/;
 /** Nota de um modelo para traduzir: maior é melhor. Os Lite ficam sempre no fim. */
-const nota = (n) => (/gemini-4-hydrogen/.test(n) ? 50 : /helium/.test(n) ? 49 - (/4-/.test(n) ? 0.5 : 0) : (parseFloat(n.match(/gemini-(\d+(?:\.\d+)?)/)?.[1]) || 0) * 10) - (/lite/.test(n) ? 100 : 0) - (/preview|exp/.test(n) ? 2 : 0) - (/\d{3,}$/.test(n) ? 0.5 : 0);
+const nota = (n) => (/gemini-4-hydrogen/.test(n) ? 50 : /helium/.test(n) ? 35.5 - (/4-/.test(n) ? 0.2 : 0) : (parseFloat(n.match(/gemini-(\d+(?:\.\d+)?)/)?.[1]) || 0) * 10) - (/lite/.test(n) ? 100 : 0) - (/preview|exp/.test(n) ? 2 : 0) - (/\d{3,}$/.test(n) ? 0.5 : 0);
 const serve = (n) => SO_TEXTO(n) && !PAGOS.test(n) && /flash|hydrogen|helium/.test(n);
 export const ehLeve = (n) => /lite/.test(n);
 /** Quem entra no lugar quando um modelo está lotado ou acabou: do melhor ao mais simples. */

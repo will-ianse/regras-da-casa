@@ -51,7 +51,7 @@ class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
   /** Compêndios inteiros, em pedidos grandes: primeiro todos os nomes, depois os textos (que assim já usam os nomes traduzidos). */
   compendios(ps, { esperar = false } = {}) {
     return this.trabalhar(async (sinal, avisar) => {
-      let f = 0; const ruins = [], POR = 150;
+      let f = 0; const ruins = [], POR = 200;
       for (const so of ["nome", "texto"]) for (const p of ps) {
         const ids = p.index.map(i => i._id);
         for (let i = 0; i < ids.length; i += so === "nome" ? 1200 : POR) {
