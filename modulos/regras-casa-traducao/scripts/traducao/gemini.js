@@ -7,7 +7,7 @@ export const temChave = () => { try { return !!ler("geminiKey"); } catch { retur
 async function chamar(caminho, corpo, sinal, limite = 75) {
   const relogio = new AbortController(), t = setTimeout(() => relogio.abort(), limite * 1000), parou = () => relogio.abort(); sinal?.addEventListener("abort", parou, { once: true });
   let r; try { r = await fetch(BASE + caminho, { method: corpo ? "POST" : "GET", headers: { "x-goog-api-key": ler("geminiKey"), ...(corpo ? { "Content-Type": "application/json" } : {}) }, body: corpo && JSON.stringify(corpo), signal: relogio.signal }); }
-  catch (e) { if (sinal?.aborted) throw e; if (e.name === "AbortError") throw Object.assign(new Error("O Gemini demorou demais; tentando outro modelo."), { espera: 1, lotado: true, travou: true }); throw Object.assign(new Error("Sem conexão com o Gemini. Confira a internet."), { espera: 10 }); } finally { clearTimeout(t); sinal?.removeEventListener("abort", parou); }
+  catch (e) { if (sinal?.aborted) throw e; if (e.name === "AbortError") throw Object.assign(new Error("O Gemini demorou demais; tentando outro modelo."), { espera: 1, lotado: true, travou: true }); throw Object.assign(new Error("Sem conexão com o Gemini. Confira a internet."), { espera: 10, rede: true }); } finally { clearTimeout(t); sinal?.removeEventListener("abort", parou); }
   const j = await r.json().catch(() => null); if (!r.ok) { const e = erroDe(r.status, j); throw Object.assign(new Error(e.msg), e); } return j;
 }
 let todos = null; // para trocar de modelo quando o escolhido está lotado
@@ -30,9 +30,12 @@ async function gerar(corpo, { sinal, avisar = () => {}, rapido = false, melhores
     catch (e) {
       if (e.diario || e.fora) { esgotados.add(modelo); if (fila.length) { modelo = fila.shift(); if (!rapido) vaga = { modelo, ate: Date.now() + 3600000 }; avisar(`Limite de hoje desse modelo acabou; usando ${modelo}.`); continue; }
         if (esperar && e.diario) { const s = ateRenovar(); avisar(`Acabou o limite grátis de hoje. Continuo sozinho em ${Math.ceil(s / 3600)} h, se esta janela ficar aberta.`); const fim = Date.now() + s * 1000; while (Date.now() < fim) await dormir(Math.min(300, Math.max(1, (fim - Date.now()) / 1000)), sinal); esgotados = new Set(); vaga = { modelo: "", ate: 0 }; modelo = usaveis()[0] ?? modelo; fila = usaveis().filter(n => n !== modelo); vez = 0; continue; } }
-      if (e.name === "AbortError" || e.para || !e.espera || vez >= 16) throw e;
+      if (e.name === "AbortError" || e.para || !e.espera || vez >= 40) throw e;
       if (e.lotado && !e.travou && insistir && insistiu < 2) { insistiu++; avisar(`${modelo} está lotado; tentando de novo em ${15 * insistiu} s.`); await dormir(15 * insistiu, sinal); continue; } insistiu = 0;
-      if (e.lotado && !rapido && Date.now() < vaga.ate && vaga.modelo !== modelo) modelo = vaga.modelo; else if (e.lotado && fila.length) { modelo = fila.shift(); if (!rapido) vaga = { modelo, ate: Date.now() + 600000 }; avisar(`Modelo ${e.travou ? "travado" : "lotado"}; usando ${modelo}.`); } else { avisar(e.message); await dormir(e.espera, sinal); }
+      if (e.lotado && !rapido && Date.now() < vaga.ate && vaga.modelo !== modelo) modelo = vaga.modelo; else if (e.lotado && fila.length) { modelo = fila.shift(); if (!rapido) vaga = { modelo, ate: Date.now() + 600000 }; avisar(`Modelo ${e.travou ? "travado" : "lotado"}; usando ${modelo}.`); } else if (esperar && (e.lotado || e.rede)) { // fila longa não desiste: descansa e recomeça do melhor modelo
+        avisar(`${e.rede ? "Sem internet" : "O Google está congestionado e nenhum modelo grátis respondeu"}. Tento de novo às ${new Date(Date.now() + 300000).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}.`);
+        await dormir(300, sinal); vaga = { modelo: "", ate: 0 }; modelo = usaveis()[0] ?? modelo; fila = usaveis().filter(n => n !== modelo); vez = 0;
+      } else { avisar(e.message); await dormir(e.espera, sinal); }
     }
   }
 }
