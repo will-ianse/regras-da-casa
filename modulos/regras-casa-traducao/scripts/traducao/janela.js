@@ -46,7 +46,21 @@ class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
   }
   async pacote(p) {
     const ids = p.index.map(i => i._id); if (!await DialogV2.confirm({ window: { title: p.title }, content: `<p>Traduzir as <b>${ids.length}</b> entradas de <b>${esc(p.title)}</b>?</p><p>Compêndio grande leva bastante tempo e pode passar do limite diário da chave. Dá para parar e continuar depois: o que já foi feito fica guardado.</p>` })) return;
-    return this.trabalhar(async (sinal, avisar) => { let f = 0; const ruins = []; for (let i = 0; i < ids.length; i += 40) { if (sinal.aborted) break; const docs = await p.getDocuments({ _id__in: ids.slice(i, i + 40) }), l = faltam(docs); if (l.length) { const r = await traduzirLista(l, { sinal, contexto: `compêndio ${p.title}`, avisar: (e) => avisar({ feitos: Math.min(ids.length, i + Math.round(40 * e.feitos / Math.max(1, e.total))), total: ids.length, msg: e.msg }) }); f += r.feitos; ruins.push(...r.ficaram); } avisar({ feitos: Math.min(ids.length, i + 40), total: ids.length, msg: "" }); } return { feitos: f, ficaram: ruins }; });
+    return this.compendios([p]);
+  }
+  /** Compêndios inteiros, em pedidos grandes: primeiro todos os nomes, depois os textos (que assim já usam os nomes traduzidos). */
+  compendios(ps, { esperar = false } = {}) {
+    return this.trabalhar(async (sinal, avisar) => {
+      let f = 0; const ruins = [], POR = 150;
+      for (const so of ["nome", "texto"]) for (const p of ps) {
+        const ids = p.index.map(i => i._id);
+        for (let i = 0; i < ids.length; i += so === "nome" ? 1200 : POR) {
+          if (sinal.aborted) return { feitos: f, ficaram: ruins }; const passo = so === "nome" ? 1200 : POR, l = faltam(await p.getDocuments({ _id__in: ids.slice(i, i + passo) })).filter(x => x.tipo === so); if (!l.length) continue;
+          const r = await traduzirLista(l, { sinal, grande: true, esperar, contexto: `compêndio ${p.title}`, avisar: (e) => avisar({ feitos: Math.min(ids.length, i + Math.round(Math.min(passo, ids.length - i) * e.feitos / Math.max(1, e.total))), total: ids.length, msg: `${p.title}, ${so === "nome" ? "nomes" : "textos"}. ${e.msg}` }) }); f += r.feitos; ruins.push(...r.ficaram);
+        }
+      }
+      return { feitos: f, ficaram: ruins };
+    });
   }
   async fila(docs, nome) {
     const l = faltam(docs.filter(Boolean)); if (!l.length) return ui.notifications.info(docs.length ? "Tudo isso já está traduzido (ou não está em inglês)." : "Não achei nada para traduzir.");
@@ -61,6 +75,8 @@ class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
 }
 let janela = null;
 export function abrirTradutor() { if (!game.user.isGM) return; janela ??= new Tradutor(); janela.render({ force: true }); return janela; }
+/** Vários compêndios em sequência. esperar: quando o limite do dia acaba, continua sozinho no dia seguinte (com a página aberta). */
+export function traduzirCompendios(ids, op = {}) { const j = abrirTradutor(); return j?.compendios([ids].flat().map(i => game.packs.get(i)).filter(Boolean), op); }
 export function traduzirDoc(doc) { janela ??= new Tradutor(); return janela.fila([doc], doc.name); }
 export const atualizarJanela = () => { if (janela?.rendered && !janela.freio) janela.render(); };
 
