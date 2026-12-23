@@ -1,8 +1,8 @@
 {
   "id": "regras-casa-oficina",
   "title": "Regras da Casa — Oficina do Mestre",
-  "description": "Paredes grossas, névoa, remendos, mapas pesados e oficina de tokens.",
-  "version": "1.0.0",
+  "description": "Paredes grossas, névoa, estoque de remendos, mapas pesados e oficina de tokens.",
+  "version": "1.1.0",
   "authors": [
     {
       "name": "Ianse"
@@ -34,5 +34,8 @@
   },
   "esmodules": [
     "scripts/main.js"
+  ],
+  "styles": [
+    "styles/oficina.css"
   ]
 }

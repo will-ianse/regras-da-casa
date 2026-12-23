@@ -5,7 +5,11 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { unirFormas, paredesDoChao, semRepetir, cortar, diferenca } from "../../../rotr-sistemas-casa/scripts/mapas/regras.js";
 import { nevoaDe, preverNevoa } from "./nevoa.js";
 import { confDe, refazer, paredesDoMestre, natureza, gravar, OPC } from "./grossas.js";
-import { copiar, aplicar, remendosDe } from "./remendo.js";
+import { bruto, copiar, aplicar, remendosDe } from "./remendo.js";
+import { abrirImagem, endereco } from "./estoque.js";
+import { tamanhoNaGrade } from "./estoque-regras.js";
+import { abrirAcabamento, acabamentoAberto } from "./acabamento.js";
+import { abrirEstoque } from "./galeria.js";
 import { novoCanvas } from "../../../rotr-sistemas-casa/scripts/mapas/fundo.js";
 import { aliviar, voltarOriginal, dividir, recortarCena, medir, pesadoDe, mb } from "./pesado.js";
 import { memoria, tamanhoLeve } from "./pesado-regras.js";
@@ -27,6 +31,8 @@ const AJUDA = {
   janela: "Clique na parede: dá para ver, não para passar.", vao: "Clique na parede para abrir uma passagem.", apagar: "Clique na parede ou porta para apagar.", tipo: "Clique numa parede para ela virar do tipo escolhido acima.",
   ajustar: "Arraste um ponto: tudo que está grudado vai junto. Arraste o meio de uma linha para dobrá-la. Alt + clique tira o ponto. Shift não alinha.",
   copiar: "Puxe um retângulo num pedaço limpo do chão, um pouco maior que o objeto.",
+  recLivre: "Segure e contorne o objeto, passando um pouco por fora. Solte para abrir o acabamento.",
+  recPontos: "Clique em volta do objeto; duplo clique ou Enter fecha e abre o acabamento.",
   colar: "Clique para pôr. Shift + roda gira, Ctrl + roda muda o tamanho, F espelha. Esc termina.",
   medir: "Arraste de um lado ao outro da parede desenhada."
 };
@@ -51,6 +57,8 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       dividir() { return this.dividirMapa(); }, recortar() { return this.recortarMapa(); },
       limparChao() { const f = this.f, p = { formas: [f.formas, []], linhas: [f.linhas, []] }; f.formas = []; f.linhas = []; f.ultimo = null; f.pintar(); this.guardar(p); return this.render(); },
       duplicar(ev, el) { return this.duplicar(canvas.scene.tiles.get(el.closest("[data-id]").dataset.id)); },
+      estoque() { abrirEstoque(); }, acabar() { return this.acabar(); },
+      paraEstoque(ev, el) { return this.paraEstoque(canvas.scene.tiles.get(el.closest("[data-id]").dataset.id)); },
       desfazer() { return this.desfazer(); },
       refazer() { return this.refazer(); },
       trancar(ev, el) { const t = canvas.scene.tiles.get(el.closest("[data-id]").dataset.id); return t?.update({ locked: !t.locked }, OPC).then(() => this.render()); },
@@ -76,7 +84,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     paredes: (modo) => paredesDoMestre(canvas.scene).filter(w => ["apagar", "ajustar", "tipo"].includes(modo) || natureza(w).tipo === "solida"),
     parede: (modo, w, p, q) => this.naParede(modo, w, p, q),
     medir: (d) => { this.modo(null); return this.gravarParedes({ espessura: Math.max(2, Math.round(d)) }); },
-    copiou: (r) => this.copiou(r), colou: (p) => this.colou(p)
+    copiou: (r) => this.copiou(r), contornou: (l) => this.contornou(l), colou: (p) => this.colou(p)
   });
 
   get cena() { return canvas.scene; }
@@ -94,13 +102,14 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       semVisao: !s.tokenVision, grossas: c.grossas, espessura: c.espessura, maxEsp: Math.round(s.grid.size * 1.2), paredes: minhas.filter(w => !w.door).length, portas: minhas.filter(w => w.door).length,
       chao: [bt("seguir", "Seguir parede", "fa-route"), bt("retangulo", "Retângulo", "fa-vector-square"), bt("poligono", "Cantos", "fa-draw-polygon"), bt("livre", "Mão livre", "fa-signature"), bt("balde", "Balde", "fa-fill-drip")],
       cortes: [bt("ajustar", "Ajustar", "fa-bezier-curve"), bt("linha", "Parede", "fa-grip-lines"), bt("porta", "Porta", "fa-door-closed"), bt("dupla", "Dupla", "fa-dungeon"), bt("secreta", "Secreta", "fa-user-secret"), bt("janela", "Janela", "fa-window-maximize"), bt("vao", "Passagem", "fa-archway"), bt("tipo", "Trocar tipo", "fa-paint-roller"), bt("apagar", "Apagar", "fa-eraser")].map(b => ({ ...b, cor: b.id === "linha" || b.id === "tipo" ? ESPECIES[this.op.tipo].cor : ESPECIES[b.id]?.cor })),
-      formas: this.f.formas.length + this.f.linhas.length, movendo: m === "mover", op: this.op, ajuda: AJUDA[m] ?? "", modo: m, medindo: m === "medir", copiando: m === "copiar", colando: m === "colar", temCopia: !!this.f.carimbo, podeDesfazer: this.feitos.length > 0, podeRefazer: this.desfeitos.length > 0, ocupado: this.ocupado,
+      formas: this.f.formas.length + this.f.linhas.length, movendo: m === "mover", op: this.op, ajuda: AJUDA[m] ?? "", modo: m, medindo: m === "medir", copiando: m === "copiar", recLivre: m === "recLivre", recPontos: m === "recPontos", temArea: !!this.#area, colando: m === "colar", temCopia: !!this.f.carimbo, podeDesfazer: this.feitos.length > 0, podeRefazer: this.desfeitos.length > 0, ocupado: this.ocupado,
       remendos: remendosDe(s).map(t => ({ id: t.id, nome: t.getFlag(MODULO, "remendo"), src: t.texture.src, oculto: t.hidden, travado: t.locked }))
     };
   }
   async _onFirstRender(c, o) { await super._onFirstRender?.(c, o); window.addEventListener("keydown", this.#teclas, { capture: true }); }
   /** Ctrl+Z / Ctrl+Y (ou Ctrl+Shift+Z) da oficina; se a última mudança foi com as ferramentas do Foundry, é o dele que vale. */
   #teclas = (ev) => {
+    if (acabamentoAberto()) return;
     if (!(ev.ctrlKey || ev.metaKey) || ev.altKey || !/^[zy]$/i.test(ev.key)) return;
     if (ev.target?.closest?.("input:not([type=range]):not([type=checkbox]), textarea, select, [contenteditable=true], prose-mirror")) return;
     const volta = /z/i.test(ev.key) && !ev.shiftKey;
@@ -307,7 +316,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   moverRemendo(t, [x, y], copia) {
     return this.mudar(async () => {
       if (!copia) return gravar(this.cena, "update", "Tile", [{ _id: t.id, x: Math.round(x), y: Math.round(y) }]);
-      return aplicar(this.cena, { src: t.texture.src, w: t.width, h: t.height }, { x, y, giro: t.rotation, espelho: t.texture.scaleX < 0 });
+      return aplicar(this.cena, { src: t.texture.src, w: t.width, h: t.height, nome: t.getFlag(MODULO, "remendo") }, { x, y, giro: t.rotation, espelho: t.texture.scaleX < 0 });
     });
   }
   /** Põe um remendo que já existe no carimbo, para repetir onde quiser. */
@@ -315,15 +324,27 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!t) return;
     try {
       const i = await foundry.canvas.loadTexture(t.texture.src), img = i.baseTexture.resource.source, c = novoCanvas(img.width, img.height); c.getContext("2d").drawImage(img, 0, 0);
-      this.#area = null; this.f.carimbo = { pedaco: { canvas: c, w: t.width, h: t.height, src: t.texture.src }, giro: t.rotation, espelho: t.texture.scaleX < 0, tamanho: 1 };
+      this.#area = null; this.f.carimbo = { pedaco: { canvas: c, w: t.width, h: t.height, src: t.texture.src, nome: t.getFlag(MODULO, "remendo") }, giro: t.rotation, espelho: t.texture.scaleX < 0, tamanho: 1 };
       return this.modo("colar");
     } catch (e) { console.warn("rotr | mapas", e); ui.notifications.error("Não consegui abrir a imagem desse remendo."); }
   }
-  recopiar() { if (this.#area && this.f.carimbo) try { this.f.carimbo.pedaco = copiar(this.#area, this.op.suave); this.f.pintar(); } catch {} }
-  copiou(r) {
-    try { this.#area = r; this.f.carimbo = { pedaco: copiar(r, this.op.suave), giro: 0, espelho: false, tamanho: 1 }; return this.modo("colar"); }
-    catch (e) { console.warn("rotr | mapas", e); ui.notifications.error(e.name === "SecurityError" ? "A imagem desta cena vem de um site que não deixa copiar. Baixe o mapa e use o arquivo." : e.message); }
+  #falhou(e) { console.warn("rotr | mapas", e); ui.notifications.error(e.name === "SecurityError" ? "A imagem desta cena vem de um site que não deixa copiar. Baixe o mapa e use o arquivo." : e.message); }
+  recopiar() { const a = this.#area; if (a && this.f.carimbo) try { this.f.carimbo.pedaco = copiar(a.canvas, a.r, this.op.suave); this.f.pintar(); } catch {} }
+  async copiou(r) {
+    const cena = this.cena.id; try { const c = await bruto(r); if (this.cena?.id !== cena) return; const pedaco = copiar(c, r, this.op.suave); this.#area = { r, canvas: c, grade: this.cena.grid.size }; this.f.carimbo = { pedaco, giro: 0, espelho: false, tamanho: 1 }; return this.modo("colar"); } catch (e) { this.#falhou(e); }
   }
+  // ---- estoque -----------------------------------------------------------------------
+  /** Contorno de um objeto: abre o acabamento com o que está dentro dele. */
+  async contornou(l) {
+    const xs = l.map(p => p[0]), ys = l.map(p => p[1]), f = 2, x = Math.min(...xs) - f, y = Math.min(...ys) - f, r = { x, y, w: Math.max(...xs) + f - x, h: Math.max(...ys) + f - y }; if (r.w < 8 || r.h < 8) return;
+    try { const c = await bruto(r), k = c.width / r.w; await this.modo(null); return this.#acabamento(c, k * this.cena.grid.size, l.map(p => [(p[0] - x) * k, (p[1] - y) * k])); } catch (e) { this.#falhou(e); }
+  }
+  async acabar() { const a = this.#area; if (!a) return; await this.modo(null); return this.#acabamento(a.canvas, a.canvas.width / a.r.w * a.grade).catch(e => this.#falhou(e)); }
+  #acabamento(canvas, porQuadrado, contorno) { return abrirAcabamento({ canvas, porQuadrado, contorno, usar: (p) => this.#noCarimbo(p), guardou: (i, p) => this.#noCarimbo({ ...p, nome: i.nome, src: endereco(i) }) }); }
+  /** Põe no carimbo algo medido em quadrados. */
+  #noCarimbo({ canvas, qw, qh, nome, src = null }) { if (!this.rendered || !this.cena) return; const g = this.cena.grid.size; this.#area = null; this.f.carimbo = { pedaco: { canvas, w: qw * g, h: qh * g, src, nome }, giro: 0, espelho: false, tamanho: 1 }; return this.modo("colar"); }
+  async paraEstoque(t) { if (t) try { const c = await abrirImagem(t.texture.src, 2048); await abrirAcabamento({ canvas: c, porQuadrado: c.width / t.width * this.cena.grid.size, nome: t.getFlag(MODULO, "remendo"), limpo: true }); } catch (e) { this.#falhou(e); } }
+  async doEstoque(i) { const c = await abrirImagem(endereco(i)), t = tamanhoNaGrade(i, 1, c.width, c.height); return this.#noCarimbo({ canvas: c, qw: t.w, qh: t.h, nome: i.nome, src: endereco(i) }); }
   colou([x, y]) {
     const { pedaco, giro, espelho, tamanho } = this.f.carimbo;
     return this.mudar(() => aplicar(this.cena, pedaco, { x, y, giro, espelho, tamanho }));
@@ -331,6 +352,13 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
 }
 
 let painel = null;
+/** Clique na galeria: abre a oficina, se preciso, e deixa o remendo no cursor. */
+export async function carimbar(i) { if (!canvas.scene) return ui.notifications.warn("Abra uma cena primeiro."); if (!painel?.rendered) { painel = new Painel(); await painel.render({ force: true }); } return painel.doEstoque(i); }
+/** Arrastado da galeria para o mapa. */
+export async function soltar(i, [x, y]) {
+  const c = i.qw > 0 ? null : await abrirImagem(endereco(i), 512), t = tamanhoNaGrade(i, canvas.scene.grid.size, c?.width, c?.height), fn = () => aplicar(canvas.scene, { src: endereco(i), nome: i.nome, ...t }, { x, y });
+  return painel?.rendered ? painel.mudar(fn) : fn();
+}
 export function abrirMapas() {
   if (!game.user.isGM) return;
   if (painel?.rendered) return painel.close();

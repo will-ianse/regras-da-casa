@@ -3,10 +3,11 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { registrarNevoa } from "./nevoa.js";
 import { registrarGrossas, refazer } from "./grossas.js";
 import { registrarPesado } from "./pesado.js";
-import { abrirMapas, cenaMudou, painelAberto } from "./janela.js";
+import { abrirMapas, cenaMudou, painelAberto, carimbar, soltar } from "./janela.js";
+import { registrarEstoque, abrirEstoque } from "./galeria.js";
 
 export function registrarMapasInit() {
-  registrarNevoa(); registrarPesado();
+  registrarNevoa(); registrarPesado(); registrarEstoque({ carimbar, soltar });
   Hooks.once("setup", registrarGrossas);
   Hooks.on("getSceneControlButtons", (controles) => {
     if (!game.user.isGM) return;
@@ -27,4 +28,4 @@ export function registrarMapasInit() {
   });
   for (const h of ["createTile", "deleteTile", "updateTile"]) Hooks.on(h, (t) => { if (t.parent?.id === canvas.scene?.id && t.getFlag?.(MODULO, "remendo") && !painelAberto()?.ocupado) painelAberto()?.render(); });
 }
-export const registrarMapasReady = () => ({ abrir: abrirMapas, refazerParedes: () => refazer(canvas.scene) });
+export const registrarMapasReady = () => ({ abrir: abrirMapas, estoque: abrirEstoque, refazerParedes: () => refazer(canvas.scene) });

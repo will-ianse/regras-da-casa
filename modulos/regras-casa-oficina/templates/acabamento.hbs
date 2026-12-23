@@ -1,0 +1,20 @@
+<div class="ra">
+  <div class="ra-tela"><canvas width="{{VW}}" height="{{VH}}"></canvas><small>Roda do mouse: zoom. Botão direito arrastado: mover. Ctrl + Z: desfazer.</small></div>
+  <div class="ra-lado">
+    <button type="button" class="ra-forte" data-action="chao"><i class="fa-solid fa-wand-magic-sparkles"></i> Tirar o chão sozinho</button>
+    <div class="ra-tres"><button type="button" data-action="ferramenta" data-f="cor" class="ativo" data-tooltip="Clique no chão que sobrou: ele some pela cor"><i class="fa-solid fa-fill-drip"></i> Por cor</button><button type="button" data-action="ferramenta" data-f="apagar"><i class="fa-solid fa-eraser"></i> Apagar</button><button type="button" data-action="ferramenta" data-f="devolver"><i class="fa-solid fa-paintbrush"></i> Devolver</button></div>
+    <label>Tolerância <input type="range" name="tol" min="4" max="70" value="{{op.tol}}" data-tooltip="Mais alto tira mais tons de uma vez. Mudar refaz a última limpeza"></label>
+    <label>Pincel <input type="range" name="pincel" min="3" max="60" value="{{op.pincel}}"></label>
+    <label>Encolher borda <input type="range" name="encolher" min="0" max="6" step="0.25" value="{{op.encolher}}" data-tooltip="Tira a linha de chão que sobra em volta"></label>
+    <label>Borda suave <input type="range" name="suave" min="0" max="15" step="0.5" value="{{op.suave}}"></label>
+    <label class="ra-caixa"><input type="checkbox" name="sombra" {{checked op.sombra}}> Sombra em volta</label>
+    <label class="ra-caixa"><input type="checkbox" name="fantasma" {{checked op.fantasma}}> Mostrar apagado o que saiu</label>
+    <div class="ra-tres dois"><button type="button" data-action="desfazer"><i class="fa-solid fa-rotate-left"></i> Desfazer</button><button type="button" data-action="inteiro">Recomeçar</button></div>
+    <hr>
+    <label>Nome <input type="text" name="nome" value="{{nome}}" placeholder="Baú de madeira"></label>
+    <label>Categoria <input type="text" name="cat" list="ra-cats" value="{{cat}}" placeholder="Escolha ou escreva"></label><datalist id="ra-cats">{{#each cats}}<option value="{{this}}"></option>{{/each}}</datalist>
+    <label>Largura <span class="ra-med"><input type="number" name="quadrados" min="0.05" step="any"> × <b data-alto></b> quadrados</span></label>
+    <button type="button" class="ra-forte" data-action="guardar"><i class="fa-solid fa-box-archive"></i> {{#if troca}}Guardar no lugar do antigo{{else}}Guardar no estoque{{/if}}</button>
+    {{#if usar}}<button type="button" data-action="usar"><i class="fa-solid fa-stamp"></i> Só usar nesta cena</button>{{/if}}
+  </div>
+</div>

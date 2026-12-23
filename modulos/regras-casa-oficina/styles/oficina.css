@@ -1,0 +1,39 @@
+/* Oficina do Mestre — estoque de remendos */
+.rotr-acabamento .window-content, .rotr-galeria-remendos .window-content { padding: 0; background: #1a1d24; color: #ece6d8; font-size: 13px; }
+.rotr-acabamento.ocupado .ra { opacity: .55; pointer-events: none; cursor: progress; }
+.rotr-acabamento .ra { display: flex; gap: 12px; padding: 12px; }
+.rotr-acabamento .ra-tela { flex: none; width: 640px; }
+.rotr-acabamento canvas { display: block; width: 640px; height: 460px; border-radius: 6px; cursor: crosshair; touch-action: none; }
+.rotr-acabamento small, .rotr-galeria-remendos small { color: #b9b19f; }
+.rotr-acabamento .ra-lado { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.rotr-acabamento hr { width: 100%; margin: 3px 0; border-color: #4a5060; }
+.rotr-acabamento label { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; }
+.rotr-acabamento label.ra-caixa { display: flex; gap: 4px; }
+.rotr-acabamento .ra-med { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.rotr-acabamento .ra-med input { width: 58px; }
+.rotr-acabamento .ra-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.rotr-acabamento .ra-tres.dois { grid-template-columns: 1fr 1fr; }
+.rotr-acabamento .ra-tres button { font-size: 11.5px; padding: 0 2px; gap: 3px; }
+.rotr-acabamento button, .rotr-galeria-remendos .re-topo button { background: #2c313c; color: #ece6d8; border: 1px solid #5a6070; }
+.rotr-acabamento .window-header button, .rotr-galeria-remendos .window-header button { background: none; border: none; }
+.rotr-acabamento .ra button:hover, .rotr-galeria-remendos .re-topo button:hover { border-color: #f0c96a; box-shadow: none; }
+.rotr-acabamento .ra button.ativo { background: #b8862f; color: #14110a; font-weight: 700; border-color: #e0b75a; }
+.rotr-acabamento .ra button.ra-forte { background: #2f8f7f; color: #fff; font-weight: 700; }
+.rotr-acabamento .ra button:disabled { opacity: .4; }
+.rotr-acabamento input:is([type=text], [type=number]), .rotr-galeria-remendos :is(input[type=search], select) { background: #0f1116; color: #ece6d8; border: 1px solid #4a4f5c; }
+.rotr-galeria-remendos .re { height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 10px; }
+.rotr-galeria-remendos .re-topo { display: flex; gap: 6px; }
+.rotr-galeria-remendos .re-topo :is(input, select) { flex: 1; min-width: 0; }
+.rotr-galeria-remendos .re-topo button { flex: none; width: auto; }
+.rotr-galeria-remendos .re-grade { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; align-content: start; }
+.rotr-galeria-remendos figure { margin: 0; border: 1px solid #4a5060; border-radius: 8px; overflow: hidden; background: #232732; }
+.rotr-galeria-remendos figure[hidden] { display: none; }
+.rotr-galeria-remendos figure:hover { border-color: #f0c96a; }
+.rotr-galeria-remendos figure > a { display: grid; place-items: center; height: 100px; padding: 6px; background: repeating-conic-gradient(#474c59 0 25%, #5b6170 0 50%) 0 0 / 16px 16px; }
+.rotr-galeria-remendos figure img { max-width: 100%; max-height: 88px; object-fit: contain; border: none; }
+.rotr-galeria-remendos figcaption { padding: 4px 6px 0; line-height: 1.2; overflow-wrap: anywhere; }
+.rotr-galeria-remendos figcaption small { display: block; }
+.rotr-galeria-remendos figure > span { display: flex; justify-content: flex-end; gap: 10px; padding: 3px 7px 5px; }
+.rotr-galeria-remendos figure > span a { color: #f0c96a; }
+.rotr-galeria-remendos .re-aviso { margin: 0; color: #cfc7b4; }
+.rotr-mapas .rm-remendos + .rm-linha { margin-top: 2px; }

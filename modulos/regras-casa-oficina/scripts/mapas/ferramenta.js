@@ -6,7 +6,7 @@
 //  ajustar → arrasta pontos (levam tudo que está grudado) ou o meio de uma linha (cria um ponto)
 //  seguir → clique numa parede: o módulo a segue pelo desenho   (Alt + clique tira uma linha achada)
 //  mover → arrasta remendos (Alt = duplica; Shift/Ctrl + roda gira e muda o tamanho)
-//  copiar → retângulo do mapa;  colar → carimbo no cursor;  medir → espessura
+//  copiar → retângulo do mapa;  recLivre, recPontos → contorno de um objeto;  colar → carimbo no cursor;  medir → espessura
 // Botão direito e roda continuam movendo o mapa.
 // =============================================================================
 import { semRepetir, pontosDe, alinhar, area, projetar, simplificar, endireitar, balde, ima, unirFormas } from "../../../rotr-sistemas-casa/scripts/mapas/regras.js";
@@ -23,6 +23,7 @@ export class Ferramenta {
   pontos = []; de = null; ate = null; carimbo = null; alvo = null;
   constructor(ao) { this.ao = ao; } // ao: { chao(), parede(modo, w, p, q), copiou(r), colou(ponto), medir(px), saiu(), paredes(), op }
 
+  get #livre() { return this.modo === "livre" || this.modo === "recLivre"; } get #cantos() { return this.modo === "poligono" || this.modo === "recPontos"; }
   usar(modo) {
     this.modo = modo; this.pontos = []; this.de = this.ate = this.alvo = null;
     if (modo) this.#ligar(); else this.#desligar();
@@ -46,14 +47,14 @@ export class Ferramenta {
     const parar = () => { ev.preventDefault(); ev.stopImmediatePropagation(); };
     if (ev.key === "Alt") { ev.preventDefault(); }
     if (ev.key === "Escape") { parar(); if (this.pontos.length || this.de) { this.pontos = []; this.de = null; this.pintar(); } else this.ao.saiu(); }
-    else if (ev.key === "Enter" && this.modo === "poligono") { parar(); this.#fecharPoligono(); }
+    else if (ev.key === "Enter" && this.#cantos) { parar(); this.#fecharPoligono(); }
     else if (ev.key === "Enter" && this.modo === "linha") { parar(); this.#fecharLinha(); }
     else if (ev.key === "Backspace" && this.pontos.length) { parar(); this.pontos.pop(); this.pintar(); }
     else if (this.modo === "colar" && /^f$/i.test(ev.key)) { parar(); this.carimbo.espelho = !this.carimbo.espelho; this.pintar(); }
   }
   #ponto(ev) { const p = canvas.canvasCoordinatesFromClient({ x: ev.clientX, y: ev.clientY }); return [p.x, p.y]; }
   #evento(ev) {
-    const arrastando = !!this.de || this.modo === "livre" && this.pontos.length;
+    const arrastando = !!this.de || this.#livre && this.pontos.length;
     if (ev.target !== canvas.app.view && !(arrastando && ev.type !== "pointerdown")) return;
     const p = this.#ponto(ev), parar = () => { ev.preventDefault(); ev.stopImmediatePropagation(); };
     if (ev.type === "wheel") {
@@ -65,10 +66,10 @@ export class Ferramenta {
       return this.pintar();
     }
     this.shift = ev.shiftKey;
-    if (ev.type === "pointermove") { this.ate = p; if (this.modo === "livre" && this.pontos.length) { const u = this.pontos.at(-1); if (Math.hypot(p[0] - u[0], p[1] - u[1]) * canvas.stage.scale.x > 4) this.pontos.push(p); } if (NAS_PAREDES.includes(this.modo) && !this.de) this.alvo = this.#paredePerto(p); if (this.modo === "mover") this.#levaRemendo(p, ev.altKey); if (this.modo === "ajustar") { if (!this.de) this.alvo = this.#pegaPerto(p); else this.para = this.#destino(p, ev.shiftKey); } if (arrastando) parar(); return this.pintar(); }
+    if (ev.type === "pointermove") { this.ate = p; if (this.#livre && this.pontos.length) { const u = this.pontos.at(-1); if (Math.hypot(p[0] - u[0], p[1] - u[1]) * canvas.stage.scale.x > 4) this.pontos.push(p); } if (NAS_PAREDES.includes(this.modo) && !this.de) this.alvo = this.#paredePerto(p); if (this.modo === "mover") this.#levaRemendo(p, ev.altKey); if (this.modo === "ajustar") { if (!this.de) this.alvo = this.#pegaPerto(p); else this.para = this.#destino(p, ev.shiftKey); } if (arrastando) parar(); return this.pintar(); }
     if (ev.button !== 0) return;
     parar();
-    if (ev.type === "dblclick") return this.modo === "poligono" ? this.#fecharPoligono() : this.modo === "linha" ? this.#fecharLinha() : undefined;
+    if (ev.type === "dblclick") return this.#cantos ? this.#fecharPoligono() : this.modo === "linha" ? this.#fecharLinha() : undefined;
     if (ev.type === "pointerdown") return this.#desce(p, ev);
     if (ev.type === "pointerup") return this.#sobe(p, ev);
   }
@@ -81,13 +82,13 @@ export class Ferramenta {
       if (ev.altKey) { if (this.alvo.no) this.ao.tirarPonto(this.alvo.no); this.alvo = null; return; }
       this.de = p; this.ate = p; this.para = null; return this.pintar();
     }
-    if (this.modo === "poligono") { const a = this.pontos[0]; if (a && this.pontos.length > 2 && Math.hypot(a[0] - p[0], a[1] - p[1]) * canvas.stage.scale.x < 12) return this.#fecharPoligono(); const u = this.pontos.at(-1); if (!u || Math.hypot(u[0] - p[0], u[1] - p[1]) > 2) this.pontos.push(ev.shiftKey && u ? (Math.abs(p[0] - u[0]) > Math.abs(p[1] - u[1]) ? [p[0], u[1]] : [u[0], p[1]]) : p); }
+    if (this.#cantos) { const a = this.pontos[0]; if (a && this.pontos.length > 2 && Math.hypot(a[0] - p[0], a[1] - p[1]) * canvas.stage.scale.x < 12) return this.#fecharPoligono(); const u = this.pontos.at(-1); if (!u || Math.hypot(u[0] - p[0], u[1] - p[1]) > 2) this.pontos.push(ev.shiftKey && u ? (Math.abs(p[0] - u[0]) > Math.abs(p[1] - u[1]) ? [p[0], u[1]] : [u[0], p[1]]) : p); }
     else if (this.modo === "linha") {
       const q = this.#grudar(p, this.pontos.at(-1)), a = this.pontos[0], u = this.pontos.at(-1), z = canvas.stage.scale.x;
       if (u && Math.hypot(u[0] - q[0], u[1] - q[1]) * z < 3) return; // segundo clique do duplo clique
       this.pontos.push(q); if (a && this.pontos.length > 3 && Math.hypot(a[0] - q[0], a[1] - q[1]) * z < 3) return this.#fecharLinha(); // voltou ao começo
     }
-    else if (this.modo === "livre") this.pontos = [p];
+    else if (this.#livre) this.pontos = [p];
     else if (this.modo === "balde") this.#balde(p);
     else if (this.modo === "colar") this.ao.colou(p);
     else { this.de = p; this.ate = p; if (NAS_PAREDES.includes(this.modo)) this.alvo = this.#paredePerto(p); }
@@ -95,7 +96,7 @@ export class Ferramenta {
   }
   #sobe(p) {
     if (this.modo === "mover") { const { alvo, para, copia } = this; this.de = this.para = null; if (alvo && para) this.ao.moverRemendo(alvo, para, copia); return this.pintar(); }
-    if (this.modo === "livre" && this.pontos.length) { const l = this.pontos; this.pontos = []; if (l.length > 5) this.#forma(simplificar(l, canvas.grid.size * 0.05)); return this.pintar(); }
+    if (this.#livre && this.pontos.length) { const l = this.pontos; this.pontos = []; if (l.length > 5) this.#forma(simplificar(l, canvas.grid.size * (this.modo === "recLivre" ? 0.012 : 0.05))); return this.pintar(); }
     if (this.modo === "ajustar") {
       const { de, alvo, para } = this; this.de = this.alvo = this.para = null;
       if (de && alvo && para && Math.hypot(p[0] - de[0], p[1] - de[1]) * canvas.stage.scale.x > 3) this.ao.ajustar(alvo, para, de);
@@ -113,7 +114,7 @@ export class Ferramenta {
     else if (NAS_PAREDES.includes(this.modo)) { if (solta) this.ao.nova(this.modo, solta); else if (this.alvo) this.ao.parede(this.modo, this.alvo, a, p); else ui.notifications.warn(SOLTAS.includes(this.modo) ? "Clique numa parede ou, onde não há parede, arraste de uma ponta à outra." : "Clique em cima de uma parede."); this.alvo = null; }
     this.pintar();
   }
-  #forma(pts) { if (pts.length < 3) return; const antes = this.formas; this.formas = [...antes, { pts, menos: !!this.menos }]; this.ao.chao(antes, this.formas); this.pintar(); }
+  #forma(pts) { if (pts.length < 3) return; if (/^rec/.test(this.modo)) return this.ao.contornou(pts); const antes = this.formas; this.formas = [...antes, { pts, menos: !!this.menos }]; this.ao.chao(antes, this.formas); this.pintar(); }
   #fecharPoligono() { const l = this.pontos; this.pontos = []; this.#forma(l); this.pintar(); }
   #fecharLinha() { const l = this.pontos; this.pontos = []; if (l.length > 1) this.ao.linhaPronta(l); this.pintar(); }
   /** Gruda numa ponta de parede, ou no meio de uma; senão alinha com o ponto anterior (Shift: livre). */
@@ -134,7 +135,7 @@ export class Ferramenta {
   }
 
   /** Ctrl+Z no meio de um contorno ou de uma linha tira só o último ponto. */
-  voltarPonto() { if (!["poligono", "linha"].includes(this.modo) || !this.pontos.length) return false; this.pontos.pop(); this.pintar(); return true; }
+  voltarPonto() { if (!(this.#cantos || this.modo === "linha") || !this.pontos.length) return false; this.pontos.pop(); this.pintar(); return true; }
 
   // ---- seguir a parede do desenho ----------------------------------------------------
   ultimo = null; // { p, antes }: o último clique, para refazer quando a folga muda
@@ -245,16 +246,16 @@ export class Ferramenta {
     if (!this.g || this.g.destroyed) { this.g = canvas.interface.addChild(new PIXI.Graphics()); this.g.eventMode = "none"; this.g.zIndex = 9999; }
     const g = this.g.clear(), e = 1 / canvas.stage.scale.x, poli = (p, cor, a = 0.28) => { g.lineStyle(2 * e, cor, 1).beginFill(cor, a).drawPolygon(p.flat()).endFill(); };
     // todas as paredes, cada espécie na sua cor (apagadas quando se mexe em remendo)
-    const fraco = ["colar", "copiar", "mover", "medir"].includes(this.modo) ? 0.3 : 0.9;
+    const fraco = ["colar", "copiar", "recLivre", "recPontos", "mover", "medir"].includes(this.modo) ? 0.3 : 0.9;
     for (const w of this.ao.paredes("ajustar")) g.lineStyle(6 * e, 0x101318, fraco * 0.6).moveTo(w.c[0], w.c[1]).lineTo(w.c[2], w.c[3]);
     for (const w of this.ao.paredes("ajustar")) g.lineStyle(3 * e, corDe(especieDe(w)), fraco).moveTo(w.c[0], w.c[1]).lineTo(w.c[2], w.c[3]);
     g.lineStyle(0);
     const corNova = SOLTAS.includes(this.modo) ? corDe(this.modo) : corDe(this.ao.op.tipo);
     if (this.formas.length) { const ps = unirFormas(this.formas, ClipperLib); g.lineStyle(2 * e, COR.chao, 1); const cheio = ps.filter((_, i) => i >= 0); for (const p of cheio) poli(p, corNova, 0.25); }
     if (this.linhas.length) { for (const c of this.linhas) g.lineStyle(4 * e, corNova, 1).moveTo(c[0], c[1]).lineTo(c[2], c[3]); g.lineStyle(0); for (const c of this.linhas) for (const j of [0, 2]) g.beginFill(0xffffff).drawCircle(c[j], c[j + 1], 4 * e).endFill(); }
-    const cor = this.menos ? COR.menos : corNova;
+    const cor = /^rec/.test(this.modo) ? COR.copia : this.menos ? COR.menos : corNova;
     if (this.modo === "linha") { const q = this.ate && this.#grudar(this.ate, this.pontos.at(-1)); for (const n of this.nos) g.beginFill(0xffffff, 0.8).drawCircle(n.x, n.y, 3.5 * e).endFill(); if (q) g.beginFill(corNova).drawCircle(...q, 5 * e).endFill(); if (this.pontos.length) { g.lineStyle(4 * e, corNova, 1).moveTo(...this.pontos[0]); for (const p of [...this.pontos.slice(1), ...(q ? [q] : [])]) g.lineTo(...p); } }
-    else if (this.pontos.length) { const l = this.ate ? [...this.pontos, this.ate] : this.pontos; g.lineStyle(2 * e, cor, 1).moveTo(...l[0]); for (const p of l.slice(1)) g.lineTo(...p); if (this.modo === "poligono") for (const p of this.pontos) g.beginFill(cor).drawCircle(...p, 4 * e).endFill(); }
+    else if (this.pontos.length) { const l = this.ate ? [...this.pontos, this.ate] : this.pontos; g.lineStyle(2 * e, cor, 1).moveTo(...l[0]); for (const p of l.slice(1)) g.lineTo(...p); if (this.#cantos) for (const p of this.pontos) g.beginFill(cor).drawCircle(...p, 4 * e).endFill(); }
     if (this.de && this.ate && ["retangulo", "copiar"].includes(this.modo)) { const [a, b] = [this.de, this.ate]; poli([a, [b[0], a[1]], b, [a[0], b[1]]], this.modo === "copiar" ? COR.copia : cor); }
     if (this.de && this.ate && this.modo === "medir") g.lineStyle(3 * e, COR.parede, 1).moveTo(...this.de).lineTo(...this.ate);
     if (NAS_PAREDES.includes(this.modo)) {
