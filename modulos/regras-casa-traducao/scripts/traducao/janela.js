@@ -54,8 +54,8 @@ class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
       let f = 0; const ruins = [], POR = 200;
       for (const so of ["nome", "texto"]) for (const p of ps) {
         const ids = p.index.map(i => i._id);
-        for (let i = 0; i < ids.length; i += so === "nome" ? 1200 : POR) {
-          if (sinal.aborted) return { feitos: f, ficaram: ruins }; const passo = so === "nome" ? 1200 : POR, l = faltam(await p.getDocuments({ _id__in: ids.slice(i, i + passo) })).filter(x => x.tipo === so); if (!l.length) continue;
+        for (let i = 0; i < ids.length; i += so === "nome" ? 1800 : POR) {
+          if (sinal.aborted) return { feitos: f, ficaram: ruins }; const passo = so === "nome" ? 1800 : POR, l = faltam(await p.getDocuments({ _id__in: ids.slice(i, i + passo) })).filter(x => x.tipo === so); if (!l.length) continue;
           const r = await traduzirLista(l, { sinal, grande: true, esperar, contexto: `compêndio ${p.title}`, avisar: (e) => avisar({ feitos: Math.min(ids.length, i + Math.round(Math.min(passo, ids.length - i) * e.feitos / Math.max(1, e.total))), total: ids.length, msg: `${p.title}, ${so === "nome" ? "nomes" : "textos"}. ${e.msg}` }) }); f += r.feitos; ruins.push(...r.ficaram);
         }
       }

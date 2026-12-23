@@ -57,7 +57,7 @@ export async function traduzirLista(itens, { avisar = () => {}, sinal, contexto 
     let t = r.get(x.id); if (x.tipo === "nome") { t = t?.replace(/<[^>]+>|[\r\n]/g, "").trim(); if (!t || t.length > 120 || nomeIgual(x.original, t, ultima)) return true; novas.n[x.original] = t; } else { t = devolver(x.texto, t, x.guardados); if (!t) return true; novas.t[chave(x.original)] = t; } feitos++; desde++; return false;
   });
   try {
-    const ls = grande ? lotes(l, 30000, 350) : lotes(l, 6000, 40), voltam = []; let gravando = Promise.resolve();
+    const ls = grande ? lotes(l, 30000, l[0]?.tipo === "nome" ? 900 : 350) : lotes(l, 6000, 40), voltam = []; let gravando = Promise.resolve();
     const braco = async () => { let lote; while ((lote = ls.shift())) {
       avisar({ feitos, total, msg: "Traduzindo…" }); const resto = aceitar(lote, await mandar(lote)); avisar({ feitos, total, msg: "Traduzindo…" });
       if (resto.length && grande) voltam.push(...resto); else if (resto.length) for (const menor of lotes(resto, 2500, 6)) ficaram.push(...aceitar(menor, await mandar(menor), true)); // os que voltaram estragados vão de novo, em grupos pequenos

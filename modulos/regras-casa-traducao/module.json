@@ -2,7 +2,7 @@
   "id": "regras-casa-traducao",
   "title": "Regras da Casa — Tradução",
   "description": "Traduz para o português, com o Gemini e a sua própria chave, fichas, magias, itens e diários. O original não muda.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "authors": [
     {
       "name": "Ianse"
