@@ -18,6 +18,7 @@ class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
       grupo() { return this.fila((game.actors.party?.members ?? []).filter(a => a.type === "character"), "fichas do grupo"); },
       pacote() { const p = game.packs.get(this.element.querySelector("[name=pacote]").value); return p && this.pacote(p); },
       parar() { this.freio?.abort(); }, ver() { return game.settings.set(MODULO, "traducaoVer", !ler("traducaoVer")); },
+      tudo() { this.tudo(); },
       async glossario() { const v = await DialogV2.prompt({ window: { title: "Termos da mesa" }, position: { width: 520 }, rejectClose: false, content: `<p>Um por linha: inglês = português. Vale para as próximas traduções.</p><textarea name="g" rows="18" style="font-family:monospace">${esc(ler("traducaoGlossario"))}</textarea>`, ok: { label: "Guardar", callback: (e, b) => b.form.elements.g.value } }); if (v !== null && v !== undefined) await game.settings.set(MODULO, "traducaoGlossario", v.trim() || GLOSSARIO); },
       baixar() { foundry.utils.saveDataToFile(JSON.stringify(arquivo()), "application/json", "traducoes-pt-br.json"); },
       async juntar() {
@@ -32,7 +33,7 @@ class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
   async testar() { this.msg = "Conferindo a chave…"; await this.render(); try { lista = await modelos(); this.msg = "Chave funcionando."; } catch (e) { lista = null; this.msg = e.message; } return this.render(); }
   async _prepareContext() {
     const q = quantas(), pre = ["pf2e.pathfinder-monster-core", "pf2e.pathfinder-monster-core-2", "pf2e.spells-srd", "pf2e.feats-srd", "pf2e.equipment-srd", "pf2e.actionspf2e", "pf2e.conditionitems", "pf2e.classfeatures", "pf2e.backgrounds", "pf2e.ancestries", "pf2e.heritages"];
-    const ps = game.packs.filter(p => ["Actor", "Item", "JournalEntry"].includes(p.metadata.type)).map(p => ({ id: p.collection, nome: `${p.title} (${p.index.size})`, o: pre.indexOf(p.collection) })).sort((a, b) => (a.o < 0) - (b.o < 0) || a.o - b.o || a.nome.localeCompare(b.nome));
+    const ps = game.packs.filter(p => ["Actor", "Item", "JournalEntry"].includes(p.metadata.type)).map(p => ({ id: p.collection, nome: `${pronto(p, "texto") && pronto(p, "nome") ? "✓ " : pronto(p, "nome") ? "½ " : ""}${p.title} (${p.index.size})`, o: pre.indexOf(p.collection) })).sort((a, b) => (a.o < 0) - (b.o < 0) || a.o - b.o || a.nome.localeCompare(b.nome));
     return { ...q, tem: temChave(), msg: this.msg, modelos: lista ? Object.fromEntries(lista.map(m => [m, m])) : ler("geminiModelo") ? { [ler("geminiModelo")]: ler("geminiModelo") } : null, modelo: ler("geminiModelo"), ver: ler("traducaoVer"), pacotes: ps, est: this.estado, pct: this.estado?.total ? Math.round(100 * this.estado.feitos / this.estado.total) : 0 };
   }
   async _onRender(c, o) {
@@ -45,23 +46,26 @@ class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
     const x = await fromUuid(d.uuid); if (!x) return; const abre = (f) => [...f.contents, ...(f.children ?? []).flatMap(k => abre(k.folder ?? k))]; return this.fila(x.documentName === "Folder" ? abre(x) : [x], x.name);
   }
   async pacote(p) {
-    const ids = p.index.map(i => i._id); if (!await DialogV2.confirm({ window: { title: p.title }, content: `<p>Traduzir as <b>${ids.length}</b> entradas de <b>${esc(p.title)}</b>?</p><p>Compêndio grande leva bastante tempo e pode passar do limite diário da chave. Dá para parar e continuar depois: o que já foi feito fica guardado.</p>` })) return;
+    const ids = p.index.map(i => i._id); if (!await DialogV2.confirm({ window: { title: p.title }, content: `<p>Traduzir as <b>${ids.length}</b> entradas de <b>${esc(p.title)}</b>?</p><p>Compêndio grande leva bastante tempo e pode passar do limite diário da chave. O que já está traduzido é pulado, e dá para parar e continuar depois.</p>` })) return;
     return this.compendios([p]);
   }
   /** Compêndios inteiros, em pedidos grandes: primeiro todos os nomes, depois os textos (que assim já usam os nomes traduzidos). */
-  compendios(ps, { esperar = false } = {}) {
+  compendios(ps, { esperar = false, pular = false } = {}) {
     return this.trabalhar(async (sinal, avisar) => {
       let f = 0; const ruins = [], POR = 200;
       for (const so of ["nome", "texto"]) for (const p of ps) {
-        const ids = p.index.map(i => i._id);
+        if (pular && pronto(p, so)) continue; const antes = ruins.length, ids = p.index.map(i => i._id);
         for (let i = 0; i < ids.length; i += so === "nome" ? 1800 : POR) {
           if (sinal.aborted) return { feitos: f, ficaram: ruins }; const passo = so === "nome" ? 1800 : POR, l = faltam(await p.getDocuments({ _id__in: ids.slice(i, i + passo) })).filter(x => x.tipo === so); if (!l.length) continue;
           const r = await traduzirLista(l, { sinal, grande: true, esperar, contexto: `compêndio ${p.title}`, avisar: (e) => avisar({ feitos: Math.min(ids.length, i + Math.round(Math.min(passo, ids.length - i) * e.feitos / Math.max(1, e.total))), total: ids.length, msg: `${p.title}, ${so === "nome" ? "nomes" : "textos"}. ${e.msg}` }) }); f += r.feitos; ruins.push(...r.ficaram);
         }
+        if (!sinal.aborted && ruins.length === antes) await marcar(p, so);
       }
       return { feitos: f, ficaram: ruins };
     });
   }
+  /** A fila toda, do ponto em que parou; acabou o limite do dia, espera e segue. */
+  tudo() { return this.compendios(FILA.map(i => game.packs.get(i)).filter(Boolean), { esperar: true, pular: true }); }
   async fila(docs, nome) {
     const l = faltam(docs.filter(Boolean)); if (!l.length) return ui.notifications.info(docs.length ? "Tudo isso já está traduzido (ou não está em inglês)." : "Não achei nada para traduzir.");
     return this.trabalhar((sinal, avisar) => traduzirLista(l, { sinal, avisar, contexto: nome }));
@@ -74,6 +78,12 @@ class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 }
 let janela = null;
+/** A fila do "Continuar tudo": o que um jogador vê primeiro vai antes. */
+const FILA = ["actionspf2e", "conditionitems", "ancestries", "heritages", "ancestryfeatures", "classes", "familiar-abilities", "spells-srd", "classfeatures", "feats-srd", "equipment-srd", "pathfinder-monster-core", "pathfinder-monster-core-2", "backgrounds", "pathfinder-npc-core", "spell-effects", "hazards"].map(x => `pf2e.${x}`);
+const prontos = () => ler("traducaoProntos") ?? {};
+/** Já terminado (nomes ou textos) e sem entradas novas desde então? */
+const pronto = (p, so) => prontos()[p.collection]?.[so] === p.index.size;
+const marcar = (p, so) => game.settings.set(MODULO, "traducaoProntos", { ...prontos(), [p.collection]: { ...prontos()[p.collection], [so]: p.index.size } });
 export function abrirTradutor() { if (!game.user.isGM) return; janela ??= new Tradutor(); janela.render({ force: true }); return janela; }
 /** Vários compêndios em sequência. esperar: quando o limite do dia acaba, continua sozinho no dia seguinte (com a página aberta). */
 export function traduzirCompendios(ids, op = {}) { const j = abrirTradutor(); return j?.compendios([ids].flat().map(i => game.packs.get(i)).filter(Boolean), op); }

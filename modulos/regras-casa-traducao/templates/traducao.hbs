@@ -7,11 +7,13 @@
     {{#if msg}}<p class="rm-ajuda">{{msg}}</p>{{/if}}
   </fieldset>
   {{#if est}}<fieldset><legend>Traduzindo</legend><div class="rt-barra"><i style="width:{{pct}}%"></i></div><small>{{est.feitos}} de {{est.total}}. {{est.msg}}</small><div class="rm-linha"><button type="button" data-action="parar"><i class="fa-solid fa-hand"></i> Parar</button></div></fieldset>
-  {{else}}{{#if tem}}<fieldset><legend>O que traduzir</legend>
+  {{else}}{{#if tem}}<fieldset><legend>Regras do PF2e</legend><div class="rm-linha"><button type="button" data-action="tudo"><i class="fa-solid fa-forward"></i> Continuar tudo</button></div>
+    <small>Segue de onde parou e pula o que já está traduzido: ações, magias, talentos, equipamento, monstros… Acabou o limite do dia, espera e continua sozinho com esta página aberta.</small></fieldset>
+  <fieldset><legend>Só uma parte</legend>
     <div class="rt-solte">Solte aqui uma ficha, item, diário, pasta ou compêndio</div>
     <div class="rm-linha"><button type="button" data-action="cena">Monstros da cena</button><button type="button" data-action="combate">Combate</button><button type="button" data-action="grupo">Fichas do grupo</button></div>
     <div class="rm-linha"><select name="pacote">{{#each pacotes}}<option value="{{id}}">{{nome}}</option>{{/each}}</select><button type="button" data-action="pacote">Traduzir</button></div>
-    <small>Texto igual em fichas diferentes é traduzido uma vez só. O que já está em português não é enviado.</small>
+    <small>Texto igual em fichas diferentes é traduzido uma vez só. O que já está em português não é enviado. Na lista: ✓ terminado, ½ só os nomes.</small>
   </fieldset>{{/if}}{{/if}}
   <div class="rm-linha"><button type="button" data-action="glossario"><i class="fa-solid fa-book"></i> Termos</button><button type="button" data-action="baixar" data-tooltip="Baixa as traduções para usar em outra mesa"><i class="fa-solid fa-download"></i> Baixar</button><button type="button" data-action="juntar" data-tooltip="Junta um arquivo de traduções de outra mesa"><i class="fa-solid fa-upload"></i> Juntar</button></div>
 </div>
