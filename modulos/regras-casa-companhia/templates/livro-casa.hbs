@@ -1,0 +1,239 @@
+<div class="lv">
+  {{!-- Fitas (marcadores) --}}
+  <nav class="lv-fitas">
+    {{#each fitas}}
+    <button type="button" data-action="pagina" data-pagina="{{pagina}}" class="{{#if ativa}}ativa{{/if}}">{{rotulo}}</button>
+    {{/each}}
+    {{#if ehGM}}
+    <button type="button" data-action="visao" class="lv-visao {{#if visaoMestre}}ativa{{/if}}" data-tooltip="Mostra regras e CDs (só você vê)">
+      <i class="fa-solid fa-eye"></i> Visão do Mestre
+    </button>
+    <button type="button" data-action="editar" class="lv-visao" data-tooltip="Abrir o Editor da Casa"><i class="fa-solid fa-pen-ruler"></i> Editar</button>
+    {{/if}}
+  </nav>
+
+  <div class="lv-livro {{#if direcao}}vira-{{direcao}}{{/if}}">
+    {{#if temAnterior}}<button type="button" class="lv-borda lv-borda-esq" data-action="anterior" data-tooltip="Página anterior (A / ←)"><i class="fa-solid fa-chevron-left"></i></button>{{/if}}
+    {{#if temProxima}}<button type="button" class="lv-borda lv-borda-dir" data-action="proxima" data-tooltip="Próxima página (D / →)"><i class="fa-solid fa-chevron-right"></i></button>{{/if}}
+
+    {{!-- ============================== CAPA ============================== --}}
+    {{#if eh_capa}}
+    <section class="lv-pagina lv-esq lv-capa">
+      <img class="lv-capa-img" src="{{casa.imagem}}" alt="{{casa.nome}}">
+      <h1>{{casa.nome}}</h1>
+      <p class="lv-sub">{{casa.cidade}} • Estabelecimento de {{casa.anfitria}}</p>
+      <blockquote class="lv-citacao">"{{casa.citacao}}"<cite>— {{casa.anfitria}}</cite></blockquote>
+    </section>
+    <section class="lv-pagina lv-dir">
+      <h2>Bem-vindo</h2>
+      <p class="lv-capitular">{{casa.boasVindas}}</p>
+      <h3>Regras da Casa</h3>
+      <ol class="lv-regras">{{#each casa.regrasCasa}}<li>{{this}}</li>{{/each}}</ol>
+      <div class="lv-centro"><button type="button" class="lv-botao" data-action="proxima">Folhear o livro <i class="fa-solid fa-arrow-right"></i></button></div>
+    </section>
+    {{/if}}
+
+    {{!-- ============================= SUMÁRIO ============================ --}}
+    {{#if eh_sumario}}
+    <section class="lv-pagina lv-esq">
+      <h2>As Damas da Casa</h2>
+      {{#each tiersEsq}}
+      <h3>{{nome}}</h3>
+      <p class="lv-epigrafe">"{{citacao}}"</p>
+      <div class="lv-indice">
+        {{#each cortesas}}
+        <button type="button" class="lv-indice-item {{#if escolhida}}escolhida{{/if}}" data-action="pagina" data-pagina="{{pagina}}">
+          <img src="{{retrato}}" alt=""><span><b>{{nome}}</b><small>{{titulo}}</small></span>
+        </button>
+        {{/each}}
+      </div>
+      {{/each}}
+    </section>
+    <section class="lv-pagina lv-dir">
+      {{#each tiersDir}}
+      <h3>{{nome}}</h3>
+      <p class="lv-epigrafe">"{{citacao}}"</p>
+      <div class="lv-indice">
+        {{#each cortesas}}
+        <button type="button" class="lv-indice-item {{#if escolhida}}escolhida{{/if}}" data-action="pagina" data-pagina="{{pagina}}">
+          <img src="{{retrato}}" alt=""><span><b>{{nome}}</b><small>{{titulo}}</small></span>
+        </button>
+        {{/each}}
+      </div>
+      {{/each}}
+      <h3>Como funciona</h3>
+      <ol class="lv-regras">{{#each casa.comoFunciona}}<li>{{this}}</li>{{/each}}</ol>
+    </section>
+    {{/if}}
+
+    {{!-- ============================= CORTESÃ ============================= --}}
+    {{#if eh_cortesa}}
+    <section class="lv-pagina lv-esq lv-dama">
+      <p class="lv-tier">{{c.tierNome}}</p>
+      {{#if c.tierCitacao}}<p class="lv-epigrafe">"{{c.tierCitacao}}"</p>{{/if}}
+      <div class="lv-moldura" data-tooltip="Clique para ampliar"><img class="lv-retrato-grande" src="{{c.retrato}}" alt="{{c.nome}}" data-action="ampliar"></div>
+      {{#if c.miniaturas.length}}
+      <div class="lv-miniaturas">
+        {{#each c.miniaturas}}<img src="{{this}}" alt="" data-action="retrato" data-src="{{this}}">{{/each}}
+      </div>
+      {{/if}}
+      <h2>{{c.nome}}</h2>
+      <p class="lv-sub">{{c.raca}} • {{c.titulo}}</p>
+      <blockquote class="lv-citacao">"{{c.frase}}"</blockquote>
+      <div class="lv-escolha">
+        <span class="lv-preco">A noite: <b>{{c.preco}}</b></span>
+        {{#if c.ehDama}}
+          <span class="lv-selo"><i class="fa-solid fa-heart"></i> Sua companhia</span>
+          <button type="button" class="lv-botao lv-botao-sec" data-action="desfazerDama">Desfazer</button>
+        {{else}}
+          <button type="button" class="lv-botao" data-action="escolherDama" data-id="{{c.id}}"><i class="fa-solid fa-heart"></i> Escolher para a noite</button>
+        {{/if}}
+      </div>
+      {{#if c.outraDama}}<p class="lv-aviso">Sua escolha atual é {{c.outraDama}}. Escolher {{c.nome}} troca a sua companhia.</p>{{/if}}
+
+      {{#if gm}}
+      <div class="lv-gm">
+        <b>[Mestre] Estilos e CDs</b>
+        <ul>{{#each c.estilosGM}}<li>{{attr}} ({{label}}) — {{estilo}}: CD {{cd}}</li>{{/each}}</ul>
+        <b>Bênçãos da noite</b>
+        <ul>{{#each c.bencaosGM}}<li><b>{{nome}}:</b> {{texto}}</li>{{/each}}</ul>
+      </div>
+      {{/if}}
+    </section>
+
+    <section class="lv-pagina lv-dir">
+      <p class="lv-capitular">{{c.descricao}}</p>
+      {{#if c.noite}}
+      <h3>A Noite — {{c.noite.nome}}</h3>
+      <p class="lv-narrativa">{{c.noite.texto}}</p>
+      {{/if}}
+      <h3>Especialidades</h3>
+      {{#each c.especialidades}}
+      <article class="lv-servico {{#if marcada}}marcado{{/if}}">
+        <header>
+          <b>{{nome}}</b>
+          <span class="lv-preco">{{#if gratis}}<span class="lv-gratis">cortesia da Suíte</span>{{else}}{{preco}}{{/if}}</span>
+        </header>
+        <p class="lv-narrativa">{{texto}}</p>
+        {{#if nota}}<p class="lv-nota">{{nota}}</p>{{/if}}
+        {{#if @root.gm}}<p class="lv-gm-linha">[Mestre] {{regra}}</p>{{/if}}
+        <button type="button" class="lv-botao lv-botao-peq {{#if marcada}}ativo{{/if}}" data-action="esp" data-id="{{id}}">
+          {{#if marcada}}<i class="fa-solid fa-check"></i>{{/if}} {{rotuloBotao}}
+        </button>
+      </article>
+      {{/each}}
+    </section>
+    {{/if}}
+
+    {{!-- ============================= SERVIÇOS ============================ --}}
+    {{#if eh_servicos}}
+    <section class="lv-pagina lv-esq">
+      <h2>Serviços da Casa</h2>
+      <p class="lv-sub">Com qualquer cortesã ou mesmo sem companhia. Até {{maxGerais}} por estadia ({{qtdGerais}}/{{maxGerais}}).</p>
+      {{#each geraisEsq}}
+      <article class="lv-servico {{#if marcado}}marcado{{/if}}">
+        <header><b>{{nome}}</b><span class="lv-preco">{{preco}}</span></header>
+        <p class="lv-narrativa">{{texto}}</p>
+        {{#if @root.gm}}<p class="lv-gm-linha">[Mestre] {{regra}}</p>{{/if}}
+        <button type="button" class="lv-botao lv-botao-peq {{#if marcado}}ativo{{/if}}" data-action="geral" data-id="{{id}}">{{#if marcado}}<i class="fa-solid fa-check"></i> Escolhido{{else}}Escolher{{/if}}</button>
+      </article>
+      {{/each}}
+    </section>
+    <section class="lv-pagina lv-dir">
+      {{#each geraisDir}}
+      <article class="lv-servico {{#if marcado}}marcado{{/if}}">
+        <header><b>{{nome}}</b><span class="lv-preco">{{preco}}</span></header>
+        <p class="lv-narrativa">{{texto}}</p>
+        {{#if @root.gm}}<p class="lv-gm-linha">[Mestre] {{regra}}</p>{{/if}}
+        <button type="button" class="lv-botao lv-botao-peq {{#if marcado}}ativo{{/if}}" data-action="geral" data-id="{{id}}">{{#if marcado}}<i class="fa-solid fa-check"></i> Escolhido{{else}}Escolher{{/if}}</button>
+      </article>
+      {{/each}}
+    </section>
+    {{/if}}
+
+    {{!-- =========================== ACOMODAÇÕES =========================== --}}
+    {{#if eh_acomodacoes}}
+    <section class="lv-pagina lv-esq">
+      <h2>Acomodações</h2>
+      {{#each pacotes}}
+      <article class="lv-servico {{#if marcado}}marcado{{/if}} {{#if bloqueado}}bloqueado{{/if}}" data-action="pacote" data-id="{{id}}">
+        <header><b>{{#if marcado}}<i class="fa-solid fa-circle-dot"></i>{{else}}<i class="fa-regular fa-circle"></i>{{/if}} {{nome}}</b><span class="lv-preco">{{preco}}</span></header>
+        <p class="lv-narrativa">{{texto}}</p>
+        {{#if bloqueado}}<p class="lv-nota">Pernoite só com a companhia de uma cortesã.</p>{{/if}}
+        {{#if @root.gm}}<p class="lv-gm-linha">[Mestre] {{regra}}</p>{{/if}}
+      </article>
+      {{/each}}
+    </section>
+    <section class="lv-pagina lv-dir">
+      <h2>A Sua Noite</h2>
+      {{#if dama}}
+      <div class="lv-dama-mini"><img src="{{dama.retrato}}" alt=""><span>Com <b>{{dama.nome}}</b></span></div>
+      <h3>O que você deseja da noite</h3>
+      <div class="lv-intencoes">
+        {{#each intencoes}}
+        <button type="button" class="lv-botao lv-botao-peq {{#if marcado}}ativo{{/if}}" data-action="intencao" data-id="{{id}}">{{nome}}</button>
+        {{/each}}
+      </div>
+      <h3>Como pretende conquistá-la</h3>
+      <select name="pericia" class="lv-campo">
+        <option value="" {{#if semPericia}}selected{{/if}}>Deixar para a mesa decidir</option>
+        {{#each pericias}}
+        <optgroup label="{{rotulo}}">{{#each pericias}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}}</option>{{/each}}</optgroup>
+        {{/each}}
+      </select>
+      <label class="lv-check"><input type="checkbox" name="presente" {{#if presente}}checked{{/if}}> Levo um presente elegante (1 gp ou mais, por minha conta)</label>
+      {{else}}
+      <p class="lv-narrativa">Nenhuma cortesã escolhida ainda. Você pode contratar apenas os serviços da casa, ou voltar ao sumário e escolher a sua companhia.</p>
+      <div class="lv-centro"><button type="button" class="lv-botao" data-action="pagina" data-pagina="1"><i class="fa-solid fa-book"></i> Ver as damas da casa</button></div>
+      {{/if}}
+    </section>
+    {{/if}}
+
+    {{!-- ============================== CONTA ============================== --}}
+    {{#if eh_conta}}
+    <section class="lv-pagina lv-esq">
+      <h2>Sua Conta</h2>
+      <div class="lv-dama-mini"><img src="{{ator.img}}" alt=""><span>Cliente: <b>{{ator.nome}}</b></span></div>
+      {{#if dama}}<p class="lv-sub">Noite com <b>{{dama.nome}}</b> — {{intencaoNome}}{{#if presente}} • leva um presente{{/if}}</p>{{/if}}
+      {{#if itens.length}}
+      <ul class="lv-conta">
+        {{#each itens}}<li><span>{{nome}}</span><b class="{{#if gratis}}lv-gratis{{/if}}">{{preco}}</b></li>{{/each}}
+      </ul>
+      <div class="lv-total"><span>Total</span><b>{{total}}</b></div>
+      {{else}}
+      <p class="lv-narrativa">Nada escolhido ainda. Folheie o livro e escolha a sua noite.</p>
+      {{/if}}
+      {{#each erros}}<p class="lv-erro">{{this}}</p>{{/each}}
+    </section>
+    <section class="lv-pagina lv-dir">
+      <h2>Recado para {{casa.anfitria}}</h2>
+      <p class="lv-sub">Conte o que deseja, o que evitar, ou qualquer pedido especial.</p>
+      <textarea name="observacao" class="lv-campo lv-recado" rows="6" placeholder="Ex.: quero passar a noite estudando os mapas antigos com ela…">{{observacao}}</textarea>
+      <p class="lv-narrativa">{{casa.anfitria}} analisará o seu pedido pessoalmente e mandará chamá-lo quando tudo estiver pronto.</p>
+      <div class="lv-centro">
+        <button type="button" class="lv-botao lv-botao-grande" data-action="enviar" {{#unless podeEnviar}}disabled{{/unless}}>
+          <i class="fa-solid fa-feather-pointed"></i> Enviar pedido a {{casa.anfitria}}
+        </button>
+      </div>
+    </section>
+    {{/if}}
+  </div>
+
+  {{!-- Barra inferior: navegação e resumo --}}
+  <footer class="lv-barra">
+    <button type="button" class="lv-seta" data-action="anterior" {{#unless temAnterior}}disabled{{/unless}}><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="lv-resumo">
+      {{#if resumo.vazio}}
+        <span>Nada escolhido ainda</span>
+      {{else}}
+        {{#if resumo.dama}}<span><i class="fa-solid fa-heart"></i> {{resumo.dama}} • {{resumo.pacote}}</span>{{/if}}
+        {{#if resumo.especialidades}}<span>{{resumo.especialidades}} especialidade(s)</span>{{/if}}
+        {{#if resumo.gerais}}<span>{{resumo.gerais}} serviço(s)</span>{{/if}}
+        <b>{{resumo.total}}</b>
+      {{/if}}
+      <small>Página {{numero}} de {{totalPaginas}} • A / D para folhear</small>
+    </div>
+    <button type="button" class="lv-botao lv-botao-peq" data-action="pagina" data-pagina="{{paginaConta}}"><i class="fa-solid fa-receipt"></i> Conta</button>
+    <button type="button" class="lv-seta" data-action="proxima" {{#unless temProxima}}disabled{{/unless}}><i class="fa-solid fa-chevron-right"></i></button>
+  </footer>
+</div>

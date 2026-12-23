@@ -1,0 +1,60 @@
+<div class="rh">
+  <header class="rh-topo"><img src="{{img}}" alt=""><div><h2>{{nome}}</h2>
+    {{#if pressagio}}<span class="rh-ativo" style="--naipe:{{pressagio.cor}}"><i class="fa-solid {{pressagio.icone}}"></i> Presságio ativo: <b>{{pressagio.nome}}</b></span>{{else}}<span class="rh-ativo sem">Sem presságio ativo</span>{{/if}}</div></header>
+  <nav class="rh-abas">{{#each abas}}<a class="{{#if ativa}}ativa{{/if}}" data-action="aba" data-aba="{{id}}"><i class="fa-solid {{icone}}"></i> {{nome}}</a>{{/each}}</nav>
+
+  {{#if (eq aba "pressagio")}}
+  <section>
+    <p>Uma vez por dia, nos preparativos diários, sem custo: a carta tirada vira o presságio ativo por 24 horas.{{#if tiradoHoje}} <b class="rh-aviso">Já tirado hoje.</b>{{/if}}</p>
+    <button type="button" class="rh-grande" data-action="pressagio"><i class="fa-solid fa-dice"></i> Sortear o naipe (1d6)</button>
+    <p class="rh-ou">— ou a carta que saiu no baralho físico —</p>
+    <div class="rh-naipes">{{#each naipes}}<button type="button" style="--naipe:{{cor}}" data-action="pressagio" data-naipe="{{key}}"><i class="fa-solid {{icone}}"></i><b>{{nome}}</b><small>{{atributo}}</small></button>{{/each}}</div>
+    <details class="rh-guia"><summary>Guia do baralho físico</summary>{{{guia}}}</details>
+  </section>
+  {{/if}}
+
+  {{#if (eq aba "casting")}}
+  <section>
+    <p>Antes de Conjurar uma Magia: compre uma carta. O naipe melhora a magia (★ reforçado se for o naipe do presságio). Teste fixo CD 11: se falhar, perde o presságio no fim do turno.</p>
+    {{#unless pressagio}}<p class="rh-aviso">Precisa de um presságio ativo.</p>{{/unless}}
+    <label class="rh-linha">Ranque da magia <input type="number" name="ranqueMagia" value="1" min="1" max="10"></label>
+    <button type="button" class="rh-grande" data-action="casting" {{#unless pressagio}}disabled{{/unless}}><i class="fa-solid fa-dice"></i> Sortear a carta e conjurar</button>
+    <p class="rh-ou">— ou a carta física —</p>
+    <div class="rh-naipes">{{#each naipes}}<button type="button" style="--naipe:{{cor}}" data-action="casting" data-naipe="{{key}}" {{#unless ../pressagio}}disabled{{/unless}}><i class="fa-solid {{icone}}"></i><b>{{nome}}</b></button>{{/each}}</div>
+  </section>
+  {{/if}}
+
+  {{#if (eq aba "ritual")}}
+  <section>
+    <p>Uma hora por alvo. Cada alvo ganha uma carta curinga (mais uma por ranque acima do 1º) para refazer uma rolagem do naipe. Quem já está sob um harrowing fica imune até gastar as cartas.</p>
+    <div class="rh-ritual-cfg">
+      <label>Ranque <input type="number" name="ranque" value="{{ranque}}" min="1" max="10"></label>
+      <span>CD <b>{{cd}}</b>{{#if experiente}} <small>(Harrower Experiente)</small>{{else}} <small>(muito difícil)</small>{{/if}}</span>
+      <label>Teste <select name="pericia">{{#each pericias}}<option value="{{slug}}">{{nome}} ({{#if (gte mod 0)}}+{{/if}}{{mod}})</option>{{else}}<option value="">nenhum (precisa Cartomancia treinado ou Ocultismo especialista)</option>{{/each}}</select></label>
+    </div>
+    <table class="rh-alvos">
+      <thead><tr><th><input type="checkbox" data-action="todos"></th><th>Alvo</th><th>Custo</th><th>Carta(s)</th></tr></thead>
+      <tbody>{{#each alvos}}<tr class="{{#if ocupado}}ocupado{{/if}}">
+        <td><input type="checkbox" name="alvo" value="{{id}}"></td>
+        <td><img src="{{img}}" alt=""> {{nome}} <small>nv {{nivel}}</small>{{#if ocupado}} <em>já tem harrowing</em>{{/if}}</td>
+        <td>{{custo}} po</td>
+        <td>{{#each cartas}}<select data-carta-de="{{../id}}"><option value="">sortear</option>{{#each @root.naipes}}<option value="{{key}}">{{nome}}</option>{{/each}}</select>{{/each}}</td>
+      </tr>{{/each}}</tbody>
+    </table>
+    <p class="rh-pagar">Quem paga os pigmentos e tintas:
+      <select name="pagador"><option value="conjurador">{{nome}} ({{ouro}} po)</option><option value="grupo">Estoque do grupo ({{ouroGrupo}} po)</option>{{#if gm}}<option value="nada">Não cobrar (Mestre)</option>{{/if}}</select>
+      {{#if baralhoFino}}{{#if experiente}}<em>baralho fino + experiente: grátis</em>{{/if}}{{/if}}</p>
+    <label class="rh-linha"><input type="checkbox" name="substituir"> Trocar as cartas de quem já tem harrowing</label>
+    <button type="button" class="rh-grande" data-action="ritual"><i class="fa-solid fa-hand-sparkles"></i> Fazer o ritual</button>
+    <p class="rh-dica">As cartas vão para as fichas pelo Foundry do Mestre (ele precisa estar conectado).</p>
+  </section>
+  {{/if}}
+
+  {{#if (eq aba "guia")}}
+  <section class="rh-guia-aba">
+    <table class="rh-tabela"><thead><tr><th>d6</th><th>Naipe</th><th>Ritual: refaz</th></tr></thead>
+      <tbody>{{#each naipes}}<tr><td>{{n}}</td><td style="color:{{cor}}"><i class="fa-solid {{icone}}"></i> {{nome}} ({{sigla}})</td><td>{{ritual}}</td></tr>{{/each}}</tbody></table>
+    {{{guia}}}
+  </section>
+  {{/if}}
+</div>

@@ -1,0 +1,189 @@
+// =============================================================================
+// Mapa de viagem: o painel ao lado do mapa. O Mestre marca lugares, caminhos e
+// terrenos; todos traçam rotas e veem distância, tempo, dias e comida.
+// =============================================================================
+import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
+import { preparar, TERRENOS, CAMINHOS, calcularRota, resumo, acampamentos, pontoEm, milhasTxt, simplificar } from "./regras.js";
+import { areaDa, dadosDe, escalaDe, mapaPronto, temMapa, rotaDe, visiveis } from "./dados.js";
+import { MEIOS, calcularViagem, duracaoTxt } from "../grupo/calculos.js";
+import { viagem as doGrupo, calculadora } from "../grupo/abas.js";
+import { Ferramenta } from "./ferramenta.js";
+import { pintar } from "./desenho.js";
+import { verCores, montarGrade, verEstradas, verCidades, verEscala, verPantanos, corEm, semSobras } from "./reconhecimento.js";
+import { semDestino, pintarCaixas } from "../../../rotr-sistemas-casa/scripts/viagem/reconhecer.js";
+import { PINOS, tipoDoPino, norma } from "../../../rotr-sistemas-casa/scripts/viagem/lugares.js";
+import { filtro, pintarPinos, calarPinos, janelaImportar, abrirLugar, lerPagina, fontes, pinosLigados } from "./pinos.js";
+import { temChave } from "../pontes/traducao-gemini.js";
+const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api;
+const esc = (t) => foundry.utils.escapeHTML(String(t ?? ""));
+const AJUDA = {
+  rota: "Clique no começo, nos lugares por onde passa e na chegada. Backspace tira o último ponto.",
+  lugar: "Clique em cima da cidade ou ponto e dê o nome.", escala: "Arraste entre dois lugares de distância conhecida e escreva quantas milhas são.",
+  estrada: "Clique ao longo da estrada; ela gruda nos lugares e nas outras estradas. Duplo clique termina. Alt + clique vai reto, sem seguir o desenho.",
+  terreno: "Clique em volta da área; duplo clique fecha. O que é pintado depois fica por cima.", balde: "Clique no mar, num lago ou numa mancha de cor igual.",
+  amostra: "Clique bem em cima de uma estrada: procuro no mapa inteiro as linhas dessa cor.",
+  ajustar: "Arraste lugares e pontos dos caminhos.", apagar: "Clique num lugar, caminho ou terreno para apagar."
+};
+AJUDA.trilha = AJUDA.rio = AJUDA.estrada;
+
+async function perguntar(titulo, campos, valores = {}) {
+  return DialogV2.prompt({ window: { title: titulo }, rejectClose: false, content: campos.map(([n, r, t]) => t === "checkbox" ? `<div class="form-group"><label>${r}</label><input type="checkbox" name="${n}" ${valores[n] ? "checked" : ""}></div>` : `<div class="form-group"><label>${r}</label><input type="text" name="${n}" value="${esc(valores[n])}" autofocus></div>`).join(""),
+    ok: { label: "Pronto", callback: (ev, b) => Object.fromEntries(campos.map(([n, , t]) => [n, t === "checkbox" ? b.form.elements[n].checked : b.form.elements[n].value.trim()])) } });
+}
+
+class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "rotr-viagem", classes: ["rotr-mapas", "rotr-viagem"], position: { width: 350, height: "auto", left: 130, top: 80 }, window: { title: "Mapa de viagem", icon: "fa-solid fa-route", resizable: false },
+    actions: {
+      aba(ev, el) { this.aba = el.dataset.aba; this.f.usar(this.aba === "rota" ? "rota" : null); return this.render(); },
+      pinos() { return this.mudar(d => { d.pinos = !d.pinos; }); }, trazer() { return janelaImportar(canvas.scene).then(() => this.render()); }, tipoPino(ev, el) { filtro[filtro.has(el.dataset.id) ? "delete" : "add"](el.dataset.id); pintarPinos(); return this.render(); }, abrirLugar(ev, el) { return abrirLugar(canvas.scene, el.dataset.id); },
+      async comecar() { const p = canvas.stage.pivot, z = canvas.stage.scale.x; await canvas.scene.update({ initial: { x: Math.round(p.x), y: Math.round(p.y), scale: Math.round(z * 1000) / 1000 } }); ui.notifications.info("Pronto: quem abrir este mapa começa nesta vista."); this.render(); },
+      irComeco() { const i = canvas.scene.initial; return canvas.animatePan({ x: i.x, y: i.y, scale: i.scale ?? undefined, duration: 400 }); }, async semComeco() { await canvas.scene.update({ initial: { x: null, y: null, scale: null } }); this.render(); },
+      modo(ev, el) { this.f.usar(this.f.modo === el.dataset.modo ? null : el.dataset.modo); return this.render(); },
+      terreno(ev, el) { this.op.terreno = el.dataset.id; if (!["terreno", "balde"].includes(this.f.modo)) this.f.usar("terreno"); return this.render(); },
+      desfazer() { return this.desfazer(); },
+      verTerrenos() { return this.reconhecer("Terrenos", async (av) => { const v = await verCores(canvas.scene, av); v.grade = montarGrade(v); this.cores = v; if (!v.conferir) return; v.conferindo = true; v.conferir().then(() => { v.grade = montarGrade(v); }).catch(e => { console.warn("rotr | terrenos", e.message); v.falhou = true; }).finally(() => { v.conferindo = false; if (this.cores === v && this.rendered) this.render(); }); }); },
+      usarCores() { const g = this.cores?.grade; this.cores = null; return g && this.mudar(d => { d.grade = g; this.#sobras(d); }); }, largarCores() { this.cores = null; return this.render(); },
+      tirarGrade() { return this.mudar(d => { d.grade = null; }); },
+      verEstradas() { return this.estradas(null); },
+      verCidades() { return this.reconhecer("Cidades", async (av) => { const { lista: l, faltou, total, motivo } = await verCidades(canvas.scene, av); await this.mudar(d => { for (const c of l) { const x = d.lugares.find(y => Math.hypot(y.x - c.x, y.y - c.y) < 20); if (!x) d.lugares.push({ id: foundry.utils.randomID(8), nome: c.nome, oculto: false, x: c.x, y: c.y, auto: true, ...(c.tipo in PINOS ? { tipo: c.tipo } : {}) }); } this.#sobras(d); }); ui.notifications.info(`${l.length} lugares lidos no mapa.${faltou ? ` ${faltou} de ${total} pedaços ficaram sem ler${motivo ? `: ${motivo}` : "."} Clique em Cidades de novo mais tarde; o que já está marcado não repete.` : ""}`, { permanent: !!faltou }); }); },
+      verPantanos() { return this.reconhecer("Pântanos", async (av) => { const { lista: l, faltou, motivo } = await verPantanos(canvas.scene, av); if (l.length) await this.mudar(d => { if (d.grade) d.grade = pintarCaixas(d.grade, areaDa(canvas.scene), l, "pantano"); }); ui.notifications.info(`${l.length ? `Pântanos marcados: ${l.map(x => x.nome).join(", ")}.` : "Nenhum pântano com nome no mapa."}${faltou ? ` Uma parte do mapa ficou sem ler${motivo ? `: ${motivo}` : "."}` : ""}`, { permanent: true }); }); },
+      verEscala() { return this.reconhecer("Escala", async (av) => { const e = await verEscala(canvas.scene, av); if (!e) return ui.notifications.warn("Não achei a barra de escala. Use Medir."); await this.mudar(d => { d.escala = e.milhasPorPx; }); ui.notifications.info(`Escala lida da barra de ${e.texto}. Confira medindo uma distância conhecida.`); }); },
+      limpar() { this.pontos = []; this.calcular(); return this.render(); },
+      tirarPonto(ev, el) { this.pontos.splice(Number(el.dataset.i), 1); this.calcular(); return this.render(); },
+      volta() { this.pontos = [...this.pontos, ...this.pontos.slice(0, -1).reverse()]; this.calcular(); return this.render(); },
+      mostrar() { return this.mostrar(); }, esconder() { return canvas.scene.unsetFlag(MODULO, "rota"); }, chat() { return this.chat(); },
+      andar(ev, el) { return this.andar(el.dataset.quanto); },
+      editar(ev, el) { return this.editar(el.dataset.tipo, el.dataset.id); }, olho(ev, el) { return this.trocar(el.dataset.tipo, el.dataset.id, (x) => ({ oculto: !x.oculto })); },
+      achar(ev, el) { const l = dadosDe(canvas.scene).lugares.find(x => x.id === el.dataset.id); if (l) canvas.animatePan({ x: l.x, y: l.y, duration: 300 }); }
+    }
+  };
+  static PARTS = { main: { template: `modules/regras-casa-grupo/templates/viagem.hbs`, scrollable: [".rm", ".rv-lista"] } };
+
+  aba = "rota"; buscaLugar = ""; op = { seguir: true, terrenos: true, caminhos: true, terreno: "floresta", tolerancia: 24, preferir: true, relogio: true }; conta = {}; pontos = []; rota = null; feitos = []; ocupado = false;
+  f = new Ferramenta({
+    op: this.op, pintar: () => pintar(this), saiu: () => { this.f.usar(null); this.render(); },
+    ponto: (p, nome) => { this.pontos.push({ p, nome }); this.calcular(); this.render(); }, voltarPonto: () => { this.pontos.pop(); this.calcular(); this.render(); },
+    lugar: async (p) => { const r = await perguntar("Lugar", [["nome", "Nome"], ["oculto", "Escondido dos jogadores", "checkbox"]]); if (r?.nome) this.mudar(d => { d.lugares.push({ id: foundry.utils.randomID(8), nome: r.nome, oculto: r.oculto, x: Math.round(p[0]), y: Math.round(p[1]) }); }); },
+    escala: async (px) => { const r = await perguntar("Escala do mapa", [["mi", "Distância (ex.: 100 ou 160 km)"]]); const n = parseFloat(String(r?.mi ?? "").replace(/\.(?=\d{3}\b)/g, "").replace(",", ".")); if (n > 0) this.mudar(d => { d.escala = (/km/i.test(r.mi) ? n / 1.609 : n) / px; }).then(() => { this.f.usar(null); this.render(); }); },
+    fez: async (modo, l) => {
+      const pts = (modo === "terreno" ? l : simplificar(l, 1.5)).map(p => p.map(v => Math.round(v * 10) / 10)), id = foundry.utils.randomID(8);
+      if (modo === "terreno") return this.mudar(d => { d.regioes.push({ id, terreno: this.op.terreno, pts }); });
+      const r = await perguntar(CAMINHOS[modo].nome, [["nome", "Nome (pode ficar vazio)"], ["oculto", "Escondido dos jogadores", "checkbox"]]); if (r) this.mudar(d => { d.caminhos.push({ id, tipo: modo, nome: r.nome, oculto: r.oculto, pts }); });
+    },
+    amostra: async (p) => { const c = await corEm(canvas.scene, p).catch(() => null); if (!c) return ui.notifications.warn("Não vi nenhuma linha aí. Aproxime e clique em cima da estrada."); this.f.usar(null); return this.estradas(c); },
+    apagar: ({ tipo, id }) => this.mudar(d => { d[tipo] = d[tipo].filter(x => x.id !== id); }),
+    mover: ({ tipo, id, i }, p) => this.mudar(d => {
+      const q = p.map(Math.round);
+      if (tipo === "lugares") { const l = d.lugares.find(x => x.id === id); for (const c of d.caminhos) for (const [j, u] of c.pts.entries()) if (Math.hypot(u[0] - l.x, u[1] - l.y) < 2) c.pts[j] = [...q]; [l.x, l.y] = q; } // leva as pontas grudadas
+      else { const velho = d.caminhos.find(x => x.id === id).pts[i]; for (const c of d.caminhos) for (const [j, u] of c.pts.entries()) if (Math.hypot(u[0] - velho[0], u[1] - velho[1]) < 1.5) c.pts[j] = [...q]; }
+    })
+  });
+
+  get party() { return game.actors.party ?? null; }
+  /** O meio de viagem: velocidade em milhas por hora, por terra, água ou ar. */
+  meio() {
+    const p = this.party, c = calculadora(p ?? { getFlag: () => null }, this.conta, p ? doGrupo(p).minimo || 25 : 25), m = MEIOS.find(x => x.id === c.meio.id);
+    return { ...c, mph: calcularViagem({ distancia: 1, pes: c.pes, horasDia: c.horasDia }).mph, via: m?.voo ? "ar" : m?.agua ? "agua" : "terra" };
+  }
+  calcular() {
+    this.erro = null; this.rota = null; const s = canvas.scene, esc = escalaDe(s); if (this.pontos.length < 2) return pintar(this);
+    if (!esc) { this.erro = game.user.isGM ? "Falta a escala: na aba Marcar, use Medir escala." : "O Mestre ainda não marcou a escala deste mapa."; return pintar(this); }
+    const m = this.meio(), r = calcularRota(mapaPronto(s), this.pontos.map(x => x.p), { via: m.via, preferirEstrada: this.op.preferir });
+    if (!r) { this.erro = m.via === "agua" ? "De barco não dá para chegar lá pelas águas marcadas." : "Não há caminho por terra até lá."; return pintar(this); }
+    this.rota = { ...r, ...resumo(r, esc, m.mph), camp: acampamentos(r, esc, m.mph, m.horasDia), mph: m.mph, horasDia: m.horasDia, escala: esc, meio: m.meio.nome, de: this.pontos[0].nome ?? "", ate: this.pontos.at(-1).nome ?? "", andou: 0 };
+    pintar(this);
+  }
+  #tempo(h, hd) { const d = Math.floor(h / hd + 1e-6), r = h - d * hd; return [d ? `${d} dia${d > 1 ? "s" : ""}` : "", r > 0.05 || !d ? duracaoTxt(Math.max(1, r * 60)) : ""].filter(Boolean).join(" e "); }
+
+  async _prepareContext() {
+    const s = canvas.scene; if (!s) return { semCena: true };
+    const gm = game.user.isGM, d = dadosDe(s), m = this.f.modo, e = escalaDe(s), c = this.meio(), bt = (id, nome, icone, cor) => ({ id, nome, icone, cor, ativo: m === id });
+    const r = this.rota, dias = r ? Math.ceil(r.horas / r.horasDia - 0.02) : 0, comida = r && this.party ? doGrupo(this.party).comida.porPessoa : null, naMesa = rotaDe(s);
+    const andando = naMesa ? { falta: this.#tempo(Math.max(0, naMesa.horas - naMesa.andou), naMesa.horasDia), chegou: naMesa.andou >= naMesa.horas - 0.01, de: naMesa.de, ate: naMesa.ate } : null;
+    const vistos = visiveis(d.lugares), q = norma(this.buscaLugar);
+    return {
+      temPinos: pinosLigados(s), verPinos: game.settings.get(MODULO, "viagemPinos"), buscaLugar: this.buscaLugar, comeco: s.initial?.x != null || s.initial?.scale != null, temFonte: fontes().length > 0, semTexto: vistos.filter(l => !lerPagina(l)).length,
+      tiposPino: Object.entries(PINOS).map(([id, t]) => ({ id, ...t, n: vistos.filter(l => tipoDoPino(l) === id).length, apagado: filtro.has(id) })).filter(t => t.n),
+      achados: vistos.filter(l => !filtro.has(tipoDoPino(l))).map(l => { const t = PINOS[tipoDoPino(l)], pg = lerPagina(l); return { id: l.id, nome: l.nome, busca: norma(l.nome), icone: t.icone, cor: t.cor, texto: !!pg, oculto: l.oculto }; }).sort((a, b) => b.texto - a.texto || a.nome.localeCompare(b.nome)), q,
+      gm, cena: s.name, aba: gm || this.aba !== "marcar" ? this.aba : "rota", semMapa: !temMapa(s) && !e, op: this.op, modo: m, ajuda: AJUDA[m] ?? "", podeDesfazer: this.feitos.length > 0, calc: c, tracando: m === "rota", erro: this.erro, naMesa: andando,
+      pontos: this.pontos.map((p, i) => ({ i, letra: String.fromCharCode(65 + i % 26), nome: p.nome ?? "ponto no mapa" })), escala: e ? `${milhasTxt(e * 100)} a cada 100 px` : "", escalaDaGrade: e && !d.escala,
+      rota: r && { dist: milhasTxt(r.milhas), tempo: this.#tempo(r.horas, r.horasDia), hd: r.horasDia, dias, trechos: r.trechos.map(t => ({ nome: t.nome, dist: milhasTxt(t.milhas), tempo: this.#tempo(t.horas, r.horasDia), lento: t.fator < 1, cor: CAMINHOS[t.tipo]?.cor ?? "#9aa0ac", passo: t.fator < 0.4 ? "um terço da velocidade" : t.fator < 1 ? "metade da velocidade" : "" })),
+        comida: comida === null ? null : { tem: comida, falta: Math.max(0, dias - comida) } },
+      caminhosB: [bt("estrada", "Estrada", "fa-road", CAMINHOS.estrada.cor), bt("trilha", "Trilha", "fa-shoe-prints", CAMINHOS.trilha.cor), bt("rio", "Rio, barco", "fa-water", CAMINHOS.rio.cor)], geral: [bt("lugar", "Lugar", "fa-location-dot"), bt("ajustar", "Ajustar", "fa-up-down-left-right"), bt("apagar", "Apagar", "fa-eraser")],
+      terrenosB: [bt("terreno", "Contorno", "fa-draw-polygon"), bt("balde", "Balde", "fa-fill-drip")], medindo: m === "escala", tracaLinha: m in CAMINHOS,
+      terrenos: Object.entries(TERRENOS).map(([id, t]) => ({ id, ...t, ativo: this.op.terreno === id, dica: t.fator === 1 ? "Velocidade normal" : t.fator ? (t.fator < 0.4 ? "Um terço da velocidade" : "Metade da velocidade") : "" })), bases: Object.fromEntries(Object.entries(TERRENOS).map(([k, t]) => [k, t.nome])), base: d.base,
+      ia: temChave(), amostrando: m === "amostra", temGrade: !!d.grade, conferindo: this.cores?.conferindo, falhou: this.cores?.falhou, cores: this.cores?.cores.filter(c => c.parte > 0.002).toSorted((a, b) => b.parte - a.parte).map(c => ({ ...c, pct: Math.max(1, Math.round(c.parte * 100)) })), escolhas: { "": "Letra ou linha (ignorar)", ...Object.fromEntries(Object.entries(TERRENOS).map(([k, t]) => [k, t.nome])) }, autos: d.caminhos.filter(k => k.auto && !k.nome).length,
+      lugares: d.lugares.toSorted((a, b) => a.nome.localeCompare(b.nome)), caminhos: d.caminhos.filter(k => !k.auto || k.nome).map(k => ({ ...k, nomeTipo: CAMINHOS[k.tipo].nome, cor: CAMINHOS[k.tipo].cor, dist: e ? milhasTxt(k.pts.slice(1).reduce((t, p, i) => t + Math.hypot(p[0] - k.pts[i][0], p[1] - k.pts[i][1]), 0) * e) : "" }))
+    };
+  }
+  async _onRender(c, o) {
+    await super._onRender?.(c, o); const q = (n) => this.element.querySelector(`[name=${n}]`), muda = (n, fn) => q(n)?.addEventListener("change", (ev) => fn(ev.target));
+    muda("meio", (t) => { this.conta = { ...this.conta, meio: t.value, horasDia: undefined }; this.calcular(); this.render(); });
+    muda("pes", (t) => { this.conta.pes = Math.max(5, Number(t.value) || 25); this.calcular(); this.render(); }); muda("horasDia", (t) => { this.conta.horasDia = Math.min(24, Math.max(1, Number(t.value) || 8)); this.calcular(); this.render(); });
+    muda("preferir", (t) => { this.op.preferir = t.checked; this.calcular(); this.render(); }); muda("base", (t) => this.mudar(d => { d.base = t.value; }));
+    for (const n of ["seguir", "relogio"]) muda(n, (t) => { this.op[n] = t.checked; }); muda("terrenos", (t) => { this.op.terrenos = t.checked; pintar(this); }); q("tolerancia")?.addEventListener("input", (ev) => { this.op.tolerancia = Number(ev.target.value); });
+    for (const s of this.element.querySelectorAll("[data-cor]")) s.addEventListener("change", () => { Object.assign(this.cores.cores.find(c => c.i === Number(s.dataset.cor)), { terreno: s.value, mexido: true }); this.cores.grade = montarGrade(this.cores); pintar(this); });
+    muda("verPinos", (t) => game.settings.set(MODULO, "viagemPinos", t.checked)); const bl = q("buscaLugar"), filtra = () => { const w = norma(this.buscaLugar).split(" "); for (const e of this.element.querySelectorAll("[data-nome]")) e.hidden = !w.every(x => e.dataset.nome.includes(x)); };
+    bl?.addEventListener("input", () => { this.buscaLugar = bl.value; filtra(); }); if (bl) filtra(); calarPinos(!!this.f.modo);
+    pintar(this);
+  }
+  _onFirstRender(c, o) { super._onFirstRender?.(c, o); if (pinosLigados(canvas.scene)) this.aba = "lugares"; else this.f.usar("rota"); if (game.user.isGM && !temMapa(canvas.scene)) { this.aba = "marcar"; this.f.usar(null); } this.render(); window.addEventListener("keydown", this.#teclas, { capture: true }); }
+  _onClose(o) { super._onClose(o); window.removeEventListener("keydown", this.#teclas, { capture: true }); this.f.usar(null); painel = null; calarPinos(false); pintar(null); }
+  #teclas = (ev) => { if ((ev.ctrlKey || ev.metaKey) && !ev.shiftKey && /^z$/i.test(ev.key) && this.aba === "marcar" && this.feitos.length && !/^(INPUT|TEXTAREA)$/.test(ev.target?.tagName)) { ev.preventDefault(); ev.stopImmediatePropagation(); this.desfazer(); } };
+
+  // ---- marcar (Mestre) -----------------------------------------------------------------
+  async mudar(fn) {
+    if (!game.user.isGM) return; const s = canvas.scene, antes = foundry.utils.deepClone(dadosDe(s)), d = foundry.utils.deepClone(antes); fn(d);
+    this.feitos.push(antes); if (this.feitos.length > 40) this.feitos.shift(); await s.setFlag(MODULO, "viagem", d); this.f.alvo = null; if (this.pontos.length > 1) this.calcular(); return this.render();
+  }
+  async desfazer() { const d = this.feitos.pop(); if (!d) return; await canvas.scene.setFlag(MODULO, "viagem", d); if (this.pontos.length > 1) this.calcular(); return this.render(); }
+  trocar(tipo, id, fn) { return this.mudar(d => { const x = d[tipo].find(y => y.id === id); if (x) Object.assign(x, fn(x)); }); }
+  async editar(tipo, id) { const x = dadosDe(canvas.scene)[tipo].find(y => y.id === id); if (!x) return; const r = await perguntar(tipo === "lugares" ? "Lugar" : "Caminho", [["nome", "Nome"], ["oculto", "Escondido dos jogadores", "checkbox"]], x); if (r) return this.trocar(tipo, id, () => r); }
+
+  // ---- reconhecer o desenho -----------------------------------------------------------------
+  cores = null;
+  async reconhecer(titulo, fn) {
+    if (this.ocupado) return; this.ocupado = true; this.element?.classList.add("ocupado"); const n = ui.notifications.info(`${titulo}…`, { permanent: true });
+    try { await fn((t) => { const m = n.element?.querySelector?.("p") ?? n.element; n.update?.({ message: `${titulo}: ${t}` }); if (!n.update && m) m.textContent = `${titulo}: ${t}`; }); } catch (e) { console.error("rotr | reconhecer", e); ui.notifications.error(`${titulo}: ${e.message}`); } finally { ui.notifications.remove(n); this.ocupado = false; this.element?.classList.remove("ocupado"); if (this.rendered) this.render(); }
+  }
+  #sobras(d) { if (d.grade) d.caminhos = semSobras(d.caminhos, preparar({ area: areaDa(canvas.scene), regioes: d.regioes, base: d.base, grade: d.grade })); d.caminhos = semDestino(d.caminhos, d.lugares, areaDa(canvas.scene).w); }
+  estradas(cor) {
+    return this.reconhecer("Estradas", async (av) => { const { caminhos: l } = await verEstradas(canvas.scene, cor, av); if (!l.length) return ui.notifications.warn("Não achei linhas de estrada. Tente apontar uma no mapa.");
+      await this.mudar(d => { d.caminhos = d.caminhos.filter(c => !c.auto).concat(l.map(c => ({ id: foundry.utils.randomID(8), nome: "", oculto: false, auto: true, ...c }))); this.#sobras(d); }); ui.notifications.info(`${l.filter(c => c.tipo === "estrada").length} trechos de estrada e ${l.filter(c => c.tipo === "trilha").length} de trilha.`); });
+  }
+
+  // ---- a rota na mesa ----------------------------------------------------------------------
+  async mostrar() { if (!this.rota || !game.user.isGM) return; const { pts, segs, camp, trechos, ...r } = this.rota; await canvas.scene.unsetFlag(MODULO, "rota"); await canvas.scene.setFlag(MODULO, "rota", { ...r, pts, segs: segs.map(x => ({ px: x.px, fator: x.fator })), camp }); ui.notifications.info("A rota aparece no mapa de todos."); }
+  chat() {
+    const r = this.rota; if (!r) return;
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker(), content: `<div class="rotr-viagem-chat"><h3><i class="fa-solid fa-route"></i> ${esc(r.de || "Daqui")} até ${esc(r.ate || "o destino")}</h3><p><b>${this.#tempo(r.horas, r.horasDia)}</b> de viagem (${r.horasDia} h por dia), ${milhasTxt(r.milhas)}.<br>${esc(r.meio)}.</p><ul>${r.trechos.map(t => `<li>${esc(t.nome)}: ${milhasTxt(t.milhas)}, ${this.#tempo(t.horas, r.horasDia)}</li>`).join("")}</ul></div>` });
+  }
+  /** Leva o token do grupo pela rota mostrada: um dia de viagem ou até o fim. */
+  async andar(quanto) {
+    const s = canvas.scene, r = rotaDe(s); if (!r || this.ocupado || !game.user.isGM) return;
+    const t = canvas.tokens.controlled[0]?.document ?? s.tokens.find(x => x.actor?.type === "party"); if (!t) return ui.notifications.warn("Ponha o token do grupo no mapa (ou selecione um token) para ele andar pela rota.");
+    const antes = r.andou, depois = quanto === "tudo" ? r.horas : Math.min(r.horas, (Math.floor(antes / r.horasDia + 1e-6) + 1) * r.horasDia); if (depois <= antes) return;
+    this.ocupado = true; this.element?.classList.add("ocupado");
+    try {
+      const a = pontoEm(r, r.escala, r.mph, antes), b = pontoEm(r, r.escala, r.mph, depois), meio = simplificar([a.p, ...r.pts.slice(a.i + 1, b.i + 1), b.p], canvas.grid.size * 0.1);
+      const larg = t.width * s.grid.size / 2, alt = t.height * s.grid.size / 2, em = ([x, y]) => ({ x: Math.round(x - larg), y: Math.round(y - alt) });
+      // num movimento só: vários updates seguidos se interrompem no meio do caminho
+      await t.move(meio.map(p => ({ ...em(p), action: "travel", snapped: false })), { showRuler: false, autoRotate: false, constrainOptions: { ignoreWalls: true, ignoreCost: true }, animation: { duration: 2500 } });
+      await t.object?.movementAnimationPromise;
+      await s.setFlag(MODULO, "rota", { andou: depois });
+      if (this.op.relogio) { // noites acampadas contam no relógio
+        const dia = (h) => Math.floor(h / r.horasDia + 1e-6), relogio = (h) => dia(h) * 24 + (h - dia(h) * r.horasDia); await game.time.advance(Math.round((relogio(depois) - relogio(antes)) * 3600));
+      }
+      ui.notifications.info(depois >= r.horas - 0.01 ? `Chegaram${r.ate ? ` a ${r.ate}` : ""}.` : `Fim do dia ${Math.round(depois / r.horasDia)} de viagem.`);
+    } catch (e) { console.error("rotr | viagem", e); ui.notifications.error(`Não deu certo: ${e.message}`); } finally { this.ocupado = false; this.element?.classList.remove("ocupado"); this.render(); }
+  }
+}
+let painel = null;
+export const painelAberto = () => painel?.rendered ? painel : null;
+export function abrirViagem() {
+  if (painel?.rendered) return painel.close(); if (!canvas.scene) return;
+  if (!game.user.isGM && !temMapa(canvas.scene)) return ui.notifications.info("Este mapa não é de viagem.");
+  painel = new Painel(); painel.render({ force: true }); return painel;
+}
+export function cenaMudou() { const p = painelAberto(); if (p) { p.pontos = []; p.rota = null; p.feitos = []; p.cores = null; p.f.usar(null); p.render(); } pintar(p); }

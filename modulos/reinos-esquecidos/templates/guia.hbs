@@ -1,0 +1,91 @@
+<div class="re">
+  <nav class="re-abas">{{#each abas}}<a data-action="aba" data-id="{{id}}" class="{{#if ativa}}ativa{{/if}}"><i class="fa-solid {{icone}}"></i> {{nome}}</a>{{/each}}</nav>
+  {{#if na_divindades}}
+  <div class="re-filtros">
+    <input type="search" data-filtro="texto" value="{{texto}}" placeholder="Procurar: lua, forja, ladrões…">
+    <select data-filtro="panteao"><option value="">Todos os panteões</option>{{#each panteoes}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>
+    <select data-filtro="dominio"><option value="">Qualquer domínio</option>{{#each dominios}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>
+    <select data-filtro="lado">{{#each lados}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>
+  </div>
+  <div class="re-corpo">
+    <section class="re-grade">
+      {{#each grupos}}<div class="re-grupo"><h3>{{nome}}</h3><div class="re-deuses">{{#each deuses}}<a class="re-deus {{#if sel}}sel{{/if}}" data-action="ver" data-id="{{id}}" {{#if fora}}hidden{{/if}}><img src="{{img}}" alt="" loading="lazy"><b>{{nome}}</b><small>{{titulo}}</small></a>{{/each}}</div></div>{{/each}}
+      <p class="re-vazio" hidden>Nenhuma divindade com esses filtros.</p>
+    </section>
+    <aside class="re-detalhe">
+      {{#if d}}
+      <header><img src="{{d.img}}" alt=""><h2>{{d.nome}}</h2><p>{{d.titulo}}</p><small>{{d.panteaoNome}} · {{d.grau}} · {{d.tendencia}}</small></header>
+      <p class="re-texto">{{d.texto}}</p>
+      <dl><dt>Áreas</dt><dd>{{d.areas}}</dd><dt>Éditos</dt><dd>{{d.editos}}</dd><dt>Anátemas</dt><dd>{{d.anatemas}}</dd><dt>Símbolo</dt><dd>{{d.simbolo}}</dd><dt>Animal e cores</dt><dd>{{d.animal}}; {{d.cores}}</dd></dl>
+      <h4>Na ficha</h4>
+      <dl><dt>Santificação</dt><dd>{{d.santificacao}}</dd><dt>Fonte divina</dt><dd>{{d.fonteTxt}}</dd><dt>Atributo</dt><dd>{{d.atributosTxt}}</dd><dt>Perícia</dt><dd>{{d.periciaTxt}}</dd><dt>Arma predileta</dt><dd>{{d.armaTxt}}</dd>
+        <dt>Domínios</dt><dd class="re-chips">{{#each d.dominiosL}}<span data-tooltip="{{dica}}">{{nome}}</span>{{/each}}</dd>
+        {{#if d.alternativosL.length}}<dt>Alternativos</dt><dd class="re-chips re-alt">{{#each d.alternativosL}}<span data-tooltip="{{dica}}">{{nome}}</span>{{/each}}</dd>{{/if}}
+        <dt>Magias de clérigo</dt><dd>{{#each d.magiasL}}<a data-action="magia" data-uuid="{{uuid}}">{{grau}}º: {{nome}}</a>{{/each}}</dd>
+        {{#if d.extras.bencaos.length}}<dt>Bênçãos</dt><dd>{{#each d.extras.bencaos}}<a data-action="magia" data-uuid="{{uuid}}">{{nome}}</a>{{/each}}</dd>{{/if}}
+        {{#if d.extras.maldicoes.length}}<dt>Maldições</dt><dd>{{#each d.extras.maldicoes}}<a data-action="magia" data-uuid="{{uuid}}">{{nome}}</a>{{/each}}</dd>{{/if}}</dl>
+      {{#if d.nota}}<div class="re-nota"><b><i class="fa-solid fa-circle-info"></i> Para o jogador</b><p>{{d.nota}}</p></div>{{/if}}
+      <footer>
+        {{#if gente.length}}{{#if umSo}}<input type="hidden" name="quem" value="{{gente.0.id}}">{{else}}<select name="quem">{{#each gente}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>{{/if}}
+        <button type="button" class="re-principal" data-action="dar" {{#unless pronto}}disabled{{/unless}}><i class="fa-solid fa-hands-praying"></i> Pôr na ficha{{#if umSo}} de {{quem}}{{/if}}</button>{{/if}}
+        <button type="button" data-action="ficha" {{#unless pronto}}disabled{{/unless}}><i class="fa-solid fa-scroll"></i> Abrir o item</button>
+        {{#if d.extras.avatar}}<button type="button" data-action="magia" data-uuid="{{d.extras.avatar}}"><i class="fa-solid fa-user-secret"></i> Abrir o avatar</button>{{/if}}
+        {{#if tem}}<small>{{quem}} segue {{tem}}.</small>{{/if}}
+      </footer>
+      {{else}}<div class="re-convite"><i class="fa-solid fa-compass"></i><p>Escolha um emblema para ler sobre a divindade.</p></div>{{/if}}
+    </aside>
+  </div>
+  {{/if}}
+  {{#if na_povos}}
+  <div class="re-filtros"><input type="search" data-busca-povo value="{{texto}}" placeholder="Procurar: elfo, Norte, Subterrâneo…"></div>
+  <div class="re-corpo">
+    <section class="re-grade">
+      {{#each grupos}}<div class="re-grupo"><h3>{{nome}}</h3><div class="re-povos">{{#each povos}}<a class="re-povo {{#if sel}}sel{{/if}}" data-action="verPovo" data-id="{{id}}"><b>{{nome}}</b><small>{{onde}}</small></a>{{/each}}</div></div>{{/each}}
+      <p class="re-vazio" hidden>Nenhum povo com essa busca.</p>
+    </section>
+    <aside class="re-detalhe">
+      {{#if p}}
+      <header><h2>{{p.nome}}</h2><small>{{p.grupoNome}}</small></header>
+      <p class="re-texto">{{p.texto}}</p>
+      <dl><dt>Onde vivem</dt><dd>{{p.onde}}</dd><dt>Línguas</dt><dd>{{p.linguas}}</dd>{{#if p.idade}}<dt>Idade</dt><dd>{{p.idade}}</dd>{{/if}}<dt>Nomes</dt><dd>{{p.nomes}}</dd></dl>
+      <h4>Na ficha</h4><p>{{p.regra}}.</p>
+      {{#if p.nota}}<div class="re-nota"><b><i class="fa-solid fa-circle-info"></i> Para o jogador</b><p>{{p.nota}}</p></div>{{/if}}
+      <footer>
+        {{#if gente.length}}{{#if umSo}}<input type="hidden" name="quem" value="{{gente.0.id}}">{{else}}<select name="quem">{{#each gente}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>{{/if}}
+        <button type="button" class="re-principal" data-action="darPovo" {{#unless p.tem}}disabled{{/unless}}><i class="fa-solid fa-user-plus"></i> Pôr na ficha{{#if umSo}} de {{quem}}{{/if}}</button>{{/if}}
+        <button type="button" data-action="fichaPovo" {{#unless p.tem}}disabled{{/unless}}><i class="fa-solid fa-scroll"></i> Abrir o item</button>
+      </footer>
+      {{else}}<div class="re-convite"><i class="fa-solid fa-people-group"></i><p>Escolha um povo para ler sobre ele.</p></div>{{/if}}
+    </aside>
+  </div>
+  {{/if}}
+  {{#if na_linguas}}
+  <div class="re-folha">
+    {{#if gm}}{{#unless aplicadas}}<p class="re-aviso">Estas línguas ainda não estão ligadas nas fichas. Ligue na aba Ajustes.</p>{{/unless}}{{/if}}
+    {{#each linguas}}<h3>{{titulo}}</h3><table><thead><tr><th>Língua</th><th>Alfabeto</th><th>Quem fala</th></tr></thead><tbody>{{#each linguas}}<tr><td><b>{{nome}}</b></td><td>{{escrita}}</td><td>{{onde}}</td></tr>{{/each}}</tbody></table>{{/each}}
+  </div>
+  {{/if}}
+  {{#if na_ajustes}}
+  <div class="re-folha re-ajustes">
+    <section><h3><i class="fa-solid fa-language"></i> Línguas</h3>
+      <p>Põe as línguas de Faerûn nas fichas, troca o nome das que têm par (Chthonian vira Abissal) e tira da lista as que só existem em Golarion. Personagem que já fala uma língua não perde nada.</p>
+      {{#if aplicadas}}<p class="re-ok"><i class="fa-solid fa-check"></i> Ligadas nesta mesa.</p><button type="button" data-action="linguas">Aplicar de novo</button> <button type="button" data-action="desfazer">Voltar ao que era antes</button>
+      {{else}}<button type="button" class="re-principal" data-action="linguas">Usar as línguas de Faerûn</button>{{/if}}
+      {{#unless registradas}}<p class="re-aviso">O PF2e ainda não leu as línguas novas. Recarregue o jogo (F5) antes de aplicar.</p>{{/unless}}
+    </section>
+    <section><h3><i class="fa-solid fa-sun"></i> Divindades</h3>
+      <p>{{nDeuses}} de {{total}} no compêndio "Divindades de Faerûn". O que você mudar à mão numa delas não é trocado pelas atualizações.</p>
+      <p>As de Golarion estão {{#if esconder}}escondidas{{else}}à mostra{{/if}}. {{#if pasta}}Símbolos seus: {{pasta}}.{{else}}Os emblemas são os do módulo; dá para apontar uma pasta com imagens suas nos ajustes.{{/if}}</p>
+      <button type="button" data-action="deuses">Refazer o compêndio</button> <button type="button" data-action="ajustes">Abrir os ajustes do jogo</button>
+    </section>
+    <section><h3><i class="fa-solid fa-people-group"></i> Povos</h3>
+      <p>{{nPovos}} povos no compêndio "Povos de Faerûn", com as regras do PF2e e o nome dos Reinos. Eles aparecem na lupa de ancestralidade e de herança da ficha, junto com os do sistema.</p>
+      <button type="button" data-action="povos">Refazer o compêndio</button>
+    </section>
+    <section><h3><i class="fa-solid fa-book"></i> Livros de história</h3>
+      {{#if casa}}<p>Estão na estante dos Livros da casa, na pasta "História dos Reinos".</p><button type="button" data-action="biblioteca">Abrir a estante</button>
+      {{else}}<p>Sem o módulo "Sistemas da Casa", os livros ficam como diários no compêndio "Livros dos Reinos" ({{nLivros}}).</p><button type="button" data-action="biblioteca">Abrir o compêndio</button> <button type="button" data-action="livros">Refazer</button>{{/if}}
+    </section>
+  </div>
+  {{/if}}
+</div>

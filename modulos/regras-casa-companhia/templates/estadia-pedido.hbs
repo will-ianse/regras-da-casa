@@ -1,0 +1,94 @@
+<div class="rotr-essencia-corpo re-pedido">
+  <header class="re-cabecalho">
+    <img class="re-retrato" src="{{#if dama}}{{dama.retratos.[0]}}{{else}}{{casa.imagem}}{{/if}}" alt="">
+    <div class="re-info">
+      <h2>{{casa.nome}}</h2>
+      {{#if dama}}
+        <p><b>{{dama.nome}}</b> • {{tierDama}}</p>
+        <p class="re-tracos"><em>"{{dama.frase}}"</em></p>
+      {{else}}
+        <p class="re-tracos"><em>{{casa.lema}}</em></p>
+      {{/if}}
+    </div>
+  </header>
+
+  <div class="re-rolagem">
+    <section class="re-bloco">
+      <h3>A noite</h3>
+      <label>Cortesã
+        <select name="cortesa">
+          <option value="">— Nenhuma (só serviços avulsos) —</option>
+          {{#each tiers}}
+          <optgroup label="{{nome}}">
+            {{#each cortesas}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}} ({{preco}})</option>{{/each}}
+          </optgroup>
+          {{/each}}
+        </select>
+      </label>
+
+      {{#if dama}}
+      <label>O que você deseja da noite
+        <select name="intencao">{{#each intencoes}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}}</option>{{/each}}</select>
+      </label>
+
+      <div class="re-opcoes">
+        {{#each pacotes}}
+        <label class="re-inline"><input type="radio" name="pacote" value="{{id}}" {{#if checked}}checked{{/if}} {{#if desabilitado}}disabled{{/if}}> {{nome}} <small>{{preco}}</small></label>
+        {{/each}}
+      </div>
+
+      <label>Como pretende conquistá-la (opcional)
+        <select name="pericia">
+          <option value="" {{#if pericias.nenhuma}}selected{{/if}}>Deixar para a mesa decidir</option>
+          {{#each pericias.grupos}}
+          <optgroup label="{{rotulo}}">{{#each pericias}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}}</option>{{/each}}</optgroup>
+          {{/each}}
+        </select>
+      </label>
+      <label class="re-inline"><input type="checkbox" name="presente" {{#if presente}}checked{{/if}}> Levo um presente elegante (1 gp ou mais, por minha conta)</label>
+      {{/if}}
+    </section>
+
+    {{#if proprias.length}}
+    <section class="re-bloco">
+      <h3>Especialidades de {{dama.nome}}</h3>
+      {{#each proprias}}
+      <label class="re-inline"><input type="checkbox" name="esp" value="{{id}}" {{#if checked}}checked{{/if}}> {{nome}} <small>{{#if gratis}}<b class="re-gratis">cortesia da Suíte</b>{{else}}{{preco}}{{/if}}</small></label>
+      {{/each}}
+    </section>
+    {{/if}}
+
+    <section class="re-bloco">
+      <h3>Especialidade de outra cortesã <small>(máx. 1)</small></h3>
+      <select name="externa">
+        <option value="">— Nenhuma —</option>
+        {{#each externas}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}}</option>{{/each}}
+      </select>
+    </section>
+
+    <section class="re-bloco">
+      <h3>Serviços gerais <small>(máx. {{maxGerais}})</small></h3>
+      <div class="re-props-grade">
+        {{#each gerais}}
+        <label class="re-inline"><input type="checkbox" name="geral" value="{{id}}" {{#if checked}}checked{{/if}} {{#if bloqueado}}disabled{{/if}}> {{nome}} <small>{{preco}}</small></label>
+        {{/each}}
+      </div>
+    </section>
+
+    <section class="re-bloco">
+      <label>Recado para a casa (opcional)
+        <textarea name="observacao" rows="2" placeholder="Ex.: quero passar a noite estudando os mapas antigos com ela…">{{observacao}}</textarea>
+      </label>
+    </section>
+  </div>
+
+  <aside class="re-conta">
+    <ul>{{#each itens}}<li><span>{{nome}}</span><b>{{preco}}</b></li>{{/each}}</ul>
+    <div class="re-total"><span>Total</span><b>{{total}}</b></div>
+    {{#each erros}}<p class="re-erro">{{this}}</p>{{/each}}
+  </aside>
+
+  <footer class="re-rodape">
+    <button type="submit" class="re-salvar" {{#unless podeEnviar}}disabled{{/unless}}><i class="fa-solid fa-paper-plane"></i> Enviar pedido</button>
+  </footer>
+</div>

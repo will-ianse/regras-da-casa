@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-obra/
+LOCK
+LOG
+LOG.old
+# conteúdo de campanha nunca entra aqui
+rotr-campanha/
+preparo-*.json
+npcs-lote*.json
+node_modules

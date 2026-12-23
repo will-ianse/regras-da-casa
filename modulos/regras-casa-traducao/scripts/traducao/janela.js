@@ -1,0 +1,72 @@
+// Tradução: a janela do Mestre (chave, o que traduzir, andamento, glossário, levar para outra mesa).
+import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
+import { GLOSSARIO, chave } from "./regras.js";
+import { quantas, faltam, partes, guardar, arquivo, nomeDe, textoDe, redesenharTudo } from "./dados.js";
+import { temChave, modelos, traduzirLista } from "./gemini.js";
+const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api, ler = (k) => game.settings.get(MODULO, k), esc = (t) => foundry.utils.escapeHTML(String(t ?? ""));
+let lista = null;
+
+class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
+  static DEFAULT_OPTIONS = {
+    id: "rotr-traducao", classes: ["rotr-mapas", "rotr-traducao"], position: { width: 430, height: "auto" }, window: { title: "Tradução para o português", icon: "fa-solid fa-language", resizable: false },
+    actions: {
+      async chave() { const c = this.element.querySelector("[name=chave]"), v = c.value.trim(); c.value = ""; if (!v) return; await game.settings.set(MODULO, "geminiKey", v); return this.testar(); },
+      async esquecer() { await game.settings.set(MODULO, "geminiKey", ""); lista = null; return this.render(); },
+      testar() { return this.testar(); },
+      cena() { return this.fila([...new Set((canvas.scene?.tokens ?? []).map(t => t.baseActor ?? t.actor))].filter(a => a && !a.hasPlayerOwner), `cena ${canvas.scene?.name}`); },
+      combate() { return this.fila([...new Set((game.combat?.combatants ?? []).map(c => c.token?.baseActor ?? c.actor))].filter(a => a && !a.hasPlayerOwner), "combate"); },
+      grupo() { return this.fila((game.actors.party?.members ?? []).filter(a => a.type === "character"), "fichas do grupo"); },
+      pacote() { const p = game.packs.get(this.element.querySelector("[name=pacote]").value); return p && this.pacote(p); },
+      parar() { this.freio?.abort(); }, ver() { return game.settings.set(MODULO, "traducaoVer", !ler("traducaoVer")); },
+      async glossario() { const v = await DialogV2.prompt({ window: { title: "Termos da mesa" }, position: { width: 520 }, rejectClose: false, content: `<p>Um por linha: inglês = português. Vale para as próximas traduções.</p><textarea name="g" rows="18" style="font-family:monospace">${esc(ler("traducaoGlossario"))}</textarea>`, ok: { label: "Guardar", callback: (e, b) => b.form.elements.g.value } }); if (v !== null && v !== undefined) await game.settings.set(MODULO, "traducaoGlossario", v.trim() || GLOSSARIO); },
+      baixar() { foundry.utils.saveDataToFile(JSON.stringify(arquivo()), "application/json", "traducoes-pt-br.json"); },
+      async juntar() {
+        const f = await new Promise(ok => { const i = Object.assign(document.createElement("input"), { type: "file", accept: ".json" }); i.onchange = () => ok(i.files[0]); i.click(); }); if (!f) return; const limpo = (o) => Object.fromEntries(Object.entries(o ?? {}).filter(([, v]) => typeof v === "string" && !/<(script|iframe|style|object|embed)|\son\w+\s*=|javascript:/i.test(v)));
+        try { const d = JSON.parse(await f.text()); if (!d.t && !d.n) throw new Error(); await guardar({ t: limpo(d.t), n: limpo(d.n) }); ui.notifications.info("Traduções juntadas."); this.render(); } catch { ui.notifications.error("Esse arquivo não é de traduções."); }
+      }
+    }
+  };
+  static PARTS = { main: { template: `modules/regras-casa-traducao/templates/traducao.hbs`, scrollable: [".rm"] } };
+  estado = null; freio = null; msg = "";
+
+  async testar() { this.msg = "Conferindo a chave…"; await this.render(); try { lista = await modelos(); this.msg = "Chave funcionando."; } catch (e) { lista = null; this.msg = e.message; } return this.render(); }
+  async _prepareContext() {
+    const q = quantas(), pre = ["pf2e.pathfinder-monster-core", "pf2e.pathfinder-monster-core-2", "pf2e.spells-srd", "pf2e.feats-srd", "pf2e.equipment-srd", "pf2e.actionspf2e", "pf2e.conditionitems", "pf2e.classfeatures", "pf2e.backgrounds", "pf2e.ancestries", "pf2e.heritages"];
+    const ps = game.packs.filter(p => ["Actor", "Item", "JournalEntry"].includes(p.metadata.type)).map(p => ({ id: p.collection, nome: `${p.title} (${p.index.size})`, o: pre.indexOf(p.collection) })).sort((a, b) => (a.o < 0) - (b.o < 0) || a.o - b.o || a.nome.localeCompare(b.nome));
+    return { ...q, tem: temChave(), msg: this.msg, modelos: lista ? Object.fromEntries(lista.map(m => [m, m])) : ler("geminiModelo") ? { [ler("geminiModelo")]: ler("geminiModelo") } : null, modelo: ler("geminiModelo"), ver: ler("traducaoVer"), pacotes: ps, est: this.estado, pct: this.estado?.total ? Math.round(100 * this.estado.feitos / this.estado.total) : 0 };
+  }
+  async _onRender(c, o) {
+    await super._onRender?.(c, o); this.element.querySelector("[name=modelo]")?.addEventListener("change", (ev) => game.settings.set(MODULO, "geminiModelo", ev.target.value));
+    const z = this.element.querySelector(".rt-solte"); z?.addEventListener("dragover", (ev) => ev.preventDefault()); z?.addEventListener("drop", (ev) => this.soltou(ev));
+  }
+  _onClose(o) { super._onClose(o); if (janela === this && !this.freio) janela = null; }
+  async soltou(ev) {
+    ev.preventDefault(); const d = foundry.applications.ux.TextEditor.implementation.getDragEventData(ev); if (!d?.type) return; if (d.type === "Compendium") { const p = game.packs.get(d.collection ?? d.id); return p && this.pacote(p); }
+    const x = await fromUuid(d.uuid); if (!x) return; const abre = (f) => [...f.contents, ...(f.children ?? []).flatMap(k => abre(k.folder ?? k))]; return this.fila(x.documentName === "Folder" ? abre(x) : [x], x.name);
+  }
+  async pacote(p) {
+    const ids = p.index.map(i => i._id); if (!await DialogV2.confirm({ window: { title: p.title }, content: `<p>Traduzir as <b>${ids.length}</b> entradas de <b>${esc(p.title)}</b>?</p><p>Compêndio grande leva bastante tempo e pode passar do limite diário da chave. Dá para parar e continuar depois: o que já foi feito fica guardado.</p>` })) return;
+    return this.trabalhar(async (sinal, avisar) => { let f = 0; const ruins = []; for (let i = 0; i < ids.length; i += 40) { if (sinal.aborted) break; const docs = await p.getDocuments({ _id__in: ids.slice(i, i + 40) }), l = faltam(docs); if (l.length) { const r = await traduzirLista(l, { sinal, contexto: `compêndio ${p.title}`, avisar: (e) => avisar({ feitos: Math.min(ids.length, i + Math.round(40 * e.feitos / Math.max(1, e.total))), total: ids.length, msg: e.msg }) }); f += r.feitos; ruins.push(...r.ficaram); } avisar({ feitos: Math.min(ids.length, i + 40), total: ids.length, msg: "" }); } return { feitos: f, ficaram: ruins }; });
+  }
+  async fila(docs, nome) {
+    const l = faltam(docs.filter(Boolean)); if (!l.length) return ui.notifications.info(docs.length ? "Tudo isso já está traduzido (ou não está em inglês)." : "Não achei nada para traduzir.");
+    return this.trabalhar((sinal, avisar) => traduzirLista(l, { sinal, avisar, contexto: nome }));
+  }
+  async trabalhar(fn) {
+    if (!temChave()) { this.msg = "Cole a chave do Gemini primeiro."; return this.rendered ? this.render() : abrirTradutor(); } if (this.freio) return ui.notifications.warn("Já tem uma tradução em andamento."); this.freio = new AbortController(); this.estado = { feitos: 0, total: 0, msg: "Preparando…" }; if (this.rendered) await this.render();
+    const avisar = (e) => { this.estado = e; if (!this.rendered) return; const b = this.element.querySelector(".rt-barra"); if (!b) return this.render(); b.querySelector("i").style.width = `${e.total ? 100 * e.feitos / e.total : 0}%`; b.nextElementSibling.textContent = `${e.feitos} de ${e.total}${e.msg ? `. ${e.msg}` : ""}`; };
+    try { const r = await fn(this.freio.signal, avisar); this.msg = `Pronto: ${r.feitos} trecho${r.feitos === 1 ? "" : "s"} traduzido${r.feitos === 1 ? "" : "s"}.${r.ficaram.length ? ` ${r.ficaram.length} ficaram em inglês porque voltaram com erro.` : ""}`; ui.notifications.info(this.msg); }
+    catch (e) { this.msg = e.name === "AbortError" ? "Parado. O que já foi feito está guardado." : e.message; if (e.name !== "AbortError") { console.warn("rotr | tradução", e.message); ui.notifications.warn(this.msg); } } finally { this.freio = null; this.estado = null; if (this.rendered) this.render(); }
+  }
+}
+let janela = null;
+export function abrirTradutor() { if (!game.user.isGM) return; janela ??= new Tradutor(); janela.render({ force: true }); return janela; }
+export function traduzirDoc(doc) { janela ??= new Tradutor(); return janela.fila([doc], doc.name); }
+export const atualizarJanela = () => { if (janela?.rendered && !janela.freio) janela.render(); };
+
+/** Corrigir à mão o que o Gemini traduziu numa ficha. */
+export async function corrigir(doc) {
+  const l = partes(doc).filter(p => p.tipo === "nome" ? nomeDe(p.texto) : textoDe(chave(p.texto))); if (!l.length) return ui.notifications.info("Esta ficha ainda não tem tradução."); const uma = l.filter((p, i) => l.findIndex(q => q.texto === p.texto) === i);
+  const r = await DialogV2.prompt({ window: { title: `Corrigir tradução: ${nomeDe(doc.name) ?? doc.name}`, resizable: true }, position: { width: 760, height: 640 }, rejectClose: false, content: `<p>Deixe vazio para voltar ao inglês. O que está entre @ e colchetes são comandos do jogo: não mexa.</p><div class="rt-corrigir">${uma.map((p, i) => `<div><div class="rt-orig">${esc(p.texto.replace(/<[^>]+>/g, " ").trim())}</div>${p.tipo === "nome" ? `<input type="text" name="c${i}" value="${esc(nomeDe(p.texto))}">` : `<textarea name="c${i}" rows="${Math.min(12, 2 + Math.ceil(p.texto.length / 70))}">${esc(textoDe(chave(p.texto)))}</textarea>`}</div>`).join("")}</div>`, ok: { label: "Guardar", callback: (e, b) => uma.map((_, i) => b.form.elements[`c${i}`].value.trim()) } }); if (!r) return;
+  const n = { t: {}, n: {} }; uma.forEach((p, i) => { if (p.tipo === "nome") { if (r[i] !== nomeDe(p.texto)) n.n[p.texto] = r[i]; } else if (r[i] !== textoDe(chave(p.texto))) n.t[chave(p.texto)] = r[i]; }); if (Object.keys(n.t).length + Object.keys(n.n).length) { await guardar(n); redesenharTudo(); }
+}

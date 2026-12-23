@@ -1,0 +1,78 @@
+<div class="cg">
+  <header class="cg-filtros">
+    <div class="cg-linha">
+      <input type="search" name="busca" value="{{busca}}" placeholder="Buscar por nome, título ou área…" aria-label="Buscar">
+      <label class="cg-ordem">Ordem
+        <select name="ordem">{{#each ordens}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>
+      </label>
+      {{#if ehGM}}
+      <label class="cg-ordem">Ver como
+        <select name="comoUsuario">
+          <option value="" {{#if comoMestre}}selected{{/if}}>Mestre (todos)</option>
+          {{#each jogadores}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}
+        </select>
+      </label>
+      <span class="cg-ferramentas">
+        <button type="button" data-action="categorias" data-tooltip="Categorias: ordem, nomes e novas"><i class="fa-solid fa-layer-group"></i></button>
+        <button type="button" data-action="retratos" data-tooltip="Retratos: procurar imagens com o nome dos NPCs na pasta de imagens"><i class="fa-solid fa-image-portrait"></i></button>
+        <button type="button" data-action="duplicados" data-tooltip="Fichas duplicadas: juntar"><i class="fa-solid fa-clone"></i></button>
+      </span>
+      <button type="button" class="cg-importar" data-action="importar" data-tooltip="Importar NPCs: colar o JSON de um lote (cria fichas novas e completa os cartões que já existem)"><i class="fa-solid fa-file-import"></i> Importar</button>
+      {{/if}}
+    </div>
+    {{#if categorias.length}}
+    <div class="cg-linha cg-chips">
+      <span class="cn-rotulo">Categoria</span>
+      {{#each categorias}}<button type="button" class="cg-chip {{#if ativa}}ativa{{/if}}" data-action="categoria" data-id="{{id}}">{{nome}}</button>{{/each}}
+    </div>
+    {{/if}}
+    {{#if (gt areas.length 1)}}
+    <div class="cg-linha cg-chips">
+      {{#each areas}}<button type="button" class="cg-chip {{#if ativa}}ativa{{/if}}" data-action="area" data-id="{{id}}">{{nome}}</button>{{/each}}
+    </div>
+    {{/if}}
+    {{#if atitudes.length}}
+    <div class="cg-linha cg-chips cg-atitudes">
+      <span class="cn-rotulo">Atitude</span>
+      {{#each atitudes}}<button type="button" class="cg-chip cn-at-{{id}} {{#if ativa}}ativa{{/if}}" data-action="atitude" data-id="{{id}}">{{nome}}</button>{{/each}}
+    </div>
+    {{/if}}
+  </header>
+
+  <section class="cg-lista">
+    {{#if vazio}}
+      <p class="cn-vazio">{{#if ehGM}}Ninguém apresentado ainda. Use o botão de apresentar no token (clique direito), na ficha ou na lista de atores.{{else}}Vocês ainda não conheceram ninguém.{{/if}}</p>
+    {{else}}
+    {{#if arrastavel}}<p class="cg-dica"><i class="fa-solid fa-up-down-left-right"></i> Arraste para mudar a ordem. Soltar em outro grupo muda a categoria.</p>{{/if}}
+    {{#each grupos}}
+    <div class="cg-grupo {{#if fechado}}fechado{{/if}}" data-grupo="{{nome}}">
+      {{#if nome}}<h3 class="cg-titulo-grupo" data-action="colapsar" data-grupo="{{nome}}" title="Clique para recolher ou abrir"><i class="fa-solid fa-chevron-down cg-seta"></i> {{nome}} <small>{{pessoas.length}}</small></h3>{{/if}}
+      <div class="cg-grade">
+        {{#each pessoas}}
+        <button type="button" class="cg-pessoa {{#if ninguem}}cg-ninguem{{/if}} {{#if secundaria}}cg-secundaria{{/if}} {{#if pc}}cg-pc{{/if}} {{#if morto}}cg-morto{{/if}}" data-action="abrir" data-id="{{id}}" title="{{nivelNome}}" {{#if ../../arrastavel}}{{#unless secundaria}}{{#unless pc}}draggable="true"{{/unless}}{{/unless}}{{/if}}>
+          {{#if img}}<img src="{{img}}" alt="" draggable="false">{{else}}<span class="cg-silhueta"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="12"/><path d="M8 58c0-13 10-22 24-22s24 9 24 22z"/></svg></span>{{/if}}
+          {{#if morto}}<span class="cg-cruz" title="Morto(a)"><i class="fa-solid fa-cross"></i></span>{{/if}}
+          <span class="cg-info">
+            <b>{{nome}}</b>
+            {{#if titulo}}<small>{{titulo}}</small>{{/if}}
+            <span class="cn-selos">
+              {{#if segredo}}<span class="cn-selo cg-segredo"><i class="fa-solid fa-lock"></i> {{seloSegredo}}</span>{{/if}}
+              {{#if ninguem}}<span class="cn-selo cg-segredo">Ninguém conhece ainda</span>{{/if}}
+              {{#if atitude}}<span class="cn-selo cn-at-{{atitude}}">{{atitudeNome}}</span>{{/if}}
+              {{#if area}}<span class="cn-selo cn-area">{{area}}</span>{{/if}}
+              {{#each categorias2}}<span class="cn-selo cn-cat2">{{this}}</span>{{/each}}
+            </span>
+          </span>
+        </button>
+        {{/each}}
+      </div>
+    </div>
+    {{/each}}
+    {{#unless pessoas.length}}<p class="cn-vazio">Ninguém com esses filtros.</p>{{/unless}}
+    {{/if}}
+  </section>
+
+  <footer class="cg-rodape">
+    {{total}} {{#if (eq total 1)}}pessoa{{else}}pessoas{{/if}}{{#if segredos}} · {{segredos}} em segredo{{/if}}{{#if (ne mostrando total)}} · mostrando {{mostrando}}{{/if}}
+  </footer>
+</div>

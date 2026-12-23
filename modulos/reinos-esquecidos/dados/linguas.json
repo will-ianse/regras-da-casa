@@ -1,0 +1,489 @@
+{
+ "novas": {
+  "chondathan": [
+   "Chondatano",
+   "Chondathan",
+   "common",
+   "Thorass",
+   "Cormyr, Sembia, os Vales, Águas Profundas, Amn, Tethyr, Costa da Espada, Terras Centrais do Oeste, Alcance de Vilhon"
+  ],
+  "illuskan": [
+   "Illuskano",
+   "Illuskan",
+   "common",
+   "Thorass",
+   "O Norte, Luskan, Vale do Vento Gélido, ilhas Moonshae, Mintarn, Ruathym, tribos uthgardt"
+  ],
+  "damaran": [
+   "Damarano",
+   "Damaran",
+   "common",
+   "Dethek",
+   "Damara, Vaasa, Impiltur, o Grande Vale, Mar da Lua, Narfell, Thesk, o Vasto"
+  ],
+  "alzhedo": [
+   "Alzhedo",
+   "Alzhedo",
+   "common",
+   "Thorass",
+   "Calimshan e quem faz negócio por lá"
+  ],
+  "aglarondan": [
+   "Aglarondano",
+   "Aglarondan",
+   "uncommon",
+   "Espruar",
+   "Aglarond, Altumbel"
+  ],
+  "chessentan": [
+   "Chessentano",
+   "Chessentan",
+   "uncommon",
+   "Thorass",
+   "Chessenta"
+  ],
+  "chultan": [
+   "Chultano",
+   "Chultan",
+   "uncommon",
+   "Dracônica",
+   "Selvas de Chult, Mezro"
+  ],
+  "dambrathan": [
+   "Dambrathano",
+   "Dambrathan",
+   "uncommon",
+   "Espruar",
+   "Dambrath"
+  ],
+  "durpari": [
+   "Durpari",
+   "Durpari",
+   "uncommon",
+   "Thorass",
+   "Durpar, Estagund, Var, Veldorn"
+  ],
+  "halruaan": [
+   "Halruaano",
+   "Halruaan",
+   "uncommon",
+   "Dracônica",
+   "Halruaa, Nimbral"
+  ],
+  "lantanese": [
+   "Lantanês",
+   "Lantanese",
+   "uncommon",
+   "Dracônica",
+   "Lantan, a ilha dos inventores"
+  ],
+  "midani": [
+   "Midani",
+   "Midani",
+   "uncommon",
+   "Thorass",
+   "Anauroch (os bedine), Zakhara"
+  ],
+  "mulhorandi": [
+   "Mulhorandi",
+   "Mulhorandi",
+   "uncommon",
+   "Celestial",
+   "Mulhorand, Murghôm, Semphar e, com sotaque, Thay"
+  ],
+  "untheric": [
+   "Untérico",
+   "Untheric",
+   "uncommon",
+   "Dethek",
+   "Unther"
+  ],
+  "nexalan": [
+   "Nexalano",
+   "Nexalan",
+   "uncommon",
+   "Dracônica",
+   "Maztica, do outro lado do Mar sem Trilhas"
+  ],
+  "rashemi": [
+   "Rashemi",
+   "Rashemi",
+   "uncommon",
+   "Thorass",
+   "Rashemen"
+  ],
+  "serusan": [
+   "Serusano",
+   "Serusan",
+   "uncommon",
+   "Aquana",
+   "Povos do fundo do Mar das Estrelas Cadentes"
+  ],
+  "shaaran": [
+   "Shaarano",
+   "Shaaran",
+   "uncommon",
+   "Dethek",
+   "O Shaar, Lago dos Vapores, Lapaliiya, Sespech"
+  ],
+  "shou": [
+   "Shou",
+   "Shou",
+   "uncommon",
+   "Dracônica",
+   "Shou Lung, em Kara-Tur, e bairros shou de Thesk"
+  ],
+  "tashalan": [
+   "Tashalano",
+   "Tashalan",
+   "uncommon",
+   "Thorass",
+   "Tashalar, Selvas Negras, Samarach, Thindol"
+  ],
+  "tuigan": [
+   "Tuigano",
+   "Tuigan",
+   "uncommon",
+   "Thorass",
+   "As estepes da Terra das Hordas"
+  ],
+  "turmic": [
+   "Turmico",
+   "Turmic",
+   "uncommon",
+   "Thorass",
+   "Turmish"
+  ],
+  "uluik": [
+   "Uluik",
+   "Uluik",
+   "uncommon",
+   "Thorass",
+   "A Grande Geleira"
+  ],
+  "gith": [
+   "Gith",
+   "Gith",
+   "uncommon",
+   "Tir'su",
+   "Githyanki e githzerai, em outros planos"
+  ],
+  "drow-sign": [
+   "Sinais dos drow",
+   "Drow Sign Language",
+   "uncommon",
+   "Só com as mãos",
+   "Drow do Subterrâneo; não faz barulho nenhum"
+  ],
+  "thorass": [
+   "Thorass",
+   "Thorass",
+   "rare",
+   "Thorass",
+   "Língua morta. Foi o comum antigo do Mar Interior e deu o alfabeto que quase todo mundo usa"
+  ],
+  "netherese": [
+   "Netherês",
+   "Netherese",
+   "rare",
+   "Dracônica",
+   "Língua morta. O povo do império de Netheril; ainda falada em Sombra"
+  ],
+  "loross": [
+   "Loross",
+   "Loross",
+   "rare",
+   "Dracônica",
+   "Língua morta. Os nobres e arquimagos de Netheril; está em quase todo pergaminho netherese importante"
+  ],
+  "roushoum": [
+   "Roushoum",
+   "Roushoum",
+   "rare",
+   "Imaskari",
+   "Língua morta. Os artífices de Imaskar"
+  ],
+  "aragrakh": [
+   "Aragrakh",
+   "Aragrakh",
+   "rare",
+   "Dracônica",
+   "Língua morta. O dracônico da época em que dragões governavam"
+  ],
+  "seldruin": [
+   "Seldruin",
+   "Seldruin",
+   "rare",
+   "Hamarfae",
+   "Língua morta. A escrita da Alta Magia élfica"
+  ],
+  "hulgorkyn": [
+   "Hulgorkyn",
+   "Hulgorkyn",
+   "rare",
+   "Dethek",
+   "Língua morta. O orc de antes de haver reinos orcs"
+  ]
+ },
+ "nomes": {
+  "common": [
+   "Comum",
+   "Common",
+   null,
+   "Thorass",
+   "Em todo lugar onde se compra e vende"
+  ],
+  "dwarven": [
+   "Anão",
+   "Dwarven",
+   "common",
+   "Dethek (runas)",
+   "Anões"
+  ],
+  "elven": [
+   "Élfico",
+   "Elven",
+   "common",
+   "Espruar",
+   "Elfos, meio-elfos e drow"
+  ],
+  "gnomish": [
+   "Gnômico",
+   "Gnomish",
+   "common",
+   "Dethek",
+   "Gnomos"
+  ],
+  "halfling": [
+   "Halfling",
+   "Halfling",
+   "common",
+   "Thorass",
+   "Halflings (o luirico das velhas famílias)"
+  ],
+  "goblin": [
+   "Goblin",
+   "Goblin",
+   "common",
+   "Dethek",
+   "Goblins, hobgoblins e bugbears"
+  ],
+  "orcish": [
+   "Orc",
+   "Orcish",
+   "common",
+   "Dethek",
+   "Orcs e meio-orcs"
+  ],
+  "jotun": [
+   "Gigante",
+   "Giant",
+   "common",
+   "Dethek",
+   "Gigantes, ogros e trolls. As runas nasceram dela"
+  ],
+  "draconic": [
+   "Dracônico",
+   "Draconic",
+   "common",
+   "Dracônica",
+   "Dragões, kobolds, povo-lagarto e magos"
+  ],
+  "sakvroth": [
+   "Subcomum",
+   "Undercommon",
+   "uncommon",
+   "Espruar",
+   "Comércio e ameaças no Subterrâneo"
+  ],
+  "fey": [
+   "Silvestre",
+   "Sylvan",
+   "uncommon",
+   "Espruar",
+   "Fadas, dríades, sátiros, centauros, unicórnios"
+  ],
+  "chthonian": [
+   "Abissal",
+   "Abyssal",
+   "uncommon",
+   "Abissal",
+   "Demônios"
+  ],
+  "diabolic": [
+   "Infernal",
+   "Infernal",
+   "uncommon",
+   "Infernal",
+   "Diabos"
+  ],
+  "empyrean": [
+   "Celestial",
+   "Celestial",
+   "uncommon",
+   "Celestial",
+   "Anjos e outros celestiais"
+  ],
+  "daemonic": [
+   "Yugoloth",
+   "Yugoloth",
+   "rare",
+   "Infernal",
+   "Yugoloths, os mercenários dos planos de baixo"
+  ],
+  "protean": [
+   "Slaad",
+   "Slaad",
+   "rare",
+   "Nenhuma",
+   "Slaads, no Limbo"
+  ],
+  "utopian": [
+   "Modron",
+   "Modron",
+   "rare",
+   "Modron",
+   "Modrons, em Mechanus"
+  ],
+  "petran": [
+   "Terrano",
+   "Terran",
+   "uncommon",
+   "Dethek",
+   "Elementais da terra"
+  ],
+  "pyric": [
+   "Ígneo",
+   "Ignan",
+   "uncommon",
+   "Dracônica",
+   "Elementais do fogo, azers, salamandras"
+  ],
+  "sussuran": [
+   "Aurano",
+   "Auran",
+   "uncommon",
+   "Dracônica",
+   "Elementais do ar, djinns, aarakocra"
+  ],
+  "thalassic": [
+   "Aquano",
+   "Aquan",
+   "uncommon",
+   "Élfica",
+   "Elementais da água, tritões, sereias"
+  ],
+  "kholo": [
+   "Gnoll",
+   "Gnoll",
+   "uncommon",
+   "Nenhuma",
+   "Gnolls"
+  ],
+  "iruxi": [
+   "Povo-lagarto",
+   "Lizardfolk",
+   "uncommon",
+   "Dracônica",
+   "Tribos do povo-lagarto que não falam dracônico"
+  ],
+  "boggard": [
+   "Bullywug",
+   "Bullywug",
+   "uncommon",
+   "Nenhuma",
+   "Homens-sapo dos pântanos"
+  ],
+  "tripkee": [
+   "Grippli",
+   "Grippli",
+   "uncommon",
+   "Dracônica",
+   "O povo-rã das selvas"
+  ],
+  "amurrun": [
+   "Tabaxi",
+   "Tabaxi",
+   "uncommon",
+   "Dracônica",
+   "O povo-gato de Maztica e de Chult"
+  ],
+  "tengu": [
+   "Kenku",
+   "Kenku",
+   "uncommon",
+   "Nenhuma",
+   "Kenkus"
+  ],
+  "arboreal": [
+   "Ente",
+   "Treant",
+   "uncommon",
+   "Nenhuma",
+   "Entes. Uma frase pode levar a tarde"
+  ],
+  "sphinx": [
+   "Esfinge",
+   "Sphinx",
+   "uncommon",
+   "Celestial",
+   "Esfinges, em Anauroch e no sul"
+  ],
+  "aklo": [
+   "Fala das Profundezas",
+   "Deep Speech",
+   "rare",
+   "Espruar",
+   "Aberrações: observadores, devoradores de mentes, aboleths"
+  ],
+  "alghollthu": [
+   "Aboleth",
+   "Aboleth",
+   "rare",
+   "Aboleth",
+   "Aboleths e quem eles escravizam"
+  ],
+  "necril": [
+   "Necril",
+   "Necril",
+   "rare",
+   "Necril",
+   "Mortos-vivos antigos, criptas e Thay"
+  ],
+  "caligni": [
+   "Povo Sombrio",
+   "Dark Folk",
+   "rare",
+   "Nenhuma",
+   "O povo pálido das cavernas"
+  ],
+  "cyclops": [
+   "Ciclope",
+   "Cyclops",
+   "rare",
+   "Dethek",
+   "Ciclopes"
+  ],
+  "formian": [
+   "Formiano",
+   "Formian",
+   "rare",
+   "Nenhuma",
+   "Formianos do Shaar"
+  ],
+  "girtablilu": [
+   "Homem-escorpião",
+   "Scorpionfolk",
+   "rare",
+   "Nenhuma",
+   "Os homens-escorpião dos desertos"
+  ],
+  "wildsong": [
+   "Druídico",
+   "Druidic",
+   "secret",
+   "Druídica",
+   "Só druidas. Ensinar a quem não é druida custa caro"
+  ]
+ }
+}

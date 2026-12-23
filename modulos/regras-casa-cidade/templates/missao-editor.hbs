@@ -1,0 +1,68 @@
+<div class="me">
+  <div class="me-corpo">
+    <section class="me-col">
+      <h3><i class="fa-solid fa-users"></i> O que os jogadores veem</h3>
+      <div class="me-linha">
+        <label class="me-curto">Tipo <select data-campo="tipo"><option value="missao" {{#unless aviso}}selected{{/unless}}>Missão</option><option value="aviso" {{#if aviso}}selected{{/if}}>Aviso</option></select></label>
+        <label>Título <input type="text" data-campo="titulo" value="{{r.titulo}}"></label>
+      </div>
+      <label>Resumo no pergaminho <small>(vazio: começo do texto)</small><input type="text" data-campo="resumo" value="{{r.resumo}}" maxlength="200"></label>
+      <label>{{#if aviso}}Texto do aviso{{else}}Texto do pedido (o fluff){{/if}} <textarea data-campo="texto" rows="7">{{r.texto}}</textarea></label>
+      <div class="me-linha">
+        <label>Local <input type="text" data-campo="local" value="{{r.local}}"></label>
+        {{#unless aviso}}<label class="me-curto">Nível <span class="me-nivel"><input type="text" data-campo="nivel" value="{{r.nivel}}"><span class="me-olho" data-tooltip="Esconder o nível dos jogadores"><input type="checkbox" data-campo="nivelOculto" {{#if r.nivelOculto}}checked{{/if}}><i class="fa-solid fa-eye-slash"></i></span></span></label>{{/unless}}
+        <label>{{#if aviso}}Válido até{{else}}Prazo{{/if}} <input type="text" data-campo="prazo" value="{{r.prazo}}" placeholder="antes da lua cheia"></label>
+      </div>
+      <div class="me-quem" data-soltar="quem">
+        <span class="me-rot">{{#if aviso}}Quem afixou{{else}}Quem pediu{{/if}}</span>
+        {{#if r.quem.img}}<img src="{{r.quem.img}}" alt="" data-action="imgQuem">{{else}}<a class="me-semimg" data-action="imgQuem" data-tooltip="Escolher imagem"><i class="fa-solid fa-user"></i></a>{{/if}}
+        <input type="text" data-campo="quem.nome" value="{{r.quem.nome}}" placeholder="Nome livre, ou solte aqui a ficha/token do NPC">
+        {{#if r.quem.npcId}}<i class="fa-solid fa-address-card" data-tooltip="Ligado ao cartão de Pessoas que conhecemos"></i>{{/if}}
+        {{#if r.quem.nome}}<a data-action="limparQuem" data-tooltip="Limpar"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+      </div>
+      <div class="me-linha">
+        <label>Imagem <span class="me-arquivo"><input type="text" data-campo="img" value="{{r.img}}"><button type="button" data-action="img"><i class="fa-solid fa-file-image"></i></button></span></label>
+      </div>
+      <div class="me-linha">
+        <label>Mural <select data-campo="mural">{{#each murais}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>
+        <label>Folha <select data-campo="folha">{{#each folhas}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>
+      </div>
+ {{#unless aviso}}
+      <label class="me-check"><input type="checkbox" data-campo="livre" {{#if r.livre}}checked{{/if}}> <b>Missão livre</b> — nunca sai do cartaz (ex.: compra de orelhas de goblin); cada entrega paga a recompensa × quantidade</label>
+      {{/unless}}
+      <label class="me-check"><input type="checkbox" data-campo="oculta" {{#if r.oculta}}checked{{/if}}> Escondida dos jogadores</label>
+      {{#unless aviso}}
+
+      <h3><i class="fa-solid fa-coins"></i> Recompensa{{#if multiplas}} <small>— o Mestre escolhe uma ao concluir</small>{{/if}}</h3>
+      {{#each recs}}
+      <div class="me-rec">
+        <div class="me-rec-topo"><b>{{#if ../multiplas}}Opção {{n}}{{else}}Recompensa{{/if}}</b>{{#if ../multiplas}}<a data-action="rmRec" data-rec="{{i}}" data-tooltip="Tirar esta opção"><i class="fa-solid fa-trash"></i></a>{{/if}}</div>
+        <div class="me-linha">
+          <label class="me-curto">Moedas <input type="text" data-rec="{{i}}" data-campo="moedasTxt" value="{{moedasTxt}}" placeholder="15 po 5 pp"></label>
+          <label>Outra coisa <input type="text" data-rec="{{i}}" data-campo="texto" value="{{texto}}" placeholder="favor do prefeito, 80 XP…"></label>
+        </div>
+        <div class="me-itens" data-soltar="item" data-rec="{{i}}">
+          {{#each itens}}<span class="me-item"><img src="{{img}}" alt="">{{nome}} × <input type="number" min="1" data-rec="{{../i}}" data-item="{{@index}}" data-campo="qtd" value="{{qtd}}"><a data-action="rmItem" data-rec="{{../i}}" data-item="{{@index}}"><i class="fa-solid fa-xmark"></i></a></span>{{/each}}
+          <span class="me-soltar"><i class="fa-solid fa-box-open"></i> solte itens aqui</span>
+        </div>
+      </div>
+      {{/each}}
+      <button type="button" data-action="addRec"><i class="fa-solid fa-plus"></i> Recompensa alternativa ("ou")</button>
+      {{/unless}}
+    </section>
+    <section class="me-col me-mestre">
+      <h3><i class="fa-solid fa-user-secret"></i> Só o Mestre</h3>
+      <div class="me-guia" data-soltar="guia">
+        <span class="me-rot">Diário guia</span>
+        {{#if r.guia}}<span><i class="fa-solid fa-book-open"></i> {{r.guia.nome}}</span><a data-action="limparGuia" data-tooltip="Tirar"><i class="fa-solid fa-xmark"></i></a>
+        {{else}}<span class="me-soltar">solte aqui um diário ou página</span>{{/if}}
+      </div>
+      <label>Dificuldade real <input type="text" data-campo="dificuldade" value="{{r.dificuldade}}" placeholder="3 lobos + alfa (moderado nv 2)"></label>
+      <label class="me-notas">Notas do Mestre <small>(para texto longo, use "Notas num diário" na página da missão)</small><textarea data-campo="notas">{{r.notas}}</textarea></label>
+    </section>
+  </div>
+  <footer class="me-rodape">
+    <button type="button" data-action="cancelar">Cancelar</button>
+    <button type="button" data-action="salvar" class="me-salvar"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+  </footer>
+</div>

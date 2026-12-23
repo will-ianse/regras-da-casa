@@ -1,0 +1,217 @@
+<div class="lj">
+  {{#if vazio}}<p>Loja não encontrada.</p>{{else}}
+  <header class="lj-topo">
+    {{#if cat.img}}<img src="{{cat.img}}" alt="">{{/if}}
+    {{#if lojista}}<img class="lj-lojista" src="{{lojista.img}}" alt="" data-action="lojista" data-tooltip="{{lojista.nome}}">{{/if}}
+    <div class="lj-titulo">
+      <h2>{{cat.nome}} <a class="lj-fav {{#if favorita}}on{{/if}}" data-action="favoritar" data-tooltip="{{#if favorita}}Tirar das favoritas{{else}}Favoritar: fica sempre no topo da lista de lojas{{/if}}"><i class="{{#if favorita}}fa-solid{{else}}fa-regular{{/if}} fa-star"></i></a></h2>
+      {{#if cat.frase}}<p class="lj-frase">{{cat.frase}}</p>{{/if}}
+    </div>
+    {{#if gm}}
+    <div class="lj-gm">
+      <button type="button" data-action="abrirFechar" class="{{#if aberta}}aberta{{/if}}" data-tooltip="Os jogadores só abrem lojas abertas">
+        <i class="fa-solid {{#if aberta}}fa-door-open{{else}}fa-door-closed{{/if}}"></i> {{#if aberta}}Aberta{{else}}Fechada{{/if}}</button>
+      <button type="button" data-action="caixa" class="lj-caixa {{#if caixa.deve}}deve{{/if}}" data-tooltip="Dinheiro do mercador (só você vê)"><i class="fa-solid fa-coins"></i> {{#if caixa}}{{caixa.txt}}{{else}}Caixa{{/if}}</button>
+      <button type="button" data-action="editar" data-tooltip="Editar o catálogo{{#if editada}} (versão do mundo){{/if}}"><i class="fa-solid fa-pen"></i></button>
+    </div>
+    {{/if}}
+  </header>
+
+  {{#if cat.aviso}}<div class="lj-aviso"><i class="fa-solid fa-scroll"></i> {{cat.aviso}}</div>{{/if}}
+  {{#if gm}}{{#if cat.notasMestre}}<div class="lj-aviso lj-notas"><i class="fa-solid fa-eye-slash"></i> {{cat.notasMestre}}</div>{{/if}}{{/if}}
+  {{#if forja}}<div class="lj-forja">
+    <div class="lj-forja-soltar"><i class="fa-solid fa-hammer"></i> Calculadora do artesão <small>(só você vê)</small>: solte um item aqui (compêndio, aba Itens ou ficha, com runas e material) para ver o prazo.</div>
+    {{#if forja.calc}}<div class="lj-forja-res">
+      <div class="lj-forja-topo">{{#if forja.calc.img}}<img src="{{forja.calc.img}}" alt="">{{/if}}<b>{{forja.calc.nome}}</b>
+        <span class="lj-tag">{{forja.calc.dias}} dia(s) de loja</span><span class="lj-tag">{{forja.calc.horasTxt}} de trabalho</span><span class="lj-tag">{{forja.calc.horasDia}} h/dia</span><span class="lj-tag">CD {{forja.calc.cd}}</span>
+        <a data-action="limparForja" data-tooltip="Limpar"><i class="fa-solid fa-xmark"></i></a></div>
+      <table class="rotr-dup"><tbody>{{#each forja.calc.partes}}<tr><td>{{nome}}</td><td>nível {{nivel}}</td><td>{{rank}}</td><td>CD {{cd}}</td><td style="text-align:right">{{horasTxt}}</td></tr>{{/each}}</tbody></table>
+      {{#each forja.calc.impedimentos}}<p class="lj-dica falta"><i class="fa-solid fa-ban"></i> {{this}}</p>{{/each}}
+      {{#each forja.calc.avisos}}<p class="lj-dica"><i class="fa-solid fa-circle-info"></i> {{this}}</p>{{/each}}
+    </div>{{/if}}
+  </div>{{/if}}
+  <nav class="lj-abas">
+    {{#each abas}}<button type="button" data-action="aba" data-id="{{id}}" class="{{#if ativa}}ativa{{/if}}"><i class="fa-solid {{icone}}"></i> {{nome}}</button>{{/each}}
+    <label class="lj-busca" data-tooltip="Procura em todas as seções (nome, descrição e magia)"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Buscar na loja" value="{{busca}}"></label>
+  </nav>
+
+  <div class="lj-corpo">
+    <section class="lj-itens">
+      {{#if naVender}}
+      <div class="lj-vender">
+        {{#if gm}}
+        <div class="lj-cx {{#if vender.caixa.deve}}deve{{/if}}">
+          <h3><i class="fa-solid fa-coins"></i> Caixa <small>(só você vê)</small> <b class="lj-cx-agora">{{vender.caixa.txt}}</b></h3>
+          <label class="lj-marca"><input type="checkbox" data-caixa="usar" {{#if vender.caixa.usar}}checked{{/if}}> Contar o dinheiro deste mercador <small>(desligado = dinheiro sem limite)</small></label>
+          {{#if vender.caixa.usar}}
+          <div class="lj-cx-grade">
+            <label>Tem agora (po)<input type="number" step="any" data-caixa="valor" value="{{vender.caixa.atual}}"></label>
+            <label>Teto (po)<input type="number" step="any" min="0" data-caixa="max" value="{{vender.caixa.max}}"></label>
+            <label>Ganha por dia (po)<input type="number" step="any" min="0" data-caixa="porDia" value="{{vender.caixa.porDia}}"></label>
+          </div>
+          <label class="lj-marca"><input type="checkbox" data-caixa="somarVendas" {{#if vender.caixa.somarVendas}}checked{{/if}}> O que os jogadores pagam aqui entra no caixa</label>
+          <p class="lj-dica">Sobe por dia de jogo até o teto (negativo = está devendo). Nada fica rodando: a conta é feita quando a loja abre.</p>
+          {{/if}}
+          <div class="lj-cartas"><b><i class="fa-solid fa-file-signature"></i> Cartas de crédito em aberto: {{#if vender.cartas.length}}{{vender.totalCartas}}{{else}}nenhuma{{/if}}</b>
+            {{#if vender.cartas.length}}<ul>{{#each vender.cartas}}<li>{{ator}}: {{valor}} <a data-action="editarCarta" data-ator="{{atorId}}" data-item="{{itemId}}" data-tooltip="Mudar o valor (0 apaga)"><i class="fa-solid fa-pen"></i></a></li>{{/each}}</ul>{{/if}}
+            <button type="button" data-action="novaCarta"><i class="fa-solid fa-plus"></i> Nova carta de crédito</button>
+            {{#if vender.cartas.length}}<button type="button" data-action="pagarCartas"><i class="fa-solid fa-coins"></i> Pagar com o que tem no caixa</button>{{/if}}</div>
+          <div class="lj-cx-grade">
+            <label class="lj-marca"><input type="checkbox" data-loja-compra="liga" {{#if vender.compra}}checked{{/if}}> Jogadores podem vender aqui (aba Vender)</label>
+            <label>Paga do preço de mercado (%)<input type="number" step="any" min="0" data-loja-compra="pct" value="{{vender.pct}}"></label>
+          </div>
+          <p>
+            <button type="button" data-action="abrirEstoque"><i class="fa-solid fa-box-archive"></i> {{#if vender.temEstoque}}Abrir o estoque{{else}}Criar o estoque{{/if}}</button></p>
+        </div>
+
+        <h3><i class="fa-solid fa-scale-balanced"></i> Ofertas dos jogadores</h3>
+        {{#each vender.ofertas}}
+        <div class="lj-oferta">
+          <div class="lj-oferta-topo"><b>{{ator}}</b> <small>({{jogador}})</small> <span>mercado {{mercado}}</span></div>
+          {{#if obs}}<p class="lj-desc">“{{obs}}”</p>{{/if}}
+          <table class="lj-of-tab"><thead><tr><th></th><th>Item</th><th>Mercado</th><th>%</th><th>Oferta à mão (po)</th><th>Paga</th></tr></thead><tbody>
+          {{#each itens}}<tr>
+            <td>{{#if img}}<img src="{{img}}" alt="">{{/if}}</td>
+            <td>{{#if (gt qtd 1)}}{{qtd}}× {{/if}}{{nome}}</td><td>{{mercado}}</td>
+            <td><input type="number" step="any" min="0" data-of-id="{{../id}}" data-of-k="{{k}}" data-of-campo="pct" value="{{pct}}" {{#if temManual}}disabled{{/if}}></td>
+            <td><input type="number" step="any" min="0" data-of-id="{{../id}}" data-of-k="{{k}}" data-of-campo="manual" value="{{manual}}" placeholder="—"></td>
+            <td><b>{{valor}}</b></td></tr>{{/each}}
+          </tbody></table>
+          <div class="lj-oferta-pe"><span>Total: <b>{{total}}</b>{{#if falta}} <span class="lj-tag erro">o caixa não cobre — sai carta de crédito</span>{{/if}}</span>
+            <button type="button" data-action="recusarOferta" data-id="{{id}}"><i class="fa-solid fa-xmark"></i> Recusar</button>
+            <button type="button" data-action="aceitarOferta" data-id="{{id}}" class="lj-pedir"><i class="fa-solid fa-check"></i> Comprar</button></div>
+        </div>
+        {{else}}<p class="lj-vazio">Nenhuma oferta no momento.</p>{{/each}}
+        {{/if}}
+
+        <h3><i class="fa-solid fa-hand-holding-dollar"></i> {{#if gm}}Fazer uma oferta por um jogador{{else}}Vender para a loja{{/if}}</h3>
+        <div class="lj-vender-soltar"><i class="fa-solid fa-hand-pointer"></i> Arraste itens da ficha do personagem para cá.{{#if vender.ator}} <b>Vendendo: {{vender.ator}}</b>{{/if}}</div>
+        {{#each vender.linhas}}
+        <div class="lj-venda-linha">
+          {{#if img}}<img src="{{img}}" alt="">{{/if}}<span class="lj-linha-nome">{{nome}}</span>
+          {{#if varios}}<input type="number" min="1" max="{{max}}" data-venda-qtd="{{k}}" value="{{qtd}}" data-tooltip="Quantos (tem {{max}})">{{/if}}
+          <span data-tooltip="Preço de mercado">{{mercado}}</span> <span class="lj-preco" data-tooltip="O que a loja costuma pagar ({{pct}}%)">~{{paga}}</span>
+          <button type="button" class="lj-x" data-action="tirarVenda" data-k="{{k}}"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        {{/each}}
+        {{#if vender.linhas.length}}
+        <label class="lj-campo lj-quer" data-tooltip="Vazio = tudo em moedas. O resto vira crédito para gastar nesta loja{{#if vender.pctCredito}} ({{vender.pctCredito}}% do valor, em vez de {{vender.pct}}%){{/if}}. O Mestre confirma.">
+          <i class="fa-solid fa-file-signature"></i> Quero em moedas <input type="number" name="querMoedas" min="0" step="0.01" value="{{vender.querMoedas}}" placeholder="tudo"> po <small>— o resto em crédito</small></label>
+        <textarea name="obsVenda" placeholder="Recado (ex.: “aceito 60 po, nem um cobre a menos”)">{{vender.obs}}</textarea>
+        {{#if vender.negocia}}<div class="lj-negocia">
+          {{#if vender.negocia.hoje}}<span class="lj-neg-res {{#if (lt vender.negocia.hoje.ajuste 0)}}ruim{{/if}}"><i class="fa-solid fa-comments-dollar"></i> Negociado hoje ({{vender.negocia.hoje.pericia}}, {{vender.negocia.hoje.grauNome}}): <b>{{vender.negocia.hoje.txt}}</b></span>
+          {{else if vender.negocia.bloqueada}}<span class="lj-neg-res ruim"><i class="fa-solid fa-ban"></i> {{vender.negocia.bloqueada}}</span>
+          {{else if vender.negocia.pode}}<button type="button" data-action="negociarVenda" data-tooltip="Teste para o lojista pagar mais (uma vez por dia)"><i class="fa-solid fa-comments-dollar"></i> Negociar o valor</button>{{/if}}
+        </div>{{/if}}
+        <div class="lj-total">Mercado {{vender.mercado}} · a loja costuma pagar <b>~{{vender.estimado}}</b></div>
+        <button type="button" class="lj-pedir" data-action="oferecer"><i class="fa-solid fa-handshake"></i> Oferecer</button>
+        {{/if}}
+        {{#unless gm}}{{#if vender.minhas.length}}<h3>Esperando resposta</h3>
+          {{#each vender.minhas}}<div class="lj-enc"><div>{{ator}}: {{itens}}</div><button type="button" data-action="cancelarOferta" data-id="{{id}}" data-tooltip="Desistir"><i class="fa-solid fa-xmark"></i></button></div>{{/each}}
+        {{/if}}{{/unless}}
+      </div>
+      {{else if naEncomendas}}
+        {{#each encomendas}}
+        <div class="lj-enc {{#if pronta}}pronta{{/if}}">
+          <div><b>{{#if (gt linha.qtd 1)}}{{linha.qtd}}× {{/if}}{{nome}}</b> {{#if para}}<span class="lj-para">para {{para}}</span>{{/if}}</div>
+          <div class="lj-enc-prazo">{{#if pronta}}<i class="fa-solid fa-check"></i> Pronta{{else}}<i class="fa-solid fa-hourglass-half"></i> faltam {{falta}} dia(s){{/if}}</div>
+          {{#if @root.gm}}<div class="lj-enc-botoes">
+            <button type="button" data-action="prazo" data-id="{{id}}" data-dias="-1" data-tooltip="Um dia a menos"><i class="fa-solid fa-minus"></i></button>
+            <button type="button" data-action="prazo" data-id="{{id}}" data-dias="1" data-tooltip="Um dia a mais"><i class="fa-solid fa-plus"></i></button>
+            <button type="button" data-action="entregar" data-id="{{id}}"><i class="fa-solid fa-box-open"></i> Entregar</button>
+            <button type="button" data-action="cancelar" data-id="{{id}}" data-tooltip="Cancelar"><i class="fa-solid fa-xmark"></i></button></div>{{/if}}
+        </div>
+        {{else}}<p class="lj-vazio">Nenhuma encomenda em andamento.</p>{{/each}}
+      {{else}}
+        {{#if buscando}}<p class="lj-busca-info"><i class="fa-solid fa-magnifying-glass"></i> {{itens.length}} resultado(s) para “{{busca}}” em todas as seções. Clique numa seção para voltar.</p>{{/if}}
+        {{#each itens}}
+        <article class="lj-item {{#if oculto}}oculto{{/if}} {{#if faltando}}faltando{{/if}}">
+          {{#if img}}<img src="{{img}}" alt="" data-action="detalhe" data-id="{{id}}" data-tooltip="Ver a descrição">{{/if}}
+          <div class="lj-item-txt">
+            <div class="lj-item-nome"><b data-action="detalhe" data-id="{{id}}" data-tooltip="Ver a descrição">{{nome}}</b> <button type="button" class="lj-info" data-action="detalhe" data-id="{{id}}" data-tooltip="Ver a descrição"><i class="fa-solid fa-circle-info"></i></button> <span class="lj-preco">{{preco}}</span></div>
+            {{#if desc}}<p class="lj-desc">{{desc}}</p>{{/if}}
+            <div class="lj-tags">
+              {{#if efeito}}<span class="lj-efeito" data-tooltip="{{efeito.texto}}"><i class="fa-solid fa-star"></i> {{efeito.nome}} · {{efeito.horas}} h</span>{{/if}}
+              {{#if dias}}<span class="lj-tag"><i class="fa-solid fa-hourglass-half"></i> {{dias}} dia(s)</span>{{/if}}
+              {{#if alvo}}<span class="lj-tag"><i class="fa-solid fa-crosshairs"></i> na sua {{alvo}}</span>{{/if}}
+              {{#if esgotado}}<span class="lj-tag erro">esgotado</span>{{else if semEstoqueRepoe}}<span class="lj-tag"><i class="fa-solid fa-truck"></i> sob encomenda ({{reposicao}} dia(s))</span>{{else if temEstoque}}<span class="lj-tag"><i class="fa-solid fa-boxes-stacked"></i> {{estoque}} em estoque{{#if reposicao}} · mais sob encomenda ({{reposicao}} d){{/if}}</span>{{/if}}
+              {{#if magia}}<span class="lj-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> {{magia}}</span>{{/if}}
+              {{#if formula}}<span class="lj-tag" data-tooltip="Vai para o livro de fórmulas (aba Fabricação) do personagem"><i class="fa-solid fa-book"></i> fórmula</span>{{/if}}
+              {{#if nivel}}<span class="lj-tag">nível {{nivel}}</span>{{/if}}
+              {{#if faltando}}<span class="lj-tag erro">não achei no compêndio</span>{{/if}}
+              {{#if oculto}}<span class="lj-tag">oculto</span>{{/if}}
+              {{#if secaoNome}}<span class="lj-tag lj-tag-secao"><i class="fa-solid fa-folder-open"></i> {{secaoNome}}</span>{{/if}}
+            </div>
+          </div>
+          <button type="button" class="lj-add" data-action="add" data-id="{{id}}" {{#if faltando}}disabled{{/if}}{{#if esgotado}}disabled{{/if}} data-tooltip="Adicionar ao pedido"><i class="fa-solid fa-plus"></i></button>
+        </article>
+        {{else}}<p class="lj-vazio">{{#if buscando}}Nada encontrado com “{{busca}}”.{{else}}Nada nesta seção.{{/if}}</p>{{/each}}
+      {{/if}}
+    </section>
+
+    <aside class="lj-carrinho">
+      <h3><i class="fa-solid fa-receipt"></i> Pedido</h3>
+      {{#if escolheComprador}}
+      <label class="lj-campo">Quem pede
+        <select name="comprador">{{#each compradores}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>
+      {{/if}}
+      {{#if deSempre}}<div class="lj-desempre">
+        {{#if deSempre.tem}}
+        <button type="button" class="lj-desempre-pedir" data-action="pedirDeSempre" data-tooltip="Pedir direto: {{deSempre.dica}}{{#if deSempre.faltou}} (parte do de sempre não está à venda agora){{/if}}"><i class="fa-solid fa-beer-mug-empty"></i> O de sempre</button>
+        <button type="button" data-action="carregarDeSempre" data-tooltip="Pôr no carrinho para ajustar"><i class="fa-solid fa-cart-plus"></i></button>
+        <button type="button" data-action="esquecerDeSempre" data-tooltip="Esquecer o de sempre"><i class="fa-solid fa-xmark"></i></button>
+        {{/if}}
+        {{#if deSempre.podeSalvar}}<button type="button" data-action="salvarDeSempre" data-tooltip="Guardar este carrinho como o de sempre deste personagem nesta loja"><i class="fa-regular fa-star"></i>{{#unless deSempre.tem}} Salvar como o de sempre{{/unless}}</button>{{/if}}
+      </div>{{/if}}
+      <div class="lj-carrinho-lista">
+        {{#each carrinho}}
+        <div class="lj-linha">
+          <div class="lj-linha-topo">
+            {{#if multiplo}}<span class="lj-qtd"><button type="button" data-action="menos" data-i="{{i}}">−</button><b>{{qtd}}</b><button type="button" data-action="mais" data-i="{{i}}">+</button></span>{{/if}}
+            <span class="lj-linha-nome">{{nome}}</span>
+            <span class="lj-preco">{{preco}}</span>
+            <button type="button" class="lj-x" data-action="tirar" data-i="{{i}}"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="lj-linha-sel">
+            <select data-para-linha="{{i}}" data-tooltip="Para quem">{{#each para}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>
+            {{#if alvos}}<select data-alvo-linha="{{i}}" class="{{#if semAlvo}}falta{{/if}}"><option value="">— escolha o item —</option>{{#each alvos}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>{{/if}}
+            {{#if levarSempre}}<span class="lj-tag lj-levar"><i class="fa-solid fa-bag-shopping"></i> para levar</span>{{/if}}
+            {{#if podeLevar}}<label class="lj-marca lj-levar" data-tooltip="Vira um item no inventário, com botão para comer/beber depois (tem validade)"><input type="checkbox" data-levar-linha="{{i}}" {{#if levar}}checked{{/if}}> <i class="fa-solid fa-bag-shopping"></i> para levar</label>{{/if}}
+            {{#if material}}<select data-material-linha="{{i}}" data-tooltip="Material"><option value="">Material comum</option>{{#each material.opcoes}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>{{/if}}
+          </div>
+          {{#if material.gasta}}<div class="lj-dica lj-material"><i class="fa-solid fa-cubes"></i> {{material.gasta}}: {{material.de}}{{#if material.desconto}} <em>(−{{material.desconto}} pelo material trazido)</em>{{/if}}</div>{{/if}}
+          {{#if material.temSeus}}<label class="lj-marca lj-material"><input type="checkbox" data-meus-linha="{{i}}" {{#if material.meusPrimeiro}}checked{{/if}}> Usar os meus lingotes primeiro</label>{{/if}}
+          {{#if material.falta}}<div class="lj-dica falta"><i class="fa-solid fa-triangle-exclamation"></i> {{material.falta}}</div>{{/if}}
+          {{#if material.impedimentos}}<div class="lj-dica falta"><i class="fa-solid fa-hammer"></i> {{material.impedimentos}}</div>{{/if}}
+          {{#if repor}}<div class="lj-dica"><i class="fa-solid fa-truck"></i> {{#if repor.agora}}{{repor.agora}} na hora; {{/if}}{{repor.depois}} por encomenda ({{repor.dias}} dia(s))</div>
+          {{else if dias}}<div class="lj-dica"><i class="fa-solid fa-hourglass-half"></i> encomenda: {{dias}} dia(s)</div>{{/if}}
+        </div>
+        {{else}}<p class="lj-vazio">Clique em <i class="fa-solid fa-plus"></i> para pedir.</p>{{/each}}
+      </div>
+      <textarea name="obs" placeholder="Recado (ex.: “capricha na pimenta”)">{{obs}}</textarea>
+      <label class="lj-campo">Paga
+        <select name="pagador"><option value="personagem">Quem pede</option>{{#if temGrupo}}<option value="grupo" {{#if pagaGrupo}}selected{{/if}}>Fundo do grupo</option>{{/if}}</select></label>
+      <label class="lj-marca"><input type="checkbox" name="dividir" {{#if dividir}}checked{{/if}}> <i class="fa-solid fa-people-arrows"></i> Dividir o pagamento</label>
+      {{#if dividir}}
+      <div class="lj-divisao">
+        {{#each fontes}}
+        <label class="lj-div-linha {{#if falta}}falta{{/if}}"><span>{{nome}} <small>(tem {{saldo}}){{#if aceite}} <i class="fa-solid fa-handshake" data-tooltip="O jogador dele precisa aceitar no chat"></i>{{/if}}</small></span>
+          <input type="number" min="0" step="0.01" data-div-ator="{{id}}" value="{{valor}}" placeholder="0"> po</label>
+        {{/each}}
+        <div class="lj-dica">{{divNomeResto}} paga o resto: <b>{{divResto}}</b></div>
+        {{#if divAceite}}<div class="lj-dica"><i class="fa-solid fa-handshake"></i> O pedido só segue quando os outros jogadores aceitarem a parte deles no chat.</div>{{/if}}
+        {{#if divExcede}}<div class="lj-dica falta"><i class="fa-solid fa-triangle-exclamation"></i> A divisão passa do total.</div>{{/if}}
+      </div>
+      {{/if}}
+      {{#if credito}}<label class="lj-marca"><input type="checkbox" name="usarCredito" {{#if usarCredito}}checked{{/if}}> <i class="fa-solid fa-file-signature"></i> Usar crédito nesta loja ({{credito}})</label>{{/if}}
+      {{#if negocia}}<div class="lj-negocia">
+        {{#if negocia.hoje}}<span class="lj-neg-res {{#if (gt negocia.hoje.ajuste 0)}}ruim{{/if}}"><i class="fa-solid fa-comments-dollar"></i> Negociado hoje ({{negocia.hoje.pericia}}, {{negocia.hoje.grauNome}}): <b>{{negocia.hoje.txt}}</b></span>
+        {{else if negocia.bloqueada}}<span class="lj-neg-res ruim"><i class="fa-solid fa-ban"></i> {{negocia.bloqueada}}</span>
+        {{else if negocia.pode}}<button type="button" data-action="negociarCompra" data-tooltip="Teste de Diplomacia, Enganação ou Intimidação para baixar o preço (uma vez por dia)"><i class="fa-solid fa-comments-dollar"></i> Negociar o preço</button>{{/if}}
+      </div>{{/if}}
+      <div class="lj-total">Total {{#if totalNegociado}}<s>{{total}}</s> <b>{{totalNegociado}}</b>{{else}}<b>{{total}}</b>{{/if}}{{#if saldo}}<span class="{{#if semSaldo}}falta{{/if}}">tem {{saldo}}</span>{{/if}}</div>
+      <button type="button" class="lj-pedir" data-action="pedir" {{#unless podePedir}}disabled{{/unless}}><i class="fa-solid fa-bell-concierge"></i> {{#if gm}}Registrar venda{{else}}Fazer pedido{{/if}}</button>
+    </aside>
+  </div>
+  {{/if}}
+</div>

@@ -1,0 +1,28 @@
+<div class="rotr-essencia-corpo">
+  <p class="re-dica">
+    Uma imagem para cada estágio da pedra. Clique em <b>Escolher</b> para abrir o navegador de arquivos do Foundry:
+    lá você pode criar uma pasta (ex.: <code>pedras-essencia</code>) e usar o botão <b>Upload</b> no rodapé para enviar as imagens.
+    Deixe em branco para usar a imagem padrão da cor (a estilhaçada, em branco, usa a imagem do estágio da criatura).
+  </p>
+
+  <div class="ri-lista">
+    {{#each linhas}}
+    {{#if novaCor}}<h3 class="ri-cor">{{cor}}</h3>{{/if}}
+    <div class="ri-linha">
+      <img data-previa="{{nivel}}" src="{{previa}}" alt="{{cor}} {{intensidade}}">
+      <div class="ri-rotulo">
+        <b>{{cor}} {{intensidade}}</b>
+        <small>{{rotulo}}</small>
+      </div>
+      <input type="text" data-nivel="{{nivel}}" data-padrao="{{padrao}}" value="{{caminho}}" placeholder="(imagem padrão da cor)">
+      <button type="button" data-action="escolher" data-nivel="{{nivel}}" title="Escolher / enviar imagem"><i class="fa-solid fa-folder-open"></i> Escolher</button>
+      <button type="button" data-action="limpar" data-nivel="{{nivel}}" title="Voltar à imagem padrão"><i class="fa-solid fa-eraser"></i></button>
+    </div>
+    {{/each}}
+  </div>
+
+  <footer class="re-rodape">
+    <button type="button" data-action="atualizar"><i class="fa-solid fa-arrows-rotate"></i> Salvar e atualizar pedras já existentes</button>
+    <button type="submit" class="re-salvar"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+  </footer>
+</div>

@@ -1,0 +1,266 @@
+/* ============================ Painel na ficha ============================ */
+.rdur-painel { margin: 6px 8px; padding: 6px 10px; border: 1px solid #a89366; border-radius: 6px; background: rgba(231, 222, 198, .92); color: #2b1f14; font-size: 12.5px; }
+.rdur-painel .rdp-linha { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.rdur-painel .rdp-estado { font-weight: 700; }
+.rdur-painel .rdp-mat { margin-left: auto; font-style: italic; color: #5b4a35; }
+.rdur-painel .rdp-temp { color: #2f6b4f; font-weight: 700; }
+.rdur-painel .rdp-barra { position: relative; height: 6px; margin: 5px 0; background: #cdbf9a; border-radius: 3px; overflow: hidden; }
+.rdur-painel .rdp-barra > div { height: 100%; background: #5d7a3a; }
+.rdur-painel .rdp-marca { position: absolute; top: 0; bottom: 0; width: 2px; background: #2b1f14; }
+.rdur-painel .rdp-marca-75 { background: rgba(43, 31, 20, .35); }
+.rdur-painel .rdp-origem { font-size: 11.5px; color: #4a3a28; line-height: 1.45; margin: 2px 0 4px; }
+.rdur-painel .rdp-trava { color: #8a4b12; }
+.rdur-painel .rdp-escolhas { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 4px 0; }
+.rdur-painel .rdp-escolhas label { display: flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; }
+.rdur-painel .rdp-escolhas select { height: 22px; font-size: 11.5px; max-width: 210px; background: #f2ead4; color: #2b1f14; border: 1px solid #b9a77c; }
+.rdur-painel .rdp-botoes { display: flex; flex-wrap: wrap; gap: 4px; }
+.rdur-painel .rdp-botoes button { width: auto; flex: none; padding: 1px 8px; font-size: 11.5px; line-height: 20px; }
+.rdur-painel.rdur-est-desgastado .rdp-barra > div { background: #c9932a; }
+.rdur-painel.rdur-est-desgastado .rdp-estado { color: #8a5a12; }
+.rdur-painel.rdur-est-quebrado .rdp-barra > div, .rdur-painel.rdur-est-destruido .rdp-barra > div { background: #b2432f; }
+.rdur-painel.rdur-est-quebrado .rdp-estado, .rdur-painel.rdur-est-destruido .rdp-estado { color: #b2432f; }
+
+/* ============================ Cartão do Mestre ============================ */
+.rdur-cartao { font-size: 13px; }
+.rdur-cartao header { display: flex; align-items: baseline; gap: 6px; border-bottom: 1px solid #a89366; padding-bottom: 3px; margin-bottom: 4px; }
+.rdur-cartao header span { color: #6b5a45; font-size: 12px; }
+.rdur-cartao p { margin: 3px 0; }
+.rdur-cartao .rdur-motivo { font-style: italic; }
+.rdur-cartao .rdur-fora { font-size: 11.5px; color: #6b5a45; }
+.rdur-cartao .rdur-botoes { display: flex; gap: 4px; margin-top: 6px; }
+.rdur-cartao .rdur-botoes button { flex: 1; line-height: 24px; }
+.rdur-cartao .rdur-resultado { margin-top: 6px; font-weight: 600; }
+.rdur-cartao .rdur-descartado { color: #6b5a45; font-weight: 400; }
+.rdur-cartao .rdur-est-desgastado { color: #8a5a12; }
+.rdur-cartao .rdur-est-quebrado, .rdur-cartao .rdur-est-destruido { color: #a33a26; }
+
+/* ============================ Diálogos ============================ */
+.rdur-form { display: flex; flex-direction: column; gap: 6px; }
+.rdur-form label { display: flex; flex-direction: column; gap: 2px; }
+.rdur-form label.rdur-marca { flex-direction: row; align-items: center; gap: 6px; }
+
+/* ============================ Tabela de materiais ============================ */
+.rdur-janela .window-content { padding: 0; background: #e7dec6 !important; color: #2b1f14 !important; }
+.rdur-tabela { display: flex; flex-direction: column; height: 100%; }
+.rdur-tabela .rdur-dica { margin: 0; padding: 10px 14px; font-size: 12px; color: #5b4a35; border-bottom: 1px solid #b9a77c; }
+.rdur-tabela .rdur-rolagem { flex: 1; overflow-y: auto; padding: 0 8px; }
+.rdur-tabela table { width: 100%; border-collapse: collapse; margin: 0; background: none; border: none; }
+.rdur-tabela thead th { position: sticky; top: 0; background: #d3c6a3; color: #2b1f14; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; padding: 6px 4px; text-align: left; z-index: 1; }
+.rdur-tabela td { padding: 2px 4px; border-bottom: 1px dotted #b9a47a; }
+.rdur-tabela td.c, .rdur-tabela th:nth-child(1), .rdur-tabela th:nth-child(2), .rdur-tabela th:nth-child(n+12) { text-align: center; }
+.rdur-tabela tbody tr:nth-child(even) { background: rgba(255, 255, 255, .18); }
+.rdur-tabela input[type="text"] { width: 100%; min-width: 180px; }
+.rdur-tabela input[type="number"] { width: 52px; text-align: center; }
+.rdur-tabela input[type="text"], .rdur-tabela input[type="number"], .rdur-tabela select { height: 24px; background: #f2ead4; color: #2b1f14; border: 1px solid #b9a77c; }
+.rdur-tabela tr.rdur-oculto td { opacity: .45; }
+.rdur-tabela tr.rdur-oculto td:first-child { opacity: 1; }
+.rdur-tabela tr.rdur-novo td:nth-child(3) input { border-color: #7b1d1d; }
+.rdur-tabela .rdur-id { color: #8f7d57; cursor: help; }
+.rdur-tabela td button { width: 28px; height: 24px; line-height: 1; padding: 0; background: none; border: 1px solid #b9a77c; color: #7b1d1d; }
+.rdur-tabela .rdur-rodape { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid #b9a77c; background: #ddd2b4; }
+.rdur-tabela .rdur-rodape button { width: auto; flex: none; padding: 0 12px; line-height: 28px; }
+.rdur-tabela .rdur-rodape .rdur-esp { flex: 1; }
+.rdur-tabela .rdur-rodape .rdur-principal { background: #2b1f14; color: #e7dec6; border: none; }
+
+/* ============================ v0.2 ============================ */
+.rdur-painel .rdp-plena { color: #7a6a52; font-size: 11px; }
+.rdur-painel .rdp-efeitos { font-size: 11.5px; margin: 2px 0 4px; padding: 3px 6px; border-left: 3px solid #b2432f; background: rgba(178, 67, 47, .08); }
+.rdur-painel.rdur-est-desgastado .rdp-efeitos { border-left-color: #c9932a; background: rgba(201, 147, 42, .1); }
+.rdur-painel.rdur-est-intacto .rdp-efeitos { border-left-color: #2f6b4f; background: rgba(47, 107, 79, .08); }
+.rdur-chat { font-size: 13px; }
+.rdur-chat > i { color: #6b5a45; margin-right: 4px; }
+.rdur-tabela input.rdur-preco { width: 70px; }
+
+/* ============================ D3: origem dos números ============================ */
+.rdur-painel .rdp-detalhes { margin: 4px 0; font-size: 11.5px; }
+.rdur-painel .rdp-detalhes summary { cursor: pointer; color: #5b4a35; font-weight: 600; }
+.rdur-painel .rdp-detalhes table { width: 100%; margin: 4px 0 2px; border-collapse: collapse; background: none; border: none; }
+.rdur-painel .rdp-detalhes th { width: 34%; text-align: left; font-weight: 600; color: #4a3a28; padding: 2px 6px 2px 0; vertical-align: top; background: none; }
+.rdur-painel .rdp-detalhes td { padding: 2px 0; border-bottom: 1px dotted rgba(168, 147, 102, .6); }
+.rdur-painel .rdp-detalhes tr:nth-child(even) { background: rgba(255, 255, 255, .2); }
+.rdur-painel .rdp-de { color: #7a6a52; font-size: 11px; }
+.rdur-painel .rdp-aviso-runas { border-left-color: #c9932a; background: rgba(201, 147, 42, .12); }
+
+/* ============================ D4: materiais e forja ============================ */
+.rdur-painel .rdp-material { border-left-color: #4b6a8a; background: rgba(75, 106, 138, .1); }
+.rdur-painel .rdp-material.rdp-parado { opacity: .6; }
+.rdur-forja .window-content { padding: 0; overflow-y: auto; }
+.rdur-forja-corpo { padding: 10px 14px; }
+.rdur-forja-corpo h3 { margin: 6px 0; border-bottom: 1px solid #b9a77c; }
+.rdur-forja-artesao { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 6px 8px; background: rgba(255,255,255,.25); border: 1px solid #b9a77c; border-radius: 5px; font-size: 12.5px; }
+.rdur-forja-artesao label { display: flex; align-items: center; gap: 4px; font-weight: 600; }
+.rdur-forja-drop { margin: 8px 0; padding: 6px 8px; border: 1px dashed #a89366; border-radius: 5px; font-size: 12px; color: #5b4a35; display: flex; align-items: center; gap: 8px; }
+.rdur-forja-drop button { margin-left: auto; width: auto; flex: none; padding: 0 10px; line-height: 24px; }
+.rdur-etapa { margin: 8px 0; padding: 6px 10px; border: 1px solid #a89366; border-radius: 6px; background: rgba(255,255,255,.18); }
+.rdur-etapa header { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; border-bottom: 1px solid rgba(168,147,102,.6); padding-bottom: 3px; }
+.rdur-etapa header input[type="text"] { width: 260px; }
+.rdur-etapa header button { margin-left: auto; width: 26px; height: 22px; padding: 0; line-height: 1; }
+.rdur-etapa.rdur-desmarcada { opacity: .55; }
+.rdur-etapa.rdur-impedida { border-color: #a33a26; }
+.rdur-etapa-dados { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 5px 0; font-size: 12px; align-items: center; }
+.rdur-etapa-dados input[type="number"] { width: 70px; }
+.rdur-etapa-botoes { display: flex; justify-content: flex-end; margin-top: 4px; }
+.rdur-etapa-botoes button { width: auto; flex: none; padding: 0 12px; line-height: 26px; }
+.rdur-forja input[type="number"], .rdur-forja input[type="text"], .rdur-forja select { height: 24px; background: #f2ead4; color: #2b1f14; border: 1px solid #b9a77c; }
+.rdur-forja-res { width: 100%; border-collapse: collapse; font-size: 12px; background: none; border: none; margin: 0; }
+.rdur-forja-res th { width: 22%; text-align: left; vertical-align: top; padding: 3px 8px 3px 0; color: #4a3a28; background: none; }
+.rdur-forja-res td { padding: 3px 0; border-bottom: 1px dotted #b9a47a; }
+.rdur-forja-res .rdp-de { display: block; color: #7a6a52; font-size: 11px; }
+.rdur-forja-res .rdp-trava { color: #a33a26; }
+.rdur-forja-res tr.rdur-crit th { color: #2f6b4f; }
+.rdur-forja-res tr.rdur-falha th { color: #a33a26; }
+.rdur-forja-res .rdur-extras { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; }
+.rdur-forja-res .rdur-extras input { width: 54px; }
+.rdur-forja-total { margin-top: 8px; padding: 6px 8px; background: rgba(43,31,20,.08); border-radius: 5px; font-size: 12.5px; }
+.rdur-forja .rdur-rodape { display: flex; gap: 8px; margin-top: 10px; }
+.rdur-forja .rdur-rodape button { width: auto; flex: none; padding: 0 12px; line-height: 28px; }
+.rdur-forja .rdur-rodape .rdur-esp { flex: 1; }
+.rdur-forja .rdur-rodape .rdur-principal { background: #2b1f14; color: #e7dec6; border: none; }
+.rdur-forja .rdur-forja-res input[type="number"] { width: 80px; }
+
+/* listas abertas (option) legíveis em qualquer tema */
+.rdur-janela select option, .rdur-janela select optgroup, .rdur-painel select option, .rdur-painel select optgroup { color: #2b1f14; background: #f2ead4; }
+
+/* ficha do personagem */
+.rdur-forja-aba { display: flex; align-items: center; gap: 10px; margin: 4px 0 8px; padding: 6px 8px; border: 1px solid rgba(168,147,102,.6); border-radius: 5px; font-size: 12px; }
+.rdur-forja-aba button { width: auto; flex: none; padding: 0 10px; line-height: 26px; white-space: nowrap; }
+.rdur-forja-aba span { opacity: .8; }
+a.rdur-martelo-quebrado { color: #c0533d; }
+.rdur-forja-modo { display: flex; flex-direction: column; gap: 3px; margin: 6px 0; padding: 6px 8px; border: 1px solid #b9a77c; border-radius: 5px; font-size: 12px; background: rgba(255,255,255,.2); }
+.rdur-forja-modo label { display: flex; align-items: center; gap: 6px; }
+.rdur-etapa.rdur-conjunto { border-width: 2px; background: rgba(75, 106, 138, .08); }
+.rdur-etapa.rdur-conjunto header { gap: 6px; }
+.rdur-forja-res .rdp-aviso, .rdur-forja .rdp-aviso { color: #8a5a12; }
+.rdur-etapa-botoes { gap: 8px; align-items: center; }
+.rdur-resultado-sel { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; margin-right: auto; }
+.rdur-forja-final { margin-top: 6px; padding-top: 6px; border-top: 1px dotted #a89366; }
+.rdur-forja-final ul { margin: 4px 0 4px 18px; padding: 0; }
+
+/* ---- 0.8: abas da janela de materiais e editor de efeitos ---- */
+.rdur-abas { display: flex; gap: 2px; padding: 6px 10px 0; border-bottom: 1px solid #b9a77c; flex: 0 0 auto; }
+.rdur-abas a { padding: 5px 14px; border: 1px solid transparent; border-bottom: none; border-radius: 4px 4px 0 0; color: #5b4a35; cursor: pointer; }
+.rdur-abas a.ativa { background: #d3c6a3; border-color: #b9a77c; color: #2b1f14; font-weight: bold; }
+.rdur-tabela { height: calc(100% - 34px); }
+.rdur-efeitos-ed { padding: 8px 12px; gap: 8px; overflow-y: auto; }
+.rdur-efeitos-topo { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.rdur-efeitos-topo label { display: flex; gap: 6px; align-items: center; font-weight: bold; }
+.rdur-efeitos-topo select { min-width: 220px; }
+.rdur-efeitos-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.rdur-efeitos-grade label { display: flex; flex-direction: column; gap: 3px; font-weight: bold; font-size: 12px; }
+.rdur-efeitos-grade textarea { font-weight: normal; resize: vertical; }
+.rdur-efeitos-grade textarea.rdur-json { font-family: monospace; font-size: 11px; }
+.rdur-efeitos-ed .rdur-dica { border: none; padding: 4px 0; }
+.rdur-efeitos-ed code { font-size: 11px; }
+.rdur-horas { color: #6b5a45; font-weight: normal; font-size: .92em; }
+
+/* ---- 0.8.1: editor de efeitos em modo tabela ---- */
+.rdur-efeitos-ed .rdur-efeitos-grade { align-items: start; }
+.rdur-ef-lado { display: flex; flex-direction: column; gap: 6px; border: 1px solid #b9a77c; border-radius: 5px; padding: 6px 8px; background: rgba(255,255,255,.25); }
+.rdur-ef-lado h3 { margin: 0; font-size: 14px; border: none; }
+.rdur-linhas-ef { width: 100%; border-collapse: collapse; margin: 0; font-size: 12px; }
+.rdur-linhas-ef th { font-size: 10px; text-transform: uppercase; text-align: left; color: #5b4a35; padding: 2px 3px; background: none; }
+.rdur-linhas-ef td { padding: 2px 3px; vertical-align: middle; border-top: 1px solid rgba(185,167,124,.5); }
+.rdur-linhas-ef select { max-width: 170px; font-size: 12px; height: 24px; }
+.rdur-linhas-ef input[type=number] { width: 50px; height: 24px; }
+.rdur-linhas-ef td code { font-size: 10px; word-break: break-all; }
+.rdur-linhas-ef button { width: 26px; height: 24px; line-height: 1; padding: 0; }
+.rdur-linhas-botoes { display: flex; gap: 4px; flex-wrap: wrap; }
+.rdur-linhas-botoes button { flex: 0 0 auto; width: auto; height: 26px; font-size: 12px; padding: 0 8px; }
+.rdur-efeitos-topo .rdur-esp { flex: 1; }
+.rdur-efeitos-topo button { width: auto; flex: 0 0 auto; }
+
+/* ---- 0.9: preços e níveis ---- */
+.rdur-tabela td.rdur-calc { text-align: right; color: #5b4a35; font-size: 12px; padding-right: 6px; }
+.rdur-tabela input::placeholder { color: #8a7a62; font-style: italic; }
+.rdur-precos { padding: 8px 12px; gap: 8px; }
+.rdur-precos-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 0 0 auto; }
+.rdur-precos fieldset { border: 1px solid #b9a77c; border-radius: 5px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-content: flex-start; }
+.rdur-precos fieldset legend { font-weight: bold; padding: 0 4px; }
+.rdur-precos fieldset .rdur-dica { flex: 1 0 100%; border: none; padding: 0; }
+.rdur-precos fieldset label { display: flex; gap: 5px; align-items: center; font-size: 12px; }
+.rdur-precos fieldset label.rdur-radio { flex: 1 0 100%; }
+.rdur-precos fieldset input[type=number] { width: 58px; height: 24px; }
+.rdur-precos .rdur-rolagem { flex: 1; }
+
+/* ---- 0.9.1: nome das etapas acompanhava a cor do cabeçalho da janela (ficava invisível) ---- */
+.application.rdur-forja .rdur-etapa > header,
+.application.rdur-forja .rdur-etapa > header label,
+.application.rdur-forja .rdur-forja-corpo h3 { color: inherit; background: none; text-shadow: none; }
+.rdur-painel .rdp-material .rdp-link-material { margin-left: 6px; white-space: nowrap; }
+.rdur-painel .rdp-lore { margin-top: 3px; }
+.rdur-painel .rdp-lore summary { cursor: pointer; font-weight: 600; opacity: .85; }
+.rdur-painel .rdp-lore p { margin: 3px 0; }
+.rdur-painel .rdp-lore hr { margin: 4px 0; }
+
+/* ---- 1.1: bônus, Aid, ajudantes, melhorar grau ---- */
+.rdur-forja-bonus { border-top: 1px dashed rgba(120,100,70,.4); padding-top: 4px; }
+.rdur-forja-bonus input[type=number] { width: 52px; }
+.rdur-forja-melhorar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; padding: 6px 8px; border: 1px solid rgba(120,100,70,.5); border-radius: 5px; }
+.rdur-forja-melhorar button { width: auto; flex: 0 0 auto; }
+
+/* ---- 1.3: lista final da forja e cartão no chat ---- */
+.rdur-forja-lista { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 12px; }
+.rdur-forja-lista th { font-size: 10px; text-transform: uppercase; text-align: left; padding: 3px 4px; opacity: .8; }
+.rdur-forja-lista td { padding: 3px 4px; border-top: 1px solid rgba(120,100,70,.35); vertical-align: middle; }
+.rdur-forja-lista td.c, .rdur-forja-lista th:nth-child(n+2) { text-align: center; }
+.rdur-forja-lista input[type=number] { width: 46px; }
+.rdur-forja-lista select { max-width: 130px; }
+.rdur-forja-lista button { width: 30px; height: 26px; padding: 0; }
+.rdur-forja-lista tr.rdur-desmarcada td { opacity: .6; }
+.rdur-forja-somas > div { margin: 3px 0; }
+.rdur-forja-somas button, .rdur-forja-chat button { width: auto; display: inline-block; padding: 0 10px; }
+.rdur-forja-chat { margin-top: 6px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rdur-chat-forja h3 { margin: 0 0 4px; font-size: 14px; }
+.rdur-chat-forja ol { padding-left: 18px; margin: 4px 0; }
+.rdur-chat-forja li { margin-bottom: 6px; }
+.rdur-chat-botoes { display: flex; gap: 4px; margin-top: 3px; }
+.rdur-chat-botoes button { flex: 1; font-size: 11px; line-height: 22px; padding: 0 4px; }
+
+/* ---- 1.4: lista da forja legível nos dois temas (o tema do cartão pintava cabeçalho e linhas) ---- */
+.application.rdur-forja .rdur-forja-lista,
+.application.rdur-forja .rdur-forja-lista thead,
+.application.rdur-forja .rdur-forja-lista tbody,
+.application.rdur-forja .rdur-forja-lista tr,
+.application.rdur-forja .rdur-forja-lista th,
+.application.rdur-forja .rdur-forja-lista td { background: transparent !important; color: inherit !important; text-shadow: none; }
+.application.rdur-forja .rdur-forja-lista thead th { border-bottom: 2px solid currentColor; opacity: .75; }
+.application.rdur-forja .rdur-forja-lista tbody td { border-top: 1px solid rgba(128,128,128,.35); }
+.application.rdur-forja .rdur-forja-lista tbody tr:hover td { background: rgba(128,128,128,.12) !important; }
+.application.rdur-forja .rdur-horas { color: inherit; opacity: .65; }
+.application.rdur-forja .rdur-forja-artesao select { max-width: 200px; }
+
+/* ---- 1.6: estrelas das runas (crítico), bônus da ficha ---- */
+.rdur-painel .rdp-estrela { color: #c9a227; }
+.rdur-painel a[data-rdp="perfeita"], .rdur-painel a[data-rdp="assentada"] { cursor: pointer; }
+.rdur-painel .rdp-estrelas { margin-left: 6px; }
+.rdur-painel .rdp-perfeita i { color: #c9a227; }
+.rdur-forja-mods { flex-wrap: wrap; gap: 4px 12px; }
+.rdur-forja-mods label { font-size: 12px; }
+.rdur-painel .rdp-runa-crit { margin-right: 8px; white-space: nowrap; cursor: pointer; opacity: .75; }
+.rdur-painel .rdp-runa-crit.on { opacity: 1; font-weight: 600; }
+.rdur-painel .rdp-runa-crit i { color: #c9a227; }
+.application.rdur-forja .rdur-mini { width: auto; height: 22px; line-height: 20px; padding: 0 6px; font-size: 11px; margin-top: 3px; display: inline-block; }
+.application.rdur-forja tr.rdur-melhoria td { border-left: 3px solid #c9a227; padding-left: 6px; }
+
+/* card de fechamento da forja */
+.rdur-cf .rdur-cf-item { font-weight: bold; font-size: 13px; margin: 0 0 6px; line-height: 1.25; }
+.rdur-cf .rdur-cf-bloco { border: 1px solid rgba(128,128,128,.35); border-radius: 5px; padding: 4px 7px; margin: 6px 0; }
+.rdur-cf .rdur-cf-l { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; }
+.rdur-cf .rdur-cf-l span { opacity: .8; }
+.rdur-cf .rdur-cf-l b { text-align: right; }
+.rdur-cf .rdur-cf-tit { font-weight: bold; margin: 8px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; opacity: .9; }
+.rdur-cf .rdur-cf-bloco .rdur-cf-tit { margin-top: 2px; }
+.rdur-cf .rdur-cf-etapa { border-left: 3px solid #888; padding: 3px 7px; margin: 4px 0; background: rgba(128,128,128,.08); border-radius: 0 4px 4px 0; }
+.rdur-cf .rdur-cf-nome { font-weight: bold; line-height: 1.2; }
+.rdur-cf .rdur-cf-res { font-size: 12px; font-weight: bold; margin: 1px 0 2px; }
+.rdur-cf .rdur-cf-det { font-size: 12px; line-height: 1.45; opacity: .9; }
+.rdur-cf .rdur-cf-crit { border-left-color: #2e8b57; } .rdur-cf .rdur-cf-crit .rdur-cf-res { color: #3fae6e; }
+.rdur-cf .rdur-cf-suc { border-left-color: #4a7fc1; } .rdur-cf .rdur-cf-suc .rdur-cf-res { color: #5b93d6; }
+.rdur-cf .rdur-cf-falha { border-left-color: #c58a2b; } .rdur-cf .rdur-cf-falha .rdur-cf-res { color: #d39b3a; }
+.rdur-cf .rdur-cf-fcrit { border-left-color: #b63a3a; } .rdur-cf .rdur-cf-fcrit .rdur-cf-res { color: #d65050; }
+.rdur-cf .rdur-cf-nota { font-size: 11px; opacity: .8; margin-top: 2px; }
+.rdur-cf .rdur-cf-pagar { border-color: rgba(212,170,60,.6); }
+
+/* As janelas da forja usam o visual de cartão do módulo da casa, que trava a rolagem
+   (.rotr-cartao .window-content { overflow: hidden }). Aqui a forja volta a rolar. */
+.application.rdur-forja .window-content { display: block !important; overflow-y: auto !important; overflow-x: hidden !important; }

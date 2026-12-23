@@ -1,0 +1,11 @@
+{
+  "name": "regras-da-casa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"testes/**/*.test.*js\""
+  },
+  "devDependencies": {
+    "clipper-lib": "^6.4.2"
+  }
+}

@@ -1,0 +1,123 @@
+<div class="rotr-essencia-corpo">
+
+  {{!-- Cabeçalho --}}
+  <header class="re-cabecalho">
+    <img class="re-retrato" src="{{img}}" alt="{{nome}}">
+    <div class="re-info">
+      <h2>{{nome}}</h2>
+      <p>Nível base <b>{{resumo.nivelBase}}</b> • Template <b>{{resumo.ajuste}}</b> • Raridade <b>{{resumo.raridade}}</b></p>
+      <p class="re-tracos">Traços: {{resumo.tracos}}</p>
+      {{#if resumo.catalogo}}<p class="re-catalogo"><i class="fa-solid fa-book-open"></i> Catálogo: {{resumo.catalogo}}</p>{{/if}}
+    </div>
+  </header>
+
+  {{!-- Escopo --}}
+  {{#if temToken}}
+  <nav class="re-escopo">
+    <button type="button" data-action="escopo" data-escopo="base" class="{{#if escopoBase}}ativo{{/if}}">
+      <i class="fa-solid fa-book"></i> Ficha base (todos os tokens)
+    </button>
+    <button type="button" data-action="escopo" data-escopo="token" class="{{#if escopoToken}}ativo{{/if}}">
+      <i class="fa-solid fa-user"></i> Só este token
+    </button>
+  </nav>
+  {{#if tokenVinculado}}<p class="re-aviso">Token vinculado à ficha: "só este token" vale apenas para este token colocado na cena.</p>{{/if}}
+  {{/if}}
+
+  <div class="re-grade">
+    {{!-- Coluna de campos --}}
+    <section class="re-campos">
+      <label>Densidade da Essência
+        <select name="densidade">{{#each densidade}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+
+      <label>Afinidade Mágica
+        <select name="afinidade">{{#each afinidade}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+
+      <label>Matriz Elemental
+        <select name="matriz">{{#each matriz}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+
+      <div class="re-linha">
+        <label>Ressonância de Pecado
+          <select name="pecado">{{#each pecado}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        </label>
+        {{#if mostrarPecadoTipo}}
+        <label>Qual pecado
+          <select name="pecadoTipo">{{#each pecadoTipo}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        </label>
+        {{/if}}
+      </div>
+
+      <label>Modo de Coleta
+        <select name="modo">{{#each modo}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+      <p class="re-dica">Sugestão automática: {{resumo.motivo}}</p>
+
+      {{#if mostrarPericias}}
+      <div class="re-linha">
+        <label>Perícia principal
+          <select name="pericia">{{#each pericia}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        </label>
+        <label>Perícia secundária
+          <select name="periciaSecundaria">{{#each periciaSecundaria}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        </label>
+      </div>
+      {{/if}}
+
+      <label>Modificador manual (%)
+        <input type="number" name="bonusManual" step="5" value="{{bonusManual}}" placeholder="Herdar ({{bonusManualHerdado}})">
+      </label>
+
+      <fieldset class="re-props">
+        <legend>
+          <label class="re-inline">
+            <input type="checkbox" name="propsPersonalizadas" {{#if propsPersonalizadas}}checked{{/if}}>
+            Personalizar habilidades especiais
+          </label>
+        </legend>
+        <div class="re-props-grade">
+          {{#each propriedades}}
+          <label class="re-inline {{#if sugerida}}sugerida{{/if}}" title="{{#if sugerida}}Detectada na ficha{{/if}}">
+            <input type="checkbox" name="prop" value="{{key}}" {{#if checked}}checked{{/if}} {{#unless ../propsPersonalizadas}}disabled{{/unless}}>
+            {{nome}} <small>+{{bonus}}%</small>
+          </label>
+          {{/each}}
+        </div>
+        <p class="re-dica">Em destaque: detectadas automaticamente na ficha. Confira, a detecção é aproximada.</p>
+      </fieldset>
+    </section>
+
+    {{!-- Prévia da pedra --}}
+    <aside class="re-previa">
+      <img src="{{prev.img}}" alt="Pedra {{prev.cor}}">
+      <h3>Pedra {{prev.cor}}</h3>
+      <p class="re-sub">{{prev.intensidade}} • Nível {{prev.nivel}}</p>
+
+      {{#if mostrarPericias}}
+      <div class="re-cds">
+        <div><span>{{prev.periciaLabel}}</span><b>CD {{prev.cd}}</b></div>
+        {{#if prev.secundariaLabel}}<div><span>{{prev.secundariaLabel}}</span><b>CD {{prev.cdSecundaria}}</b></div>{{/if}}
+      </div>
+      {{else}}
+      <p class="re-modo">{{prev.modoLabel}}</p>
+      {{/if}}
+
+      <div class="re-valores">
+        <div class="pristina"><span>Pristina</span><b>{{prev.pristina}}</b></div>
+        <div><span>Padrão</span><b>{{prev.padrao}}</b></div>
+        <div class="trincada"><span>Trincada</span><b>{{prev.trincada}}</b></div>
+        <div class="venda"><span>Venda (~50%)</span><b>{{prev.venda}}</b></div>
+      </div>
+      <p class="re-sub">Bônus de habilidades: +{{prev.bonus}}%</p>
+    </aside>
+  </div>
+
+  <footer class="re-rodape">
+    {{#if temPersonalizacao}}
+    <button type="button" data-action="limpar"><i class="fa-solid fa-eraser"></i> Limpar esta camada</button>
+    {{/if}}
+    <button type="submit" class="re-salvar"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+  </footer>
+</div>

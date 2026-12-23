@@ -1,0 +1,863 @@
+{
+ "tipo": "rotr-lugares",
+ "versao": 1,
+ "mapa": "Faerûn, o Norte",
+ "lugares": [
+  {
+   "nome": "Lua Argêntea",
+   "outros": [
+    "Silverymoon"
+   ],
+   "tipo": "capital",
+   "regiao": "Fronteiras Prateadas",
+   "link": "https://forgottenrealms.fandom.com/wiki/Silverymoon",
+   "resumo": "A joia do Norte: uma cidade de bibliotecas, música e magia no meio de uma terra de orcs e neve.",
+   "dados": {
+    "Governo": "Alto Mago Taern Hornblade",
+    "Povo": "humanos, elfos, meio-elfos, anões e gnomos, cerca de 37 mil",
+    "Conhecida por": "Ponte da Lua, Cofre dos Sábios, Cavaleiros de Prata"
+   },
+   "texto": [
+    "Às margens do Rauvin, Lua Argêntea cresceu para cima e para os lados sem derrubar as árvores: há casas dentro de troncos, varandas de pedra clara e pontes finas entre torres. As duas metades da cidade se ligam pela **Ponte da Lua**, um arco de força quase invisível que brilha à noite.",
+    "A cidade vive do que se aprende nela. O **Cofre dos Sábios** guarda livros que não existem em mais lugar nenhum, e a universidade recebe alunos de reinos que nem se falam. Proteções mágicas antigas vigiam as ruas: conjurar fogo ou invocar criaturas sem uma senha pode dar em nada, ou em visita dos guardas.",
+    "## Hoje",
+    "Alustriel, uma das Sete Irmãs, deixou o trono da cidade para governar a aliança das Fronteiras Prateadas, que junta [[Lua Argêntea]], [[Sundabar]], [[Maranheterna]] e as fortalezas dos anões."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um livro do Cofre começou a mudar de texto sozinho, sempre com notícias do dia seguinte.",
+    "- Alguém está vendendo senhas das proteções da cidade; as últimas três eram verdadeiras."
+   ]
+  },
+  {
+   "nome": "Sundabar",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Fronteiras Prateadas",
+   "link": "https://forgottenrealms.fandom.com/wiki/Sundabar",
+   "resumo": "Cidade redonda de muralhas duplas, erguida sobre uma fortaleza anã e sobre um fogo que nunca apaga.",
+   "dados": {
+    "Governo": "Helm Amigo-dos-Anões, mestre da cidade",
+    "Povo": "humanos e anões, cerca de 14 mil",
+    "Conhecida por": "forjas, muralhas e as Forjas do Fogo Eterno"
+   },
+   "texto": [
+    "Sundabar não foi feita para ser bonita. Duas muralhas em anel, um fosso entre elas e ruas curvas que obrigam o inimigo a dar a volta sob as flechas. Quem mora aqui guarda comida para um ano e acha isso pouco.",
+    "Embaixo da cidade fica o que restou da cidadela anã original. Lá no fundo arde o **Fogo Eterno**, uma fenda de lava onde se forjam armas que voltam a acordar quando perdem a força. O caminho é segredo dos anões, e perguntar por ele faz a conversa parar.",
+    "O comércio é de metal, madeira e instrumentos de música, uma tradição que surpreende quem só viu os muros."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O calor nos porões aumentou. Os anões dizem que é normal, mas estão mudando as famílias de lugar.",
+    "- Uma arma de um personagem reage ao chegar à cidade: ela nasceu aqui embaixo."
+   ]
+  },
+  {
+   "nome": "Maranheterna",
+   "outros": [
+    "Everlund"
+   ],
+   "tipo": "cidade",
+   "regiao": "Fronteiras Prateadas",
+   "link": "https://forgottenrealms.fandom.com/wiki/Everlund",
+   "resumo": "Cidade-mercado cercada de muros, na curva do Rauvin, onde o Norte troca cavalos, armas e notícias.",
+   "dados": {
+    "Governo": "conselho de seis anciãos, com Kayl Moorwalker à frente",
+    "Povo": "humanos, meio-elfos, elfos e halflings, cerca de 21 mil",
+    "Conhecida por": "mercado, caravanas e a Torre Brilho da Lua"
+   },
+   "texto": [
+    "Tudo o que sobe para as Fronteiras Prateadas passa por aqui: grão do sul, ferro dos anões, peles dos bárbaros. O mercado fica dentro dos muros, e nos dias de feira os portões abrem antes do sol.",
+    "O povo é orgulhoso de resolver as próprias brigas. As patrulhas conhecem bem os [[Pântanos Eternos]] a oeste e a beira da [[Floresta Alta]] ao sul, e quem compra proteção de caravana costuma contratar aqui.",
+    "A **Torre Brilho da Lua** é conhecida como casa de harpistas, coisa que todo mundo sabe e ninguém confirma."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos seis anciãos vota sempre igual desde que voltou de uma viagem, e não reconhece o próprio cachorro.",
+    "- Os harpistas precisam de gente sem ligação com eles para levar uma caixa até [[Lua Argêntea]]."
+   ]
+  },
+  {
+   "nome": "Cidadela Adbar",
+   "outros": [
+    "Citadel Adbar"
+   ],
+   "tipo": "forte",
+   "regiao": "Fronteiras Prateadas",
+   "link": "https://forgottenrealms.fandom.com/wiki/Citadel_Adbar",
+   "resumo": "A fortaleza anã mais ao norte e mais teimosa: quase tudo nela fica debaixo da terra.",
+   "dados": {
+    "Governo": "Rei Harbromm",
+    "Povo": "anões do escudo, cerca de 20 mil",
+    "Conhecida por": "aço, túneis de guerra e nunca ter caído"
+   },
+   "texto": [
+    "Por cima só se veem duas torres de granito e muita neve. Adbar de verdade fica embaixo: quilômetros de salões, fundições e corredores estreitos feitos para matar quem entra sem convite.",
+    "O frio aqui é tão sério que os visitantes não anões ficam nos quartos de cima, perto das lareiras, e ainda assim reclamam. A cidadela funde metal para meio Norte e troca lingotes por comida, porque lá fora nada cresce.",
+    "Exércitos de orcs quebraram contra estas portas tantas vezes que os anões usam os cercos para contar a idade dos filhos."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um túnel selado há séculos foi aberto pelo lado de dentro.",
+    "- Harbromm paga bem por mapas novos do Subterrâneo e não diz por quê."
+   ]
+  },
+  {
+   "nome": "Cidadela Felbarr",
+   "outros": [
+    "Citadel Felbarr"
+   ],
+   "tipo": "forte",
+   "regiao": "Fronteiras Prateadas",
+   "link": "https://forgottenrealms.fandom.com/wiki/Citadel_Felbarr",
+   "resumo": "Perdida para os orcs por três séculos e retomada por anões que se recusaram a esquecer.",
+   "dados": {
+    "Governo": "Rei Emerus Warcrown",
+    "Povo": "anões do escudo, cerca de 7 mil",
+    "Antigo nome orc": "Cidadela das Muitas Flechas"
+   },
+   "texto": [
+    "Felbarr ficou tanto tempo nas mãos dos orcs que muita gente só a conhecia pelo nome deles. Em 1367, com dois bandos de orcs se matando diante dos portões, Emerus Warcrown entrou com os seus e fechou as portas atrás de si.",
+    "Desde então a obra não para. Metade da cidadela ainda tem marcas de garra nas paredes, e cada salão limpo ganha uma festa e uma lista de nomes. Os anões daqui aceitam ajuda de fora com mais facilidade que os de [[Cidadela Adbar]]: sabem o que custa ficar sozinho.",
+    "O rei orc expulso, Obould, não esqueceu a derrota."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Num salão recém-aberto há um altar orc ainda quente.",
+    "- Uma família anã jura que seu antepassado traiu Felbarr, e quer provar o contrário."
+   ]
+  },
+  {
+   "nome": "Salão de Mitral",
+   "outros": [
+    "Mithral Hall"
+   ],
+   "tipo": "forte",
+   "regiao": "Fronteiras Prateadas",
+   "link": "https://forgottenrealms.fandom.com/wiki/Mithral_Hall",
+   "resumo": "O lar do Clã Martelo de Batalha: mitral, ferreiros e a história mais cantada do Norte.",
+   "dados": {
+    "Governo": "Rei Bruenor Martelo de Batalha",
+    "Povo": "anões do escudo e alguns amigos improváveis",
+    "Conhecida por": "mitral, a Garganta de Garumn e seus heróis"
+   },
+   "texto": [
+    "Um dragão das sombras tomou os salões e o clã passou quase dois séculos espalhado, cantando sobre um lugar que as crianças achavam que era lenda. Bruenor achou o caminho de volta, matou o dragão e acendeu as forjas de novo.",
+    "O coração do Salão é a cidade de baixo, com fornalhas que não descansam. A **Garganta de Garumn**, um abismo atravessado por uma ponte, separa a parte antiga da entrada leste.",
+    "Aqui um elfo negro, uma mulher humana e um halfling são família do rei. Quem chega falando mal de qualquer um deles descobre isso depressa.",
+    "## Tempos recentes",
+    "A guerra contra os orcs de Obould Muitas-Flechas deixou os vales em volta cheios de gente armada, dos dois lados, e uma trégua que ninguém chama de paz."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Mercadores querem abrir uma estrada até os orcs, e o rei procura alguém neutro para ouvi-los.",
+    "- Um veio de mitral novo desce para um lugar onde os anões ouvem vozes conhecidas."
+   ]
+  },
+  {
+   "nome": "Nesmê",
+   "outros": [
+    "Nesme"
+   ],
+   "tipo": "cidade",
+   "regiao": "Rio Surbrin",
+   "link": "https://forgottenrealms.fandom.com/wiki/Nesme",
+   "resumo": "Cidade de fronteira à beira do pântano dos trolls, acostumada a dormir de armadura.",
+   "dados": {
+    "Governo": "conselho e os Cavaleiros de Nesmê",
+    "Povo": "humanos, cerca de 6 mil antes da destruição",
+    "Perigo": "trolls e gigantes do pântano"
+   },
+   "texto": [
+    "Nesmê existe porque alguém precisa ficar entre os [[Pântanos Eternos]] e o resto do Norte. Os Cavaleiros de Nesmê patrulham a beira do charco com tochas sempre acesas e pouca paciência com forasteiros.",
+    "A fama de grosseria é merecida. A de coragem também: quando os trolls vieram em peso, no tempo da guerra de Obould, a cidade foi arrasada, e os que sobraram voltaram para levantar os muros no mesmo lugar.",
+    "Hoje há tanto andaime quanto casa, e trabalho para qualquer um que segure um martelo ou uma tocha."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os trolls atacaram em formação. Trolls não fazem isso.",
+    "- Os corpos de uma patrulha apareceram enterrados com honras, por alguém de dentro do pântano."
+   ]
+  },
+  {
+   "nome": "Yartar",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Vale do Dessarin",
+   "link": "https://forgottenrealms.fandom.com/wiki/Yartar",
+   "resumo": "Porto de rio murado, rico em barcaças e em gente que some com a bolsa alheia.",
+   "dados": {
+    "Governo": "o Barão das Águas (hoje, uma mulher: Belleethe Kheldorna)",
+    "Povo": "humanos, cerca de 6 mil",
+    "Conhecida por": "barcaças, peixe e a Mão de Yartar"
+   },
+   "texto": [
+    "Onde o Surbrin encontra o Dessarin, Yartar constrói barcaças largas e cobra para deixar passar as dos outros. A ponte fortificada é a única travessia boa em muitos dias de estrada.",
+    "O posto de Barão das Águas vale para a vida toda e é decidido em voto, o que torna os últimos anos de cada barão muito animados.",
+    "A guilda de ladrões, a **Mão de Yartar**, é tão antiga que tem etiqueta própria. A rivalidade com [[Triboar]] é mais velha ainda: cada cidade jura que a outra começou."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Barcaças chegam vazias, com a mesa posta e a comida quente.",
+    "- A Mão quer devolver uma coisa que roubou. Depressa."
+   ]
+  },
+  {
+   "nome": "Triboar",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Vale do Dessarin",
+   "link": "https://forgottenrealms.fandom.com/wiki/Triboar",
+   "resumo": "Encruzilhada de duas grandes estradas, terra de cavalos, ferradores e guias.",
+   "dados": {
+    "Governo": "Lorde Protetor Faurael Blackhammer",
+    "Povo": "humanos, pouco mais de 2 mil",
+    "Conhecida por": "cavalos, carroças e guias de caravana"
+   },
+   "texto": [
+    "Triboar não tem muralha: tem espaço. A estrada que vem de [[Águas Profundas]] cruza aqui com a que segue para [[Yartar]] e as Fronteiras Prateadas, e em volta do cruzamento nasceu uma praça enorme onde caravanas inteiras cabem lado a lado.",
+    "Se a roda quebrou, se o cavalo mancou ou se falta alguém que conheça o caminho, resolve-se em Triboar. O Lorde Protetor julga as brigas em público, sem demora, e **Os Doze**, a cavalo, cuidam das estradas."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um cavalo premiado só aceita ser montado por um dos personagens, e o dono quer saber por quê.",
+    "- Sob a praça há um campo de batalha; nas noites de lua nova dá para ouvir."
+   ]
+  },
+  {
+   "nome": "Lariço Vermelho",
+   "outros": [
+    "Red Larch"
+   ],
+   "tipo": "cidade",
+   "regiao": "Vale do Dessarin",
+   "link": "https://forgottenrealms.fandom.com/wiki/Red_Larch",
+   "resumo": "Parada de estrada com boa cerveja, pedreiras e vizinhos que reparam em tudo.",
+   "dados": {
+    "Povo": "humanos, algumas centenas",
+    "Conhecida por": "pedreiras, estalagens e carpintaria"
+   },
+   "texto": [
+    "O lariço vermelho que deu nome ao lugar foi cortado há muito tempo, mas ninguém pensou em mudar a placa. A vila vive das pedreiras e dos viajantes da Estrada Longa.",
+    "É o tipo de lugar onde o forasteiro come bem, dorme seco e vira assunto antes de terminar a sopa. Quem pergunta demais sobre os montes em volta recebe respostas curtas."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um buraco se abriu na rua e a pedra lá embaixo foi cortada por mãos.",
+    "- Os homens mais respeitados da vila se reúnem à noite, sempre com os sapatos sujos de cal."
+   ]
+  },
+  {
+   "nome": "Campos Dourados",
+   "outros": [
+    "Goldenfields"
+   ],
+   "tipo": "templo",
+   "regiao": "Vale do Dessarin",
+   "link": "https://forgottenrealms.fandom.com/wiki/Goldenfields",
+   "resumo": "Uma abadia-fazenda murada, a maior do Norte, onde a deusa do grão alimenta uma cidade inteira.",
+   "dados": {
+    "Governo": "Abade Tolgar Anuvien, sacerdote de Chauntea",
+    "Povo": "clero e lavradores, alguns milhares",
+    "Conhecida por": "celeiros que sustentam Águas Profundas"
+   },
+   "texto": [
+    "Dentro de um muro que leva o dia para contornar há trigo, pomares, gado, hortas e um templo a céu aberto. Chauntea é servida aqui com enxada: rezar e capinar são a mesma palavra no dialeto da abadia.",
+    "Quem chega com fome é alimentado. Quem fica trabalha. Aventureiros são bem-vindos, porque lobos, orcs e coisas piores acham os celeiros tão atraentes quanto [[Águas Profundas]] acha."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um campo amadureceu em pleno inverno, e o abade mandou cercá-lo.",
+    "- Se a colheita falhar, a maior cidade do Norte passa fome em dois meses. Alguém fez essa conta."
+   ]
+  },
+  {
+   "nome": "Águas Profundas",
+   "outros": [
+    "Waterdeep"
+   ],
+   "tipo": "capital",
+   "regiao": "Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Waterdeep",
+   "resumo": "A Cidade dos Esplendores: porto, dinheiro, intriga e uma masmorra debaixo de tudo.",
+   "dados": {
+    "Governo": "Piergeiron, o Lorde Aberto, e os Lordes Mascarados",
+    "Povo": "de todo tipo, mais de 130 mil",
+    "Conhecida por": "guildas, o Portal Bocejante e a Montanha Subterrânea"
+   },
+   "texto": [
+    "Se existe à venda, existe em Águas Profundas. A cidade desce da montanha até um dos melhores portos do mundo, dividida em distritos que têm sotaque, comida e inimigos próprios.",
+    "Quem manda são os **Lordes**, que julgam de máscara. Só um mostra o rosto. Isso não impede ninguém de jurar que sabe quem são os outros.",
+    "Debaixo das ruas fica a **Montanha Subterrânea**, obra do mago louco Halaster. A entrada mais famosa é um poço no meio de uma taverna, e o taverneiro cobra para descer e para subir.",
+    "## Conselho de quem mora",
+    "Pague a guilda certa, não puxe aço na frente da guarda e nunca aposte em corrida de barco no Distrito das Docas."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um Lorde Mascarado morreu e a máscara continua votando.",
+    "- Um andar da Montanha Subterrânea que todos conhecem amanheceu mobiliado para visitas."
+   ]
+  },
+  {
+   "nome": "Inverno Remoto",
+   "outros": [
+    "Neverwinter"
+   ],
+   "tipo": "porto",
+   "regiao": "Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Neverwinter",
+   "resumo": "A cidade dos artesãos, onde o rio corre morno o ano todo e as flores não sabem que é inverno.",
+   "dados": {
+    "Governo": "Lorde Nasher Alagondar",
+    "Povo": "humanos, meio-elfos e outros, cerca de 23 mil",
+    "Conhecida por": "relógios de água, lamparinas, jardins e três pontes esculpidas"
+   },
+   "texto": [
+    "O rio que corta a cidade nunca congela, e com ele o porto. As pontes do Golfinho, da Serpe Alada e do Dragão Adormecido são tão bem talhadas que os artesãos fazem fila para copiar um detalhe.",
+    "O povo é quieto, pontual e educado, o que os viajantes estranham vindo de [[Luskan]]. Lorde Nasher foi aventureiro, e não esconde que confia mais em quem já levou uma flechada.",
+    "Nos últimos anos a cidade enfrentou uma praga terrível e a guerra com Luskan. Reconstruiu-se com o capricho de sempre, mas há mais guardas nas pontes."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dia o rio esfria um pouco. No outro, mais um pouco.",
+    "- Os relógios de água pararam todos na mesma hora, menos um."
+   ]
+  },
+  {
+   "nome": "Luskan",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Luskan",
+   "resumo": "A Cidade das Velas: piratas com cargo, magos com torre e nenhum dos dois com escrúpulo.",
+   "dados": {
+    "Governo": "cinco Altos Capitães, com a Irmandade Arcana por trás",
+    "Povo": "humanos, cerca de 14 mil",
+    "Perigo": "andar sozinho"
+   },
+   "texto": [
+    "Luskan vive do mar, do minério de [[Mirabar]] e do que cai de navios alheios. Cinco Altos Capitães, todos ex-piratas, governam sem deixar claro o \"ex\".",
+    "Quem manda de verdade mora na **Torre das Hostes**, um prédio que parece uma árvore de pedra com quatro galhos. A Irmandade Arcana usa a cidade como outros usam uma bolsa.",
+    "Forasteiros são recebidos no portão com perguntas, taxas e, se não entenderem a dica, com o Carnaval do Prisioneiro, um castigo público que a cidade trata como feriado."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um Alto Capitão quer sair do negócio com vida, e paga em mapas.",
+    "- Um dos galhos da Torre acende luzes numa janela que não existe por dentro."
+   ]
+  },
+  {
+   "nome": "Mirabar",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Vale do Mirar",
+   "link": "https://forgottenrealms.fandom.com/wiki/Mirabar",
+   "resumo": "A cidade mais rica em metal da região: humanos em cima, anões embaixo, contas no meio.",
+   "dados": {
+    "Governo": "o Marquês Elastul Raurym e o Conselho das Pedras Brilhantes",
+    "Conhecida por": "minas, ferro, pedras e a guarda do Machado de Mirabar"
+   },
+   "texto": [
+    "Em Mirabar tudo é de pedra, até a educação. O Conselho das Pedras Brilhantes decide quanto se tira da terra e por quanto se vende, e o Marquês cuida de que alguém compre.",
+    "Os anões vivem na cidade de baixo e fazem a maior parte do trabalho. Quando [[Salão de Mitral]] reabriu, Mirabar ganhou um concorrente, e tratou mal quem comemorou a notícia. Centenas de anões fizeram as malas e foram embora para o norte.",
+    "A cidade ainda não admite que sente falta deles, mas as encomendas atrasam."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O Marquês quer os anões de volta e não consegue dizer isso em voz alta.",
+    "- Uma galeria abandonada pelos que partiram continua produzindo, à noite."
+   ]
+  },
+  {
+   "nome": "Sela Longa",
+   "outros": [
+    "Longsaddle"
+   ],
+   "tipo": "cidade",
+   "regiao": "Estrada Longa",
+   "link": "https://forgottenrealms.fandom.com/wiki/Longsaddle",
+   "resumo": "Um povoado de criadores de gado, com uma família de magos excêntricos no alto do morro.",
+   "dados": {
+    "Povo": "humanos, pouco mais de cem na vila e muitos nas fazendas",
+    "Conhecida por": "a família Harpell e a Mansão da Hera"
+   },
+   "texto": [
+    "Uma rua, uma estalagem (a Ferradura Dourada), gado até perder de vista e, no morro, a **Mansão da Hera**. Os Harpells são magos há gerações, têm bom coração e quase nenhum bom senso.",
+    "Os vizinhos aprenderam a conviver. Se uma vaca fala, espera-se até amanhã. Se a cerca some, bate-se na mansão com educação.",
+    "Bandidos evitam Sela Longa. O motivo costuma ser contado apontando para a coleção de sapos da estalagem."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um Harpell jovem trocou de lugar com o próprio reflexo e gostou.",
+    "- Alguém precisa atravessar a mansão para devolver um livro. São quarenta metros. Leva dois dias."
+   ]
+  },
+  {
+   "nome": "Forte Portão do Inferno",
+   "outros": [
+    "Hellgate Keep",
+    "Ascalhorn"
+   ],
+   "tipo": "ruina",
+   "regiao": "Borda da Floresta Alta",
+   "link": "https://forgottenrealms.fandom.com/wiki/Hellgate_Keep",
+   "resumo": "Foi uma cidade elfa, depois um reino de demônios. Hoje é um monte de pedra que ninguém quer revirar.",
+   "dados": {
+    "Antigo nome": "Ascalhorn",
+    "Estado": "destruído em 1369",
+    "Perigo": "o que ainda está embaixo"
+   },
+   "texto": [
+    "Quando Ascalhorn se chamava Ascalhorn, refugiados humanos aprenderam ali a magia dos elfos. Um deles chamou ajuda de onde não devia. Os demônios que vieram ficaram quinhentos anos.",
+    "A fortaleza só caiu quando um artefato virou contra ela as próprias proteções. O estrondo foi ouvido em [[Sundabar]]. Desde então entes e guardas da [[Floresta Alta]] vigiam os escombros para que nada saia.",
+    "E algo saiu: dizem que havia prisioneiros muito antigos nos porões, e que as paredes que os seguravam racharam junto."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma família meio elfa, meio demoníaca, presa antes da queda da cidade, está livre e procura o que era dela.",
+    "- Um caçador de relíquias voltou dos escombros falando élfico antigo e sem sombra."
+   ]
+  },
+  {
+   "nome": "Vovô Árvore",
+   "outros": [
+    "Grandfather Tree"
+   ],
+   "tipo": "templo",
+   "regiao": "Floresta Alta",
+   "link": "https://forgottenrealms.fandom.com/wiki/Grandfather_Tree",
+   "resumo": "Um carvalho impossível no coração da mata, sagrado para uma tribo que o perdeu e o reencontrou.",
+   "dados": {
+    "Guardiões": "a tribo da Árvore Fantasma, dos bárbaros uthgardt",
+    "Conhecida por": "ser maior que qualquer torre"
+   },
+   "texto": [
+    "Quatro raízes do tamanho de muralhas sobem do chão antes de o tronco começar. Vista de longe, a copa parece um morro. O Vovô Árvore já era velho quando os elfos chegaram.",
+    "Para a tribo da Árvore Fantasma este é o lugar dos antepassados. Passaram gerações sem conseguir achá-lo, por causa de uma guerra que os espíritos não perdoaram. Agora vivem à sua volta, e não recebem visitas sem motivo.",
+    "Quem é aceito pode dormir entre as raízes. Costuma sonhar com pessoas que ainda não conheceu."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O carvalho deu um único fruto. Três povos dizem ter direito a ele.",
+    "- Os espíritos pararam de responder ao xamã, mas respondem a um dos personagens."
+   ]
+  },
+  {
+   "nome": "Ascore",
+   "outros": [],
+   "tipo": "ruina",
+   "regiao": "Borda de Anauroch",
+   "link": "https://forgottenrealms.fandom.com/wiki/Ascore",
+   "resumo": "Um porto anão no deserto: cais, faróis e navios de pedra, sem mar.",
+   "dados": {
+    "Origem": "Delzoun, o antigo reino anão do Norte",
+    "Estado": "ruína",
+    "Perigo": "o deserto e o que se mudou para lá"
+   },
+   "texto": [
+    "Quando [[Anauroch]] era água, Ascore era o porto de Delzoun. O mar foi embora, e os cais ficaram. Navios enormes, feitos de pedra, continuam atracados na areia como se a maré fosse voltar.",
+    "As portas de baixo levam a túneis que iam até as cidadelas do reino. Várias expedições de [[Cidadela Adbar]] entraram atrás desse caminho. As que voltaram pedem para não falar disso."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos navios mudou de lugar no cais.",
+    "- Quem reabrir o túnel junta três cidadelas anãs, e abre a mesma porta para o que está no meio."
+   ]
+  },
+  {
+   "nome": "Hlaungadath",
+   "outros": [],
+   "tipo": "ruina",
+   "regiao": "Anauroch",
+   "link": "https://forgottenrealms.fandom.com/wiki/Hlaungadath",
+   "resumo": "Cidade voadora de Netheril que caiu inteira na areia, com novos donos de patas de leão.",
+   "dados": {
+    "Origem": "Netheril",
+    "Donos": "lâmias",
+    "Perigo": "não saber mais o que é verdade"
+   },
+   "texto": [
+    "Quando a magia de Netheril falhou, Hlaungadath desceu quase de pé. As torres continuam inteiras o bastante para dar sombra, e sombra em [[Anauroch]] é isca.",
+    "As lâmias que a ocuparam gostam de visitas. Mostram fontes, banquetes e parentes perdidos. Os nômades passam ao largo e contam que se deve jogar areia nos olhos ao ver água ali."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos moradores da cidade ilusória não é ilusão nem prisioneiro: é um netherese que ainda espera socorro."
+   ]
+  },
+  {
+   "nome": "Secomber",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Vale do Delimbiyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Secomber",
+   "resumo": "Vila de três colinas, meia dúzia de povos e uma capital esquecida debaixo das hortas.",
+   "dados": {
+    "Povo": "humanos, halflings e gnomos, pouco mais de mil",
+    "Conhecida por": "guias, pesca e achados no quintal"
+   },
+   "texto": [
+    "Onde a Corredeira do Unicórnio sai da [[Floresta Alta]] e encontra o Delimbiyr, Secomber recebe quem vai entrar na mata e cuida de quem sai. Halflings e gnomos vivem nas encostas; os humanos, perto da água.",
+    "Séculos atrás ficava aqui Hastarl, capital de um reino de magos. Arar fundo costuma render moedas, louça e, de vez em quando, coisas que zumbem. A regra da vila é clara: se zumbe, ponha de volta."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Alguém está comprando todas as hortas de uma rua só, a qualquer preço."
+   ]
+  },
+  {
+   "nome": "Llorkh",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Montanhas do Pico Cinzento",
+   "link": "https://forgottenrealms.fandom.com/wiki/Llorkh",
+   "resumo": "Cidade de mineiros sem minério, ocupada por gente que paga em prata e cobra em medo.",
+   "dados": {
+    "Governo": "Lorde Geildarr, posto pela Rede Negra",
+    "Povo": "humanos, alguns anões",
+    "Perigo": "Zhentarim"
+   },
+   "texto": [
+    "Llorkh nasceu das minas dos anões. Quando elas se esgotaram, os Zhentarim chegaram com ouro, soldados e um plano: a estrada que atravessa o deserto termina aqui.",
+    "De dia parece uma cidade comum, calada demais. De noite entram caravanas sem lanterna. O vizinho [[Água Ruidosa]] sabe que é o próximo da lista."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os anões que restaram conhecem uma galeria que passa sob a casa do Lorde.",
+    "- Uma carga chegou do deserto e nem os Zhentarim querem abrir."
+   ]
+  },
+  {
+   "nome": "Água Ruidosa",
+   "outros": [
+    "Loudwater"
+   ],
+   "tipo": "cidade",
+   "regiao": "Vale do Delimbiyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Loudwater",
+   "resumo": "Vila de jardins e rio, meio humana e meio élfica, bonita o bastante para alguém querer tomar.",
+   "dados": {
+    "Povo": "humanos, meio-elfos, elfos e halflings",
+    "Conhecida por": "fontes, jardins e hospitalidade",
+    "Ameaça": "os Zhentarim de Llorkh"
+   },
+   "texto": [
+    "Chamam de vila, mas tem ponte de pedra, porto de rio e canteiros em toda janela. Metade das famílias tem avó elfa, e isso aparece nas festas, que duram mais do que deviam.",
+    "O barulho da água nas pedras deu o nome e serve de vigia: os moradores juram que, quando o rio se cala, vem coisa ruim.",
+    "Quem segue para a [[Floresta Alta]] ou para [[Evereska]] costuma fazer aqui a última refeição quente."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Três noites atrás o rio se calou por uma hora inteira."
+   ],
+   "pos": [
+    0.2381,
+    0.1756
+   ]
+  },
+  {
+   "nome": "Evereska",
+   "outros": [],
+   "tipo": "capital",
+   "regiao": "Borda de Anauroch",
+   "link": "https://forgottenrealms.fandom.com/wiki/Evereska",
+   "resumo": "O último refúgio élfico escondido do Oeste: quase ninguém entra, e o caminho não se ensina.",
+   "dados": {
+    "Governo": "os Anciãos da Colina",
+    "Povo": "elfos da lua e do sol",
+    "Proteção": "um mythal, magia antiga que guarda o vale"
+   },
+   "texto": [
+    "Doze colinas em volta de um vale verde, no meio de uma terra seca. Os elfos sobem as encostas de pedra como quem anda no chão, ajudados pelo **mythal** que envolve a cidade.",
+    "Durante séculos bastou o segredo. Não basta mais: em 1371 criaturas saídas do fundo do deserto cercaram Evereska, e a cidade sobreviveu com mortos demais e aliados que não escolheria.",
+    "Um forasteiro só entra a convite, com palavra dada de não contar por onde veio."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma parte do mythal responde a alguém que não é elfo.",
+    "- Órfãos da guerra estão desaparecendo do vale por uma porta que ninguém vê."
+   ]
+  },
+  {
+   "nome": "Vau da Adaga",
+   "outros": [
+    "Daggerford"
+   ],
+   "tipo": "cidade",
+   "regiao": "Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Daggerford",
+   "resumo": "Vila murada no melhor vau do Delimbiyr, com um castelo pequeno e um duque grande.",
+   "dados": {
+    "Governo": "Duque Pwyll Grande-Brado",
+    "Povo": "humanos, algumas centenas na vila",
+    "Conhecida por": "o vau, a milícia e boa carona para Águas Profundas"
+   },
+   "texto": [
+    "Todo mundo que vai para [[Águas Profundas]] pelo sul molha as botas aqui. Há um castelo de três andares, uma praça, ferreiro, estalagem e a sensação de que nada acontece até acontecer.",
+    "Todo morador adulto treina na milícia. O povo leva a sério: o Pântano dos Lagartos fica logo ali, e o povo lagarto nem sempre está de bom humor."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O povo lagarto mandou uma embaixada. Trouxe presentes e pede asilo."
+   ]
+  },
+  {
+   "nome": "Ninho dos Grifos",
+   "outros": [
+    "Griffon's Nest"
+   ],
+   "tipo": "forte",
+   "regiao": "Colinas a oeste do Surbrin",
+   "link": "https://forgottenrealms.fandom.com/wiki/Griffon%27s_Nest",
+   "resumo": "Fortaleza de madeira dos bárbaros uthgardt que resolveram parar de andar.",
+   "dados": {
+    "Povo": "a tribo do Grifo",
+    "Costume": "hospitalidade armada"
+   },
+   "texto": [
+    "Enquanto as outras tribos seguem os rebanhos, a tribo do Grifo levantou uma paliçada no alto de um monte e ficou. Comerciam com quem sobe sem mentir, e observam as cidades com muita atenção.",
+    "Há quem diga que aprenderam demais: ferro melhor, muros melhores e a ideia de que uma cidade pode ser tomada."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O chefe quer contratar um construtor de máquinas de cerco \"para defesa\"."
+   ]
+  },
+  {
+   "nome": "Castelo Lança Dracônica",
+   "outros": [
+    "Dragonspear Castle"
+   ],
+   "tipo": "ruina",
+   "regiao": "Caminho do Comércio",
+   "link": "https://forgottenrealms.fandom.com/wiki/Dragonspear_Castle",
+   "resumo": "Castelo de um anão aventureiro, amigo de um dragão, que virou porta para lugar nenhum bom.",
+   "dados": {
+    "Fundador": "Daeros Lança Dracônica",
+    "Perigo": "um portal que já deixou sair diabos"
+   },
+   "texto": [
+    "Daeros construiu o castelo em volta da toca do amigo, um dragão de cobre. Os dois foram enganados por um mago que queria o tesouro, e do estrago sobrou um portal para os Nove Infernos.",
+    "Por causa dele já houve guerra na estrada. Um templo de Tempus foi erguido entre as muralhas para vigiar, mas os viajantes do Caminho do Comércio continuam apertando o passo quando avistam as torres."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A voz do anão ainda pede, às vezes, que alguém enterre o amigo dele direito."
+   ]
+  },
+  {
+   "nome": "Floresta Alta",
+   "outros": [
+    "High Forest",
+    "Grande Floresta"
+   ],
+   "tipo": "area",
+   "regiao": "O Norte",
+   "pos": [
+    0.2381,
+    0.1196
+   ],
+   "link": "https://forgottenrealms.fandom.com/wiki/High_Forest",
+   "resumo": "A maior mata do Norte: velha, viva e cheia de reinos que as árvores engoliram.",
+   "dados": {
+    "Moradores": "elfos, entes, centauros, unicórnios, bárbaros e coisas sem nome",
+    "Rios": "a Corredeira do Unicórnio nasce aqui dentro",
+    "Viagem": "difícil fora das trilhas"
+   },
+   "texto": [
+    "Quem entra nota primeiro o silêncio, depois que não é silêncio. A Floresta Alta já foi parte de impérios élficos, e as ruínas de Eaerlann e de cidades mais antigas continuam sob as raízes.",
+    "Não há dono, mas há donos demais. **Turlang**, um ente que parece um morro, cuida do norte e fecha caminhos quando quer. Os elfos voltaram a acender luzes em clareiras que estavam vazias, e a tribo da Árvore Fantasma guarda o [[Vovô Árvore]].",
+    "## Para atravessar",
+    "Siga a água, não corte madeira viva, e se um animal parar no caminho e olhar, espere ele sair."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Turlang mudou uma trilha usada há mil anos. Ele está escondendo o quê?",
+    "- Magos das sombras de Anauroch procuram um lugar específico no sul da mata."
+   ]
+  },
+  {
+   "nome": "Pântanos Eternos",
+   "outros": [
+    "Evermoors"
+   ],
+   "tipo": "area",
+   "regiao": "O Norte",
+   "pos": [
+    0.1871,
+    0.0681
+   ],
+   "link": "https://forgottenrealms.fandom.com/wiki/Evermoors",
+   "resumo": "Charneca de névoa, turfa e trolls, onde o mapa muda depois da chuva.",
+   "dados": {
+    "Moradores": "trolls, gigantes, fogos-fátuos",
+    "Viagem": "muito lenta",
+    "Conselho": "leve fogo"
+   },
+   "texto": [
+    "Entre o Surbrin e [[Lua Argêntea]] a terra afunda. Há colinas de urze, poças sem fundo e uma névoa que desce ao meio-dia. Os trolls daqui são tantos que se expulsam uns aos outros.",
+    "Gigantes que antes viviam nos morros do meio foram empurrados para fora, e saíram de mau humor. Quem segura a beira oeste é [[Nesmê]]."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- No centro há um círculo de pedras seco, sem neve e sem trolls."
+   ]
+  },
+  {
+   "nome": "Fronteiras Prateadas",
+   "outros": [
+    "Silver Marches",
+    "Marcas Argênteas"
+   ],
+   "tipo": "area",
+   "regiao": "O Norte",
+   "pos": [
+    0.2527,
+    0.0362
+   ],
+   "link": "https://forgottenrealms.fandom.com/wiki/Silver_Marches",
+   "resumo": "Uma aliança de cidades e cidadelas que decidiu parar de lutar sozinha.",
+   "dados": {
+    "Governo": "Alustriel, Alta Senhora",
+    "Membros": "Lua Argêntea, Sundabar, Maranheterna, Adbar, Felbarr, Salão de Mitral e vilas",
+    "Desde": "1369"
+   },
+   "texto": [
+    "Anões, elfos e humanos do Norte passaram séculos se ajudando no último minuto. As Fronteiras Prateadas nasceram para fazer isso no primeiro: um exército comum, estradas vigiadas e um conselho onde todos reclamam na mesma sala.",
+    "Funciona melhor do que os inimigos esperavam e pior do que os bardos cantam. A guerra contra os orcs mostrou quem atende quando a trombeta toca."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos membros está pensando em sair. A votação é em dez dias."
+   ]
+  },
+  {
+   "nome": "Montanhas Inferiores",
+   "outros": [
+    "Nether Mountains"
+   ],
+   "tipo": "area",
+   "regiao": "Fronteiras Prateadas",
+   "pos": [
+    0.2454,
+    0.0657
+   ],
+   "link": "https://forgottenrealms.fandom.com/wiki/Nether_Mountains",
+   "resumo": "A parede de pedra ao sul do Rauvin, furada por túneis de anões, dragões e pior.",
+   "dados": {
+    "Moradores": "dragões, gigantes, orcs",
+    "Passagens": "poucas, e todas têm dono"
+   },
+   "texto": [
+    "De [[Maranheterna]] a [[Sundabar]] a estrada anda na sombra destas montanhas. Os picos são cheios de minas velhas, algumas abandonadas às pressas, e os anões têm uma lista das que não se deve abrir.",
+    "Há dragões. Quem vive embaixo aprendeu a olhar para cima quando os pássaros se calam."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dragão velho manda cartas com letra bonita, propondo negócio."
+   ]
+  },
+  {
+   "nome": "Floresta da Lua",
+   "outros": [
+    "Moonwood"
+   ],
+   "tipo": "area",
+   "regiao": "Fronteiras Prateadas",
+   "pos": [
+    0.2104,
+    0.024
+   ],
+   "link": "https://forgottenrealms.fandom.com/wiki/Moonwood",
+   "resumo": "Mata fria e clara, dividida entre elfos da lua e licantropos.",
+   "dados": {
+    "Moradores": "elfos da lua, lobisomens, bandos de caça",
+    "Perigo": "noites de lua cheia"
+   },
+   "texto": [
+    "Os elfos daqui vivem em grupos pequenos, mudam de acampamento e patrulham sem parar. Do lado norte, famílias inteiras carregam a maldição do lobo, e nem todas acham que é maldição.",
+    "Os dois lados conhecem os limites. Quem não conhece costuma ser encontrado na primavera."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma matilha pede ajuda para manter presos os que não conseguem se controlar."
+   ]
+  },
+  {
+   "nome": "Espinha do Mundo",
+   "outros": [
+    "Spine of the World"
+   ],
+   "tipo": "area",
+   "regiao": "O Norte",
+   "pos": [
+    0.1025,
+    0.0301
+   ],
+   "link": "https://forgottenrealms.fandom.com/wiki/Spine_of_the_World",
+   "resumo": "A cordilheira que fecha o mapa: depois dela, só gelo.",
+   "dados": {
+    "Moradores": "orcs, gigantes de gelo, dragões brancos, anões teimosos",
+    "Viagem": "quase impossível no inverno"
+   },
+   "texto": [
+    "Ela vai de costa a costa e parece não acabar. Tribos de orcs descem daqui sempre que crescem demais, e o Norte inteiro conta o tempo entre uma horda e outra.",
+    "No meio da neve há vales quentes, minas de ferro e cidades de gigantes que ninguém visita duas vezes."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os orcs estão descendo sem armas, com as crianças no colo. Estão fugindo."
+   ]
+  },
+  {
+   "nome": "Anauroch",
+   "outros": [],
+   "tipo": "area",
+   "regiao": "Anauroch",
+   "pos": [
+    0.3474,
+    0.0853
+   ],
+   "link": "https://forgottenrealms.fandom.com/wiki/Anauroch",
+   "resumo": "O Grande Deserto: areia, pedra, gelo ao norte e um império morto que nem todos deixaram para trás.",
+   "dados": {
+    "Moradores": "nômades bedine, lâmias, beholders e os sombrios de Umbra",
+    "Água": "só quem é de lá sabe"
+   },
+   "texto": [
+    "Foi terra fértil no tempo de Netheril. Depois que o império caiu, o deserto cresceu ano após ano, comendo florestas e um mar inteiro. [[Ascore]] ficou na margem dele, com os barcos na areia.",
+    "Os **bedine** atravessam de poço em poço e guardam o segredo dos poços. Desde 1372 há outro poder ali: uma cidade voadora voltou das sombras e plantou-se no céu do deserto."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os sombrios estão derretendo o gelo do norte de propósito. A chuva já mudou em metade do continente."
+   ]
+  },
+  {
+   "nome": "Charcos Elevados",
+   "outros": [
+    "High Moor"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "pos": [
+    0.2372,
+    0.2255
+   ],
+   "link": "https://forgottenrealms.fandom.com/wiki/High_Moor",
+   "resumo": "Planalto de rocha e capim ralo, coberto de ruínas de um reino elfo que a magia apagou.",
+   "dados": {
+    "Moradores": "duendes grandes, trolls, tropas perdidas",
+    "Viagem": "lenta, com muito vento"
+   },
+   "texto": [
+    "Dizem que nem sempre foi charneca. Aqui ficava Miyeritar, um reino élfico destruído por uma tempestade feita de magia, no tempo em que os elfos se matavam entre si. A terra não se curou.",
+    "Hoje bandos de hobgoblins e trolls disputam as poucas nascentes. Há torres sem porta, estradas que começam no nada e noites em que o céu fica roxo."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um grupo de elfos quer trazer o reino de volta, e tem magia para tentar."
+   ]
+  }
+ ]
+}

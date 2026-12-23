@@ -1,0 +1,19 @@
+<li class="rg-item {{#if recipiente}}recipiente{{/if}}" data-uuid="{{uuid}}">
+  <div class="rg-item-linha">
+    <img src="{{img}}" alt="" data-action="verItem" data-uuid="{{uuid}}">
+    {{#if recipiente}}<a class="rg-abrir" data-action="abrirRecipiente" data-id="{{id}}"><i class="fa-solid {{#if aberto}}fa-box-open{{else}}fa-box{{/if}}"></i></a>{{/if}}
+    <span class="rg-item-nome" data-action="verItem" data-uuid="{{uuid}}">{{nome}}{{#if usos}} <small>({{usos}})</small>{{/if}}{{#if filhos.length}} <small>· {{filhos.length}} dentro</small>{{/if}}</span>
+    {{#if (and extradim @root.noEstoque)}}<span class="rg-com" data-tooltip="Quem carrega a bolsa (o Volume dela conta na ficha dessa pessoa)"><i class="fa-solid fa-person-walking-luggage"></i>
+      {{#if @root.podeCom}}<select data-com-item="{{id}}"><option value="">ninguém</option>{{#each @root.donos}}<option value="{{id}}" {{#if (eq id ../com)}}selected{{/if}}>{{nome}}</option>{{/each}}</select>
+      {{else}}{{#if comNome}}{{comNome}}{{else}}ninguém{{/if}}{{/if}}</span>{{/if}}
+    <span class="rg-item-qtd">{{#if (gt qtd 1)}}×{{qtd}}{{/if}}</span>
+    <span class="rg-item-vol">{{volume}}</span>
+    <span class="rg-item-acoes">
+      {{#if levar}}<a data-action="comer" data-uuid="{{uuid}}" data-tooltip="{{#if beber}}Beber{{else}}Comer{{/if}}"><i class="fa-solid {{#if beber}}fa-mug-hot{{else}}fa-utensils{{/if}}"></i></a>{{/if}}
+      <a data-action="pegar" data-uuid="{{uuid}}" data-tooltip="Pegar para o meu personagem"><i class="fa-solid fa-hand"></i></a>
+      <a data-action="mandar" data-uuid="{{uuid}}" data-tooltip="Mandar para…"><i class="fa-solid fa-share"></i></a>
+      {{#if @root.gm}}<a data-action="apagarItem" data-uuid="{{uuid}}" data-tooltip="Apagar"><i class="fa-solid fa-trash"></i></a>{{/if}}
+    </span>
+  </div>
+  {{#if (and recipiente aberto filhos.length)}}<ul class="rg-itens rg-dentro">{{#each filhos}}{{> rgItem}}{{/each}}</ul>{{/if}}
+</li>

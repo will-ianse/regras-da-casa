@@ -1,0 +1,31 @@
+// Regras da Casa — Combate e Fichas: movimento, régua, obstáculos e queda, cores do HUD, Paragon e Harrow.
+import "../../rotr-sistemas-casa/scripts/main.js"; // a Base sempre primeiro
+import { MODULO } from "../../rotr-sistemas-casa/scripts/essencia/config.js";
+import { ligada } from "../../rotr-sistemas-casa/scripts/partes.js";
+import { registrarDeslocamentos, registrarReguaInit } from "./casa/deslocamentos.js";
+import { registrarDividirInit, registrarLembrete, apiMovimento } from "./casa/dividir.js";
+import { registrarGuardarInit } from "./casa/guardar.js";
+import { registrarAcoesTurnoInit, garantirAcoesTurno } from "./casa/acoes-turno.js";
+import { registrarCaminhoInit } from "./casa/caminho.js";
+import { registrarHudInit, registrarHudReady, registrarIconesSetup } from "./casa/hud.js";
+import { registrarParagonInit, sincronizarParagon } from "./casa/paragon.js";
+import { registrarHarrowInit, registrarHarrowReady } from "./harrow/index.js";
+import { registrarObstaculosInit, obstaculosDe, extra } from "./mapas/obstaculos.js";
+import { registrarAtravessar } from "./mapas/atravessar.js";
+
+Hooks.once("init", () => {
+  registrarParagonInit();
+  if (ligada("harrow")) registrarHarrowInit();
+  if (ligada("obstaculos")) { registrarObstaculosInit(); registrarAtravessar(); }
+  if (ligada("deslocamentos")) { registrarReguaInit(); registrarDividirInit(); registrarGuardarInit(); registrarAcoesTurnoInit(); registrarCaminhoInit(); }
+  if (ligada("hud")) registrarHudInit();
+});
+Hooks.once("setup", () => { if (ligada("hud")) registrarIconesSetup(); });
+Hooks.once("ready", () => {
+  const api = game.modules.get(MODULO).api;
+  sincronizarParagon().catch(e => console.error("rotr | paragon", e));
+  if (ligada("hud")) api.hud = registrarHudReady();
+  if (ligada("harrow")) api.harrow = registrarHarrowReady();
+  if (ligada("obstaculos")) api.mapas = { ...(api.mapas ?? {}), obstaculos: () => obstaculosDe(canvas.scene), custoExtra: extra };
+  if (ligada("deslocamentos")) { registrarDeslocamentos(); api.movimento = apiMovimento; registrarLembrete(); garantirAcoesTurno().catch(e => console.warn("rotr | ações da casa", e)); }
+});

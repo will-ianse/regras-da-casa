@@ -1,0 +1,278 @@
+<div class="rg">
+  <header class="rg-topo">
+    <img src="{{img}}" alt="">
+    <div class="rg-titulo">
+      <h1>{{nome}}</h1>
+      <span>Nível médio {{nivelMedio}} · {{nPersonagens}} personagens{{#if nComp}} · {{nComp}} companheiros{{/if}}</span>
+    </div>
+    <div class="rg-atalhos">
+      {{#each atalhos}}<button type="button" data-action="atalho" data-id="{{id}}" data-tooltip="{{nome}}"><i class="fa-solid {{icone}}"></i></button>{{/each}}
+      {{#if gm}}<button type="button" data-action="fichaPF2e" data-tooltip="Abrir a ficha do PF2e deste grupo"><i class="fa-solid fa-table-list"></i></button>{{/if}}
+    </div>
+  </header>
+
+  <div class="rg-moedas-topo">
+    {{#each moedasTopo.lista}}<span class="rg-moeda" data-tooltip="{{nome}}"><img src="{{img}}" alt=""> {{val}}</span>{{/each}}
+    {{#if gm}}<span class="rg-moedas-botoes">
+      <button type="button" data-action="moedasMais" data-tooltip="Pôr moedas no estoque"><i class="fa-solid fa-plus"></i></button>
+      <button type="button" data-action="moedasMenos" data-tooltip="Tirar moedas do estoque"><i class="fa-solid fa-minus"></i></button>
+      <button type="button" data-action="dividirMoedas" data-tooltip="Dividir entre os personagens"><i class="fa-solid fa-share-nodes"></i></button>
+    </span>{{/if}}
+    {{#if podeImprimir}}<button type="button" class="rg-mini" data-action="imprimir" data-tooltip="Imprimir inventário"><i class="fa-solid fa-print"></i></button>{{/if}}
+    <span class="rg-moedas-tot"><span data-tooltip="Moedas do estoque em peças de ouro"><i class="fa-solid fa-coins"></i> Moedas: <b>{{moedasTopo.total}} po</b></span>
+      <span data-tooltip="Moedas + valor dos itens do estoque"><i class="fa-solid fa-scale-balanced"></i> Riqueza do estoque: <b>{{moedasTopo.riqueza}} po</b></span></span>
+  </div>
+
+  <nav class="rg-abas">
+    {{#each abas}}<a class="{{#if ativa}}ativa{{/if}}" data-action="aba" data-aba="{{id}}"><i class="fa-solid {{icone}}"></i> {{nome}}</a>{{/each}}
+  </nav>
+
+  <section class="rg-corpo">
+  {{!-- ================= GRUPO ================= --}}
+  {{#if (eq aba "grupo")}}
+    <div class="rg-resumo">
+      <div class="rg-idiomas"><span class="rg-rot"><i class="fa-solid fa-language"></i> Idiomas do grupo</span>
+        {{#each resumo.idiomas}}<span class="rg-tag" data-tooltip="{{quem}}">{{nome}}{{#if (gt n 1)}} ({{n}}){{/if}}</span>{{/each}}</div>
+      <button type="button" class="rg-botao {{#if verPericias}}ativo{{/if}}" data-action="verPericias"><i class="fa-solid fa-table-cells"></i> Perícias do grupo</button>
+    </div>
+    {{#if verPericias}}
+    <table class="rg-pericias">
+      <thead><tr><th></th>{{#each resumo.nomes}}<th><img src="{{img}}" alt="" data-tooltip="{{nome}}"><span>{{nome}}</span></th>{{/each}}</tr></thead>
+      <tbody>
+        <tr><th>Percepção</th>{{#each resumo.percepcao}}<td class="{{#if melhor}}melhor{{/if}}"><a data-action="rolar" data-ator="{{id}}" data-tipo="per">{{txt}}</a></td>{{/each}}</tr>
+        {{#each resumo.linhas}}<tr><th>{{nome}}</th>{{#each valores}}<td class="{{#if melhor}}melhor{{/if}} {{rankCls}}"><a data-action="rolar" data-ator="{{id}}" data-tipo="skill" data-slug="{{../slug}}">{{txt}}</a></td>{{/each}}</tr>{{/each}}
+      </tbody>
+    </table>
+    <p class="rg-dica">Clique num número para rolar (só os seus personagens). Em destaque: o melhor do grupo. A cor mostra o treino (treinado, especialista, mestre, lendário).</p>
+    {{/if}}
+
+    {{#if gm}}<p class="rg-dica"><i class="fa-solid fa-circle-info"></i> Mestre: solte a ficha de um personagem aqui para pôr no grupo; as setas mudam a ordem e <i class="fa-solid fa-user-minus"></i> tira do grupo.</p>{{/if}}
+    <div class="rg-fichas">
+      {{#each personagens}}
+      <article class="rg-pc">
+        <div class="rg-pc-foto">
+          <img class="rg-retrato" src="{{img}}" alt="" data-action="abrirFicha" data-id="{{id}}" data-tooltip="Abrir a ficha">
+          <div class="rg-pv" data-tooltip="PV {{pv.val}} / {{pv.max}}{{#if pv.temp}} (+{{pv.temp}} temp.){{/if}}">
+            <span class="rg-pv-barra"><span style="width:{{pv.pct}}%;background:{{pv.cor}}"></span></span>
+            <b><i class="fa-solid fa-heart"></i> {{pv.val}}/{{pv.max}}</b>{{#if pv.temp}} <em>+{{pv.temp}}</em>{{/if}}
+          </div>
+        </div>
+        <div class="rg-pc-meio">
+          <div class="rg-pc-nome">
+            <h3 data-action="abrirFicha" data-id="{{id}}">{{nome}}</h3>
+            <span class="rg-heroi"><span data-tooltip="Pontos de herói">{{#each heroi}}<i class="fa-{{#if this}}solid{{else}}regular{{/if}} fa-circle"></i>{{/each}}</span>
+              {{#if podePassar}}<a class="rg-passar" data-action="passarHeroi" data-id="{{id}}" data-tooltip="Passar um ponto de herói para outro personagem"><i class="fa-solid fa-hand-holding-heart"></i></a>{{/if}}</span>
+            {{#if @root.gm}}<span class="rg-membro-gm">
+              {{#unless @first}}<a data-action="moverMembro" data-id="{{id}}" data-dir="-1" data-tooltip="Subir na lista"><i class="fa-solid fa-arrow-up"></i></a>{{/unless}}
+              {{#unless @last}}<a data-action="moverMembro" data-id="{{id}}" data-dir="1" data-tooltip="Descer na lista"><i class="fa-solid fa-arrow-down"></i></a>{{/unless}}
+              <a data-action="tirarMembro" data-id="{{id}}" data-tooltip="Tirar do grupo (a ficha não é apagada)"><i class="fa-solid fa-user-minus"></i></a></span>{{/if}}
+          </div>
+          <div class="rg-classe">Nível {{nivel}} · {{ancestralidade}} {{classeNome}}{{#if pronome}} · <span class="rg-pronome">{{pronome}}</span>{{/if}}{{#if deslocamento}} · <span data-tooltip="Deslocamento terrestre"><i class="fa-solid fa-person-running"></i> {{deslocamento}} pés</span>{{/if}}</div>
+          <div class="rg-pc-stats">
+            <span class="rg-ca" data-tooltip="Classe de Armadura"><small>CA</small><b>{{ca}}</b></span>
+            <span class="rg-saves">
+              <a data-action="rolar" data-ator="{{id}}" data-tipo="save" data-slug="fortitude" data-tooltip="Rolar Fortitude"><small>Fort</small><b>{{fort}}</b></a>
+              <a data-action="rolar" data-ator="{{id}}" data-tipo="save" data-slug="reflex" data-tooltip="Rolar Reflexos"><small>Ref</small><b>{{ref}}</b></a>
+              <a data-action="rolar" data-ator="{{id}}" data-tipo="save" data-slug="will" data-tooltip="Rolar Vontade"><small>Von</small><b>{{von}}</b></a>
+            </span>
+            <span class="rg-sentidos"><small>Sentidos</small>{{#each sentidos}}<span class="rg-tag">{{nome}}{{#if alcance}} {{alcance}} pés{{/if}}</span>{{else}}<em>nenhum especial</em>{{/each}}</span>
+          </div>
+          <div class="rg-pc-pericias">
+            <a class="rg-chip per" data-action="rolar" data-ator="{{id}}" data-tipo="per">Percepção {{per}}</a>
+            {{#each melhores}}<a class="rg-chip {{rankCls}}" data-action="rolar" data-ator="{{../id}}" data-tipo="skill" data-slug="{{slug}}">{{nome}} {{txt}}</a>{{/each}}
+          </div>
+          {{#if (or conds.length efeitos.length)}}
+          <div class="rg-efeitos">
+            {{#each conds}}<span class="rg-cond" data-tooltip="{{nome}}"><img src="{{img}}" alt="">{{#if valor}}<b>{{valor}}</b>{{/if}}</span>{{/each}}
+            {{#each efeitos}}<span class="rg-ef" data-tooltip="{{nome}}"><img src="{{img}}" alt=""></span>{{/each}}
+          </div>
+          {{/if}}
+        </div>
+        {{#if volume}}<div class="rg-carga" data-tooltip="Volume carregado (sobrecarregado acima de {{volume.sobrecarga}}, máximo {{volume.max}})"><i class="fa-solid fa-weight-hanging"></i> {{volume.usado}}</div>{{/if}}
+      </article>
+      {{/each}}
+    </div>
+
+    <h2 class="rg-sub"><i class="fa-solid fa-horse"></i> Montarias e companheiros
+      {{#if podeImportar}}<button type="button" data-action="importarCompanheiros"><i class="fa-solid fa-file-import"></i> Trazer das outras fichas de grupo</button>{{/if}}
+    </h2>
+    {{#if companheiros.length}}
+    <div class="rg-comps">
+      {{#each companheiros}}
+      {{#if faltando}}
+      <article class="rg-comp faltando"><span>Ator não encontrado</span>{{#if ../gm}}<a data-action="tirarCompanheiro" data-id="{{actorId}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}</article>
+      {{else}}
+      <article class="rg-comp">
+        <img class="rg-retrato" src="{{img}}" alt="" data-action="abrirFicha" data-id="{{actorId}}" data-tooltip="Abrir a ficha">
+        <div class="rg-info">
+          <h3>{{nome}} <small>{{tipoNome}}{{#if nivel}} · Nv {{nivel}}{{/if}}</small></h3>
+          <div class="rg-pv" data-tooltip="PV {{pv.val}} / {{pv.max}}"><span class="rg-pv-barra"><span style="width:{{pv.pct}}%;background:{{pv.cor}}"></span></span><b>{{pv.val}}/{{pv.max}}</b></div>
+          <div class="rg-numeros">
+            {{#if deslocamento}}<span data-tooltip="Deslocamento"><i class="fa-solid fa-person-running"></i> {{deslocamento}} pés</span>{{/if}}
+            {{#if volume}}<span data-tooltip="Carga (sobrecarregado acima de {{volume.sobrecarga}}, máximo {{volume.max}})"><i class="fa-solid fa-weight-hanging"></i> {{volume.usado}} / {{volume.sobrecarga}}</span>{{/if}}
+          </div>
+          {{#if ../gm}}
+          <div class="rg-comp-campos">
+            <label>de <select data-comp="{{actorId}}" data-comp-campo="dono"><option value="">—</option>{{#each ../donos}}<option value="{{id}}" {{#if (eq id ../donoId)}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>
+            {{#unless (eq tipo "familiar")}}<label>montado por <select data-comp="{{actorId}}" data-comp-campo="montado"><option value="">ninguém</option>{{#each ../donos}}<option value="{{id}}" {{#if (eq id ../montadoId)}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>{{/unless}}
+            <label>tipo <select data-comp="{{actorId}}" data-comp-campo="tipo">
+              <option value="montaria" {{#if (eq tipo "montaria")}}selected{{/if}}>Montaria</option>
+              <option value="companheiro" {{#if (eq tipo "companheiro")}}selected{{/if}}>Companheiro</option>
+              <option value="familiar" {{#if (eq tipo "familiar")}}selected{{/if}}>Familiar</option></select></label>
+            <a class="rg-tirar" data-action="tirarCompanheiro" data-id="{{actorId}}" data-tooltip="Tirar do grupo (o ator não é apagado)"><i class="fa-solid fa-xmark"></i></a>
+          </div>
+          {{else}}
+          <div class="rg-classe">{{#if dono}}de {{dono}}{{/if}}{{#if montado}} · montado por {{montado}}{{/if}}</div>
+          {{/if}}
+        </div>
+      </article>
+      {{/if}}
+      {{/each}}
+    </div>
+    {{else}}
+    <p class="rg-vazio">{{#if gm}}Solte aqui a ficha de uma montaria, familiar ou companheiro (da lista de atores).{{else}}Nenhum companheiro.{{/if}}</p>
+    {{/if}}
+  {{/if}}
+
+  {{!-- ================= ESTOQUE ================= --}}
+  {{#if (eq aba "estoque")}}
+    <div class="rg-estoque">
+      <aside class="rg-comps-lado">
+        {{#each comps}}
+        <button type="button" class="rg-comp-aba {{#if ativo}}ativo{{/if}} {{#if excede}}excede{{/if}}" data-action="comp" data-id="{{id}}" data-tooltip="Solte um item aqui para passar para {{nome}}">
+          <img src="{{img}}" alt="">
+          <span class="rg-ca-nome">{{nome}}</span>
+          <span class="rg-ca-vol">{{usado}}{{#if limite}} / {{limite}}{{/if}}</span>
+          {{#if limite}}<span class="rg-ca-barra"><span style="width:{{pct}}%"></span></span>{{/if}}
+          {{#if estourou}}<em class="rg-ca-aviso">passou do máximo ({{maximo}})</em>{{else if excede}}<em class="rg-ca-aviso">sobrecarregado</em>{{/if}}
+        </button>
+        {{/each}}
+        {{#if cartas.length}}
+        <div class="rg-cartas"><span class="rg-rot"><i class="fa-solid fa-file-signature"></i> Cartas de crédito</span>
+          {{#each cartas}}<div>{{nome}} <small>({{com}})</small></div>{{/each}}
+        </div>
+        {{/if}}
+      </aside>
+      <div class="rg-lista">
+        <label class="rg-busca-rot"><i class="fa-solid fa-magnifying-glass"></i><input type="search" class="rg-busca" value="{{busca}}" placeholder="Buscar item"></label>
+        {{#each grupos}}
+        <h4 class="rg-grupo-tit" data-action="grupoItens" data-id="{{id}}"><i class="fa-solid {{#if fechado}}fa-caret-right{{else}}fa-caret-down{{/if}}"></i> {{nome}} <small>({{n}})</small></h4>
+        {{#unless fechado}}<ul class="rg-itens">{{#each itens}}{{> rgItem}}{{/each}}</ul>{{/unless}}
+        {{else}}
+        <p class="rg-vazio">Nada aqui. Arraste itens das fichas dos personagens para cá.</p>
+        {{/each}}
+      </div>
+    </div>
+  {{/if}}
+
+  {{!-- ================= VIAGEM ================= --}}
+  {{#if (eq aba "viagem")}}
+    <div class="rg-viagem">
+      <div class="rg-v-resumo">
+        <div><span class="rg-rot">Velocidade de viagem</span><b>{{viagem.mph}} milhas/h</b> · {{viagem.milhasDia}} milhas/dia (~{{viagem.kmDia}} km) <small>pelo mais lento: {{viagem.lento}} ({{viagem.minimo}} pés)</small></div>
+        <div><span class="rg-rot">Comida</span><b>{{viagem.comida.dias}}</b> dias de ração no grupo{{#if viagem.comida.porPessoa}} · {{viagem.comida.porPessoa}} dia(s) por pessoa{{/if}}</div>
+      </div>
+      <h3 class="rg-sub"><i class="fa-solid fa-person-hiking"></i> Atividades de exploração</h3>
+      <div class="rg-ativ">
+        {{#each viagem.pessoas}}
+        <div class="rg-ativ-linha">
+          <img src="{{img}}" alt=""><b>{{nome}}</b>
+          <small>{{deslocamento}} pés{{#if montaria}} · montado em {{montaria}}{{/if}}</small>
+          <span class="rg-ativ-chips">{{#each atividades}}<a class="rg-chip {{#if ativa}}ativa{{/if}} {{#unless ../meu}}trava{{/unless}}" data-action="atividade" data-ator="{{../id}}" data-id="{{id}}" data-desc="{{uuid}}">{{nome}}</a>{{/each}}</span>
+        </div>
+        {{/each}}
+      </div>
+      <h3 class="rg-sub"><i class="fa-solid fa-calculator"></i> Calculadora de viagem</h3>
+      <div class="rg-calc">
+        <label>Distância <span class="rg-linha"><input type="number" min="0" step="0.5" data-calc="distancia" value="{{calc.distancia}}">
+          <select data-calc="unidade"><option value="milhas" {{#if (eq calc.unidade "milhas")}}selected{{/if}}>milhas</option><option value="km" {{#if (eq calc.unidade "km")}}selected{{/if}}>km</option></select></span></label>
+        <label>Como <select data-calc="meio">{{#each calc.meios}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{rotulo}}</option>{{/each}}</select></label>
+        {{#if calc.outro}}<label>Deslocamento (pés) <input type="number" min="5" step="5" data-calc="pes" value="{{calc.pes}}"></label>{{/if}}
+        <label>Terreno <select data-calc="terreno">{{#each calc.terrenos}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>
+        <label>Horas por dia <input type="number" min="1" max="24" data-calc="horasDia" value="{{calc.horasDia}}"></label>
+      </div>
+      {{#if calc.meio.dica}}<p class="rg-dica">{{calc.meio.dica}}</p>{{/if}}
+      <div class="rg-calc-res">
+        <span><b>{{calc.r.mph}}</b> milhas/h</span><span><b>{{calc.r.milhasDia}}</b> milhas/dia (~{{calc.r.kmDia}} km)</span>
+        {{#if calc.distancia}}<span class="rg-calc-tempo"><i class="fa-solid fa-hourglass-half"></i> <b>{{calc.r.texto}}</b> de viagem</span>
+        {{#if gm}}<button type="button" data-action="avancarRelogio" data-horas="{{calc.r.horasDeRelogio}}" data-tooltip="Avança o relógio do mundo pelo tempo da viagem (dias inteiros contam 24 h)"><i class="fa-solid fa-forward"></i> Avançar o relógio</button>{{/if}}{{/if}}
+      </div>
+      <p class="rg-dica">PF2e: milhas por hora = deslocamento ÷ 10. Navios e dirigíveis com tripulação viajam dia e noite (24 h).</p>
+
+      <h3 class="rg-sub"><i class="fa-solid fa-moon"></i> Ordem de vigília
+        {{#if gm}}<span class="rg-sub-botoes"><button type="button" data-action="menosTurno" data-tooltip="Menos um turno"><i class="fa-solid fa-minus"></i></button><button type="button" data-action="maisTurno" data-tooltip="Mais um turno"><i class="fa-solid fa-plus"></i></button></span>{{/if}}
+      </h3>
+      <div class="rg-vig-cfg">
+        <label>Começa às <input type="text" data-vig-campo="inicio" value="{{viagem.inicio}}" placeholder="22:00" size="5"></label>
+        <label>Descanso de cada um <input type="number" min="1" max="24" step="0.5" data-vig-campo="horas" value="{{viagem.horasDescanso}}"> h</label>
+        <span>Total: <b>{{viagem.horarios.totalTxt}}</b> (até <b>{{viagem.horarios.fim}}</b>) · turno de {{viagem.horarios.turnoTxt}}</span>
+        {{#if gm}}<button type="button" data-action="avancarRelogio" data-horas="{{viagem.horarios.totalHoras}}" data-tooltip="Avança o relógio pelo descanso todo"><i class="fa-solid fa-bed"></i> Avançar o relógio</button>{{/if}}
+      </div>
+      {{#if viagem.horarios.impossivel.length}}<p class="rg-aviso"><i class="fa-solid fa-triangle-exclamation"></i> {{#each viagem.horarios.impossivel}}{{this}}{{#unless @last}}, {{/unless}}{{/each}} está em todos os turnos e não descansa.</p>{{/if}}
+      <table class="rg-vigilia">
+        <thead><tr><th></th>{{#each viagem.pessoas}}<th>{{nome}}</th>{{/each}}</tr></thead>
+        <tbody>{{#each viagem.turnos}}<tr><th>{{n}}º turno <small>{{de}}–{{ate}}</small></th>{{#each quem}}<td><input type="checkbox" data-vigia="{{@../index}}" value="{{id}}" {{#if marcado}}checked{{/if}}></td>{{/each}}</tr>{{/each}}</tbody>
+      </table>
+      <p class="rg-dica">Cada um dorme: {{#each viagem.horarios.sono}}{{nome}} {{horas}}{{#unless @last}} · {{/unless}}{{/each}}. Pela regra, cada personagem precisa de {{viagem.horasDescanso}} h de descanso fora da vigília.</p>
+    </div>
+  {{/if}}
+
+  {{!-- ================= FOLGA ================= --}}
+  {{#if (eq aba "folga")}}
+    <p class="rg-dica">Atividades de folga (downtime) de cada personagem. Quem controla o personagem escolhe; "Fazer" abre a rolagem do PF2e (Ganhar Renda, Fabricar…) ou mostra a atividade no chat.</p>
+    <div class="rg-folga">
+      {{#each folga}}
+      <div class="rg-folga-linha" data-folga-ator="{{id}}">
+        <img src="{{img}}" alt=""><b>{{nome}}</b>
+        <select data-folga="acao" {{#unless (or meu @root.gm)}}disabled data-so-mestre{{/unless}}><option value="">— nada —</option>{{#each opcoes}}<option value="{{uuid}}" {{#if sel}}selected{{/if}}>{{nome}}{{#if propria}} ★{{/if}}</option>{{/each}}</select>
+        {{#if acao}}<a class="rg-info" data-desc="{{acao}}"><i class="fa-solid fa-circle-info"></i></a>{{/if}}
+        <label>dias <input type="number" min="0" max="365" data-folga="dias" value="{{dias}}" {{#unless (or meu @root.gm)}}disabled data-so-mestre{{/unless}}></label>
+        <input type="text" data-folga="nota" value="{{nota}}" placeholder="anotação (o que está fazendo)" {{#unless (or meu @root.gm)}}disabled data-so-mestre{{/unless}}>
+        {{#if meu}}<button type="button" data-action="folgaFazer" data-id="{{id}}" {{#unless acao}}disabled{{/unless}}><i class="fa-solid fa-dice-d20"></i> Fazer</button>{{/if}}
+      </div>
+      {{/each}}
+    </div>
+    {{#if gm}}<p class="rg-folga-rel"><button type="button" data-action="avancarRelogio" data-horas="24"><i class="fa-solid fa-forward"></i> 1 dia</button>
+      <button type="button" data-action="avancarRelogio" data-horas="168"><i class="fa-solid fa-forward-fast"></i> 1 semana</button></p>{{/if}}
+  {{/if}}
+
+  {{!-- ================= CONQUISTAS ================= --}}
+  {{#if (eq aba "conquistas")}}
+    {{#each secoes}}
+    <section class="rg-conq-secao {{#if grupo}}do-grupo{{/if}}">
+      <h2 class="rg-sub"><img src="{{img}}" alt=""> {{#if grupo}}Do grupo — {{/if}}{{nome}} <small>({{itens.length}})</small>
+        {{#if @root.gm}}<button type="button" data-action="novaConquista" data-dono="{{id}}"><i class="fa-solid fa-plus"></i> Nova</button>{{/if}}</h2>
+      <div class="rg-conquistas">
+        {{#each itens}}
+        <article class="rg-conq">
+          {{#if img}}<img src="{{img}}" alt="" data-action="ampliar" data-src="{{img}}" data-titulo="{{titulo}}">{{else}}<span class="rg-conq-sem"><i class="fa-solid fa-trophy"></i></span>{{/if}}
+          <div><h3>{{titulo}}</h3><p>{{texto}}</p></div>
+          {{#if @root.gm}}<span class="rg-conq-gm">
+            {{#unless primeiro}}<a data-action="moverConquista" data-i="{{i}}" data-dir="-1"><i class="fa-solid fa-arrow-up"></i></a>{{/unless}}
+            {{#unless ultimo}}<a data-action="moverConquista" data-i="{{i}}" data-dir="1"><i class="fa-solid fa-arrow-down"></i></a>{{/unless}}
+            <a data-action="editarConquista" data-i="{{i}}"><i class="fa-solid fa-pen"></i></a>
+            <a data-action="apagarConquista" data-i="{{i}}"><i class="fa-solid fa-trash"></i></a></span>{{/if}}
+        </article>
+        {{else}}
+        <p class="rg-vazio">Nenhuma conquista ainda.</p>
+        {{/each}}
+      </div>
+    </section>
+    {{/each}}
+  {{/if}}
+
+  {{!-- ================= AFLIÇÕES ================= --}}
+  {{#if (eq aba "aflicoes")}}
+    <div class="rg-aflicoes">
+      {{#each aflicoes}}
+      <div class="rg-afl-linha">
+        <img src="{{img}}" alt=""><b>{{nome}}</b>
+        {{#if nada}}<span class="rg-vazio">nada</span>{{/if}}
+        {{#each efeitos}}<span class="rg-afl" data-tooltip="{{nome}}{{#if resto}} — {{resto}}{{/if}}"><img src="{{img}}" alt=""> {{nome}}</span>{{/each}}
+        {{#each conds}}<span class="rg-afl cond" data-tooltip="{{nome}}"><img src="{{img}}" alt=""> {{nome}}</span>{{/each}}
+      </div>
+      {{/each}}
+    </div>
+  {{/if}}
+  </section>
+</div>

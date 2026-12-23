@@ -1,0 +1,38 @@
+{
+  "id": "regras-casa-companhia",
+  "title": "Regras da Casa — Casas de Companhia",
+  "description": "Bordéis e casas de companhia para a sua cidade, sem cenas explícitas: livro ilustrado, pedidos aprovados pelo Mestre, noites que dão bênçãos e editor para criar as suas casas. Tema adulto. Para PF2e.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Ianse"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.371"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "7.0.0"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "rotr-sistemas-casa",
+        "type": "module",
+        "compatibility": {
+          "minimum": "1.0.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ]
+}

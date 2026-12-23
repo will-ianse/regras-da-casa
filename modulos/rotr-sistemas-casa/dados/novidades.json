@@ -1,0 +1,338 @@
+{
+  "titulo": "As Regras da Casa — Novidades",
+  "versoes": [
+    {
+      "versao": "1.0.0",
+      "data": "23/12/2026",
+      "itens": [
+        "**Regras da Casa em vários módulos**: cada área agora é um módulo próprio, que o Mestre liga quando quiser. Para vocês nada muda no jeito de usar."
+      ]
+    },
+    {
+      "versao": "0.78.0",
+      "data": "23/12/2026",
+      "itens": [
+        "**Mapa com pinos**: nos mapas de viagem, passe o mouse num pino para ver o resumo e clique para ler a descrição do lugar. O botão de rota (barra da esquerda) tem agora a lista de **Lugares**, com busca e filtro por tipo.",
+        "**Diário arrumado por tipo**: para quem usa o Diário com abas, sessões, cartas, lojas e mapas abrem cada um no seu grupo.",
+        "**Lojas novas**: cervejaria, açougue, livraria, cartógrafo e padaria já podem aparecer pelo mundo."
+      ]
+    },
+    {
+      "versao": "0.77.0",
+      "data": "23/12/2026",
+      "itens": [
+        "**Mapa de viagem que se reconhece sozinho**: estradas, trilhas, cidades, florestas, montanhas, pântanos e mares já vêm marcados quando o Mestre prepara o mapa. É só clicar em duas cidades para ver a rota e os dias de viagem."
+      ]
+    },
+    {
+      "versao": "0.76.0",
+      "data": "23/12/2026",
+      "itens": [
+        "**Textos em português**: o que o Mestre traduzir (monstros, magias, itens, talentos) aparece em português na ficha e no chat. **Alt + T** volta para o inglês quando você quiser conferir o original."
+      ]
+    },
+    {
+      "versao": "0.75.0",
+      "data": "23/12/2026",
+      "itens": [
+        "**Cozinha de monstros**: o botão de talheres (barra da esquerda, junto dos Tokens) abre a cozinha do acampamento. Destrinche os inimigos caídos, escolha o modo de preparo e sirva ao grupo. Cada criatura dá um efeito diferente.",
+        "**Caderno de receitas**: prato que dá certo entra no caderno, e a próxima vez fica mais fácil. O que sobra vai para o estoque e conta como comida de viagem."
+      ]
+    },
+    {
+      "versao": "0.74.0",
+      "data": "23/12/2026",
+      "itens": [
+        "**Mapa de viagem**: nos mapas de região preparados pelo Mestre, o botão de rota (barra da esquerda, junto dos Tokens) deixa você clicar na saída e na chegada e ver a distância, quantos dias leva, onde cada dia termina e se a comida do grupo dá.",
+        "**Mapas grandes abrem mais rápido**: quando o Mestre alivia um mapa, ele abre com uma versão leve e fica nítido nos pedaços que você olha de perto."
+      ]
+    },
+    {
+      "versao": "0.73.0",
+      "data": "23/12/2026",
+      "itens": [
+        "**Cores no PF2e HUD**: escolha um tema (Noite e ouro, Floresta antiga, Mar profundo e outros) em Configurações, na parte das Regras da Casa. O coração muda de cor conforme a sua vida, e ataque, dano e crítico têm cores próprias.",
+        "**Ações com o símbolo do custo**: talentos e ações sem desenho próprio mostram quantas ações gastam."
+      ]
+    },
+    {
+      "versao": "0.72.0",
+      "data": "23/12/2026",
+      "itens": [
+        "**Lojas em qualquer lugar**: o Mestre agora monta num instante as lojas de uma cidade nova, do ferreiro à casa de banhos. Cada uma tem nome, dono, prateleira e preços próprios."
+      ]
+    },
+    {
+      "versao": "0.71.0",
+      "data": "23/12/2026",
+      "itens": [
+        "**Os livros aceitam capítulos com subtítulos**, para textos mais compridos ficarem fáceis de ler. No criador, comece a linha com §."
+      ]
+    },
+    {
+      "versao": "0.70.0",
+      "data": "23/12/2026",
+      "itens": [
+        "**Os livros agora têm histórias**: prefácio, o que se sabe do assunto, relatos de quem viu e acontecimentos com data. Cada capítulo abre na Leitura; as criaturas e as receitas ficam na outra aba.",
+        "**O bestiário lembra o que vocês leram**: a aba Saber de cada criatura mostra os capítulos lidos sobre ela.",
+        "**Mais livros, em tomos e partes**: a Gramática das Runas são 13 cadernos, e há séries novas de roupas mágicas, cajados, instrumentos, munição, papéis de espírito, engenhocas e truques de bancada. Também saíram bestiários de insetos, megeras, gênios e guias dos mortos, e o Draconomicon em quatro partes.",
+        "**Livros de leitura**: guia do viajante, ruínas, deuses, ordens e guildas, e um almanaque com os meses e as festas."
+      ]
+    },
+    {
+      "versao": "0.69.0",
+      "data": "23/12/2026",
+      "itens": [
+        "**Livros de receitas**: armas anãs, élficas, goblins e orcs, bombas, elixires, venenos, poções, talismãs, armadilhas e runas. Abra o livro pelo ícone ao lado do nome, no inventário. Um dia de folga estudando um capítulo ensina as fórmulas dele, que vão para a aba Fabricação.",
+        "**Livros de bestiário**: ler um capítulo põe as criaturas no bestiário **por alto**: aparência, traços, defesa e PV em faixas (\"alta, 22 a 26\") e tipos de fraqueza e resistência, sem o valor.",
+        "**Quanto mais forte ou rara a criatura, menos se sabe dela**: dos goblins há relatos completos; dos dragões anciões, só lendas. Os livros sobre elas também são raros e caros.",
+        "**Teste de estudo**: um teste por capítulo, com +2 pelo livro aberto e a perícia certa (Natureza para animais, Religião para mortos-vivos…), troca o \"por alto\" pela certeza. Sucesso crítico ensina mais. Dá para tentar uma vez por dia do jogo.",
+        "**Dragões e outras criaturas que envelhecem**: o que vocês sabem do jovem dá pistas sobre o adulto e o ancião."
+      ]
+    },
+    {
+      "versao": "0.68.0",
+      "data": "23/12/2026",
+      "itens": [
+        "**Diário com abas para você também**: ligue em Configurações › As Regras da Casa › \"Diário com abas\". Os diários abrem numa janela só, com abas, favoritos e busca; a tecla J abre a janela.",
+        "**Grupos de abas**: junte abas por assunto (Lojas, Sessão 8…) e troque de grupo com um clique."
+      ]
+    },
+    {
+      "versao": "0.67.1",
+      "data": "22/12/2026",
+      "itens": [
+        "A régua mostra o **total** quando há terreno difícil (10 + 5 = 15 ft).",
+        "O botão \"Entrar, atacar e sair\" fica sempre no menu do token em combate; apagado quando não dá para usar, com o motivo."
+      ]
+    },
+    {
+      "versao": "0.67.0",
+      "data": "22/12/2026",
+      "itens": [
+        "**O token desvia sozinho**: ao arrastar, a régua contorna paredes, inimigos e buracos pelo caminho mais curto. Segure Alt para ir em linha reta; dá para desligar nas suas configurações.",
+        "**Entrar, atacar e sair**: depois do ataque, você sai até o quadrado livre mais próximo (marcado em verde), no mesmo movimento. Mais longe gasta outra ação.",
+        "**Ações novas na ficha**: \"Movimento guardado\" e \"Entrar, atacar e sair\". Os avisos agora vão só para você e o Mestre.",
+        "**Terreno difícil**: em combate, passar pelo quadrado de um aliado ou inimigo custa +5 pés. Derrotados não contam."
+      ]
+    },
+    {
+      "versao": "0.66.0",
+      "data": "22/12/2026",
+      "itens": [
+        "**Movimento guardado**: sobrou uma ação? Na barrinha do seu turno, guarde-a. Até o seu próximo turno, você pode andar metade do deslocamento fora da sua vez, entre os turnos dos outros: para flanquear ou chegar no próximo inimigo. Provoca reações, e se não usar, perde."
+      ]
+    },
+    {
+      "versao": "0.65.0",
+      "data": "22/12/2026",
+      "itens": [
+        "**No seu turno aparece um lembrete** com o botão \"Entrar, atacar e sair\". Dá para arrastar pela alça. O menu do token (botão direito) também voltou.",
+        "**Sair de um buraco** agora pede como: escalar, saltar se for raso, ou pedir ao Mestre (corda, escada, ajuda).",
+        "**Descer sem cair** precisa do sim do Mestre. Depois de um teste na queda, o botão Cair acende e conclui sozinho em 15 segundos."
+      ]
+    },
+    {
+      "versao": "0.64.0",
+      "data": "22/12/2026",
+      "itens": [
+        "**Entrar, atacar e sair**: no seu turno, clique com o botão direito no token e avise ANTES de andar. Você anda, ataca e termina o mesmo movimento, e tudo conta como um Stride só. Uma vez por turno."
+      ]
+    },
+    {
+      "versao": "0.63.0",
+      "data": "22/12/2026",
+      "itens": [
+        "**Quedas de verdade**: ao errar o salto, a janela mostra o dano, já conta o que o seu personagem tem para amortecer (Cat Fall, heranças, itens) e aplica o dano e o caído na ficha.",
+        "**Dá para se salvar**: agarrar a borda, marcar uma magia como Gentle Landing ou, pela regra da casa, amortecer com Acrobacia CD 15 (10 pés a menos; crítico, 20)."
+      ]
+    },
+    {
+      "versao": "0.62.0",
+      "data": "22/12/2026",
+      "itens": [
+        "**Saltos de um lado a outro**: buracos, fossos e o espaço entre telhados marcados pelo Mestre param o token na beirada, mostram a distância e a queda, e você escolhe saltar ou fazer o Salto em Distância.",
+        "**Regra da casa**: em combate, passar pelo quadrado de um aliado conta como terreno difícil (+5 pés), e a régua e o contador de ações já somam isso."
+      ]
+    },
+    {
+      "versao": "0.61.0",
+      "data": "22/12/2026",
+      "itens": [
+        "**Obstáculos no mapa**: muretas, cercas, mesas e muros marcados pelo Mestre agora têm altura. Passe o mouse perto para ver a altura e os jeitos de atravessar; ao tentar passar, o token para e você escolhe: gastar movimento, saltar ou escalar (com o teste)."
+      ]
+    },
+    {
+      "versao": "0.59.0",
+      "data": "22/12/2026",
+      "itens": [
+        "**Mapas**: em algumas cenas, o que vocês ainda não exploraram pode aparecer como um mapa apagado ou pergaminho escuro, no lugar do preto, e as paredes aparecem inteiras em vez de cortadas ao meio."
+      ]
+    },
+    {
+      "versao": "0.58.0",
+      "data": "22/12/2026",
+      "itens": [
+        "**Tokens variados**: criaturas iguais (goblins, lobos…) agora podem aparecer na cena com imagens diferentes, para ficar mais fácil saber quem é quem."
+      ]
+    },
+    {
+      "versao": "0.57.2",
+      "data": "22/12/2026",
+      "itens": [
+        "**Registro de mudanças**: agora também anota talentos, características, ações, nível e as escolhas de base (ancestralidade, herança, antecedente, classe e divindade) das fichas dos personagens."
+      ]
+    },
+    {
+      "versao": "0.57.0",
+      "data": "22/12/2026",
+      "itens": [
+        "**Registro de mudanças**: PV, moedas, itens, condições e efeitos aparecem em linhas finas no chat, entre as mensagens, sem encher o chat de mensagens. O botão do relógio, embaixo no chat, mostra ou esconde. Por enquanto só o Mestre vê; ele pode liberar para cada jogador ver o dos seus personagens."
+      ]
+    },
+    {
+      "versao": "0.56.1",
+      "data": "22/12/2026",
+      "itens": [
+        "**Ancestralidade Paragon**: os espaços extras agora ficam junto dos outros, na seção de talentos de ancestralidade da ficha (2 no 1º nível e um em cada nível ímpar, 11 no total). A seção separada no fim da aba saiu."
+      ]
+    },
+    {
+      "versao": "0.56.0",
+      "data": "21/12/2026",
+      "itens": [
+        "**Ficha do grupo**: os atalhos do topo (Lojas, Caderno da Cidade, Missões…) e a busca do estoque agora funcionam para os jogadores também.",
+        "**Viagem**: calculadora — distância (milhas ou km), como vão (o grupo, cavalo, carroça, carruagem, barco, navio, dirigível ou as montarias do grupo), terreno e horas por dia; mostra quanto tempo leva.",
+        "**Vigília com horários**: escolha a hora de começar e as horas de descanso; a ficha calcula quanto dura o descanso todo, o horário de cada turno e quanto cada um dorme (4 pessoas, um por turno: 10h40).",
+        "**Nova aba Folga**: cada um escolhe a atividade de folga (Ganhar Renda, Fabricar, Treinar de novo…), quantos dias e uma anotação; \"Fazer\" abre a rolagem do PF2e.",
+        "**Quadro de missões**: o Mestre abre, fecha ou esconde o mural num clique, ao lado das abas."
+      ]
+    },
+    {
+      "versao": "0.55.0",
+      "data": "21/12/2026",
+      "itens": [
+        "**Régua do movimento colorida**: ao arrastar o token, o caminho muda de cor conforme as ações de Andar — 1ª ação verde, 2ª amarela, 3ª vermelha e 4ª roxa (para aqueles momentos bem específicos). Conta pelo deslocamento do tipo de movimento que você está usando (terrestre, voo, natação…), já com os efeitos e o terreno difícil."
+      ]
+    },
+    {
+      "versao": "0.54.0",
+      "data": "21/12/2026",
+      "itens": [
+        "**Deslocamento na ficha**: na lateral da ficha do personagem, todos os deslocamentos (terrestre, voo, natação, escalada, escavação e viagem) em pés, com o valor já com os efeitos; passe o mouse para ver em metros e de onde vem cada bônus. Quem está montado vê também o deslocamento da montaria.",
+        "Ficha do grupo: o cartão de cada personagem mostra o deslocamento, e a velocidade de viagem do grupo usa o deslocamento de viagem do PF2e.",
+        "Destacar na tela: o marca-texto subiu para perto da régua na barra de Tokens, e quem usava Shift (ou outra tecla) no Remote Highlight continua com a mesma tecla."
+      ]
+    },
+    {
+      "versao": "0.53.0",
+      "data": "21/12/2026",
+      "itens": [
+        "**Destacar na tela** (no lugar do Remote Highlight): segure **Ctrl** e clique com o **botão do meio** (ou um botão lateral do mouse) no que quer mostrar, e o mesmo pedaço pisca na tela de todos. Se for numa ficha, diário ou loja que a outra pessoa não está vendo, a janela abre sozinha na aba certa (se ela puder ver). No mapa, vira um ping. Também há o marca-texto na barra de Tokens, e no clique direito num jogador da lista dá para destacar só para ele.",
+        "Nas configurações do módulo: ligar/desligar receber destaques, trocar a tecla e não abrir janelas sozinhas."
+      ]
+    },
+    {
+      "versao": "0.52.0",
+      "data": "21/12/2026",
+      "itens": [
+        "**Baralho Harrow** (para quem tem o arquétipo Harrower ou o ritual Harrowing): a macro \"harrowing\" e o atalho na ficha do grupo abrem uma janela com **Presságio do dia** (sortear ou escolher a carta do baralho físico, com o guia), **Conjurar com Harrow** (carta + teste fixo CD 11, mostra o que o naipe faz) e o **Ritual Harrowing** (escolhe os alvos do grupo, rola o teste, mostra o custo e põe as cartas curinga nas fichas, mesmo nas dos outros jogadores).",
+        "No chat, ao lado de uma rolagem que uma carta curinga pode refazer, aparece o ícone do naipe: um clique refaz a rolagem e gasta a carta."
+      ]
+    },
+    {
+      "versao": "0.51.0",
+      "data": "21/12/2026",
+      "itens": [
+        "**Ancestralidade Paragon** (regra opcional do Gamemastery Guide): quando o Mestre liga, cada personagem ganha um talento de ancestralidade extra no 1º nível e nos níveis 3, 7, 11, 15 e 19. Na aba Talentos da ficha aparece a seção **Ancestralidade (Paragon)** com esses espaços."
+      ]
+    },
+    {
+      "versao": "0.50.0",
+      "data": "21/12/2026",
+      "itens": [
+        "**Ficha do grupo, aba Grupo**: cada personagem mostra CA, Fortitude, Reflexos e Vontade, sentidos, Percepção e as melhores perícias. Clique no número para rolar (só os seus personagens). No topo, os idiomas do grupo e o botão **Perícias do grupo** com a tabela de todos (o melhor fica em destaque).",
+        "**Moedas no topo** da ficha do grupo, com as imagens das moedas, o total em ouro e a riqueza do estoque.",
+        "**Conquistas** separadas: as do grupo e as de cada personagem.",
+        "**Estoque**: as categorias abrem e fecham clicando no título.",
+        "**Bolsas do grupo**: cada bolsa extradimensional do estoque mostra quem a carrega, e o Volume dela passa a contar na ficha dessa pessoa (aparece como “Carregando: … (do grupo)”)."
+      ]
+    },
+    {
+      "versao": "0.49.0",
+      "data": "21/12/2026",
+      "itens": [
+        "**Ficha do grupo completa**: abas **Estoque** (estoque comum e um compartimento por montaria, com limite; arraste itens entre eles e para os personagens; botões Pegar, Mandar para… e Comer/Beber; moedas e cartas de crédito), **Viagem** (velocidade do grupo pelo mais lento, contando quem está montado; atividades de exploração; ordem de vigília; dias de comida), **Conquistas** e **Aflições**.",
+        "**Passar ponto de herói**: no cartão do seu personagem, “passar” dá um ponto de herói para outro."
+      ]
+    },
+    {
+      "versao": "0.48.0",
+      "data": "21/12/2026",
+      "itens": [
+        "**Ficha do grupo nova** (primeira parte): cartão de cada personagem com PV, CA, Percepção, salvamentos, pontos de herói, condições e efeitos; montarias, familiares e companheiros com de quem são e quem está montado. Estoque, Viagem, Conquistas e Aflições chegam nas próximas versões."
+      ]
+    },
+    {
+      "versao": "0.47.2",
+      "data": "21/12/2026",
+      "itens": [
+        "Estoque do grupo: só bolsas **mágicas extradimensionais** (Spacious Pouch, Bolsa da Despensa) aumentam o limite; a mochila comum não.",
+        "Ao soltar um recipiente dentro de outro (ex.: arrumando a lista), aparece uma pergunta antes — nada mais some dentro de bolsa sem querer."
+      ]
+    },
+    {
+      "versao": "0.47.0",
+      "data": "21/12/2026",
+      "itens": [
+        "**Estoque do grupo com limite**: no inventário da ficha do grupo aparece quanto está guardado e quanto cabe — 10 Volume + a capacidade de cada bolsa extradimensional que está na ficha do grupo (ex.: Spacious Pouch Tipo I = +25). Tudo o que está no estoque conta, dentro ou fora das bolsas. Passou do limite, aparece o aviso.",
+        "Cada bolsa extradimensional no estoque mostra **com quem está** (quem carrega).",
+        "**Bolsas da Despensa** agora são algibeiras extradimensionais (Volume L), com 2,5 / 5 / 7,5 / 10 de capacidade (menor / moderada / maior / superior)."
+      ]
+    },
+    {
+      "versao": "0.46.1",
+      "data": "21/12/2026",
+      "itens": [
+        "**Bolsas da Despensa** (regra da casa): bolsas que conservam comida e bebida para levar. Menor (nível 3, 60 po): o tempo lá dentro corre a ½. Moderada (nível 7, 360 po): ¼. Maior (nível 11, 1.400 po): 1/10. Superior (nível 15, 6.500 po): o tempo para. Ficam na pasta de itens “Itens da casa (módulo)”.",
+        "Opcional (o Mestre escolhe nas configurações): a **Spacious Pouch** também conserva — Tipo I ½, II ¼, III 1/10, IV parado. As Bolsas da Despensa podem ser vendidas nas lojas.",
+        "Este diário de **Novidades**: a cada versão do módulo aparece aqui o que mudou, e um aviso no chat."
+      ]
+    },
+    {
+      "versao": "0.45",
+      "data": "21/12/2026",
+      "itens": [
+        "**Para levar**: pratos e bebidas viram itens no inventário, com botão **Comer/Beber** na descrição (o “Usar” do sistema faz o mesmo). Garrafas e barris têm **doses** (os usos do item). O item nunca some: no fim fica com quantidade 0.",
+        "**Validade**: cada prato guarda quando foi preparado; passou do prazo, estragou e não dá efeito.",
+        "**Estoque do grupo**: dá para comer e beber do estoque; o botão pergunta quem come.",
+        "**O de sempre**: salve o pedido de um personagem numa loja e peça de novo com um clique."
+      ]
+    },
+    {
+      "versao": "0.44",
+      "data": "21/12/2026",
+      "itens": [
+        "**Dividir o pagamento** entre o personagem, o fundo do grupo e outros personagens (o dono de cada personagem aceita no chat).",
+        "**Vender em moedas + crédito**: diga quanto quer em moedas; o resto vira carta de crédito na loja.",
+        "**Negociar** preço de compra e de venda (Diplomacia, Enganação ou Intimidação), uma vez por dia em cada loja.",
+        "Mestre: devolver o dinheiro de uma compra errada; gerar estoque de lojas pelo compêndio."
+      ]
+    },
+    {
+      "versao": "0.43",
+      "data": "20/12/2026",
+      "itens": [
+        "**Caderno da Cidade** (Shift+U): mapa de cada cidade com os lugares que vocês conhecem, quem mora e as lojas de cada um."
+      ]
+    },
+    {
+      "versao": "0.41–0.42",
+      "data": "20/12/2026",
+      "itens": [
+        "**Pessoas que conhecemos**: quem morreu aparece em preto e branco com a ✝; cartões com galeria de fotos (a primeira é a principal).",
+        "Mestre: páginas do diário marcadas como feitas; renomear diários e páginas."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+<div class="cf">
+  {{#if vazio}}<p>NPC não encontrado.</p>{{else}}
+  <header class="cf-topo">
+    <img src="{{img}}" alt="">
+    <p>Marque quem ficou sabendo de cada fato. <b>Todos</b> vale para o grupo inteiro; clicar num jogador com “Todos” ligado tira só ele.
+    Qualquer fato leva o jogador a <b>Conhecido</b>. Um fato <b>íntimo</b> (pessoal) ganha um coração; um fato <b>secreto</b> (que não se espalha) aparece separado, em “Segredos”, e não muda o nível. “De confiança” só você dá, no editor.</p>
+    <button type="button" data-action="cartao"><i class="fa-solid fa-address-card"></i> Cartão</button>
+  </header>
+
+  {{#if sugestoes.length}}
+  <div class="cf-sugestoes">
+    <b><i class="fa-solid fa-lightbulb"></i> Sugestões dos jogadores</b> <small>(o texto pode ser corrigido depois de aceito)</small>
+    {{#each sugestoes}}
+    <div class="cf-sug">
+      <span><b>{{autor}}:</b> {{texto}}{{#if intimo}} <i class="fa-solid fa-heart" title="Pessoal"></i>{{/if}}</span>
+      <button type="button" data-action="aceitar" data-id="{{id}}" data-para="todos" title="Vira fato que todos sabem"><i class="fa-solid fa-check-double"></i> Todos</button>
+      <button type="button" data-action="aceitar" data-id="{{id}}" data-para="so" title="Vira fato que só quem sugeriu sabe"><i class="fa-solid fa-check"></i> Só {{autor}}</button>
+      <button type="button" data-action="recusar" data-id="{{id}}" title="Recusar"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  <div class="cf-tabela">
+    <div class="cf-linha cf-cabeca" style="grid-template-columns: {{grade}}">
+      <span>Fato</span><span>Sessão</span><span title="Fato íntimo (pessoal)">Íntimo</span><span title="Fato secreto">Segredo</span><span>Todos</span>
+      {{#each jogadores}}<span>{{nome}}</span>{{/each}}<span>Ordem</span><span></span>
+    </div>
+    <div class="cf-lista">
+      {{#each fatos}}
+      <div class="cf-linha" data-fato="{{id}}" style="grid-template-columns: {{../grade}}">
+        <input type="text" data-campo="texto" value="{{texto}}">
+        <input type="text" data-campo="sessao" value="{{sessao}}" placeholder="S?">
+        <button type="button" class="cf-caixa {{#if pessoal}}on{{/if}}" data-action="pessoal" title="Fato íntimo (pessoal)"><i class="fa-solid fa-heart"></i></button>
+        <button type="button" class="cf-caixa {{#if intimo}}on{{/if}}" data-action="intimo" title="Fato secreto"><i class="fa-solid fa-user-secret"></i></button>
+        <button type="button" class="cf-caixa {{#if todos}}on{{/if}}" data-action="geral" title="Todos sabem"><i class="fa-solid fa-check"></i></button>
+        {{#each celulas}}
+        <button type="button" class="cf-caixa {{#if sabe}}{{#if herdado}}herdado{{else}}on{{/if}}{{/if}}" data-action="jogador" data-uid="{{uid}}" title="{{nome}}"><i class="fa-solid fa-check"></i></button>
+        {{/each}}
+        <span class="cf-mover"><button type="button" data-action="mover" data-dir="-1" title="Subir" {{#if @first}}disabled{{/if}}><i class="fa-solid fa-arrow-up"></i></button><button type="button" data-action="mover" data-dir="1" title="Descer" {{#if @last}}disabled{{/if}}><i class="fa-solid fa-arrow-down"></i></button></span>
+        <button type="button" class="cf-remover" data-action="remover" title="Remover"><i class="fa-solid fa-trash"></i></button>
+      </div>
+      {{else}}
+      <p class="cf-vazio">Nenhum fato ainda.</p>
+      {{/each}}
+    </div>
+  </div>
+
+  <footer class="cf-novo">
+    <input type="text" name="novoTexto" placeholder="Novo fato (ex.: contou que já foi marinheira) — Enter para adicionar">
+    <input type="text" name="novaSessao" value="{{sessaoPadrao}}" placeholder="Sessão">
+    <label><input type="checkbox" name="novoTodos" checked> Todos</label>
+    <label><input type="checkbox" name="novoPessoal"> Íntimo</label>
+    <label><input type="checkbox" name="novoIntimo"> Segredo</label>
+    <button type="button" data-action="adicionar" class="cf-add"><i class="fa-solid fa-plus"></i> Adicionar</button>
+  </footer>
+
+  <div class="cf-resumo">
+    {{#each resumo}}<span><b>{{nome}}</b>: sabe {{sabe}} de {{total}} · {{nivel}}</span>{{/each}}
+  </div>
+  {{/if}}
+</div>

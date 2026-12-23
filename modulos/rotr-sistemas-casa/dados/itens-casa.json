@@ -1,0 +1,142 @@
+{
+  "versao": 3,
+  "pasta": "Itens da casa (módulo)",
+  "itens": [
+    {
+      "casaId": "despensa-menor",
+      "name": "Bolsa da Despensa (menor)",
+      "type": "backpack",
+      "img": "icons/containers/bags/pouch-leather-green.webp",
+      "system": {
+        "level": {
+          "value": 3
+        },
+        "price": {
+          "value": {
+            "gp": 60
+          }
+        },
+        "bulk": {
+          "value": 0.1,
+          "capacity": 2.5,
+          "ignored": 2.5
+        },
+        "traits": {
+          "value": [
+            "magical",
+            "extradimensional"
+          ],
+          "rarity": "common"
+        },
+        "description": {
+          "value": "<p>Bolsa de couro forrada de linho encerado, com runas de frescor bordadas na boca. <strong>Comida e bebida guardadas aqui envelhecem na metade da velocidade</strong>: a validade dos itens para levar corre a ½ do tempo enquanto estão dentro dela.</p><p>Algibeira extradimensional (Volume L): cabe 2,5 Volume, e o que está dentro não pesa. Como toda bolsa extradimensional, não funciona dentro de outra.</p><p><em>Regra da casa (As Regras da Casa — Sistemas da Casa).</em></p>"
+        }
+      },
+      "conserva": {
+        "fator": 0.5
+      }
+    },
+    {
+      "casaId": "despensa-moderada",
+      "name": "Bolsa da Despensa (moderada)",
+      "type": "backpack",
+      "img": "icons/containers/bags/sack-leather-tan.webp",
+      "system": {
+        "level": {
+          "value": 7
+        },
+        "price": {
+          "value": {
+            "gp": 360
+          }
+        },
+        "bulk": {
+          "value": 0.1,
+          "capacity": 5,
+          "ignored": 5
+        },
+        "traits": {
+          "value": [
+            "magical",
+            "extradimensional"
+          ],
+          "rarity": "common"
+        },
+        "description": {
+          "value": "<p>Mochila de lona com fivelas de prata e uma brisa fria que nunca sai de dentro. <strong>Comida e bebida guardadas aqui envelhecem a ¼ da velocidade.</strong></p><p>Algibeira extradimensional (Volume L): cabe 5 Volume, e o que está dentro não pesa. Como toda bolsa extradimensional, não funciona dentro de outra.</p><p><em>Regra da casa (As Regras da Casa — Sistemas da Casa).</em></p>"
+        }
+      },
+      "conserva": {
+        "fator": 0.25
+      }
+    },
+    {
+      "casaId": "despensa-maior",
+      "name": "Bolsa da Despensa (maior)",
+      "type": "backpack",
+      "img": "icons/containers/bags/pack-leather-white-tan.webp",
+      "system": {
+        "level": {
+          "value": 11
+        },
+        "price": {
+          "value": {
+            "gp": 1400
+          }
+        },
+        "bulk": {
+          "value": 0.1,
+          "capacity": 7.5,
+          "ignored": 7.5
+        },
+        "traits": {
+          "value": [
+            "magical",
+            "extradimensional"
+          ],
+          "rarity": "common"
+        },
+        "description": {
+          "value": "<p>Baú de viagem de madeira clara com cantoneiras de cristal; o ar lá dentro cheira a geada. <strong>Comida e bebida guardadas aqui envelhecem a 1/10 da velocidade.</strong></p><p>Algibeira extradimensional (Volume L): cabe 7,5 Volume, e o que está dentro não pesa. Como toda bolsa extradimensional, não funciona dentro de outra.</p><p><em>Regra da casa (As Regras da Casa — Sistemas da Casa).</em></p>"
+        }
+      },
+      "conserva": {
+        "fator": 0.1
+      }
+    },
+    {
+      "casaId": "despensa-superior",
+      "name": "Bolsa da Despensa (superior)",
+      "type": "backpack",
+      "img": "icons/containers/bags/pack-engraved-leather-blue.webp",
+      "system": {
+        "level": {
+          "value": 15
+        },
+        "price": {
+          "value": {
+            "gp": 6500
+          }
+        },
+        "bulk": {
+          "value": 0.1,
+          "capacity": 10,
+          "ignored": 10
+        },
+        "traits": {
+          "value": [
+            "magical",
+            "extradimensional"
+          ],
+          "rarity": "uncommon"
+        },
+        "description": {
+          "value": "<p>Bolsa de seda azul que parece vazia por dentro, como um instante congelado. <strong>Comida e bebida guardadas aqui não envelhecem</strong>: o tempo dos itens para levar para enquanto estão dentro dela.</p><p>Algibeira extradimensional (Volume L): cabe 10 Volume, e o que está dentro não pesa. Como toda bolsa extradimensional, não funciona dentro de outra.</p><p><em>Regra da casa (As Regras da Casa — Sistemas da Casa).</em></p>"
+        }
+      },
+      "conserva": {
+        "fator": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+// =============================================================================
+// Partes do módulo: o Mestre liga e desliga cada sistema (vale para a mesa toda)
+// Desligada, a parte não põe botões, atalhos, ganchos nem configurações à vista;
+// os dados guardados continuam intactos para quando ela voltar.
+// =============================================================================
+
+import { MODULO } from "./essencia/config.js";
+
+export const PARTES = [
+  { id: "essencia", modulo: "rotr-durabilidade", nome: "Pedras de Essência", icone: "fa-gem",
+    dica: "Janela Essência nos NPCs, extração pelo chat, ação Extrair Essência nas fichas.",
+    configs: ["acaoJogadores", "imagensMenu", "usarCatalogo", "pedraOculta"] },
+  { id: "lojas", modulo: "regras-casa-cidade", nome: "Lojas", icone: "fa-store",
+    dica: "Lojas, encomendas, caixa, cartas de crédito, compra dos jogadores (Shift+J). Sem ela, os cartões perdem o botão Pedir.",
+    configs: ["lojasAbas", "espacosaConserva"] },
+  { id: "casa", modulo: "regras-casa-companhia", nome: "Casas de companhia (estadias)", icone: "fa-heart",
+    dica: "Livro da casa (coração na barra, Shift+L), pedidos de estadia, bênçãos e Editor da Casa.",
+    configs: ["editorMenu", "casaAberta", "tetoPV", "debitarMoedas"] },
+  { id: "conhecidos", modulo: "regras-casa-cidade", nome: "Pessoas que conhecemos", icone: "fa-address-book",
+    dica: "Cartões de NPC, apresentar aos jogadores, duplo clique no token, cartões do grupo (Shift+K, Shift+C).",
+    configs: ["conhecidosGrupo", "conhecidosPastaImagens"] },
+  { id: "bestiario", modulo: "regras-casa-bestiario", nome: "Bestiário", icone: "fa-dragon",
+    dica: "Criaturas que o grupo encontrou, com o que já sabem; Recordar Conhecimento pelo chat (Shift+B).",
+    configs: [] },
+  { id: "livros", modulo: "regras-casa-bestiario", nome: "Livros (receitas e bestiários)", icone: "fa-book-open",
+    dica: "Compêndio \"Livros da casa\": livros de receitas ensinam fórmulas (1 dia de folga por capítulo) e livros de bestiário contam das criaturas por alto, com teste de estudo para ter certeza. O Mestre cria outros na aba Itens.",
+    configs: ["livrosCenario"] },
+  { id: "missoes", modulo: "regras-casa-cidade", nome: "Quadro de missões", icone: "fa-scroll",
+    dica: "Murais (um por taverna) com missões em pergaminhos; jogador pede, Mestre aprova e paga a recompensa (Shift+M).",
+    configs: [] },
+  { id: "grupo", modulo: "regras-casa-grupo", nome: "Ficha do grupo", icone: "fa-people-group",
+    dica: "Ficha própria para o ator de grupo (escolha em \"Folha\" no topo da ficha): personagens, montarias e companheiros, estoque, viagem, conquistas e aflições. A ficha do PF2e continua disponível.",
+    configs: ["heroiTroca", "imprimirJogadores"] },
+  { id: "cidades", modulo: "regras-casa-cidade", nome: "Caderno da Cidade", icone: "fa-map-location-dot",
+    dica: "Mapa de cada cidade com pinos, lista dos locais, pessoas e lojas de cada um; o Mestre libera local por local (Shift+U).",
+    configs: [] },
+  { id: "anotacoes", modulo: "regras-casa-cidade", nome: "Anotações do grupo", icone: "fa-feather-pointed",
+    dica: "Bloco de notas comum: cada jogador anota (todos veem ou só ele), com o nome de quem escreveu; o Mestre vê tudo (Shift+N).",
+    configs: [] },
+  { id: "harrow", modulo: "regras-casa-combate", nome: "Baralho Harrow", icone: "fa-diamond",
+    dica: "Presságio do dia (Harrower), Conjurar com Harrow e o ritual Harrowing, com o refazer pelo chat. Substitui o Harrowing Helper e a macro Leitura Harrow.",
+    configs: [] },
+  { id: "destaque", modulo: "rotr-sistemas-casa", nome: "Destacar na tela", icone: "fa-highlighter",
+    dica: "Ctrl + clique do meio destaca um pedaço da tela para os outros (abre a ficha/diário se precisar). Substitui o Remote Highlight UI.",
+    configs: ["destaqueReceber", "destaqueTecla", "destaquePermissao", "destaqueAbrir"] },
+  { id: "deslocamentos", modulo: "regras-casa-combate", nome: "Deslocamentos na ficha", icone: "fa-person-running",
+    dica: "Deslocamentos (terrestre, voo, natação, escalada, escavação, viagem) na lateral da ficha do personagem, em pés e metros, com a montaria de quem está montado. Substitui o PF2e Speeds in Sidebar. Também a régua do movimento colorida pelas ações (verde, amarela, vermelha, roxa) e o movimento dividido (entrar, atacar e sair) e guardado, e o token que desvia sozinho dos obstáculos.",
+    configs: ["reguaCores", "reguaCoresLista", "dividirMovimento", "guardarMovimento", "guardarPct", "guardarReacao", "acoesTurno", "desviar"] },
+  { id: "hud", modulo: "regras-casa-combate", nome: "Cores do HUD e ícones de ação", icone: "fa-palette",
+    dica: "Temas de cor para o PF2e HUD, ícones e botões coloridos (cada um escolhe nas configurações) e o símbolo do custo nas ações sem arte própria. Substitui o PF2e HUD Colors e o PF2E Smart Action Icons.",
+    configs: ["iconesAcao", "hudTema", "hudIcones", "hudBotoes"] },
+  { id: "registro", modulo: "rotr-sistemas-casa", nome: "Registro de mudanças", icone: "fa-clock-rotate-left",
+    dica: "PV, moedas, itens, condições, talentos e características, nível e mensagens apagadas em linhas finas entre as mensagens do chat, sem criar mensagens. Substitui o Nik's Tiny Change Logs.",
+    configs: ["registroMostrar", "registroJogadores", "registroNpcs", "registroDias"] },
+  { id: "tokens", modulo: "regras-casa-oficina", nome: "Oficina de tokens (Mestre)", icone: "fa-circle-user",
+    dica: "Faz os tokens a partir das artes de uma pasta, com as suas bordas; liga retrato e token às fichas pelo nome; criaturas com várias imagens sorteiam uma a cada token.",
+    configs: [] },
+  { id: "mapas", modulo: "regras-casa-oficina", nome: "Oficina de mapas (Mestre)", icone: "fa-map",
+    dica: "Névoa com o mapa apagado no lugar do preto, paredes grossas (que mostram o desenho da parede), paredes a partir do chão pintado, portas e janelas num clique e remendos para cobrir coisas do mapa. Desligada, as cenas com paredes grossas continuam funcionando, mas as portas delas não acompanham.",
+    configs: [] },
+  { id: "obstaculos", modulo: "regras-casa-combate", nome: "Obstáculos, vãos e queda", icone: "fa-person-falling",
+    dica: "Muretas, cercas e buracos marcados na Oficina de mapas param o token e perguntam como passar; queda com o que a ficha amortece; aviso de Tumble Through.",
+    configs: ["obstaculos", "obstaculosCD", "criaturasDificeis", "quedaAcrobacia", "avisoTumble", "travaTumble"] },
+  { id: "traducao", modulo: "regras-casa-traducao", nome: "Tradução para o português", icone: "fa-language",
+    dica: "Traduz com o Gemini as fichas de monstros, magias, itens e diários que estão em inglês. O texto traduzido aparece por cima do original, que não muda, e cada um alterna com Alt + T.",
+    configs: ["traducaoVer"] },
+  { id: "cozinha", modulo: "regras-casa-grupo", precisa: "regras-casa-cidade", nome: "Cozinha de monstros", icone: "fa-utensils",
+    dica: "Destrinchar os inimigos caídos, cozinhar no acampamento e guardar as receitas descobertas num caderno. O que cada prato faz depende da criatura e do modo de preparo. Usa o estoque da ficha do grupo.",
+    configs: ["cozinhaJogadores"] },
+  { id: "viagem", modulo: "regras-casa-grupo", nome: "Mapa de viagem", icone: "fa-route",
+    dica: "Num mapa de região, o Mestre marca escala, cidades, estradas, rios e terrenos, à mão ou deixando o módulo reconhecer o desenho do mapa. Todos traçam rotas e veem distância, dias de viagem, onde acampam e se a comida dá. O token do grupo anda pela rota.",
+    configs: [] },
+  { id: "diario", modulo: "regras-casa-cidade", nome: "Diário com abas", icone: "fa-book",
+    dica: "Os diários abrem numa janela só, com abas (J). Desligado, voltam ao padrão do Foundry.",
+    configs: ["diarioAbas", "diarioAbasJogador", "diarioFonteMax"] },
+  { id: "morto", modulo: "rotr-sistemas-casa", nome: "\"Morto\" grande sobre o token", icone: "fa-skull",
+    dica: "A condição Morto cobre o token inteiro, venha de onde vier.",
+    configs: ["mortoGrande"] }
+];
+
+/** Estado de cada parte: ligada, a não ser que tenha sido salva como false. */
+export function estadoPartes(salvo) {
+  const s = salvo && typeof salvo === "object" ? salvo : {};
+  return Object.fromEntries(PARTES.map(p => [p.id, s[p.id] !== false]));
+}
+
+/** Chaves das configurações que somem da tela de Configurações (partes desligadas). */
+export const configsOcultas = (estado) => PARTES.filter(p => estado[p.id] === false).flatMap(p => p.configs);
+
+// ---- Foundry ----------------------------------------------------------------
+export function registrarPartes() {
+  // O menu das Configurações precisa de uma classe de janela: esta só abre a caixa de escolha
+  class JanelaPartes extends foundry.applications.api.ApplicationV2 {
+    static DEFAULT_OPTIONS = { id: "rotr-partes", window: { title: "Partes do módulo" } };
+    async _renderHTML() { return ""; }
+    _replaceHTML() {}
+    async render() { await escolherPartes(); return this; }
+  }
+  game.settings.register(MODULO, "modulosVistos", { scope: "world", config: false, type: Array, default: [] });
+  game.settings.register(MODULO, "partes", { scope: "world", config: false, type: Object, default: {} });
+  game.settings.registerMenu(MODULO, "partesMenu", {
+    name: "Partes do módulo",
+    label: "Ligar / desligar partes",
+    hint: "Escolha quais sistemas da casa ficam ativos na mesa (Lojas, Diário, Bestiário…). Os dados não são apagados.",
+    icon: "fa-solid fa-toggle-on",
+    type: JanelaPartes,
+    restricted: true
+  });
+  // Botão na coluna de ícones da esquerda, por último (embaixo da lupa do Quick Insert)
+  Hooks.on("renderSceneControls", (app) => { if (game.user.isGM) setTimeout(() => {
+    const m = (app.element ?? document).querySelector("#scene-controls-layers"); if (!m) return; m.querySelector(".rotr-recarregar")?.closest("li").remove();
+    const li = document.createElement("li"); li.innerHTML = `<button type="button" class="control ui-control layer icon fa-solid fa-rotate rotr-recarregar" data-tooltip="Recarregar a página de todos" aria-label="Recarregar a página de todos"></button>`;
+    li.firstChild.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); confirmarRecarregar(); }); m.append(li);
+  }, 0); });
+  // Quando o Mestre muda as partes, a página de todos recarrega
+  Hooks.once("ready", () => game.socket.on(`module.${MODULO}`, (p) => { if (p?.tipo === "partes-recarregar") foundry.utils.debouncedReload(); }));
+  // Esconde as configurações das partes desligadas
+  Hooks.on("renderSettingsConfig", (app, html) => {
+    const el = html instanceof HTMLElement ? html : html?.[0] ?? app.element;
+    for (const k of configsOcultas(estadoPartes(lerSalvo()))) {
+      el?.querySelectorAll(`[name="${MODULO}.${k}"], [data-key="${MODULO}.${k}"]`)
+        .forEach(c => { const g = c.closest(".form-group"); if (g) g.style.display = "none"; });
+    }
+  });
+}
+
+const lerSalvo = () => { try { return game.settings.get(MODULO, "partes"); } catch { return {}; } };
+
+/** A parte está ligada? (lida a cada chamada; mudar pede recarregar a página) */
+export const ligada = (id) => { const p = PARTES.find(x => x.id === id); return !!p && instalada(p) && estadoPartes(lerSalvo())[id] !== false; };
+
+const ativo = (id) => !id || !!game.modules.get(id)?.active;
+/** O módulo da parte (e o de que ela depende) está ligado neste mundo? */
+const instalada = (p) => ativo(p.modulo) && ativo(p.precisa);
+
+/** Os módulos da família, para oferecer os que estão instalados e desligados. */
+export const FAMILIA = { "regras-casa-cidade": "Cidade e Diário", "regras-casa-grupo": "Grupo e Viagem", "regras-casa-bestiario": "Bestiário e Livros", "regras-casa-combate": "Combate e Fichas", "regras-casa-oficina": "Oficina do Mestre", "regras-casa-traducao": "Tradução", "regras-casa-companhia": "Casas de Companhia", "rotr-durabilidade": "Materiais e Forja", "rotr-campanha": "Campanha (só do Mestre)" };
+
+/** Um módulo de campanha diz de que mundos ele é (flags.mundos); nos outros, nem é oferecido. */
+const desteMundo = (id) => { const m = game.modules.get(id)?.flags?.[MODULO]?.mundos; return !m || m.includes(game.world.id); };
+
+/** Ao abrir o mundo: há módulos da família instalados e desligados? Pergunta uma vez por módulo. */
+export async function oferecerModulos() {
+  if (!game.users.activeGM?.isSelf) return;
+  const vistos = game.settings.get(MODULO, "modulosVistos") ?? [], novos = Object.keys(FAMILIA).filter(id => game.modules.has(id) && !ativo(id) && !vistos.includes(id) && desteMundo(id));
+  if (!novos.length) return;
+  const r = await foundry.applications.api.DialogV2.wait({
+    window: { title: "Regras da Casa: módulos novos", icon: "fa-solid fa-puzzle-piece" }, classes: ["rotr-dlg", "rotr-partes"], position: { width: 480 }, rejectClose: false,
+    content: `<p>As Regras da Casa agora são vários módulos. Estes estão instalados e ainda desligados neste mundo. Nada do que você já guardou se perde.</p>${novos.map(id => `<label class="rotr-parte"><input type="checkbox" name="${id}" checked><i class="fa-solid fa-puzzle-piece"></i><span><b>${FAMILIA[id]}</b></span></label>`).join("")}`,
+    buttons: [{ action: "ok", label: "Ligar e recarregar", icon: "fa-solid fa-check", default: true, callback: (ev, b, dlg) => novos.filter(id => dlg.element.querySelector(`[name="${id}"]`)?.checked) }, { action: "nao", label: "Agora não" }]
+  });
+  if (!r) return; await game.settings.set(MODULO, "modulosVistos", [...new Set([...vistos, ...novos])]);
+  if (!Array.isArray(r) || !r.length) return;
+  await game.settings.set("core", "moduleConfiguration", { ...game.settings.get("core", "moduleConfiguration"), ...Object.fromEntries(r.map(id => [id, true])) });
+  recarregarTodos();
+}
+
+/** Recarrega a página de todos os conectados (ex.: depois de atualizar o módulo). */
+export function recarregarTodos() {
+  game.socket.emit(`module.${MODULO}`, { tipo: "partes-recarregar" });
+  foundry.utils.debouncedReload();
+}
+
+/** Pergunta antes de recarregar todos. */
+export async function confirmarRecarregar() {
+  const h = foundry.utils.escapeHTML, outros = game.users.filter(u => u.active && u.id !== game.user.id).map(u => h(u.name));
+  const r = await foundry.applications.api.DialogV2.wait({
+    window: { title: "Recarregar a página de todos?", icon: "fa-solid fa-rotate" }, classes: ["rotr-dlg"], position: { width: 420 }, rejectClose: false,
+    content: `<p>${outros.length ? `Vai recarregar a sua página e a de <b>${outros.join(", ")}</b>.` : "Só você está conectado."}</p><p>Quem estiver escrevendo algo sem salvar perde o texto, e janelas abertas se fecham.</p>`,
+    buttons: [...(outros.length ? [{ action: "todos", label: "Recarregar todos", icon: "fa-solid fa-rotate" }] : []), { action: "eu", label: "Só a minha", icon: "fa-solid fa-user" }, { action: "nao", label: "Cancelar", icon: "fa-solid fa-xmark", default: true }]
+  });
+  if (r === "todos") recarregarTodos(); else if (r === "eu") foundry.utils.debouncedReload();
+}
+
+export async function escolherPartes() {
+  const estado = estadoPartes(lerSalvo());
+  const h = foundry.utils.escapeHTML;
+  const aqui = PARTES.filter(instalada), linhas = aqui.map(p => `<label class="rotr-parte">
+      <input type="checkbox" name="${p.id}" ${estado[p.id] ? "checked" : ""}>
+      <i class="fa-solid ${p.icone}"></i>
+      <span><b>${h(p.nome)}</b><small>${h(p.dica)}</small></span></label>`).join("");
+  const r = await foundry.applications.api.DialogV2.wait({
+    window: { title: "Partes do módulo", icon: "fa-solid fa-toggle-on" },
+    classes: ["rotr-dlg", "rotr-partes"], position: { width: 520 },
+    content: `<p class="rotr-partes-aviso">Desligar só esconde a parte: cartões, lojas, encomendas e pedras guardados continuam no mundo. Mudar recarrega a página de todos.</p>${linhas}`,
+    buttons: [
+      { action: "salvar", label: "Salvar e recarregar", icon: "fa-solid fa-floppy-disk", default: true,
+        callback: (ev, b, dlg) => ({ ...estado, ...Object.fromEntries(aqui.map(p => [p.id, !!dlg.element.querySelector(`[name="${p.id}"]`)?.checked])) }) },
+      { action: "recarregar", label: "Recarregar a página de todos", icon: "fa-solid fa-arrows-rotate" },
+      { action: "fechar", label: "Cancelar" }
+    ],
+    rejectClose: false
+  });
+  if (r === "recarregar") return recarregarTodos();
+  if (!r || typeof r !== "object") return;
+  if (aqui.every(p => r[p.id] === estado[p.id])) return;
+  await game.settings.set(MODULO, "partes", r);
+  game.socket.emit(`module.${MODULO}`, { tipo: "partes-recarregar" });
+  foundry.utils.debouncedReload();
+}

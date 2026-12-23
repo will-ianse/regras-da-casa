@@ -1,0 +1,35 @@
+<div class="tm">
+  <aside class="tm-lado">
+    <div class="tm-capa"><img src="{{img}}" alt=""><b>{{nome}}</b>{{#if autor}}<i class="tm-autor">{{autor}}</i>{{/if}}<small><i class="fa-solid {{tipo.icone}}"></i> {{tipo.nome}}</small></div>
+    <nav>{{#if temPre}}<a data-action="cap" data-id="_pre" class="{{#if noPre}}ativo{{/if}}"><span>Prefácio</span></a>{{/if}}{{#each caps}}<a data-action="cap" data-id="{{id}}" class="{{#if ativo}}ativo{{/if}}"><span>{{nome}}</span><em data-tooltip="{{#if @root.bestas}}Criaturas que o grupo sabe com certeza{{else}}Fórmulas que {{@root.ator}} já sabe{{/if}}">{{n}}</em></a>{{/each}}</nav>
+    {{#if texto}}<p class="tm-texto">{{texto}}</p>{{/if}}
+    {{#if gm}}<button type="button" data-action="editar"><i class="fa-solid fa-pen"></i> Editar o livro</button>{{/if}}
+  </aside>
+  <main class="tm-pagina">
+    {{#if titulo}}
+    <h2>{{titulo}}</h2>
+    {{#if folhas}}<div class="tm-folhas">{{#each folhas}}<a data-action="folha" data-id="{{id}}" class="{{#if ativa}}ativa{{/if}}"><i class="fa-solid {{icone}}"></i> {{nome}}</a>{{/each}}</div>{{/if}}
+    {{#if leitura}}<div class="tm-conteudo">{{{html}}}</div>{{#unless pode}}<p class="tm-aviso"><i class="fa-solid fa-lock"></i> Dá para folhear a primeira página. Para ler o resto e estudar, o livro precisa estar com vocês.</p>{{/unless}}{{/if}}
+    {{#if lista}}
+    {{#if pode}}
+    <div class="tm-acoes">
+      {{#unless umSo}}<label>Quem estuda <select name="quem">{{#each quem}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>{{/unless}}
+      {{#if bestas}}
+        <button type="button" data-action="ler" {{#if lido}}disabled{{/if}} data-tooltip="As criaturas entram no bestiário por alto: aparência, traços, faixas de defesa e PV, tipos de fraqueza e resistência"><i class="fa-solid fa-book-open"></i> {{#if lido}}Capítulo lido{{else}}Ler o capítulo{{/if}}</button>
+        {{#if tudo}}<span class="tm-ok"><i class="fa-solid fa-graduation-cap"></i> O grupo já aprendeu tudo daqui</span>
+        {{else}}{{#each pericias}}<button type="button" data-action="estudar" data-slug="{{slug}}" {{#if (and @root.hoje (not @root.gm))}}disabled{{/if}} data-tooltip="Um teste para o capítulo todo, contra a dificuldade de cada criatura, com +2 pelo livro aberto. Uma vez por dia do jogo."><i class="fa-solid fa-dice-d20"></i> Estudar: {{nome}} {{mod}}</button>{{/each}}
+        {{#if hoje}}<small>{{ator}} já estudou este capítulo hoje.</small>{{/if}}{{/if}}
+      {{else}}
+        {{#if tudo}}<span class="tm-ok"><i class="fa-solid fa-graduation-cap"></i> {{ator}} já sabe tudo deste capítulo</span>
+        {{else}}<button type="button" data-action="receitas"><i class="fa-solid fa-hammer"></i> Estudar o capítulo (1 dia de folga)</button>{{/if}}
+      {{/if}}
+    </div>
+    {{else}}<p class="tm-aviso"><i class="fa-solid fa-lock"></i> Dá para folhear. Para ler e estudar, o livro precisa estar com vocês.</p>{{/if}}
+    {{#if talento}}<p class="tm-aviso {{#if semTalento}}tm-falta{{/if}}"><i class="fa-solid fa-screwdriver-wrench"></i> Para fabricar estes itens: talento {{talento}}{{#if semTalento}}. {{ator}} ainda não tem, mas já pode aprender as fórmulas{{/if}}.</p>{{/if}}
+    <div class="tm-lista">{{#each linhas}}<a data-action="ver" data-u="{{u}}" {{#if id}}data-id="{{id}}"{{/if}} class="tm-{{estado}}">
+      {{#if img}}<img src="{{img}}" alt="">{{else}}<span class="tm-sem"><i class="fa-solid fa-question"></i></span>{{/if}}
+      <span class="tm-nome"><b>{{nome}}</b>{{#if nivel}}<small>{{nivel}}</small>{{/if}}{{#if relato}}<small class="tm-relato">{{relato}}</small>{{/if}}</span>{{#if rotulo}}<em>{{rotulo}}</em>{{/if}}</a>{{/each}}</div>
+    {{/if}}
+    {{else}}<p class="tm-aviso">Este livro está em branco.</p>{{/if}}
+  </main>
+</div>

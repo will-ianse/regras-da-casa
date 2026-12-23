@@ -1,0 +1,12 @@
+<nav class="rl-abas">
+  <div class="rl-abas-lista">
+    {{#each abasLojas}}
+    <div class="rl-aba {{#if ativa}}ativa{{/if}}" data-action="lojaAba" data-id="{{id}}" draggable="true" title="{{nome}}">
+      <i class="fa-solid {{#if aberta}}fa-door-open{{else}}fa-door-closed{{/if}} rl-porta" data-tooltip="{{#if aberta}}Aberta{{else}}Fechada{{/if}} para os jogadores"></i>
+      <span>{{nome}}</span>
+      <a class="rl-fechar" data-action="lojaFechar" data-id="{{id}}" data-tooltip="Fechar aba"><i class="fa-solid fa-xmark"></i></a>
+    </div>
+    {{/each}}
+  </div>
+  <button type="button" class="rl-mais" data-action="lojaNova" data-tooltip="Abrir outra loja"><i class="fa-solid fa-plus"></i></button>
+</nav>

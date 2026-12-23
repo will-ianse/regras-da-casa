@@ -1,0 +1,89 @@
+{
+  "id": "reinos-esquecidos",
+  "title": "Reinos Esquecidos by Ianse — Faerûn no PF2e",
+  "description": "Divindades e línguas de Faerûn como fichas de PF2e, com emblemas próprios, e livros de história dos Reinos até 1381 CV. Material de fã, sem ligação com a Wizards of the Coast.",
+  "version": "0.7.0",
+  "authors": [
+    {
+      "name": "Ianse"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.371"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "7.0.0"
+        }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "regras-casa-bestiario",
+        "type": "module",
+        "reason": "Com ele, os livros de história abrem como livros de verdade, na estante e na ficha."
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/reinos.css"
+  ],
+  "socket": false,
+  "flags": {
+    "reinos-esquecidos": {
+      "pf2e-homebrew": {
+        "languages": {
+          "chondathan": "REINOS.Lingua.chondathan",
+          "illuskan": "REINOS.Lingua.illuskan",
+          "damaran": "REINOS.Lingua.damaran",
+          "alzhedo": "REINOS.Lingua.alzhedo",
+          "aglarondan": "REINOS.Lingua.aglarondan",
+          "chessentan": "REINOS.Lingua.chessentan",
+          "chultan": "REINOS.Lingua.chultan",
+          "dambrathan": "REINOS.Lingua.dambrathan",
+          "durpari": "REINOS.Lingua.durpari",
+          "halruaan": "REINOS.Lingua.halruaan",
+          "lantanese": "REINOS.Lingua.lantanese",
+          "midani": "REINOS.Lingua.midani",
+          "mulhorandi": "REINOS.Lingua.mulhorandi",
+          "untheric": "REINOS.Lingua.untheric",
+          "nexalan": "REINOS.Lingua.nexalan",
+          "rashemi": "REINOS.Lingua.rashemi",
+          "serusan": "REINOS.Lingua.serusan",
+          "shaaran": "REINOS.Lingua.shaaran",
+          "shou": "REINOS.Lingua.shou",
+          "tashalan": "REINOS.Lingua.tashalan",
+          "tuigan": "REINOS.Lingua.tuigan",
+          "turmic": "REINOS.Lingua.turmic",
+          "uluik": "REINOS.Lingua.uluik",
+          "gith": "REINOS.Lingua.gith",
+          "drow-sign": "REINOS.Lingua.drow-sign",
+          "thorass": "REINOS.Lingua.thorass",
+          "netherese": "REINOS.Lingua.netherese",
+          "loross": "REINOS.Lingua.loross",
+          "roushoum": "REINOS.Lingua.roushoum",
+          "aragrakh": "REINOS.Lingua.aragrakh",
+          "seldruin": "REINOS.Lingua.seldruin",
+          "hulgorkyn": "REINOS.Lingua.hulgorkyn"
+        }
+      }
+    },
+    "rotr-sistemas-casa": {
+      "livros": {
+        "livros": "dados/livros.json",
+        "textos": "dados/livros-lore.json"
+      },
+      "lugares": [
+        "dados/lugares-norte.json"
+      ]
+    }
+  }
+}

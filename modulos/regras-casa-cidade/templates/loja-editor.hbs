@@ -1,0 +1,169 @@
+<div class="le">
+  <nav class="le-abas">
+    {{#each abas}}<button type="button" data-action="aba" data-id="{{id}}" class="{{#if ativa}}ativa{{/if}}"><i class="fa-solid {{icone}}"></i> {{nome}}{{#if qtd}} <small>{{qtd}}</small>{{/if}}</button>{{/each}}
+  </nav>
+
+  <div class="le-corpo">
+    {{#if naDados}}
+    <section class="le-dados">
+      <div class="le-topo">
+        <div class="le-img">
+          {{#if r.img}}<img src="{{r.img}}" alt="">{{else}}<div class="le-semimg"><i class="fa-solid fa-store"></i></div>{{/if}}
+          <button type="button" data-action="imagem"><i class="fa-solid fa-folder-open"></i> Imagem</button>
+        </div>
+        <div class="le-grade">
+          <label>Nome da loja <input type="text" data-loja="nome" value="{{r.nome}}"></label>
+          <label>Quem atende <input type="text" data-loja="dono" value="{{r.dono}}" placeholder="ex.: Marta"></label>
+          <label>Tipo de loja <input type="text" data-loja="categoria" value="{{r.categoria}}" list="rotr-cat-lojas" placeholder="Ferreiro, Alquimista, Taverna…"></label>
+          <label>Onde fica <input type="text" data-loja="local" value="{{r.local}}" placeholder="ex.: Porto Velho, Rua do Mercado"></label>
+          <datalist id="rotr-cat-lojas">{{#each categoriasLojas}}<option value="{{this}}">{{/each}}</datalist>
+          <label>Verbo no chat <input type="text" data-loja="verbo" value="{{r.verbo}}" placeholder="atende, serve, vende…"></label>
+          <label>Frase <input type="text" data-loja="frase" value="{{r.frase}}"></label>
+          <label title="Vazio = a loja só paga em moedas. Ex.: a loja dá 60% em crédito">Paga em crédito na loja (%) <input type="number" data-loja="pctCredito" value="{{r.pctCredito}}" min="0" max="200" placeholder="—"></label>
+          <fieldset class="le-largo le-negocia"><legend><i class="fa-solid fa-comments-dollar"></i> Negociação (Diplomacia, Enganação ou Intimidação, uma vez por dia)</legend>
+            <label class="le-marca"><input type="checkbox" data-loja="naoNegocia" {{#if r.naoNegocia}}checked{{/if}}> Não negocia</label>
+            <label title="Vazio = CD de Vontade do lojista vinculado (ou 15)">CD <input type="number" data-loja="negociaCD" value="{{r.negociaCD}}" min="0" placeholder="Vontade"></label>
+            <label title="Sucesso; o crítico é o dobro">Sucesso (%) <input type="number" data-loja="negociaPct" value="{{r.negociaPct}}" min="0" max="100" placeholder="10"></label>
+            <label title="Falha crítica: o preço piora nesta % e a loja não negocia por alguns dias">Falha crítica (%) <input type="number" data-loja="negociaMulta" value="{{r.negociaMulta}}" min="0" max="100" placeholder="10"></label>
+            <label>Dias sem negociar <input type="number" data-loja="negociaDias" value="{{r.negociaDias}}" min="0" placeholder="7"></label>
+          </fieldset>
+          <label class="le-largo">Aviso para os jogadores <textarea data-loja="aviso" rows="2" placeholder="Regras da loja que todos veem (ex.: “compra itens mágicos por metade; pedra vale 100% como crédito”)">{{r.aviso}}</textarea></label>
+          <label class="le-largo">Notas do Mestre <textarea data-loja="notasMestre" rows="2" placeholder="Só você vê (ex.: o caixa dele é dos Sczarni)">{{r.notasMestre}}</textarea></label>
+          <label class="le-marca"><input type="checkbox" data-loja="compra" {{#if compraLigada}}checked{{/if}}> Compra itens dos jogadores (aba Vender)</label>
+          <label>Paga quanto do preço de mercado (%) <input type="number" data-loja="pctCompra" value="{{#if r.pctCompra}}{{r.pctCompra}}{{else}}50{{/if}}" min="0" max="200" title="Regra do PF2e: metade; tesouros (gemas, arte) valem 100%"></label>
+          <label class="le-marca" title="Arma, armadura e escudo por encomenda podem ser feitos em ferro frio, prata… (lingotes da seção Materiais ou trazidos pelo jogador). Desmarcado, a loja só faz no material comum."><input type="checkbox" data-loja="materiais" {{#if materiaisLigado}}checked{{/if}}> Trabalha com materiais (encomenda em ferro frio, prata…)</label>
+          <button type="button" class="le-mat-botao" data-action="gerarEstoque" data-tooltip="Sortear itens do compêndio por categoria, nível e raridade"><i class="fa-solid fa-dice"></i> Gerar estoque</button>
+          <button type="button" class="le-mat-botao" data-action="materiaisCompendio" data-tooltip="Pôr lingotes, pedaços, pranchas… do compêndio da Durabilidade à venda, com estoque"><i class="fa-solid fa-cubes"></i> Materiais do compêndio</button>
+          <label class="le-marca"><input type="checkbox" data-loja="mostrarEfeitos" {{#if r.mostrarEfeitos}}checked{{/if}}> Jogadores veem os efeitos dos itens</label>
+        </div>
+      </div>
+
+      <div class="le-lojista le-soltar">
+        {{#if lojista}}<img src="{{lojista.img}}" alt=""><div><b><i class="fa-solid fa-link"></i> Lojista: {{lojista.nome}}</b>
+          <small>Aparece na loja (clique abre o cartão/ficha). O que a loja compra dos jogadores vai para o inventário dele.</small>
+          <label class="le-marca"><input type="checkbox" data-loja="estoqueNoLojista" {{#if estoqueNoLojista}}checked{{/if}}> Itens comprados vão para a ficha dele</label></div>
+          <span class="le-botoes"><button type="button" data-action="abrirLojista"><i class="fa-solid fa-user"></i> Abrir</button><button type="button" data-action="desligarLojista" class="le-perigo"><i class="fa-solid fa-link-slash"></i></button></span>
+        {{else}}<i class="fa-solid fa-user-tag"></i> <b>Vincular o lojista:</b> arraste aqui a ficha do NPC (a que está em Pessoas que conhecemos). Ele aparece na loja, guarda o que a loja compra e pode dar os números de Artesanato.{{/if}}
+      </div>
+      <div class="le-soltar"><i class="fa-solid fa-file-import"></i> <b>Importar uma ficha de mercador:</b> arraste a ficha (ator de loot/mercador, ou qualquer ficha) para cá. Os itens entram separados por tipo — poções, elixires, bombas, venenos, talismãs… — e dá para vender as fórmulas dos alquímicos junto.</div>
+
+      <p><button type="button" data-action="apagarItens" class="le-perigo le-auto"><i class="fa-solid fa-trash"></i> Apagar todos os itens (para importar de novo)</button></p>
+      <h3>Seções <small>(as abas da loja, nesta ordem)</small></h3>
+      <div class="le-secoes">
+        {{#each secoes}}
+        <div class="le-secao">
+          <select data-secao="{{i}}" data-campo="icone" class="le-icone">{{#each icones}}<option value="{{c}}" {{#if sel}}selected{{/if}}>{{c}}</option>{{/each}}</select>
+          <i class="fa-solid {{icone}}"></i>
+          <input type="text" data-secao="{{i}}" data-campo="nome" value="{{nome}}">
+          <small>{{qtd}} item(ns)</small>
+          <label class="le-marca" title="Item arrastado para esta seção vira a fórmula dele (vai para o livro de fórmulas de quem compra)"><input type="checkbox" data-secao-marca="{{i}}" data-campo="formulas" {{#if formulas}}checked{{/if}}> <i class="fa-solid fa-book"></i> fórmulas</label>
+          <label class="le-marca" title="Itens desta seção não têm prazo"><input type="checkbox" data-secao-marca="{{i}}" data-campo="pronta" {{#if pronta}}checked{{/if}}> pronta entrega</label>
+          <label class="le-marca" title="Só aparece para os jogadores marcados"><input type="checkbox" data-secao-marca="{{i}}" data-campo="secreta" {{#if secreta}}checked{{/if}}> <i class="fa-solid fa-user-secret"></i> secreta</label>
+          <button type="button" data-action="moverSecao" data-i="{{i}}" data-dir="-1" {{#if primeiro}}disabled{{/if}} title="Subir"><i class="fa-solid fa-arrow-up"></i></button>
+          <button type="button" data-action="moverSecao" data-i="{{i}}" data-dir="1" {{#if ultimo}}disabled{{/if}} title="Descer"><i class="fa-solid fa-arrow-down"></i></button>
+          <button type="button" data-action="tirarSecao" data-i="{{i}}" class="le-perigo" title="Remover"><i class="fa-solid fa-trash"></i></button>
+        </div>
+        {{#if secreta}}<div class="le-veem"><i class="fa-solid fa-eye"></i> Quem vê:
+          {{#each veem}}<button type="button" data-action="verSecreta" data-i="{{../i}}" data-uid="{{id}}" class="{{#if sel}}on{{/if}}">{{nome}}</button>{{/each}}
+          <small>(ninguém marcado = só o Mestre)</small></div>{{/if}}
+        {{/each}}
+        <button type="button" data-action="novaSecao" class="le-add"><i class="fa-solid fa-plus"></i> Nova seção</button>
+      </div>
+    </section>
+    {{else if naArtesao}}
+    <section class="le-artesao">
+      {{#if semForja}}<p class="le-aviso"><i class="fa-solid fa-triangle-exclamation"></i> O módulo <b>As Regras da Casa — Durabilidade e Materiais</b> precisa estar ativo para calcular o tempo.</p>{{/if}}
+      <p class="le-dica"><i class="fa-solid fa-eye-slash"></i> Só o Mestre vê esta aba. Os jogadores veem só o prazo final em dias.</p>
+      <label class="le-marca le-grande"><input type="checkbox" data-artesao="usar" {{#if artesao.usar}}checked{{/if}}> Esta loja fabrica (o prazo dos itens sai da calculadora de forja)</label>
+      {{#if artesao.usar}}
+      {{#if lojista}}<label class="le-marca le-grande"><input type="checkbox" data-artesao="daFicha" {{#if artesao.daFicha}}checked{{/if}}> Usar sempre os números da ficha de {{lojista.nome}} (atualiza sozinho quando ele sobe de nível)</label>{{/if}}
+      <div class="le-soltar"><i class="fa-solid fa-user"></i> Arraste a <b>ficha do lojista</b> para cá para ler nível, bônus de Artesanato e talentos. Ou preencha à mão:</div>
+      <div class="le-grade le-grade3">
+        <label>Artesão <input type="text" data-artesao="nome" value="{{artesao.nome}}" placeholder="ex.: Marta"></label>
+        <label>Nível <input type="number" data-artesao="nivel" value="{{artesao.nivel}}" min="0" max="25"></label>
+        <label>Proficiência em Artesanato <select data-artesao="rank">{{#each ranks}}<option value="{{v}}" {{#if sel}}selected{{/if}}>{{n}}</option>{{/each}}</select></label>
+        <label title="O bônus total do teste (nível + proficiência + Int + itens + talentos)">Bônus total de Artesanato <input type="number" data-artesao="bonus" value="{{artesao.bonus}}"></label>
+        <label title="Bônus que só contam no tempo (ex.: Specialty Crafting, decisão do Mestre)">Bônus extra no tempo <input type="number" data-artesao="bonusTempo" value="{{artesao.bonusTempo}}"></label>
+        <label title="Ajudantes que trabalham junto (até 2)">Ajudantes <input type="number" data-artesao="ajudantes" value="{{artesao.ajudantes}}" min="0" max="2"></label>
+        <label title="Um aventureiro conta 8 h por dia">Horas de trabalho por dia <input type="number" data-artesao="horasDia" value="{{artesao.horasDia}}" min="1" max="24"></label>
+        <label class="le-marca"><input type="checkbox" data-artesao="criacaoMagica" {{#if artesao.criacaoMagica}}checked{{/if}}> Criação Mágica</label>
+        <label class="le-marca" title="Uma encomenda por vez: a próxima começa quando a anterior fica pronta. Consumíveis saem em lotes de 4 por prazo."><input type="checkbox" data-artesao="fila" {{#unless semFila}}checked{{/unless}}> Fila da oficina (uma encomenda por vez)</label>
+        <label class="le-marca"><input type="checkbox" data-artesao="criacaoAlquimica" {{#if artesao.criacaoAlquimica}}checked{{/if}}> Criação Alquímica</label>
+      </div>
+      <p><button type="button" data-action="recalcular"><i class="fa-solid fa-rotate"></i> Recalcular o prazo de todos os itens</button>
+        <small>Seções de “pronta entrega” ficam sem prazo. Itens novos já entram com o prazo calculado.</small></p>
+
+      <h3><i class="fa-solid fa-calculator"></i> Calculadora</h3>
+      <div class="le-soltar"><i class="fa-solid fa-hand-pointer"></i> Solte um item aqui (do compêndio, da aba Itens ou da ficha de alguém, com runas e material) para ver o prazo do lojista.</div>
+      {{#if calc}}
+      <div class="le-calc">
+        <div class="le-calc-topo">{{#if calc.img}}<img src="{{calc.img}}" alt="">{{/if}}<b>{{calc.nome}}</b>
+          <span class="le-tag">{{calc.dias}} dia(s) de loja</span><span class="le-tag">{{calc.horasTxt}} de trabalho</span><span class="le-tag">{{calc.horasDia}} h/dia</span><span class="le-tag">CD {{calc.cd}}</span>
+          <button type="button" data-action="limparCalc" title="Limpar"><i class="fa-solid fa-xmark"></i></button></div>
+        <table class="rotr-dup"><tbody>
+          {{#each calc.partes}}<tr><td>{{nome}}</td><td>nível {{nivel}}</td><td>{{rank}}</td><td>CD {{cd}}</td><td style="text-align:right">{{horasTxt}}</td></tr>{{/each}}
+        </tbody></table>
+        {{#each calc.impedimentos}}<p class="le-aviso"><i class="fa-solid fa-ban"></i> {{this}}</p>{{/each}}
+        {{#each calc.avisos}}<p class="le-dica"><i class="fa-solid fa-circle-info"></i> {{this}}</p>{{/each}}
+      </div>
+      {{/if}}
+      {{/if}}
+    </section>
+    {{else}}
+    <section class="le-itens">
+      <div class="le-soltar"><i class="fa-solid fa-hand-pointer"></i> Arraste itens do <b>compêndio</b>, da aba <b>Itens</b> ou de uma ficha para cá (ou a ficha inteira de um mercador). Runas viram serviço “gravar no seu item”. <b>Magias</b> viram pergaminho ou varinha.
+        <span class="le-botoes">
+          <button type="button" data-action="runas"><i class="fa-solid fa-wand-sparkles"></i> Runas do compêndio</button>
+          <button type="button" data-action="novoItem"><i class="fa-solid fa-plus"></i> Serviço/item livre</button>
+        </span>
+      </div>
+      {{#each itens}}
+      <article class="le-item {{#if oculto}}oculto{{/if}} {{#if faltando}}faltando{{/if}}">
+        <div class="le-item-img">{{#if img}}<img src="{{img}}" alt="">{{/if}}</div>
+        <div class="le-item-campos">
+          <div class="le-linha">
+            <input type="text" class="le-nome" data-item="{{i}}" data-campo="nome" value="{{nome}}">
+            <label title="Preço em peças de ouro (ex.: 0,5 = 5 pp). Vazio = preço do compêndio">po <input type="text" class="le-num" data-item="{{i}}" data-campo="preco" value="{{preco}}" placeholder="{{#if precoOficial}}{{precoOficial}}{{else}}0{{/if}}"></label>
+            <label title="Dias de encomenda (vazio = na hora)"><i class="fa-solid fa-hourglass-half"></i> <input type="number" class="le-num" min="0" data-item="{{i}}" data-campo="dias" value="{{dias}}" placeholder="—"></label>
+            <label title="Quantos tem (vazio = sem limite). Baixa sozinho a cada venda"><i class="fa-solid fa-boxes-stacked"></i> <input type="number" class="le-num" min="0" data-item="{{i}}" data-campo="estoque" value="{{estoque}}" placeholder="∞"></label>
+            <label title="Passou do estoque? O resto vira encomenda que fica pronta em N dias (vazio = não encomenda)"><i class="fa-solid fa-truck"></i> <input type="number" class="le-num" min="0" data-item="{{i}}" data-campo="reposicao" value="{{reposicao}}" placeholder="—"></label>
+          </div>
+          <input type="text" class="le-desc" data-item="{{i}}" data-campo="desc" value="{{desc}}" placeholder="Descrição para os jogadores">
+          <div class="le-linha le-meta">
+            <label>Seção <select data-item="{{i}}" data-campo="secao">{{#each secoes}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>
+            {{#unless temItem}}<label title="Serviço feito num item do personagem">No item <select data-item="{{i}}" data-campo="alvo">{{#each alvos}}<option value="{{v}}" {{#if sel}}selected{{/if}}>{{n}}</option>{{/each}}</select></label>{{/unless}}
+            {{#if runa}}<span class="le-tag"><i class="fa-solid fa-wand-sparkles"></i> runa {{runa}}</span>{{/if}}
+            {{#if efeito}}<a class="le-tag le-tag-efeito" data-action="efeito" data-i="{{i}}" data-tooltip="{{efeitoDica}} — clique para editar"><i class="fa-solid fa-star"></i> {{efeito}}</a>
+            {{else if podeEfeito}}<a class="le-tag le-tag-novo" data-action="efeito" data-i="{{i}}" data-tooltip="Dar um efeito a este item (refeição, bebida, descanso…)"><i class="fa-solid fa-star"></i> + efeito</a>{{/if}}
+            {{#if acao}}{{#unless runa}}<span class="le-tag">{{acao}}</span>{{/unless}}{{/if}}
+            {{#if formula}}<span class="le-tag"><i class="fa-solid fa-book"></i> fórmula</span>{{/if}}
+            {{#if temFormula}}<span class="le-tag" title="A fórmula deste item também está à venda"><i class="fa-solid fa-book"></i> fórmula à venda</span>{{/if}}
+            {{#if magia}}<span class="le-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> {{magia}}</span>{{/if}}
+            {{#if semCompendio}}<span class="le-tag aviso" title="Copiado da ficha: não depende dela">cópia da ficha</span>{{/if}}
+            {{#if nivel}}<span class="le-tag">nível {{nivel}}</span>{{/if}}
+            {{#if calc}}<span class="le-tag {{#if calc.difere}}aviso{{/if}}" title="Prazo pela calculadora do artesão{{#if calc.impede}} — {{calc.impede}}{{/if}}"><i class="fa-solid fa-hammer"></i> {{calc.dias}} d ({{calc.horas}}){{#if calc.impede}} ⚠{{/if}}</span>{{/if}}
+            {{#if faltando}}<span class="le-tag erro">não achei no compêndio</span>{{/if}}
+            {{#if temItem}}<label class="le-marca" title="Sai da oficina com PV temporários (Bem cuidado)"><input type="checkbox" data-item="{{i}}" data-campo="bemCuidado" {{#if bemCuidado}}checked{{/if}}> bem cuidado</label>{{/if}}
+            <label class="le-marca" title="Só o Mestre vê"><input type="checkbox" data-item="{{i}}" data-campo="oculto" {{#if oculto}}checked{{/if}}> oculto</label>
+          </div>
+        </div>
+        <div class="le-item-botoes">
+          <button type="button" data-action="moverItem" data-i="{{i}}" data-dir="-1" {{#if primeiro}}disabled{{/if}} title="Subir"><i class="fa-solid fa-arrow-up"></i></button>
+          <button type="button" data-action="moverItem" data-i="{{i}}" data-dir="1" {{#if ultimo}}disabled{{/if}} title="Descer"><i class="fa-solid fa-arrow-down"></i></button>
+          <button type="button" data-action="duplicar" data-i="{{i}}" title="Duplicar"><i class="fa-solid fa-clone"></i></button>
+          {{#if podeFormula}}<button type="button" data-action="criarFormula" data-i="{{i}}" title="Vender também a fórmula deste item (seção Fórmulas)"><i class="fa-solid fa-book"></i></button>{{/if}}
+          <button type="button" data-action="tirarItem" data-i="{{i}}" class="le-perigo" title="Remover"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </article>
+      {{else}}<p class="le-vazio">Nada nesta seção ainda.</p>{{/each}}
+    </section>
+    {{/if}}
+  </div>
+
+  <footer class="le-rodape">
+    <button type="button" data-action="json" title="Modo avançado: efeitos com regras do PF2e etc."><i class="fa-solid fa-code"></i> JSON</button>
+    {{#if temPadrao}}<button type="button" data-action="restaurar"><i class="fa-solid fa-rotate-left"></i> Restaurar o original</button>{{else}}<button type="button" data-action="apagarLoja" class="le-perigo"><i class="fa-solid fa-trash"></i> Apagar a loja</button>{{/if}}
+    <span class="le-espaco"></span>
+    <button type="button" data-action="salvar" class="le-salvar {{#if sujo}}sujo{{/if}}"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+  </footer>
+</div>

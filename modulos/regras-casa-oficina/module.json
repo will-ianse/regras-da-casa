@@ -1,0 +1,38 @@
+{
+  "id": "regras-casa-oficina",
+  "title": "Regras da Casa — Oficina do Mestre",
+  "description": "Paredes grossas, névoa, remendos, mapas pesados e oficina de tokens.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Ianse"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.371"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "7.0.0"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "rotr-sistemas-casa",
+        "type": "module",
+        "compatibility": {
+          "minimum": "1.0.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ]
+}

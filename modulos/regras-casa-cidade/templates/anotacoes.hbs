@@ -1,0 +1,58 @@
+<div class="an">
+  <section class="an-nova">
+    <div class="an-nova-topo">
+      <span class="an-quem"><i class="fa-solid fa-feather-pointed"></i> {{quem}}</span>
+      <input type="text" name="titulo" value="{{rascunho.titulo}}" placeholder="Assunto (opcional)" maxlength="120">
+    </div>
+    <textarea name="texto" rows="3" placeholder="Anote aqui… (Ctrl+Enter anota; solte um diário, NPC ou item para criar um link)">{{rascunho.texto}}</textarea>
+    <div class="an-nova-pe">
+      <button type="button" data-action="visNova" class="an-vis {{#if privadaNova}}privada{{/if}}" data-tooltip="Clique para trocar">
+        {{#if privadaNova}}<i class="fa-solid fa-lock"></i> {{visNomes.eu}}{{else}}<i class="fa-solid fa-users"></i> {{visNomes.todos}}{{/if}}
+      </button>
+      <span class="an-esp"></span>
+      <button type="button" data-action="anotar" class="an-principal"><i class="fa-solid fa-pen-nib"></i> Anotar</button>
+    </div>
+  </section>
+
+  <section class="an-filtros">
+    <input type="search" name="busca" value="{{filtro.busca}}" placeholder="Buscar nas anotações…">
+    <button type="button" data-action="minhas" class="{{#if filtro.minhas}}on{{/if}}" data-tooltip="Só as minhas"><i class="fa-solid fa-user"></i></button>
+    <button type="button" data-action="privadas" class="{{#if filtro.privadas}}on{{/if}}" data-tooltip="Só as privadas{{#if gm}} (de todos){{/if}}"><i class="fa-solid fa-lock"></i></button>
+    <button type="button" data-action="ordem" data-tooltip="{{#if (eq ordem "novas")}}Mais novas primeiro{{else}}Mais antigas primeiro{{/if}} — clique para inverter"><i class="fa-solid {{#if (eq ordem "novas")}}fa-arrow-down-wide-short{{else}}fa-arrow-up-short-wide{{/if}}"></i></button>
+    {{#if chips.length}}<div class="an-chips">
+      {{#each chips}}<a class="an-chip {{#if ativo}}ativo{{/if}}" data-action="autor" data-id="{{id}}" style="--cor:{{cor}}">{{nome}} <small>{{n}}</small></a>{{/each}}
+    </div>{{/if}}
+    {{#if algumFiltro}}<p class="an-contagem">{{mostradas}} de {{total}} · <a data-action="limpar">limpar filtros</a></p>{{/if}}
+  </section>
+
+  <section class="an-lista">
+    {{#each grupos}}
+      <h3 class="an-dia">{{dia}}</h3>
+      {{#each notas}}
+      <article class="an-nota {{#if privada}}privada{{/if}} {{#if minha}}minha{{/if}}" style="--cor:{{cor}}">
+        <header>
+          <img src="{{img}}" alt="">
+          <span class="an-autor"><b>{{#if personagem}}{{personagem}}{{else}}{{autorNome}}{{/if}}</b>{{#if personagem}} <small>({{autorNome}})</small>{{/if}}</span>
+          <span class="an-hora">{{hora}}{{#if editadoEm}} <i class="fa-solid fa-pen" data-tooltip="Editada em {{editadoEm}}"></i>{{/if}}</span>
+          {{#if privada}}<i class="fa-solid fa-lock an-cadeado" data-tooltip="Só o autor e o Mestre veem"></i>{{/if}}
+          <span class="an-esp"></span>
+          {{#if minha}}{{#unless editando}}
+            <a data-action="vis" data-id="{{id}}" data-tooltip="{{#if privada}}Privada — clique para todos verem{{else}}Todos veem — clique para deixar só sua{{/if}}"><i class="fa-solid {{#if privada}}fa-lock{{else}}fa-users{{/if}}"></i></a>
+            <a data-action="editar" data-id="{{id}}" data-tooltip="Editar"><i class="fa-solid fa-pen"></i></a>
+          {{/unless}}{{/if}}
+          {{#if podeApagar}}{{#unless editando}}<a data-action="apagar" data-id="{{id}}" data-autor="{{autor}}" data-tooltip="Apagar"><i class="fa-solid fa-trash"></i></a>{{/unless}}{{/if}}
+        </header>
+        {{#if titulo}}<h4 class="an-titulo">{{titulo}}</h4>{{/if}}
+        {{#if editando}}
+          <textarea name="edicao" rows="5">{{edicao}}</textarea>
+          <div class="an-nova-pe"><span class="an-esp"></span><button type="button" data-action="cancelar">Cancelar</button><button type="button" data-action="salvar" class="an-principal"><i class="fa-solid fa-floppy-disk"></i> Salvar</button></div>
+        {{else}}
+          <div class="an-texto">{{{html}}}</div>
+        {{/if}}
+      </article>
+      {{/each}}
+    {{else}}
+      <p class="an-vazio">{{#if algumFiltro}}Nada com esses filtros.{{else}}Nenhuma anotação ainda. Escreva a primeira aí em cima!{{/if}}</p>
+    {{/each}}
+  </section>
+</div>

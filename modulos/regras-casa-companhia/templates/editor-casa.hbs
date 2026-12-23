@@ -1,0 +1,58 @@
+<div class="ed">
+  <header class="ed-topo">
+    <label class="ed-casa">Casa:
+      <select name="_casa">{{#each casas}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>
+    </label>
+    {{#if aberta}}
+      <span class="ed-selo ed-aberta"><i class="fa-solid fa-heart"></i> Aberta para os jogadores</span>
+      <button type="button" data-action="fecharParaJogadores" class="ed-perigo" title="O coração some da barra dos jogadores"><i class="fa-solid fa-door-closed"></i> Fechar</button>
+    {{else}}
+      <span class="ed-selo ed-fechada"><i class="fa-solid fa-lock"></i> Fechada</span>
+      <button type="button" data-action="abrirParaJogadores" class="ed-abrir" title="Os jogadores passam a ver o coração, que abre o livro desta casa"><i class="fa-solid fa-door-open"></i> Abrir para os jogadores</button>
+    {{/if}}
+    <span class="ed-espaco"></span>
+    <button type="button" data-action="verLivro" title="Abre o livro desta casa (salve antes)"><i class="fa-solid fa-book-open"></i> Ver no livro</button>
+    <button type="button" data-action="novaCasa" title="Cria uma nova casa copiando esta (ex.: Magnimar)"><i class="fa-solid fa-house-medical"></i> Nova casa</button>
+    <button type="button" data-action="exportar" title="Baixa um arquivo .json (backup)"><i class="fa-solid fa-file-export"></i> Exportar</button>
+    <button type="button" data-action="importar" title="Carrega um arquivo .json exportado"><i class="fa-solid fa-file-import"></i> Importar</button>
+  </header>
+
+  <nav class="ed-abas">
+    {{#each abas}}<button type="button" data-action="aba" data-aba="{{id}}" class="{{#if ativa}}ativa{{/if}}">{{nome}}</button>{{/each}}
+  </nav>
+
+  <div class="ed-corpo {{#unless temLista}}sem-lista{{/unless}}">
+    {{#if temLista}}
+    <aside class="ed-lateral">
+      <div class="ed-lista">
+        {{#each itens}}
+        <button type="button" class="ed-item {{#if ativo}}ativo{{/if}}" data-action="selecionar" data-indice="{{i}}" draggable="true" data-arrastar="lista" title="Arraste para mudar a ordem">
+          {{#if img}}<img src="{{img}}" alt="" draggable="false">{{/if}}
+          <span><b>{{nome}}</b><small>{{sub}}</small></span>
+        </button>
+        {{/each}}
+      </div>
+      <div class="ed-lista-botoes">
+        <button type="button" data-action="adicionar" title="Adicionar"><i class="fa-solid fa-plus"></i></button>
+        <button type="button" data-action="duplicar" title="Duplicar"><i class="fa-solid fa-copy"></i></button>
+        <button type="button" data-action="remover" title="Remover"><i class="fa-solid fa-trash"></i></button>
+      </div>
+    </aside>
+    {{/if}}
+    <section class="ed-form">{{{form}}}</section>
+  </div>
+
+  {{{datalists}}}
+
+  <footer class="ed-rodape">
+    {{#if temBase}}
+      {{#if editada}}<button type="button" data-action="restaurar" class="ed-perigo"><i class="fa-solid fa-clock-rotate-left"></i> Restaurar original</button>{{/if}}
+    {{else}}
+      <button type="button" data-action="restaurar" class="ed-perigo"><i class="fa-solid fa-trash"></i> Excluir casa</button>
+    {{/if}}
+    <span class="ed-espaco"></span>
+    {{#if sujo}}<span class="ed-aviso"><i class="fa-solid fa-circle-exclamation"></i> Alterações não salvas</span>
+    <button type="button" data-action="descartar"><i class="fa-solid fa-rotate-left"></i> Descartar</button>{{/if}}
+    <button type="button" data-action="salvar" class="re-salvar"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+  </footer>
+</div>

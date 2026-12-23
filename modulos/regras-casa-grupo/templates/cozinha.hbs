@@ -1,0 +1,48 @@
+<div class="cz">
+  <nav class="cz-abas">{{#each abas}}<a data-action="aba" data-aba="{{id}}" class="{{#if ativa}}ativa{{/if}}"><i class="fa-solid {{icone}}"></i> {{nome}}{{#if n}} <small>{{n}}</small>{{/if}}</a>{{/each}}</nav>
+  {{#if semGrupo}}<p class="cz-vazio">Falta a ficha do grupo: é nela que os ingredientes e os pratos ficam guardados.</p>{{else}}
+  {{#unless (eq aba "caderno")}}{{#if quem}}<div class="cz-quem">
+    <label>Quem {{#if (eq aba "corpos")}}corta{{else}}cozinha{{/if}} <select name="quem">{{#each quem}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>
+    <label>Perícia <select name="pericia">{{#each pericias}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}} {{mod}}</option>{{/each}}</select></label>
+    {{#if gm}}<label class="cz-marca"><input type="checkbox" name="relogio" {{#if relogio}}checked{{/if}}> Avançar o relógio</label>{{/if}}
+  </div>{{/if}}{{/unless}}
+
+  <div class="cz-corpo">
+  {{#if (eq aba "corpos")}}
+    {{#each corpos}}<article class="cz-bicho {{#if livre}}{{else}}apagado{{/if}}">
+      <img src="{{img}}" alt="">
+      <div><h3>{{nome}}</h3>
+      {{#if nao}}<p>{{nao}}</p>{{else if feito}}<p>Já foi destrinchado.</p>{{else if trava}}<p>Esta criatura pensa e talvez fale. {{#if ../gm}}Só você pode decidir se ela vira comida.{{else}}O Mestre decide se dá para cozinhar.{{/if}}</p>{{else}}
+        <p><b>{{classeNome}}</b>, nível {{b.nivel}}, umas {{porcoes}} porções. {{#if veneno}}<span class="cz-veneno"><i class="fa-solid fa-skull-crossbones"></i> tem veneno</span>{{/if}}</p>
+        <p class="cz-faz">{{faz}}</p><p class="cz-nota">{{preparo}}</p>{{/if}}</div>
+      {{#if livre}}{{#if ../pode}}<button type="button" data-action="cortar" data-uuid="{{uuid}}"><i class="fa-solid fa-utensils"></i> Destrinchar <small>CD {{cd}}, {{minutos}} min</small></button>{{/if}}{{else if trava}}{{#if ../gm}}<button type="button" data-action="liberar" data-uuid="{{uuid}}">Pode cozinhar</button>{{/if}}{{/if}}
+    </article>{{else}}<p class="cz-vazio">Nenhum corpo nesta cena. Depois do combate, os inimigos caídos aparecem aqui.</p>{{/each}}
+
+  {{else if (eq aba "panela")}}
+    <div class="cz-dois">
+      <section><h3>Estoque do grupo</h3>
+        {{#each ingredientes}}<div class="cz-ing {{#if podre}}podre{{/if}} {{#if usando}}usando{{/if}}"><a data-action="por" data-id="{{id}}" data-tooltip="{{#if podre}}Estragou{{else}}Pôr na panela{{/if}}"><img src="{{img}}" alt=""><span><b>{{nome}}</b> ×{{qtd}}<small>{{faz}}</small><small>{{validade}}{{#if veneno}}, venenoso{{/if}}</small></span></a></div>
+        {{else}}<p class="cz-vazio">Sem ingredientes. Destrinche um corpo primeiro.</p>{{/each}}
+      </section>
+      <section><h3>Panela</h3>
+        <div class="cz-panela">{{#each panela}}<div><img src="{{img}}" alt=""><span><b>{{nome}}</b><small>{{#if principal}}principal{{else}}acompanha{{/if}}</small></span><a data-action="menos" data-id="{{id}}"><i class="fa-solid fa-minus"></i></a><b>{{usar}}</b><a data-action="por" data-id="{{id}}"><i class="fa-solid fa-plus"></i></a></div>{{else}}<p>Clique nos ingredientes. O primeiro é o principal.</p>{{/each}}</div>
+        <div class="cz-metodos">{{#each metodos}}<button type="button" data-action="metodo" data-id="{{id}}" class="{{#if ativo}}ativo{{/if}}" data-tooltip="{{dica}}"><i class="fa-solid {{icone}}"></i><span>{{nome}}</span></button>{{/each}}</div>
+        <p class="cz-nota">{{dica}}</p>
+        {{#if conta}}
+        <label class="cz-nome">Nome do prato <input type="text" name="nome" value="{{nome}}" maxlength="80"></label>
+        <p class="cz-conta">CD <b>{{conta.cd}}</b> <small>{{conta.partes}}</small></p>
+        <p><b>Sucesso:</b> {{conta.principal}}.{{#if conta.extras}}<br><b>Crítico:</b> também {{conta.extras}}.{{/if}}</p>
+        <label class="cz-marca"><input type="checkbox" name="servir" {{#if servir}}checked{{/if}}> Servir ao grupo agora (o que sobrar vai para o estoque)</label>
+        {{#if pode}}<button type="button" class="cz-forte" data-action="cozinhar"><i class="fa-solid fa-fire-burner"></i> Cozinhar {{conta.servem}} porções</button>{{/if}}
+        {{/if}}
+      </section>
+    </div>
+
+  {{else}}
+    <div class="cz-receitas">{{#each receitas}}<article><img src="{{img}}" alt=""><div><h3>{{nome}} {{#if dominada}}<i class="fa-solid fa-star" data-tooltip="Dominada: CD 2 menor"></i>{{/if}}</h3>
+      <p class="cz-faz">{{faz}}</p><p>{{preparo}} {{conta}}</p><p class="cz-nota">{{sabor}}</p>{{#if nota}}<p class="cz-anot">{{nota}}</p>{{/if}}
+      <small>{{metodoNome}}, por {{por}}, feita {{vezes}}×{{#if ../gm}} <a data-action="anotar" data-id="{{id}}"><i class="fa-solid fa-pen"></i> anotar</a> <a data-action="rasgar" data-id="{{id}}"><i class="fa-solid fa-trash"></i></a>{{/if}}</small></div></article>
+    {{else}}<p class="cz-vazio">O caderno está em branco. Cada prato que dá certo vira uma receita, e a próxima vez fica mais fácil.</p>{{/each}}</div>
+  {{/if}}
+  </div>{{/if}}
+</div>

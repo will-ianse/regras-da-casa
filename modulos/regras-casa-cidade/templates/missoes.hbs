@@ -1,0 +1,134 @@
+<div class="ms">
+<svg class="ms-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="ms-borda" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="3" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="ms-borda-leve" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5" result="r"/><feDisplacementMap in="SourceGraphic" in2="r" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+  <nav class="ms-abas">
+    {{#each abas}}<a class="ms-aba {{#if ativo}}ativo{{/if}} {{#if fechado}}fechado{{/if}} {{#if escondido}}fechado{{/if}}" data-action="mural" data-id="{{id}}" {{#if fechado}}data-tooltip="Fechado: os jogadores só veem as missões que aceitaram"{{/if}}{{#if escondido}}data-tooltip="Escondido dos jogadores"{{/if}}>{{#if fechado}}<i class="fa-solid fa-lock"></i> {{/if}}{{#if escondido}}<i class="fa-solid fa-eye-slash"></i> {{/if}}{{nome}}</a>{{/each}}
+    {{#if gm}}<a class="ms-aba ms-aba-nova" data-action="novoMural" data-tooltip="Novo mural (taverna, região…)"><i class="fa-solid fa-plus"></i></a>{{/if}}
+    {{#if gm}}{{#unless pagina}}{{#if estadosMural.length}}<span class="ms-estado">{{#each estadosMural}}<a class="{{#if ativo}}ativo{{/if}} ms-estado-{{k}}" data-action="estadoMural" data-estado="{{k}}" data-tooltip="{{dica}}"><i class="fa-solid {{icone}}"></i> {{nome}}</a>{{/each}}</span>{{/if}}{{/unless}}{{/if}}
+    <span class="ms-espaco"></span>
+    {{#if gm}}{{#unless pagina}}<button type="button" data-action="importar" data-tooltip="Colar o JSON de missões (do Claude da campanha) ou carregar um arquivo"><i class="fa-solid fa-file-import"></i> Importar</button>{{/unless}}{{/if}}
+    {{#unless pagina}}{{#if atual}}
+      {{#unless gm}}{{#unless muralFechado}}<button type="button" data-action="minhas" class="{{#if minhas}}on{{/if}}" data-tooltip="Só as que seus personagens aceitaram"><i class="fa-solid fa-user-check"></i> Minhas</button>{{/unless}}{{/unless}}
+      <button type="button" data-action="tipo" class="{{#if (ne tipo "tudo")}}on{{/if}}" data-tooltip="Mostrar tudo, só missões ou só avisos (clique para trocar)"><i class="fa-solid fa-filter"></i> {{tipoNome}}</button>
+      <button type="button" data-action="encerradas" class="{{#if encerradas}}on{{/if}}" data-tooltip="Mostrar missões concluídas e falhas e avisos arquivados"><i class="fa-solid fa-box-archive"></i> Encerradas</button>
+      {{#if gm}}
+ <button type="button" data-action="arrumar" data-tooltip="Pôr todos os pergaminhos de volta em fila"><i class="fa-solid fa-table-cells"></i> Arrumar</button>
+      <button type="button" data-action="editarMural" data-tooltip="Nome, fundo, folhas e se está aberto, fechado ou escondido"><i class="fa-solid fa-chalkboard"></i> Mural</button>
+      <button type="button" data-action="novoAviso" data-tooltip="Aviso: anúncio, decreto, procura-se… sem aceitar nem recompensa"><i class="fa-solid fa-bullhorn"></i> Novo aviso</button>
+      <button type="button" data-action="novaMissao"><i class="fa-solid fa-feather-pointed"></i> Nova missão</button>
+      {{/if}}
+    {{/if}}{{/unless}}
+  </nav>
+
+{{#if pagina}}
+  <section class="ms-pagina">
+    <div class="ms-pagina-topo">
+      <button type="button" data-action="voltar"><i class="fa-solid fa-arrow-left"></i> {{pagina.muralNome}}</button>
+      <span class="ms-espaco"></span>
+      {{#if gm}}
+        <a class="ms-bt" data-action="olho" data-tooltip="{{#if pagina.oculta}}Escondida — clique para mostrar aos jogadores{{else}}Visível — clique para esconder{{/if}}"><i class="fa-solid {{#if pagina.oculta}}fa-eye-slash{{else}}fa-eye{{/if}}"></i></a>
+        <a class="ms-bt" data-action="editar" data-tooltip="Editar"><i class="fa-solid fa-pen"></i></a>
+        <a class="ms-bt" data-action="duplicar" data-tooltip="Duplicar"><i class="fa-solid fa-copy"></i></a>
+        <a class="ms-bt" data-action="apagar" data-tooltip="Apagar"><i class="fa-solid fa-trash"></i></a>
+      {{/if}}
+    </div>
+    <article class="ms-folha ms-folha-{{pagina.folha}} ms-folha-grande {{#if pagina.aviso}}ms-e-aviso{{/if}} {{#if pagina.encerrada}}encerrada{{/if}} {{#if pagina.folhaImg}}com-img{{/if}}" {{#if pagina.folhaImg}}style="--folha-img:url('{{pagina.folhaImg}}')"{{/if}}>
+      {{#if pagina.carimbo}}<div class="ms-carimbo ms-carimbo-{{pagina.carimbo.classe}}">{{pagina.carimbo.texto}}{{#if pagina.carimbo.sub}}<small>{{pagina.carimbo.sub}}</small>{{/if}}</div>{{/if}}
+      {{#if pagina.livre}}<div class="ms-fita">Sempre aberta</div>{{/if}}
+      {{#if pagina.aviso}}<div class="ms-tag-aviso"><i class="fa-solid fa-bullhorn"></i> Aviso</div>{{/if}}
+      <h2>{{pagina.titulo}}</h2>
+      <div class="ms-meta">
+        {{#if pagina.quem.nome}}<span class="ms-quem {{#if pagina.podeQuem}}link{{/if}}" {{#if pagina.podeQuem}}data-action="quem" data-tooltip="Ver o cartão"{{/if}}>{{#if pagina.quem.img}}<img src="{{pagina.quem.img}}" alt="">{{/if}}{{#if pagina.aviso}}Por{{else}}Pedido por{{/if}} <b>{{pagina.quem.nome}}</b></span>{{/if}}
+        {{#if pagina.local}}<span><i class="fa-solid fa-location-dot"></i> {{pagina.local}}</span>{{/if}}
+        {{#if pagina.nivel}}<span {{#if pagina.nivelOculto}}class="ms-so-mestre" data-tooltip="Os jogadores não veem o nível"{{/if}}><i class="fa-solid fa-signal"></i> Nível {{pagina.nivel}}{{#if pagina.nivelOculto}} <i class="fa-solid fa-eye-slash"></i>{{/if}}</span>{{/if}}
+        {{#if pagina.prazo}}<span><i class="fa-solid fa-hourglass-half"></i> {{pagina.prazo}}</span>{{/if}}
+      </div>
+      {{#if pagina.img}}<a class="ms-imagem" data-action="zoom" data-titulo="{{pagina.titulo}}"><img src="{{pagina.img}}" alt=""></a>{{/if}}
+      <div class="ms-texto">{{{pagina.textoHTML}}}</div>
+      {{#if pagina.recompensas.length}}
+      <div class="ms-recompensa">
+        <h3><i class="fa-solid fa-coins"></i> Recompensa{{#if pagina.alternativas}} <small>(uma das opções)</small>{{/if}}</h3>
+        {{#each pagina.recompensas}}
+          {{#if @index}}<div class="ms-ou">ou</div>{{/if}}
+          <div class="ms-rec">
+            {{#if moedas}}<span class="ms-moedas"><i class="fa-solid fa-coins"></i> {{moedas}}</span>{{/if}}
+            {{#each itens}}<a class="ms-item content-link" data-link data-uuid="{{uuid}}" draggable="true"><img src="{{img}}" alt="">{{#if varios}}{{qtd}}× {{/if}}{{nome}}</a>{{/each}}
+            {{#if texto}}<span class="ms-rec-texto">{{texto}}</span>{{/if}}
+          </div>
+        {{/each}}
+      </div>
+      {{/if}}
+      <div class="ms-estado"><i class="fa-solid {{pagina.estadoIcone}}"></i> {{pagina.estadoNome}}
+        {{#if pagina.aceitos.length}} — {{#if pagina.livre}}nela{{else}}aceita por{{/if}}:
+          {{#each pagina.aceitos}}<span class="ms-pessoa">{{nome}}{{#if @root.gm}} <a data-action="tirar" data-i="{{i}}" data-tooltip="Tirar da missão"><i class="fa-solid fa-xmark"></i></a>{{/if}}</span>{{/each}}
+        {{/if}}
+      </div>
+      {{#if pagina.podeAceitar}}<div class="ms-acoes"><button type="button" data-action="aceitar"><i class="fa-solid fa-handshake"></i> {{#if pagina.livre}}Pegar esta missão{{else}}Aceitar{{/if}}</button>{{#if pagina.livre}}<p class="ms-dica-acao">Missão contínua: fica marcada para você lembrar, sem precisar do Mestre aprovar.</p>{{/if}}</div>{{/if}}
+      {{#if pagina.podeLargar}}<div class="ms-acoes"><button type="button" data-action="largar"><i class="fa-solid fa-hand"></i> Largar esta missão</button></div>{{/if}}
+    </article>
+    {{#if gm}}
+    <aside class="ms-mestre">
+      <h3><i class="fa-solid fa-user-secret"></i> Só o Mestre</h3>
+      <div class="ms-mestre-botoes">
+        {{#if pagina.aviso}}
+        {{#if pagina.encerrada}}<button type="button" data-action="estado" data-estado="aberta"><i class="fa-solid fa-rotate-left"></i> Afixar de novo</button>
+        {{else}}<button type="button" data-action="estado" data-estado="arquivar"><i class="fa-solid fa-box-archive"></i> Arquivar</button>{{/if}}
+        {{else}}
+        <button type="button" data-action="aceitarDireto"><i class="fa-solid fa-handshake"></i> Marcar aceita</button>
+        <button type="button" data-action="concluir"><i class="fa-solid fa-circle-check"></i> {{#if pagina.livre}}Registrar entrega{{else}}Concluir e pagar{{/if}}</button>
+        {{#unless pagina.livre}}<button type="button" data-action="estado" data-estado="falhou"><i class="fa-solid fa-circle-xmark"></i> Falhou</button>{{/unless}}
+        {{#if (ne pagina.estado "aberta")}}<button type="button" data-action="estado" data-estado="aberta"><i class="fa-solid fa-rotate-left"></i> Reabrir</button>{{/if}}
+        {{/if}}
+      </div>
+      <div class="ms-mestre-diario">
+        {{#if pagina.guia}}<a class="ms-guia" data-action="guia" data-tooltip="Abrir no Diário"><i class="fa-solid fa-book-open"></i> {{pagina.guia.nome}}</a>
+        {{else}}<button type="button" data-action="notasDiario" data-tooltip="Cria o diário &quot;{{#if pagina.aviso}}Aviso{{else}}Missão{{/if}}: {{pagina.titulo}}&quot; (pasta Quadro de missões) com as notas abaixo e liga como guia"><i class="fa-solid fa-book-medical"></i> Notas num diário</button>{{/if}}
+      </div>
+      {{#if pagina.dificuldade}}<p><b>Dificuldade real:</b> {{pagina.dificuldade}}</p>{{/if}}
+      {{#if pagina.notasHTML}}<div class="ms-notas">{{{pagina.notasHTML}}}</div>{{/if}}
+      {{#unless (or pagina.dificuldade pagina.notasHTML)}}<p class="ms-vazio-pq">Sem notas aqui.{{#unless pagina.guia}} Use Editar, ou crie um diário para escrever à vontade.{{/unless}}</p>{{/unless}}
+    </aside>
+    {{/if}}
+  </section>
+{{else if semMural}}
+  <p class="ms-vazio">{{#if gm}}Ainda não há murais. Crie um com o <i class="fa-solid fa-plus"></i> acima (uma taverna, uma região…).{{else}}Nenhum mural aberto agora.{{/if}}</p>
+{{else}}
+  {{#if muralFechado}}<p class="ms-fechado-aviso"><i class="fa-solid fa-lock"></i> {{#if gm}}Mural fechado: os jogadores só veem as missões que aceitaram.{{else}}Este mural está fechado. Aparecem só as missões que vocês aceitaram.{{/if}}</p>{{/if}}
+  <section class="ms-mural ms-fundo-{{fundoTipo}}" style="{{fundo}}">
+    <div class="ms-tela {{#if gm}}ms-tela-gm{{/if}}" {{#if tela}}style="width:{{tela.w}}px;height:{{tela.h}}px"{{/if}}>
+    {{#each cartas}}
+    <div class="ms-carta ms-folha ms-folha-{{folha}} {{#if aviso}}ms-e-aviso{{/if}} {{#if oculta}}oculta{{/if}} {{#if encerrada}}encerrada{{/if}} {{#if fixa}}fixa{{/if}} {{#if @root.folhaImg}}com-img{{/if}}" style="{{#if @root.folhaImg}}--folha-img:url('{{@root.folhaImg}}');{{/if}}--rot:{{rot}}deg;left:{{x}}px;top:{{y}}px;width:{{w}}px;height:{{h}}px;z-index:{{z}}" data-action="abrir" data-id="{{id}}">
+      <span class="ms-alfinete"></span>
+      {{#if aviso}}<span class="ms-selo" data-tooltip="Aviso"><i class="fa-solid fa-bullhorn"></i></span>{{/if}}
+      {{#if carimbo}}<div class="ms-carimbo ms-carimbo-{{carimbo.classe}}">{{carimbo.texto}}{{#if carimbo.sub}}<small>{{carimbo.sub}}</small>{{/if}}</div>{{/if}}
+      {{#if livre}}<div class="ms-fita">Sempre aberta</div>{{/if}}
+      {{#if oculta}}<i class="fa-solid fa-lock ms-cadeado" data-tooltip="Escondida dos jogadores"></i>{{/if}}
+      <h3>{{titulo}}</h3>
+      {{#if resumo}}<p class="ms-resumo">{{resumo}}</p>{{/if}}
+      <div class="ms-pe">
+        {{#if quem}}<span><i class="fa-solid fa-user"></i> {{quem}}</span>{{/if}}
+        {{#if recompensa}}<span><i class="fa-solid fa-coins"></i> {{recompensa}}{{#if alternativas}} <em>ou…</em>{{/if}}</span>{{/if}}
+        {{#if nivel}}<span {{#if nivelOculto}}class="ms-so-mestre"{{/if}}><i class="fa-solid fa-signal"></i> Nv {{nivel}}{{#if nivelOculto}} <i class="fa-solid fa-eye-slash" data-tooltip="Os jogadores não veem o nível"></i>{{/if}}</span>{{/if}}
+        {{#if prazo}}<span><i class="fa-solid fa-hourglass-half"></i> {{prazo}}</span>{{/if}}
+        {{#if nela}}<span><i class="fa-solid fa-user-check"></i> {{nela}}</span>{{/if}}
+        {{#if entregas}}<span><i class="fa-solid fa-box"></i> entregue {{entregas}}×</span>{{/if}}
+      </div>
+      {{#if @root.gm}}<div class="ms-ctl">
+        <a data-action="fixar" data-id="{{id}}" class="{{#if fixa}}on{{/if}}" data-tooltip="{{#if fixa}}Fixado — clique para soltar{{else}}Fixar (não move nem muda de tamanho){{/if}}"><i class="fa-solid fa-thumbtack"></i></a>
+        <a data-action="olho" data-id="{{id}}" data-tooltip="{{#if oculta}}Mostrar aos jogadores{{else}}Esconder{{/if}}"><i class="fa-solid {{#if oculta}}fa-eye-slash{{else}}fa-eye{{/if}}"></i></a>
+        <a data-action="editar" data-id="{{id}}" data-tooltip="Editar"><i class="fa-solid fa-pen"></i></a>
+        <a data-action="duplicar" data-id="{{id}}" data-tooltip="Duplicar"><i class="fa-solid fa-copy"></i></a>
+        <a data-action="apagar" data-id="{{id}}" data-tooltip="Apagar"><i class="fa-solid fa-trash"></i></a>
+      </div>
+      {{#unless fixa}}<span class="ms-redim" data-tooltip="Arraste para mudar o tamanho"></span>{{/unless}}{{/if}}
+    </div>
+    {{else}}
+    <p class="ms-vazio">{{#if escondidas}}Nada com esse filtro ({{escondidas}} {{#if encerradas}}fora do filtro{{else}}encerradas ou fora do filtro{{/if}}).{{else}}Mural vazio.{{#if gm}} Use "Nova missão" ou "Novo aviso".{{/if}}{{/if}}</p>
+    {{/each}}
+    </div>
+  </section>
+  {{#if gm}}<p class="ms-dica"><i class="fa-solid fa-hand"></i> Arraste o pergaminho para onde quiser, ou solte numa aba para mudar de mural. O canto de baixo à direita muda o tamanho.</p>{{/if}}
+{{/if}}
+</div>

@@ -1,0 +1,137 @@
+<div class="bt">
+{{#if grade}}
+  <header class="bt-topo">
+    <div class="bt-busca"><i class="fa-solid fa-magnifying-glass"></i><input type="search" name="busca" value="{{busca}}" placeholder="Procurar pelo nome (o do grupo ou o verdadeiro), traço, nota…"></div>
+    <button type="button" data-action="filtros" class="{{#if grade.temFiltro}}on{{/if}}" data-tooltip="Filtrar por característica (resistência, fraqueza, imunidade, traço, nível)"><i class="fa-solid fa-filter"></i> Filtros</button>
+    {{#if (or grade.temFiltro busca)}}<button type="button" data-action="limpar" data-tooltip="Limpar busca e filtros"><i class="fa-solid fa-xmark"></i></button>{{/if}}
+    {{#if gm}}
+    <button type="button" data-action="comoJogador" class="{{#if comoJogador}}on{{/if}}" data-tooltip="Ver como os jogadores veem"><i class="fa-solid fa-user-secret"></i> Ver como jogador</button>
+    <button type="button" data-action="opcoes" data-tooltip="O que cada encontro ensina; combate"><i class="fa-solid fa-gear"></i></button>
+    {{/if}}
+  </header>
+  {{#if grade.mostrarFiltros}}
+  <div class="bt-filtros">
+    <label>Resistência a <select data-filtro="res"><option value="">—</option>{{#each grade.opRes}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>
+    <label>Fraqueza a <select data-filtro="fraq"><option value="">—</option>{{#each grade.opFraq}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>
+    <label>Imune a <select data-filtro="imu"><option value="">—</option>{{#each grade.opImu}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>
+    <label>Traço <select data-filtro="traco"><option value="">—</option>{{#each grade.opTraco}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>
+    <label>Nível <input type="number" data-filtro="nivelMin" value="{{grade.f.nivelMin}}" placeholder="de"> – <input type="number" data-filtro="nivelMax" value="{{grade.f.nivelMax}}" placeholder="até"></label>
+    <label class="bt-marcar"><input type="checkbox" data-filtro="magias" {{#if grade.f.magias}}checked{{/if}}> tem magias</label>
+    <small>{{#if gmVendo}}Filtrando por tudo da ficha.{{else}}Só pelo que o grupo já sabe.{{/if}}</small>
+  </div>
+  {{/if}}
+  <div class="bt-corpo">
+    <aside class="bt-lado-filtros">
+      <a class="bt-tipo {{#if grade.todosAtivo}}ativo{{/if}}" data-action="tipo" data-id=""><span>Todos</span><em>{{grade.total}}</em></a>
+      {{#each grade.tipos}}<a class="bt-tipo {{#if ativo}}ativo{{/if}}" data-action="tipo" data-id="{{id}}"><span>{{nome}}</span><em>{{n}}</em></a>{{/each}}
+      <div class="bt-rotulo">Encontro</div>
+      {{#each grade.formas}}<a class="bt-tipo {{#if ativa}}ativo{{/if}}" data-action="forma" data-id="{{id}}" data-tooltip="{{dica}}"><span><i class="fa-solid {{icone}}"></i> {{nome}}</span></a>{{/each}}
+    </aside>
+    <div class="bt-grade">
+      {{#each grade.cartas}}
+      <a class="bt-carta" data-action="abrir" data-id="{{id}}">
+        {{#if img}}<img src="{{img}}" alt="" class="{{#if imgOculta}}oculta{{/if}}">{{else}}<span class="bt-silhueta"><i class="fa-solid fa-question"></i></span>{{/if}}
+        <b>{{{nomeHTML}}}</b>
+        {{#if verdadeiroHTML}}<small>{{{verdadeiroHTML}}}</small>{{/if}}
+        <span class="bt-carta-pe">{{#if nivel}}<em>{{nivel}}</em>{{/if}}{{#each formas}}<i class="fa-solid {{icone}}" data-tooltip="{{nome}}{{#if (gt n 1)}} ({{n}}×){{/if}}"></i>{{/each}}</span>
+      </a>
+      {{else}}
+      <p class="bt-vazio">{{#if grade.total}}Nada com essa busca ou filtro.{{else}}O bestiário está vazio.{{#if gm}} Arraste a ficha ou o token de um NPC para cá, ou use o botão do dragão no HUD do token.{{/if}}{{/if}}</p>
+      {{/each}}
+    </div>
+  </div>
+{{/if}}
+
+{{#if pagina}}{{#with pagina}}
+  <header class="bt-pag-topo">
+    <a class="bt-voltar" data-action="voltar"><i class="fa-solid fa-arrow-left"></i> Voltar ao bestiário</a>
+    <span class="bt-espaco"></span>
+    {{#if @root.gm}}
+    <button type="button" data-action="comoJogador" class="{{#if @root.comoJogador}}on{{/if}}"><i class="fa-solid fa-user-secret"></i> Ver como jogador</button>
+    {{#if temFicha}}<button type="button" data-action="ficha" data-tooltip="Abrir a ficha"><i class="fa-solid fa-user"></i></button>{{/if}}
+    <button type="button" data-action="encontro" data-tooltip="Registrar outro encontro (avistada, rastros…)"><i class="fa-solid fa-plus"></i> Encontro</button>
+    <button type="button" data-action="estimar" class="{{#if porAlto}}on{{/if}}" data-tooltip="{{#if porAlto}}O grupo sabe por alto (faixas, sem números). Clique para tirar{{else}}Deixar o grupo saber por alto: defesa, PV, fraquezas… em faixas, sem os números{{/if}}"><i class="fa-solid fa-book-open-reader"></i> Por alto</button>
+    <button type="button" data-action="remover" data-tooltip="Tirar do bestiário"><i class="fa-solid fa-trash"></i></button>
+    {{/if}}
+  </header>
+  {{#if modoRevelar}}<div class="bt-revelar">
+    <i class="fa-solid fa-eye"></i> {{#if modoRevelar.quem}}{{modoRevelar.quem}}: {{/if}}recomendado revelar mais <b>{{modoRevelar.restam}}</b>. Clique no olho do que o grupo descobre.
+    <a data-action="fimRevelar" data-tooltip="Sair do modo de revelar"><i class="fa-solid fa-xmark"></i></a>
+  </div>{{/if}}
+  {{#if (and @root.gm novos)}}<div class="bt-revelar bt-anunciar"><button type="button" data-action="anunciar"><i class="fa-solid fa-bullhorn"></i> Contar ao grupo no chat ({{novos}})</button></div>{{/if}}
+
+  <div class="bt-pagina-corpo">
+    <aside class="bt-col">
+      <div class="bt-retrato" data-action="zoom" data-titulo="{{nome}}">
+        {{#if img}}<img src="{{img.src}}" alt="" class="{{#unless img.rev}}bt-img-oculta{{/unless}}" data-tooltip="Clique para ampliar">{{else}}{{#if @root.gmVendo}}{{else}}<span class="bt-silhueta grande"><i class="fa-solid fa-question"></i></span>{{/if}}{{/if}}
+        {{#if @root.gmVendo}}{{#unless img}}<span class="bt-silhueta grande"><i class="fa-solid fa-image"></i></span>{{/unless}}{{/if}}
+      </div>
+      {{#if @root.gmVendo}}<div class="bt-olho-linha">Imagem {{> bt-olho k="img" rev=img.rev}}</div>{{/if}}
+      {{#with lado}}
+      <div class="bt-caixa bt-num {{#if ca.item.aprox}}bt-aprox{{/if}}"><i class="fa-solid fa-shield-halved"></i> CA <b>{{#if ca.item}}{{ca.item.txt}}{{else}}?{{/if}}</b>{{#with ca.item}}{{#if est}}{{> bt-aprox}}{{/if}}{{/with}}{{#if @root.gmVendo}}{{> bt-olho k="ca" rev=ca.item.rev}}{{/if}}</div>
+      <div class="bt-caixa bt-num {{#if pv.item.aprox}}bt-aprox{{/if}}"><i class="fa-solid fa-heart"></i> PV <b>{{#if pv.item}}{{pv.item.txt}}{{else}}?{{/if}}</b>{{#with pv.item}}{{#if est}}{{> bt-aprox}}{{/if}}{{/with}}{{#if @root.gmVendo}}{{> bt-olho k="pv" rev=pv.item.rev}}{{/if}}</div>
+      {{/with}}
+      {{> bt-lista t="Imunidades" i="fa-ban" b=imu bl="imu" nada="Nenhuma"}}
+      {{> bt-lista t="Fraquezas" i="fa-heart-crack" b=fraq bl="fraq" nada="Nenhuma"}}
+      {{> bt-lista t="Resistências" i="fa-shield" b=res bl="res" nada="Nenhuma"}}
+      <div class="bt-sec"><div class="bt-sec-t"><i class="fa-solid fa-heart-pulse"></i> Salvamentos{{#if @root.gmVendo}}{{> bt-olho-bloco bl="lado" salv=1 oculto=lado.oculto}}{{/if}}</div>
+        <div class="bt-salv">{{#each lado.salv}}<span class="{{#unless rev}}bt-oculto{{/unless}} {{#if aprox}}bt-aprox{{/if}}"><b>{{rot}}</b>{{txt}}{{#if est}}{{> bt-aprox}}{{/if}}{{#if @root.gmVendo}}{{> bt-olho k=k rev=rev}}{{/if}}</span>{{else}}<span>?</span>{{/each}}</div></div>
+      {{> bt-lista t="Deslocamentos" i="fa-shoe-prints" b=desl bl="desl" nada="—"}}
+      <div class="bt-sec"><div class="bt-sec-t"><i class="fa-solid fa-book-open"></i> Encontros</div>
+        <div class="bt-formas">{{#each formas}}<span class="{{#if n}}on{{/if}}" data-tooltip="{{dica}}"><i class="fa-solid {{icone}}"></i> {{nome}}{{#if (gt n 1)}} ×{{n}}{{/if}}</span>{{/each}}</div></div>
+    </aside>
+
+    <main class="bt-principal">
+      <div class="bt-nome">
+        <h2>{{nome}} <a data-action="nomeGrupo" data-tooltip="O nome que o grupo usa"><i class="fa-solid fa-pen"></i></a></h2>
+        {{#if nomeItem}}{{#unless (eq nomeItem.txt nome)}}<small class="{{#unless nomeItem.rev}}bt-oculto{{/unless}}">{{nomeItem.txt}}</small>{{/unless}}{{/if}}
+        {{#if @root.gmVendo}}<span class="bt-olho-linha">nome {{> bt-olho k="nome" rev=nomeItem.rev}}</span>{{/if}}
+        {{#if nivel}}<span class="bt-nivel {{#unless nivel.rev}}bt-oculto{{/unless}}">{{nivel.txt}}{{#with nivel}}{{#if est}} {{> bt-aprox}}{{/if}}{{/with}}{{#if @root.gmVendo}}{{> bt-olho k="nivel" rev=nivel.rev}}{{/if}}</span>{{/if}}
+      </div>
+      <nav class="bt-abas">{{#each abas}}<a class="{{#if ativa}}ativa{{/if}}" data-action="aba" data-id="{{id}}">{{nome}}</a>{{/each}}</nav>
+
+      {{#if (eq aba "stats")}}
+      <div class="bt-sec bt-tracos">
+        {{#each cab.itens}}<span class="bt-chip tam {{#unless rev}}bt-oculto{{/unless}}">{{txt}}{{#if @root.gmVendo}}{{> bt-olho k=k rev=rev}}{{/if}}</span>{{/each}}
+        {{#each tracos.itens}}<span class="bt-chip {{#unless rev}}bt-oculto{{/unless}}">{{txt}}{{#if @root.gmVendo}}{{> bt-olho k=k rev=rev}}{{/if}}</span>{{else}}{{#unless cab.itens.length}}<span>?</span>{{/unless}}{{/each}}
+        {{#if @root.gmVendo}}{{> bt-olho-bloco bl="cab,traco" oculto=(or cab.oculto tracos.oculto)}}{{/if}}
+      </div>
+      {{#if rk}}<div class="bt-sec bt-rk"><div class="bt-sec-t"><i class="fa-solid fa-brain"></i> Recordar Conhecimento <small>(só você vê)</small>
+        <button type="button" data-action="pedirTeste"><i class="fa-solid fa-dice-d20"></i> Pedir teste</button></div>
+        <div class="bt-chips"><span class="bt-chip">CD {{rk.cd}}: {{#each rk.pericias}}{{nome}}{{#unless @last}}, {{/unless}}{{else}}(sem perícia pelos traços){{/each}}</span>
+        {{#if rk.loreFacil}}<span class="bt-chip">Saber específico: CD {{rk.loreFacil}} (fácil) ou {{rk.loreMuitoFacil}} (muito fácil)</span>{{/if}}</div></div>
+      {{else}}{{#unless @root.gm}}<div class="bt-sec bt-rk"><button type="button" data-action="pedirTeste"><i class="fa-solid fa-brain"></i> Recordar Conhecimento</button></div>{{/unless}}{{/if}}
+      {{#if pedra}}<div class="bt-sec bt-pedra"><div class="bt-sec-t"><i class="fa-solid fa-gem"></i> Pedra de essência{{#if @root.gmVendo}}{{> bt-olho k="pedra" rev=pedra.rev}}{{/if}}</div>
+        <div class="bt-chips">{{#if pedra.cor}}<span class="bt-chip">{{pedra.cor}}</span>{{/if}}{{#if pedra.densidade}}<span class="bt-chip">{{pedra.densidade}}</span>{{/if}}{{#if pedra.afinidade}}<span class="bt-chip">Afinidade: {{pedra.afinidade}}</span>{{/if}}<span class="bt-chip">Pecado: {{pedra.pecado}}</span>{{#if pedra.qualidade}}<span class="bt-chip">Extraída: {{pedra.qualidade}}</span>{{/if}}</div></div>{{/if}}
+      {{#if familia.length}}<div class="bt-sec"><div class="bt-sec-t"><i class="fa-solid fa-timeline"></i> Versões mais velhas <small>(por alto)</small></div>
+        <ul class="bt-familia">{{#each familia}}<li>{{txt}}</li>{{/each}}</ul></div>{{/if}}
+      <div class="bt-duas">
+        {{> bt-bloco t="Atributos" i="fa-dumbbell" b=atr bl="atr" grade=1}}
+        {{> bt-bloco t="Sentidos" i="fa-eye" b=sent bl="sent"}}
+      </div>
+      {{> bt-bloco t="Perícias" i="fa-medal" b=per bl="per"}}
+      <div class="bt-sec"><div class="bt-sec-t"><i class="fa-solid fa-khanda"></i> Ataques{{#if @root.gmVendo}}{{> bt-olho-bloco bl="atq,atqd" oculto=atq.oculto}}{{/if}}</div>
+        {{#each atq.itens}}<div class="bt-atq {{#unless rev}}bt-oculto{{/unless}}">
+          <div><b>{{tipoAtq}}</b> ◆ <b>{{txt}}</b> {{#if tracos}}<small>({{tracos}})</small>{{/if}}{{#if @root.gmVendo}}{{> bt-olho k=k rev=rev}}{{/if}}</div>
+          {{#if det}}<div class="bt-atq-det {{#unless det.rev}}bt-oculto{{/unless}}">{{det.txt}}{{#if @root.gmVendo}}{{> bt-olho k=det.k rev=det.rev}}{{/if}}</div>{{/if}}
+        </div>{{else}}<p class="bt-nada">?</p>{{/each}}</div>
+      {{> bt-bloco t="Ações" i="fa-bolt" b=acao bl="acao" desc=1}}
+      {{> bt-bloco t="Passivas" i="fa-hand-sparkles" b=pass bl="pass" desc=1}}
+      {{/if}}
+
+      {{#if (eq aba "mag")}}{{> bt-bloco t="Magias" i="fa-wand-sparkles" b=mag bl="mag"}}{{/if}}
+
+      {{#if (eq aba "saber")}}<div class="bt-sec"><div class="bt-sec-t"><i class="fa-solid fa-scroll"></i> Saber{{#if @root.gmVendo}}{{#if saber}}{{> bt-olho k="saber" rev=saber.rev}}{{/if}}{{/if}}</div>
+        {{#if saber}}<div class="bt-saber {{#unless saber.rev}}bt-oculto{{/unless}}">{{{saber.html}}}</div>{{else}}<p class="bt-nada">{{#if @root.gmVendo}}A ficha não tem notas públicas (aba Notas da ficha do NPC).{{else}}?{{/if}}</p>{{/if}}</div>
+        {{#each livros}}<details class="bt-sec bt-livro" open><summary class="bt-sec-t"><i class="fa-solid fa-book-open"></i> {{titulo}} <small>{{capitulo}}</small></summary><div class="tm-conteudo">{{{html}}}</div></details>{{/each}}{{/if}}
+
+      {{#if (eq aba "notas")}}
+      <div class="bt-sec"><div class="bt-sec-t"><i class="fa-solid fa-users"></i> Notas do grupo <small>(todos escrevem e veem)</small></div>
+        <textarea name="notasGrupo" rows="8">{{notasGrupo}}</textarea></div>
+      {{#if @root.gm}}<div class="bt-sec"><div class="bt-sec-t"><i class="fa-solid fa-eye-slash"></i> Notas do Mestre <small>(guardadas na ficha)</small></div>
+        <textarea name="notasMestre" rows="6">{{notasMestre}}</textarea></div>{{/if}}
+      {{/if}}
+    </main>
+  </div>
+{{/with}}{{/if}}
+</div>

@@ -1,0 +1,66 @@
+<div class="ap2">
+  <section class="ap2-npcs">
+    {{#each npcs}}
+    <div class="ap2-npc">
+      <img src="{{img}}" alt="">
+      <div class="ap2-npc-info">
+        <b>{{nome}}</b>{{#if novo}} <span class="ap2-novo">novo</span>{{/if}}
+        {{#if titulo}}<small>{{titulo}}</small>{{/if}}
+        {{#if jaConhecem}}<small class="ap2-ja">Já conhecem: {{jaConhecem}}</small>{{/if}}
+        {{#if ../deLongeVisivel}}
+          <input type="text" data-de-longe="{{id}}" value="{{deLonge}}" placeholder="Como parece de longe (ex.: Mulher de capa verde)">
+        {{/if}}
+      </div>
+      <button type="button" data-action="editar" data-id="{{id}}" title="Editar o cartão (textos, imagem)"><i class="fa-solid fa-pen"></i></button>
+    </div>
+    {{/each}}
+  </section>
+
+  <section>
+    <h3>Para quem</h3>
+    <div class="ap2-alternar">
+      <button type="button" data-action="modo" data-modo="todos" class="{{#if todos}}ativo{{/if}}">Todo o grupo</button>
+      <button type="button" data-action="modo" data-modo="alguns" class="{{#unless todos}}ativo{{/unless}}">Jogadores específicos</button>
+    </div>
+    {{#unless todos}}
+    <div class="ap2-jogadores">
+      {{#each jogadores}}
+      <label><input type="checkbox" name="usuario" value="{{id}}" {{#if marcado}}checked{{/if}}> {{nome}}{{#unless ativo}} <small>(offline)</small>{{/unless}}</label>
+      {{/each}}
+    </div>
+    <p class="ap2-dica">Para um segredo, marque só quem vai conhecer.</p>
+    {{/unless}}
+  </section>
+
+  <section>
+    <h3>Quanto conhecem</h3>
+    <div class="ap2-niveis">
+      {{#each niveis}}
+      <label class="{{#if marcado}}ativo{{/if}}"><input type="radio" name="nivel" value="{{i}}" {{#if marcado}}checked{{/if}}><span><b>{{rotulo}}</b><small>{{dica}}</small></span></label>
+      {{/each}}
+    </div>
+    {{#if deLongeVisivel}}
+    <label class="ap2-linha"><input type="checkbox" name="mostrarRetrato" {{#if mostrarRetrato}}checked{{/if}}> Mostrar o retrato (desmarcado: só uma silhueta)</label>
+    {{/if}}
+  </section>
+
+  <section class="ap2-duas">
+    <label>Atitude
+      <select name="atitude">{{#each atitudes}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>
+    </label>
+    <label>Área
+      <input type="text" name="area" value="{{area}}" placeholder="{{areaDica}}" list="rotr-areas">
+      <datalist id="rotr-areas">{{#each areas}}<option value="{{this}}"></option>{{/each}}</datalist>
+    </label>
+  </section>
+
+  <section class="ap2-opcoes">
+    <label class="ap2-linha"><input type="checkbox" name="avisar" {{#if avisar}}checked{{/if}}> Avisar no chat, com o retrato</label>
+    <label class="ap2-linha"><input type="checkbox" name="abrirTela" {{#if abrirTela}}checked{{/if}}> Abrir o cartão na tela deles agora</label>
+  </section>
+
+  <footer class="ap2-botoes">
+    <button type="button" data-action="cancelar">Cancelar</button>
+    <button type="button" data-action="revelar" class="ap2-revelar" {{#unless podeRevelar}}disabled{{/unless}}><i class="fa-solid fa-eye"></i> Revelar</button>
+  </footer>
+</div>

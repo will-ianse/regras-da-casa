@@ -1,0 +1,4425 @@
+{
+ "versao": 3,
+ "livros": [
+  {
+   "id": "runas-1-1",
+   "tipo": "receitas",
+   "nome": "Gramática das Runas, Tomo I, Parte 1: A Mão",
+   "img": "book-purple-glyph",
+   "texto": "Uma runa é uma frase: o metal lê, entende e obedece. Estas páginas são uma parte dela.",
+   "caps": [
+    {
+     "nome": "As duas primeiras frases",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "^etched",
+      "nivel": [
+       2,
+       4
+      ],
+      "raridades": [
+       "common"
+      ],
+      "nome": "^(weapon potency \\(\\+1\\)|striking)$"
+     }
+    }
+   ],
+   "cen": {
+    "golarion": {
+     "raridade": "uncommon",
+     "fator": 2
+    },
+    "faerun": {
+     "raridade": "uncommon",
+     "fator": 1.5
+    }
+   }
+  },
+  {
+   "id": "runas-1-2",
+   "tipo": "receitas",
+   "nome": "Gramática das Runas, Tomo I, Parte 2: O Corpo",
+   "img": "book-purple-glyph",
+   "texto": "Uma runa é uma frase: o metal lê, entende e obedece. Estas páginas são uma parte dela.",
+   "caps": [
+    {
+     "nome": "Frases que lembram",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "^etched",
+      "nivel": [
+       4,
+       8
+      ],
+      "raridades": [
+       "common"
+      ],
+      "nome": "^(armor potency \\(\\+1\\)|resilient|reinforcing rune \\((minor|lesser)\\))$"
+     }
+    }
+   ],
+   "cen": {
+    "golarion": {
+     "raridade": "uncommon",
+     "fator": 2
+    },
+    "faerun": {
+     "raridade": "uncommon",
+     "fator": 1.5
+    }
+   }
+  },
+  {
+   "id": "runas-1-3",
+   "tipo": "receitas",
+   "nome": "Gramática das Runas, Tomo I, Parte 3: As Primeiras Palavras",
+   "img": "book-purple-glyph",
+   "texto": "Uma runa é uma frase: o metal lê, entende e obedece. Estas páginas são uma parte dela.",
+   "caps": [
+    {
+     "nome": "Dizer \"diferente\"",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "etched.*weapon",
+      "nivel": [
+       3,
+       4
+      ],
+      "raridades": [
+       "common"
+      ],
+      "semNome": "potency|^striking|resilient|reinforcing"
+     }
+    }
+   ],
+   "cen": {
+    "golarion": {
+     "raridade": "uncommon",
+     "fator": 2
+    },
+    "faerun": {
+     "raridade": "uncommon",
+     "fator": 1.5
+    }
+   }
+  },
+  {
+   "id": "runas-2-1",
+   "tipo": "receitas",
+   "nome": "Gramática das Runas, Tomo II, Parte 1: Frases de Temperamento",
+   "img": "book-purple-glyph",
+   "texto": "Uma runa é uma frase: o metal lê, entende e obedece. Estas páginas são uma parte dela.",
+   "caps": [
+    {
+     "nome": "Lâminas com opinião",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "etched.*weapon",
+      "nivel": [
+       5,
+       6
+      ],
+      "raridades": [
+       "common"
+      ],
+      "semNome": "potency|^striking|resilient|reinforcing"
+     }
+    }
+   ],
+   "cen": {
+    "golarion": {
+     "raridade": "rare",
+     "fator": 2
+    },
+    "faerun": {
+     "raridade": "uncommon",
+     "fator": 1.5
+    }
+   }
+  },
+  {
+   "id": "runas-2-2",
+   "tipo": "receitas",
+   "nome": "Gramática das Runas, Tomo II, Parte 2: A Roupa Também Fala",
+   "img": "book-purple-glyph",
+   "texto": "Uma runa é uma frase: o metal lê, entende e obedece. Estas páginas são uma parte dela.",
+   "caps": [
+    {
+     "nome": "Armaduras com modos",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "etched.*armor",
+      "nivel": [
+       5,
+       6
+      ],
+      "raridades": [
+       "common"
+      ],
+      "semNome": "potency|^striking|resilient|reinforcing"
+     }
+    }
+   ],
+   "cen": {
+    "golarion": {
+     "raridade": "rare",
+     "fator": 2
+    },
+    "faerun": {
+     "raridade": "uncommon",
+     "fator": 1.5
+    }
+   }
+  },
+  {
+   "id": "runas-2-3",
+   "tipo": "receitas",
+   "nome": "Gramática das Runas, Tomo II, Parte 3: De Muitos Lados",
+   "img": "book-purple-glyph",
+   "texto": "Uma runa é uma frase: o metal lê, entende e obedece. Estas páginas são uma parte dela.",
+   "caps": [
+    {
+     "nome": "Couraças e raízes",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "^etched",
+      "nivel": [
+       7,
+       7
+      ],
+      "raridades": [
+       "common"
+      ],
+      "semNome": "potency|^striking|resilient|reinforcing"
+     }
+    }
+   ],
+   "cen": {
+    "golarion": {
+     "raridade": "rare",
+     "fator": 2
+    },
+    "faerun": {
+     "raridade": "uncommon",
+     "fator": 1.5
+    }
+   }
+  },
+  {
+   "id": "runas-3-1",
+   "tipo": "receitas",
+   "nome": "Gramática das Runas, Tomo III, Parte 1: Os Elementos",
+   "img": "book-purple-glyph",
+   "texto": "Uma runa é uma frase: o metal lê, entende e obedece. Estas páginas são uma parte dela.",
+   "caps": [
+    {
+     "nome": "Fogo, gelo, raio, ácido e trovão",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "etched.*weapon",
+      "nivel": [
+       8,
+       8
+      ],
+      "raridades": [
+       "common"
+      ],
+      "semNome": "potency|^striking|resilient|reinforcing"
+     }
+    }
+   ],
+   "cen": {
+    "golarion": {
+     "raridade": "rare",
+     "fator": 2
+    },
+    "faerun": {
+     "raridade": "uncommon",
+     "fator": 1.5
+    }
+   }
+  },
+  {
+   "id": "runas-3-2",
+   "tipo": "receitas",
+   "nome": "Gramática das Runas, Tomo III, Parte 2: O Golpe Que Não Chega",
+   "img": "book-purple-glyph",
+   "texto": "Uma runa é uma frase: o metal lê, entende e obedece. Estas páginas são uma parte dela.",
+   "caps": [
+    {
+     "nome": "Sumir, planar, resistir",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "etched.*armor",
+      "nivel": [
+       8,
+       8
+      ],
+      "raridades": [
+       "common"
+      ],
+      "semNome": "potency|^striking|resilient|reinforcing"
+     }
+    }
+   ],
+   "cen": {
+    "golarion": {
+     "raridade": "rare",
+     "fator": 2
+    },
+    "faerun": {
+     "raridade": "uncommon",
+     "fator": 1.5
+    }
+   }
+  },
+  {
+   "id": "runas-3-3",
+   "tipo": "receitas",
+   "nome": "Gramática das Runas, Tomo III, Parte 3: Frases Compridas",
+   "img": "book-purple-glyph",
+   "texto": "Uma runa é uma frase: o metal lê, entende e obedece. Estas páginas são uma parte dela.",
+   "caps": [
+    {
+     "nome": "Uma lâmina por frase",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "^etched",
+      "nivel": [
+       9,
+       10
+      ],
+      "raridades": [
+       "common"
+      ],
+      "semNome": "potency"
+     }
+    }
+   ],
+   "cen": {
+    "golarion": {
+     "raridade": "rare",
+     "fator": 2
+    },
+    "faerun": {
+     "raridade": "rare",
+     "fator": 1.5
+    }
+   }
+  },
+  {
+   "id": "runas-4-1",
+   "tipo": "receitas",
+   "nome": "Gramática das Runas, Tomo IV, Parte 1: A Primeira Frase, em Voz Alta",
+   "img": "book-purple-glyph",
+   "texto": "Uma runa é uma frase: o metal lê, entende e obedece. Estas páginas são uma parte dela.",
+   "caps": [
+    {
+     "nome": "As fundamentais maiores",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "^etched",
+      "nivel": [
+       10,
+       14
+      ],
+      "raridades": [
+       "common"
+      ],
+      "nome": "^(weapon potency \\(\\+2\\)|armor potency \\(\\+2\\)|striking \\(greater\\)|resilient \\(greater\\)|reinforcing rune \\(greater\\))$"
+     }
+    }
+   ],
+   "cen": {
+    "golarion": {
+     "raridade": "rare",
+     "fator": 2
+    },
+    "faerun": {
+     "raridade": "rare",
+     "fator": 1.5
+    }
+   }
+  },
+  {
+   "id": "runas-4-2",
+   "tipo": "receitas",
+   "nome": "Gramática das Runas, Tomo IV, Parte 2: Luz, Asa e Juramento",
+   "img": "book-purple-glyph",
+   "texto": "Uma runa é uma frase: o metal lê, entende e obedece. Estas páginas são uma parte dela.",
+   "caps": [
+    {
+     "nome": "Palavras santas e profanas",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "^etched",
+      "nivel": [
+       11,
+       14
+      ],
+      "raridades": [
+       "common"
+      ],
+      "semNome": "potency|^striking|resilient|reinforcing"
+     }
+    }
+   ],
+   "cen": {
+    "golarion": {
+     "raridade": "rare",
+     "fator": 2
+    },
+    "faerun": {
+     "raridade": "rare",
+     "fator": 1.5
+    }
+   }
+  },
+  {
+   "id": "runas-5-1",
+   "tipo": "receitas",
+   "nome": "Gramática das Runas, Tomo V, Parte 1: A Última Página",
+   "img": "book-purple-glyph",
+   "texto": "Uma runa é uma frase: o metal lê, entende e obedece. Estas páginas são uma parte dela.",
+   "caps": [
+    {
+     "nome": "As fundamentais supremas",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "^etched",
+      "nivel": [
+       16,
+       20
+      ],
+      "raridades": [
+       "common"
+      ],
+      "nome": "^(weapon potency \\(\\+3\\)|armor potency \\(\\+3\\)|striking \\(major\\)|resilient \\(major\\)|reinforcing rune \\((major|supreme)\\))$"
+     }
+    }
+   ],
+   "cen": {
+    "golarion": {
+     "raridade": "unique",
+     "fator": 2
+    },
+    "faerun": {
+     "raridade": "rare",
+     "fator": 1.5
+    }
+   }
+  },
+  {
+   "id": "runas-5-2",
+   "tipo": "receitas",
+   "nome": "Gramática das Runas, Tomo V, Parte 2: O Que Não Devia Funcionar",
+   "img": "book-purple-glyph",
+   "texto": "Uma runa é uma frase: o metal lê, entende e obedece. Estas páginas são uma parte dela.",
+   "caps": [
+    {
+     "nome": "As últimas palavras",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "^etched",
+      "nivel": [
+       15,
+       20
+      ],
+      "raridades": [
+       "common"
+      ],
+      "semNome": "potency|^striking|resilient|reinforcing"
+     }
+    }
+   ],
+   "cen": {
+    "golarion": {
+     "raridade": "unique",
+     "fator": 2
+    },
+    "faerun": {
+     "raridade": "rare",
+     "fator": 1.5
+    }
+   }
+  },
+  {
+   "id": "bombas-1-1",
+   "tipo": "receitas",
+   "nome": "O Fogo Engarrafado, Tomo I, Parte 1: Os Quatro Frascos",
+   "img": "book-symbol-fire-gold-orange",
+   "texto": "\"Leia longe de velas\", diz a capa. Quem escreveu tem uma sobrancelha só.",
+   "caps": [
+    {
+     "nome": "Os clássicos",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "todos": [
+       "bomb",
+       "alchemical"
+      ],
+      "nivel": [
+       1,
+       2
+      ],
+      "raridades": [
+       "common"
+      ],
+      "nome": "^(acid flask|alchemist's fire|bottled lightning|frost vial|blasting stone)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bombas-1-2",
+   "tipo": "receitas",
+   "nome": "O Fogo Engarrafado, Tomo I, Parte 2: Os Esquisitos",
+   "img": "book-symbol-fire-gold-orange",
+   "texto": "\"Leia longe de velas\", diz a capa. Quem escreveu tem uma sobrancelha só.",
+   "caps": [
+    {
+     "nome": "Cola, fedor e susto",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "todos": [
+       "bomb",
+       "alchemical"
+      ],
+      "nivel": [
+       1,
+       2
+      ],
+      "raridades": [
+       "common"
+      ],
+      "semNome": "^(acid flask|alchemist's fire|bottled lightning|frost vial|blasting stone)|versatile vial"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bombas-2-1",
+   "tipo": "receitas",
+   "nome": "O Fogo Engarrafado, Tomo II, Parte 1: Vidro Grosso",
+   "img": "book-symbol-fire-gold-orange",
+   "texto": "\"Leia longe de velas\", diz a capa. Quem escreveu tem uma sobrancelha só.",
+   "caps": [
+    {
+     "nome": "Os clássicos, mais fortes",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "todos": [
+       "bomb",
+       "alchemical"
+      ],
+      "nivel": [
+       3,
+       4
+      ],
+      "raridades": [
+       "common"
+      ],
+      "nome": "^(acid flask|alchemist's fire|bottled lightning|frost vial|blasting stone)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bombas-2-2",
+   "tipo": "receitas",
+   "nome": "O Fogo Engarrafado, Tomo II, Parte 2: Prateleiras Separadas",
+   "img": "book-symbol-fire-gold-orange",
+   "texto": "\"Leia longe de velas\", diz a capa. Quem escreveu tem uma sobrancelha só.",
+   "caps": [
+    {
+     "nome": "Cristal, sol e praga",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "todos": [
+       "bomb",
+       "alchemical"
+      ],
+      "nivel": [
+       3,
+       4
+      ],
+      "raridades": [
+       "common"
+      ],
+      "semNome": "^(acid flask|alchemist's fire|bottled lightning|frost vial|blasting stone)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bombas-3",
+   "tipo": "receitas",
+   "nome": "O Fogo Engarrafado, Tomo III: Longe da Praça",
+   "img": "book-symbol-fire-gold-orange",
+   "texto": "\"Leia longe de velas\", diz a capa. Quem escreveu tem uma sobrancelha só.",
+   "caps": [
+    {
+     "nome": "Bombas maiores",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "todos": [
+       "bomb",
+       "alchemical"
+      ],
+      "nivel": [
+       5,
+       14
+      ],
+      "raridades": [
+       "common"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "bombas-4",
+   "tipo": "receitas",
+   "nome": "O Fogo Engarrafado, Tomo IV: Ao Próximo",
+   "img": "book-symbol-fire-gold-orange",
+   "texto": "\"Leia longe de velas\", diz a capa. Quem escreveu tem uma sobrancelha só.",
+   "caps": [
+    {
+     "nome": "Bombas supremas",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "todos": [
+       "bomb",
+       "alchemical"
+      ],
+      "nivel": [
+       15,
+       20
+      ],
+      "raridades": [
+       "common"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "boticario-1-1",
+   "tipo": "receitas",
+   "nome": "O Boticário, Tomo I, Parte 1: Curar",
+   "img": "book-symbol-potion-blue",
+   "texto": "Livro de botica com manchas de todas as cores. As doses estão sublinhadas três vezes.",
+   "caps": [
+    {
+     "nome": "Remédios de todo dia",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       1,
+       5
+      ],
+      "raridades": [
+       "common"
+      ],
+      "tracos": [
+       "elixir"
+      ],
+      "sem": [
+       "mutagen"
+      ],
+      "nome": "affliction|antiplague|antidote|numbing|elixir of life|vaccine|catharsis|soothing|blood booster|contagion|warding"
+     }
+    }
+   ]
+  },
+  {
+   "id": "boticario-1-2",
+   "tipo": "receitas",
+   "nome": "O Boticário, Tomo I, Parte 2: Ver, Correr, Sumir",
+   "img": "book-symbol-potion-blue",
+   "texto": "Livro de botica com manchas de todas as cores. As doses estão sublinhadas três vezes.",
+   "caps": [
+    {
+     "nome": "Elixires de aventura",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       1,
+       5
+      ],
+      "raridades": [
+       "common"
+      ],
+      "tracos": [
+       "elixir"
+      ],
+      "sem": [
+       "mutagen"
+      ],
+      "semNome": "affliction|antiplague|antidote|numbing|elixir of life|vaccine|catharsis|soothing|blood booster|contagion|warding"
+     }
+    }
+   ]
+  },
+  {
+   "id": "boticario-2-1",
+   "tipo": "receitas",
+   "nome": "O Boticário, Tomo II, Parte 1: Remédio Forte",
+   "img": "book-symbol-potion-blue",
+   "texto": "Livro de botica com manchas de todas as cores. As doses estão sublinhadas três vezes.",
+   "caps": [
+    {
+     "nome": "Quando o outro frasco não resolveu",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       6,
+       13
+      ],
+      "raridades": [
+       "common"
+      ],
+      "tracos": [
+       "elixir"
+      ],
+      "sem": [
+       "mutagen"
+      ],
+      "nome": "affliction|antiplague|antidote|numbing|elixir of life|vaccine|catharsis|soothing|blood booster|contagion|warding"
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "boticario-2-2",
+   "tipo": "receitas",
+   "nome": "O Boticário, Tomo II, Parte 2: Meio Tom Acima",
+   "img": "book-symbol-potion-blue",
+   "texto": "Livro de botica com manchas de todas as cores. As doses estão sublinhadas três vezes.",
+   "caps": [
+    {
+     "nome": "Névoa, telhado e mar",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       6,
+       12
+      ],
+      "raridades": [
+       "common"
+      ],
+      "tracos": [
+       "elixir"
+      ],
+      "sem": [
+       "mutagen"
+      ],
+      "semNome": "affliction|antiplague|antidote|numbing|elixir of life|vaccine|catharsis|soothing|blood booster|contagion|warding"
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "mutagenicos-1",
+   "tipo": "receitas",
+   "nome": "O Corpo É um Rascunho, Tomo I",
+   "img": "book-embossed-roots-green",
+   "texto": "Capa de couro. No começo a letra é de médico; no fim, nem é letra.",
+   "caps": [
+    {
+     "nome": "Primeiras correções",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       1,
+       2
+      ],
+      "raridades": [
+       "common"
+      ],
+      "tracos": [
+       "mutagen"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mutagenicos-2",
+   "tipo": "receitas",
+   "nome": "O Corpo É um Rascunho, Tomo II",
+   "img": "book-embossed-roots-green",
+   "texto": "Capa de couro. No começo a letra é de médico; no fim, nem é letra.",
+   "caps": [
+    {
+     "nome": "Nunca me senti tão bem",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       3,
+       10
+      ],
+      "raridades": [
+       "common"
+      ],
+      "tracos": [
+       "mutagen"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "mutagenicos-3",
+   "tipo": "receitas",
+   "nome": "O Corpo É um Rascunho, Tomo III",
+   "img": "book-embossed-roots-green",
+   "texto": "Capa de couro. No começo a letra é de médico; no fim, nem é letra.",
+   "caps": [
+    {
+     "nome": "mais",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       11,
+       20
+      ],
+      "raridades": [
+       "common"
+      ],
+      "tracos": [
+       "mutagen"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "venenos-1-1",
+   "tipo": "receitas",
+   "nome": "Tratado dos Venenos, Tomo I, Parte 1: Na Lâmina",
+   "img": "book-symbol-skull-grey",
+   "texto": "Sem autor, sem data e sem título na lombada. Quem vende jura que é para fazer antídotos.",
+   "caps": [
+    {
+     "nome": "Venenos de ferimento",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       1,
+       6
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ],
+      "todos": [
+       "poison",
+       "alchemical"
+      ],
+      "categorias": [
+       "poison"
+      ],
+      "tracos": [
+       "injury"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "venenos-1-2",
+   "tipo": "receitas",
+   "nome": "Tratado dos Venenos, Tomo I, Parte 2: No Copo",
+   "img": "book-symbol-skull-grey",
+   "texto": "Sem autor, sem data e sem título na lombada. Quem vende jura que é para fazer antídotos.",
+   "caps": [
+    {
+     "nome": "Venenos de mesa",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       1,
+       6
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ],
+      "todos": [
+       "poison",
+       "alchemical"
+      ],
+      "categorias": [
+       "poison"
+      ],
+      "tracos": [
+       "ingested"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "venenos-1-3",
+   "tipo": "receitas",
+   "nome": "Tratado dos Venenos, Tomo I, Parte 3: No Ar e na Pele",
+   "img": "book-symbol-skull-grey",
+   "texto": "Sem autor, sem data e sem título na lombada. Quem vende jura que é para fazer antídotos.",
+   "caps": [
+    {
+     "nome": "Maçanetas, cartas e leques",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       1,
+       6
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ],
+      "todos": [
+       "poison",
+       "alchemical"
+      ],
+      "categorias": [
+       "poison"
+      ],
+      "tracos": [
+       "inhaled",
+       "contact"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "venenos-2-1",
+   "tipo": "receitas",
+   "nome": "Tratado dos Venenos, Tomo II, Parte 1: Caça Grande",
+   "img": "book-symbol-skull-grey",
+   "texto": "Sem autor, sem data e sem título na lombada. Quem vende jura que é para fazer antídotos.",
+   "caps": [
+    {
+     "nome": "Lâminas para monstros",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       7,
+       12
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ],
+      "todos": [
+       "poison",
+       "alchemical"
+      ],
+      "categorias": [
+       "poison"
+      ],
+      "tracos": [
+       "injury"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "venenos-2-2",
+   "tipo": "receitas",
+   "nome": "Tratado dos Venenos, Tomo II, Parte 2: Banquetes de Estado",
+   "img": "book-symbol-skull-grey",
+   "texto": "Sem autor, sem data e sem título na lombada. Quem vende jura que é para fazer antídotos.",
+   "caps": [
+    {
+     "nome": "A demora é o álibi",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       7,
+       12
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ],
+      "todos": [
+       "poison",
+       "alchemical"
+      ],
+      "categorias": [
+       "poison"
+      ],
+      "tracos": [
+       "ingested",
+       "inhaled",
+       "contact"
+      ],
+      "sem": [
+       "injury"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "venenos-3",
+   "tipo": "receitas",
+   "nome": "Tratado dos Venenos, Tomo III: As Que a Guilda Não Guarda Juntas",
+   "img": "book-symbol-skull-grey",
+   "texto": "Sem autor, sem data e sem título na lombada. Quem vende jura que é para fazer antídotos.",
+   "caps": [
+    {
+     "nome": "As últimas receitas",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       13,
+       20
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ],
+      "todos": [
+       "poison",
+       "alchemical"
+      ],
+      "categorias": [
+       "poison"
+      ],
+      "tracos": [
+       "injury",
+       "ingested",
+       "inhaled",
+       "contact"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "pocoes-1-1",
+   "tipo": "receitas",
+   "nome": "Poções do Viajante, Tomo I, Parte 1: Cura e Troco",
+   "img": "book-clasp-spiral-green",
+   "texto": "Um receituário de templo, escrito para quem nunca viu um caldeirão de verdade.",
+   "caps": [
+    {
+     "nome": "Primeiras poções",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       1,
+       3
+      ],
+      "raridades": [
+       "common"
+      ],
+      "todos": [
+       "potion",
+       "magical"
+      ],
+      "nome": "healing|retaliation|antivenom|ration"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pocoes-1-2",
+   "tipo": "receitas",
+   "nome": "Poções do Viajante, Tomo I, Parte 2: Corpo Emprestado",
+   "img": "book-clasp-spiral-green",
+   "texto": "Um receituário de templo, escrito para quem nunca viu um caldeirão de verdade.",
+   "caps": [
+    {
+     "nome": "Lagartixa, peixe, pulga",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       1,
+       5
+      ],
+      "raridades": [
+       "common"
+      ],
+      "todos": [
+       "potion",
+       "magical"
+      ],
+      "semNome": "healing|retaliation|antivenom|ration|breath"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pocoes-2-1",
+   "tipo": "receitas",
+   "nome": "Poções do Viajante, Tomo II, Parte 1: Resistir",
+   "img": "book-clasp-spiral-green",
+   "texto": "Um receituário de templo, escrito para quem nunca viu um caldeirão de verdade.",
+   "caps": [
+    {
+     "nome": "Um gole antes do fogo",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       4,
+       10
+      ],
+      "raridades": [
+       "common"
+      ],
+      "todos": [
+       "potion",
+       "magical"
+      ],
+      "nome": "healing|retaliation|resistance|grounding"
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "pocoes-2-2",
+   "tipo": "receitas",
+   "nome": "Poções do Viajante, Tomo II, Parte 2: O Hálito Emprestado",
+   "img": "book-clasp-spiral-green",
+   "texto": "Um receituário de templo, escrito para quem nunca viu um caldeirão de verdade.",
+   "caps": [
+    {
+     "nome": "Sopros em vidro",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       5,
+       10
+      ],
+      "raridades": [
+       "common"
+      ],
+      "todos": [
+       "potion",
+       "magical"
+      ],
+      "nome": "breath"
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "pocoes-2-3",
+   "tipo": "receitas",
+   "nome": "Poções do Viajante, Tomo II, Parte 3: Voar, Correr, Rugir",
+   "img": "book-clasp-spiral-green",
+   "texto": "Um receituário de templo, escrito para quem nunca viu um caldeirão de verdade.",
+   "caps": [
+    {
+     "nome": "Efeitos com janela aberta",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       6,
+       10
+      ],
+      "raridades": [
+       "common"
+      ],
+      "todos": [
+       "potion",
+       "magical"
+      ],
+      "semNome": "healing|retaliation|resistance|grounding|breath"
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "talismas-1-1",
+   "tipo": "receitas",
+   "nome": "Penduricalhos de Guerra, Tomo I, Parte 1: Na Arma",
+   "img": "book-embossed-jewel-gold-purple",
+   "texto": "Cada talismã vem com um desenho em tamanho real e um conto curto sobre quem se salvou por causa dele.",
+   "caps": [
+    {
+     "nome": "Talismãs de arma",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       1,
+       4
+      ],
+      "raridades": [
+       "common"
+      ],
+      "todos": [
+       "talisman"
+      ],
+      "sem": [
+       "fulu"
+      ],
+      "uso": "weapon|firearm|crossbow|staff"
+     }
+    }
+   ]
+  },
+  {
+   "id": "talismas-1-2",
+   "tipo": "receitas",
+   "nome": "Penduricalhos de Guerra, Tomo I, Parte 2: Na Armadura",
+   "img": "book-embossed-jewel-gold-purple",
+   "texto": "Cada talismã vem com um desenho em tamanho real e um conto curto sobre quem se salvou por causa dele.",
+   "caps": [
+    {
+     "nome": "Talismãs de armadura e de bolso",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       1,
+       4
+      ],
+      "raridades": [
+       "common"
+      ],
+      "todos": [
+       "talisman"
+      ],
+      "sem": [
+       "fulu"
+      ],
+      "semUso": "weapon|firearm|crossbow|staff"
+     }
+    }
+   ]
+  },
+  {
+   "id": "talismas-2-1",
+   "tipo": "receitas",
+   "nome": "Penduricalhos de Guerra, Tomo II, Parte 1: Golpes que Decidem",
+   "img": "book-embossed-jewel-gold-purple",
+   "texto": "Cada talismã vem com um desenho em tamanho real e um conto curto sobre quem se salvou por causa dele.",
+   "caps": [
+    {
+     "nome": "Talismãs fortes de arma",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       5,
+       10
+      ],
+      "raridades": [
+       "common"
+      ],
+      "todos": [
+       "talisman"
+      ],
+      "sem": [
+       "fulu"
+      ],
+      "uso": "weapon|firearm|crossbow|staff"
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "talismas-2-2",
+   "tipo": "receitas",
+   "nome": "Penduricalhos de Guerra, Tomo II, Parte 2: Quem Não Cai",
+   "img": "book-embossed-jewel-gold-purple",
+   "texto": "Cada talismã vem com um desenho em tamanho real e um conto curto sobre quem se salvou por causa dele.",
+   "caps": [
+    {
+     "nome": "Talismãs fortes de armadura",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       5,
+       10
+      ],
+      "raridades": [
+       "common"
+      ],
+      "todos": [
+       "talisman"
+      ],
+      "sem": [
+       "fulu"
+      ],
+      "semUso": "weapon|firearm|crossbow|staff"
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "fulus-1",
+   "tipo": "receitas",
+   "nome": "Cartas a Espíritos, Parte 1: Papéis de Porta",
+   "img": "book-red-square",
+   "texto": "Papel amarelo, tinta de cinábrio, mão limpa. Uma carta curta endereçada a um espírito.",
+   "caps": [
+    {
+     "nome": "Fulus da casa",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       1,
+       4
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ],
+      "todos": [
+       "fulu"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "fulus-2",
+   "tipo": "receitas",
+   "nome": "Cartas a Espíritos, Parte 2: Papéis de Luta",
+   "img": "book-red-square",
+   "texto": "Papel amarelo, tinta de cinábrio, mão limpa. Uma carta curta endereçada a um espírito.",
+   "caps": [
+    {
+     "nome": "Fulus de combate",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       5,
+       8
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ],
+      "todos": [
+       "fulu"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "armadilhas-1",
+   "tipo": "receitas",
+   "nome": "O Caminho do Caçador, Parte 1: Armadilhas de Trilha",
+   "img": "book-worn-green",
+   "texto": "Caderno de campo, com pedaços de corda colados nas páginas para mostrar os nós.",
+   "caps": [
+    {
+     "nome": "De trilha",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       1,
+       4
+      ],
+      "raridades": [
+       "common"
+      ],
+      "todos": [
+       "snare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "armadilhas-2",
+   "tipo": "receitas",
+   "nome": "O Caminho do Caçador, Parte 2: Armadilhas de Mestre",
+   "img": "book-worn-green",
+   "texto": "Caderno de campo, com pedaços de corda colados nas páginas para mostrar os nós.",
+   "caps": [
+    {
+     "nome": "De mestre",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       5,
+       12
+      ],
+      "raridades": [
+       "common"
+      ],
+      "todos": [
+       "snare"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "municao-1",
+   "tipo": "receitas",
+   "nome": "Flechas com Opinião, Parte 1",
+   "img": "book-worn-teal",
+   "texto": "Flecha comum resolve a maioria das discussões. Estas são para as outras.",
+   "caps": [
+    {
+     "nome": "As de todo dia",
+     "regra": {
+      "tipos": [
+       "ammo"
+      ],
+      "nivel": [
+       1,
+       4
+      ],
+      "raridades": [
+       "common"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "municao-2",
+   "tipo": "receitas",
+   "nome": "Flechas com Opinião, Parte 2",
+   "img": "book-worn-teal",
+   "texto": "Flecha comum resolve a maioria das discussões. Estas são para as outras.",
+   "caps": [
+    {
+     "nome": "As de encomenda",
+     "regra": {
+      "tipos": [
+       "ammo"
+      ],
+      "nivel": [
+       5,
+       8
+      ],
+      "raridades": [
+       "common"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "cajados-1",
+   "tipo": "receitas",
+   "nome": "O Galho que Fala, Parte 1",
+   "img": "book-embossed-roots-green",
+   "texto": "Todo galho já quis dizer alguma coisa. O artesão de cajados é quem escuta.",
+   "caps": [
+    {
+     "nome": "Os primeiros cajados",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "todos": [
+       "staff"
+      ],
+      "nivel": [
+       3,
+       5
+      ],
+      "raridades": [
+       "common"
+      ],
+      "semNome": "lute|mandolin|bagpipe|drums of war|composer staff"
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "cajados-2",
+   "tipo": "receitas",
+   "nome": "O Galho que Fala, Parte 2",
+   "img": "book-embossed-roots-green",
+   "texto": "Todo galho já quis dizer alguma coisa. O artesão de cajados é quem escuta.",
+   "caps": [
+    {
+     "nome": "Cajados com agenda própria",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "todos": [
+       "staff"
+      ],
+      "nivel": [
+       6,
+       8
+      ],
+      "raridades": [
+       "common"
+      ],
+      "semNome": "lute|mandolin|bagpipe|drums of war|composer staff"
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "instrumentos",
+   "tipo": "receitas",
+   "nome": "Cordas, Couro e Encrenca: Instrumentos Mágicos",
+   "img": "book-purple-gem",
+   "texto": "Partituras na metade da frente, diagramas na metade de trás. Alguém tocou o livro.",
+   "caps": [
+    {
+     "nome": "Instrumentos de guerra e de fuga",
+     "regra": {
+      "tipos": [
+       "weapon",
+       "equipment"
+      ],
+      "nivel": [
+       3,
+       8
+      ],
+      "raridades": [
+       "common"
+      ],
+      "nome": "lute|mandolin|bagpipe|drums of war|composer staff|maestro's instrument|conductor's instrument|virtuoso|cajon|warhorn"
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "vestir-1",
+   "tipo": "receitas",
+   "nome": "O Guarda-Roupa do Aventureiro, Parte 1: Capas e Botas",
+   "img": "book-backed-silver-red",
+   "texto": "A espada diz o que você faz; a capa diz quem você é. Com moldes de papel dobrados no fim.",
+   "caps": [
+    {
+     "nome": "Capas, botas e trajes",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "todos": [
+       "invested"
+      ],
+      "nivel": [
+       1,
+       6
+      ],
+      "raridades": [
+       "common"
+      ],
+      "uso": "worncloak|wornshoes|worngarment|wornclothing"
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "vestir-2",
+   "tipo": "receitas",
+   "nome": "O Guarda-Roupa do Aventureiro, Parte 2: Anéis e Luvas",
+   "img": "book-backed-silver-red",
+   "texto": "A espada diz o que você faz; a capa diz quem você é. Com moldes de papel dobrados no fim.",
+   "caps": [
+    {
+     "nome": "Anéis, luvas, braceletes e cintos",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "todos": [
+       "invested"
+      ],
+      "nivel": [
+       1,
+       6
+      ],
+      "raridades": [
+       "common"
+      ],
+      "uso": "^worn",
+      "nome": "\\brings?\\b|glove|bracelet|bracers|belt|armband|gauntlet|bandolier"
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "vestir-3",
+   "tipo": "receitas",
+   "nome": "O Guarda-Roupa do Aventureiro, Parte 3: Máscaras e Chapéus",
+   "img": "book-backed-silver-red",
+   "texto": "A espada diz o que você faz; a capa diz quem você é. Com moldes de papel dobrados no fim.",
+   "caps": [
+    {
+     "nome": "Óculos, máscaras, chapéus e colares",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "todos": [
+       "invested"
+      ],
+      "nivel": [
+       1,
+       6
+      ],
+      "raridades": [
+       "common"
+      ],
+      "uso": "wornmask|worneyepiece|wornheadwear|worncollar"
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "engenhocas-1",
+   "tipo": "receitas",
+   "nome": "Sobrou uma Peça, Parte 1: Primeira Caixa",
+   "img": "book-tooled-brass-brown",
+   "texto": "Manual de montagem. Sobrou uma peça? Normal.",
+   "caps": [
+    {
+     "nome": "Molas, lentes e corda",
+     "regra": {
+      "tracos": [
+       "gadget"
+      ],
+      "nivel": [
+       1,
+       2
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "engenhocas-2",
+   "tipo": "receitas",
+   "nome": "Sobrou uma Peça, Parte 2: Segunda Caixa",
+   "img": "book-tooled-brass-brown",
+   "texto": "Manual de montagem. Sobrou uma peça? Normal.",
+   "caps": [
+    {
+     "nome": "Vapor e lagartixa",
+     "regra": {
+      "tracos": [
+       "gadget"
+      ],
+      "nivel": [
+       3,
+       6
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "bancada-1",
+   "tipo": "receitas",
+   "nome": "Livro de Coisas que Explodem Pouco, Parte 1",
+   "img": "book-plain-orange",
+   "texto": "Escrito a pedido da esposa do autor.",
+   "caps": [
+    {
+     "nome": "Truques de bolso",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       1,
+       3
+      ],
+      "raridades": [
+       "common"
+      ],
+      "todos": [
+       "alchemical"
+      ],
+      "sem": [
+       "elixir",
+       "poison",
+       "bomb",
+       "mutagen",
+       "snare",
+       "drug",
+       "gadget"
+      ],
+      "semNome": "colorful coating|sprite apple"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bancada-2",
+   "tipo": "receitas",
+   "nome": "Livro de Coisas que Explodem Pouco, Parte 2",
+   "img": "book-plain-orange",
+   "texto": "Escrito a pedido da esposa do autor.",
+   "caps": [
+    {
+     "nome": "Truques de mala",
+     "regra": {
+      "tipos": [
+       "consumable"
+      ],
+      "nivel": [
+       4,
+       6
+      ],
+      "raridades": [
+       "common"
+      ],
+      "todos": [
+       "alchemical"
+      ],
+      "sem": [
+       "elixir",
+       "poison",
+       "bomb",
+       "mutagen",
+       "snare",
+       "drug",
+       "gadget"
+      ],
+      "semNome": "colorful coating|sprite apple"
+     }
+    }
+   ]
+  },
+  {
+   "id": "arreios-1",
+   "tipo": "receitas",
+   "nome": "O Bicho Faz o Trabalho: Arreios e Bardas",
+   "img": "book-simple-brown",
+   "texto": "Cheira a couro e a maçã. As medidas são em palmos de cavalariço.",
+   "caps": [
+    {
+     "nome": "Arreios e bardas",
+     "regra": {
+      "tipos": [
+       "armor",
+       "equipment"
+      ],
+      "tracos": [
+       "companion"
+      ],
+      "nivel": [
+       0,
+       8
+      ],
+      "raridades": [
+       "common"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "armas-anas",
+   "tipo": "receitas",
+   "nome": "Quarenta Forjas: Armas Anãs",
+   "img": "book-symbol-axe-brown",
+   "texto": "Uma ferreira percorreu quarenta forjas e copiou os moldes, quase sempre com licença. Este caderno foi provado com os dentes.",
+   "caps": [
+    {
+     "nome": "Machados, martelos e lâminas de clã",
+     "regra": {
+      "tipos": [
+       "weapon",
+       "armor",
+       "shield"
+      ],
+      "tracos": [
+       "dwarf"
+      ],
+      "nivel": [
+       0,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "armas-anas-2",
+   "tipo": "receitas",
+   "nome": "Quarenta Forjas: As Runas do Punhal de Clã",
+   "img": "book-symbol-axe-brown",
+   "texto": "Uma ferreira percorreu quarenta forjas e copiou os moldes, quase sempre com licença. Os anões pediram que não fosse vendido. Pediram caro.",
+   "caps": [
+    {
+     "nome": "Runas de família",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "uso": "clan-dagger",
+      "nivel": [
+       1,
+       12
+      ],
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "armas-elficas",
+   "tipo": "receitas",
+   "nome": "Quarenta Forjas: Armas Élficas",
+   "img": "book-leaves-circle",
+   "texto": "Uma ferreira percorreu quarenta forjas e copiou os moldes, quase sempre com licença. Metade do texto fala da paciência.",
+   "caps": [
+    {
+     "nome": "Lâminas curvas e madeiras vivas",
+     "regra": {
+      "tipos": [
+       "weapon",
+       "armor",
+       "shield"
+      ],
+      "tracos": [
+       "elf"
+      ],
+      "nivel": [
+       0,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "armas-goblins",
+   "tipo": "receitas",
+   "nome": "Quarenta Forjas: Armas Goblins",
+   "img": "book-worn-red",
+   "texto": "Uma ferreira percorreu quarenta forjas e copiou os moldes, quase sempre com licença. Alguém mordeu a capa.",
+   "caps": [
+    {
+     "nome": "Corta-cachorro, corta-cavalo e BUM",
+     "regra": {
+      "tipos": [
+       "weapon",
+       "armor",
+       "shield"
+      ],
+      "tracos": [
+       "goblin"
+      ],
+      "nivel": [
+       0,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "armas-orcs",
+   "tipo": "receitas",
+   "nome": "Quarenta Forjas: Armas Orcs",
+   "img": "book-face-black",
+   "texto": "Uma ferreira percorreu quarenta forjas e copiou os moldes, quase sempre com licença. Direto, sem enfeite nenhum.",
+   "caps": [
+    {
+     "nome": "Armas do clã",
+     "regra": {
+      "tipos": [
+       "weapon",
+       "armor",
+       "shield"
+      ],
+      "tracos": [
+       "orc"
+      ],
+      "nivel": [
+       0,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "armas-gnomas",
+   "tipo": "receitas",
+   "nome": "Quarenta Forjas: Armas Gnomas",
+   "img": "book-notebook-spiral-blue",
+   "texto": "Uma ferreira percorreu quarenta forjas e copiou os moldes, quase sempre com licença. Com perguntas nas margens, em outra letra.",
+   "caps": [
+    {
+     "nome": "Invenções",
+     "regra": {
+      "tipos": [
+       "weapon",
+       "armor",
+       "shield"
+      ],
+      "tracos": [
+       "gnome"
+      ],
+      "nivel": [
+       0,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "armas-halflings",
+   "tipo": "receitas",
+   "nome": "Quarenta Forjas: Armas Halflings",
+   "img": "book-worn-brown",
+   "texto": "Uma ferreira percorreu quarenta forjas e copiou os moldes, quase sempre com licença. Tem uma receita de torta no meio.",
+   "caps": [
+    {
+     "nome": "Armas de estrada",
+     "regra": {
+      "tipos": [
+       "weapon",
+       "armor",
+       "shield"
+      ],
+      "tracos": [
+       "halfling"
+      ],
+      "nivel": [
+       0,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "armas-distantes",
+   "tipo": "receitas",
+   "nome": "Quarenta Forjas: Armas de Terras Distantes",
+   "img": "book-symbol-anchor-brown",
+   "texto": "Uma ferreira percorreu quarenta forjas e copiou os moldes, quase sempre com licença. O último da série.",
+   "caps": [
+    {
+     "nome": "Legiões hobgoblins",
+     "regra": {
+      "tipos": [
+       "weapon",
+       "armor",
+       "shield"
+      ],
+      "tracos": [
+       "hobgoblin"
+      ],
+      "nivel": [
+       0,
+       5
+      ]
+     }
+    },
+    {
+     "nome": "Kobolds, felinos e tengus",
+     "regra": {
+      "tipos": [
+       "weapon",
+       "armor",
+       "shield"
+      ],
+      "tracos": [
+       "kobold",
+       "catfolk",
+       "tengu"
+      ],
+      "nivel": [
+       0,
+       5
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "b-goblins",
+   "tipo": "bestiario",
+   "nome": "Goblins: Fogo, Canções e Picles",
+   "img": "book-red-exclamation",
+   "texto": "Escrito por uma miliciana que sobreviveu a três ataques. Tem um capítulo inteiro que é só a palavra \"cavalos\" riscada.",
+   "caps": [
+    {
+     "nome": "A tribo",
+     "regra": {
+      "nivel": [
+       -1,
+       1
+      ],
+      "tracos": [
+       "goblin"
+      ],
+      "sem": [
+       "hobgoblin",
+       "undead"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Chefes e bandos",
+     "regra": {
+      "nivel": [
+       2,
+       8
+      ],
+      "tracos": [
+       "goblin"
+      ],
+      "sem": [
+       "hobgoblin",
+       "undead"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Cães e outros bichos deles",
+     "regra": {
+      "nivel": [
+       -1,
+       8
+      ],
+      "nome": "goblin dog|barghest",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-hobgoblins",
+   "tipo": "bestiario",
+   "nome": "A Legião: Hobgoblins e Bugbears",
+   "img": "book-embossed-steel-brown",
+   "texto": "Manual de campanha de um capitão humano. As margens têm correções em letra hobgoblin, todas certas.",
+   "caps": [
+    {
+     "nome": "Soldados e bugbears",
+     "regra": {
+      "nivel": [
+       -1,
+       4
+      ],
+      "tracos": [
+       "hobgoblin"
+      ],
+      "nome": "bugbear",
+      "ou": true,
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Oficiais e batalhões",
+     "regra": {
+      "nivel": [
+       5,
+       12
+      ],
+      "tracos": [
+       "hobgoblin"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-orcs",
+   "tipo": "bestiario",
+   "nome": "Orcs: Ferro, Clã e Fúria",
+   "img": "book-worn-red",
+   "texto": "O autor viveu dois invernos num clã. Voltou com três cicatrizes, uma esposa e boas histórias.",
+   "caps": [
+    {
+     "nome": "O clã",
+     "regra": {
+      "nivel": [
+       -1,
+       2
+      ],
+      "tracos": [
+       "orc"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Veteranos e bandos de guerra",
+     "regra": {
+      "nivel": [
+       3,
+       12
+      ],
+      "tracos": [
+       "orc"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-gnolls",
+   "tipo": "bestiario",
+   "nome": "Risos na Savana: Gnolls",
+   "img": "book-worn-brown",
+   "texto": "Também chamados de kholo. O livro insiste que nem todos são inimigos, e lista os sinais de quando são.",
+   "caps": [
+    {
+     "nome": "A matilha",
+     "regra": {
+      "nivel": [
+       -1,
+       12
+      ],
+      "tracos": [
+       "kholo",
+       "gnoll"
+      ],
+      "nome": "kholo|gnoll",
+      "ou": true,
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-kobolds",
+   "tipo": "bestiario",
+   "nome": "Kobolds: Pequenos, Muitos e com Armadilhas",
+   "img": "book-worn-teal",
+   "texto": "Metade do livro é sobre kobolds. A outra metade é sobre onde não pisar.",
+   "caps": [
+    {
+     "nome": "O covil",
+     "regra": {
+      "nivel": [
+       -1,
+       12
+      ],
+      "tracos": [
+       "kobold"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-elfos",
+   "tipo": "bestiario",
+   "nome": "Os Povos do Bosque e do Abismo: Elfos e Drow",
+   "img": "book-leaves-circle",
+   "texto": "Um elfo escreveu sobre os seus e, a contragosto, sobre os parentes de baixo.",
+   "caps": [
+    {
+     "nome": "Elfos",
+     "regra": {
+      "nivel": [
+       -1,
+       14
+      ],
+      "tracos": [
+       "elf"
+      ],
+      "sem": [
+       "undead",
+       "drow"
+      ],
+      "semNome": "drow",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Drow",
+     "regra": {
+      "nivel": [
+       -1,
+       14
+      ],
+      "nome": "drow",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "b-harpias",
+   "tipo": "bestiario",
+   "nome": "Meio Gente, Meio Bicho: Harpias, Centauros e Medusas",
+   "img": "book-symbol-bat-red",
+   "texto": "Recomenda cera nos ouvidos, um espelho no bolso e educação com os centauros.",
+   "caps": [
+    {
+     "nome": "Harpias, centauros, minotauros e medusas",
+     "regra": {
+      "nivel": [
+       -1,
+       7
+      ],
+      "nome": "^(harpy|centaur|minotaur|medusa)",
+      "sem": [
+       "undead"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Grifos, mantícoras, quimeras e esfinges",
+     "regra": {
+      "nivel": [
+       -1,
+       9
+      ],
+      "nome": "griffon|manticore|chimera|sphinx",
+      "semNome": "paaridar|swarm",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-mar",
+   "tipo": "bestiario",
+   "nome": "O Povo das Marés: Sahuagins e Merfolk",
+   "img": "book-symbol-anchor",
+   "texto": "Diário de bordo de três navios. O último registro está pela metade. Os sahuagins aparecem com o nome que dão a si mesmos: sedacthy.",
+   "caps": [
+    {
+     "nome": "Sahuagins (sedacthy)",
+     "regra": {
+      "nivel": [
+       -1,
+       12
+      ],
+      "nome": "sedacthy|sahuagin",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Merfolk e outros vizinhos do mar",
+     "regra": {
+      "nivel": [
+       -1,
+       8
+      ],
+      "tracos": [
+       "merfolk",
+       "athamaru"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-brejo",
+   "tipo": "bestiario",
+   "nome": "Povos do Brejo: Lagartos, Sapos e Serpentes",
+   "img": "book-reye-reptile-brown",
+   "texto": "O cartógrafo preferia conversar antes de correr. Quase sempre dava certo.",
+   "caps": [
+    {
+     "nome": "Povo-lagarto",
+     "regra": {
+      "nivel": [
+       -1,
+       12
+      ],
+      "tracos": [
+       "lizardfolk"
+      ],
+      "sem": [
+       "undead"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Boggards",
+     "regra": {
+      "nivel": [
+       -1,
+       12
+      ],
+      "tracos": [
+       "boggard"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Povo-serpente",
+     "regra": {
+      "nivel": [
+       -1,
+       12
+      ],
+      "tracos": [
+       "serpentfolk"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-estrada",
+   "tipo": "bestiario",
+   "nome": "Gente de Pena, Bigode e Rabo: Tengus, Ratos e Felinos",
+   "img": "book-notes-ragged-green",
+   "texto": "Um guia de boas maneiras para estalagens movimentadas.",
+   "caps": [
+    {
+     "nome": "Povos da estrada",
+     "regra": {
+      "nivel": [
+       -1,
+       12
+      ],
+      "tracos": [
+       "tengu",
+       "ratfolk",
+       "catfolk"
+      ],
+      "sem": [
+       "undead"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-esqueletos-zumbis",
+   "tipo": "bestiario",
+   "nome": "O Guia do Coveiro: Esqueletos e Zumbis",
+   "img": "book-symbol-skull-grey",
+   "texto": "Um coveiro, um sacerdote e uma pá. Cada capítulo termina com \"e então queimamos\".",
+   "caps": [
+    {
+     "nome": "Esqueletos",
+     "regra": {
+      "nivel": [
+       -1,
+       6
+      ],
+      "tracos": [
+       "skeleton"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Zumbis",
+     "regra": {
+      "nivel": [
+       -1,
+       6
+      ],
+      "tracos": [
+       "zombie"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Os enormes",
+     "regra": {
+      "nivel": [
+       7,
+       13
+      ],
+      "tracos": [
+       "skeleton",
+       "zombie"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-carnicais",
+   "tipo": "bestiario",
+   "nome": "Fome Sem Fim: Carniçais e Múmias",
+   "img": "book-face-black",
+   "texto": "Não leia comendo. Não leia perto de quem está com fome há muito tempo.",
+   "caps": [
+    {
+     "nome": "Carniçais",
+     "regra": {
+      "nivel": [
+       -1,
+       10
+      ],
+      "tracos": [
+       "ghoul"
+      ],
+      "nome": "ghoul|ghast|lacedon|kabriri",
+      "ou": true,
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Múmias",
+     "regra": {
+      "nivel": [
+       -1,
+       10
+      ],
+      "tracos": [
+       "mummy"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-fantasmas",
+   "tipo": "bestiario",
+   "nome": "Vozes no Corredor: Fantasmas e Sombras",
+   "img": "book-symbol-spiral-silver-blue",
+   "texto": "A autora entrevistou cada um deles. Pergunta favorita: \"o que falta para o senhor ir embora?\"",
+   "caps": [
+    {
+     "nome": "Os que ficaram",
+     "regra": {
+      "nivel": [
+       -1,
+       6
+      ],
+      "todos": [
+       "undead",
+       "incorporeal"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Os que odeiam",
+     "regra": {
+      "nivel": [
+       7,
+       12
+      ],
+      "todos": [
+       "undead",
+       "incorporeal"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-vampiros",
+   "tipo": "bestiario",
+   "nome": "Sangue Antigo: Vampiros",
+   "img": "book-embossed-jewel-blue-red",
+   "texto": "Encadernado em veludo. O dono anterior deixou uma marca de dentes na lombada.",
+   "caps": [
+    {
+     "nome": "Servos e crias",
+     "regra": {
+      "nivel": [
+       -1,
+       8
+      ],
+      "tracos": [
+       "vampire"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Senhores da noite",
+     "regra": {
+      "nivel": [
+       9,
+       20
+      ],
+      "tracos": [
+       "vampire"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "b-necrologium",
+   "tipo": "bestiario",
+   "nome": "Necrologium: Lichs, Cavaleiros e Reis Mortos",
+   "img": "book-embossed-spiral-purple-white",
+   "texto": "Há seis cópias conhecidas. Cinco estão em cofres de templos. O texto vai ficando mais curto a cada página, como se o autor tivesse pressa.",
+   "caps": [
+    {
+     "nome": "Lichs e cavaleiros da morte",
+     "regra": {
+      "nivel": [
+       9,
+       25
+      ],
+      "todos": [
+       "undead"
+      ],
+      "nome": "lich|graveknight|death",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Reis e profetas mumificados",
+     "regra": {
+      "nivel": [
+       9,
+       25
+      ],
+      "todos": [
+       "undead"
+      ],
+      "tracos": [
+       "mummy"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Espectros sem nome",
+     "regra": {
+      "nivel": [
+       13,
+       25
+      ],
+      "todos": [
+       "undead",
+       "incorporeal"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "b-animais",
+   "tipo": "bestiario",
+   "nome": "Bichos do Mato e do Curral",
+   "img": "book-worn-green",
+   "texto": "Um livro para fazendeiros, com conselhos práticos: qual foge, qual morde e qual finge que foge.",
+   "caps": [
+    {
+     "nome": "Bichos pequenos",
+     "regra": {
+      "nivel": [
+       -1,
+       0
+      ],
+      "tracos": [
+       "animal"
+      ],
+      "raridades": [
+       "common"
+      ]
+     }
+    },
+    {
+     "nome": "Bichos que se defendem",
+     "regra": {
+      "nivel": [
+       1,
+       1
+      ],
+      "tracos": [
+       "animal"
+      ],
+      "raridades": [
+       "common"
+      ],
+      "sem": [
+       "dinosaur"
+      ]
+     }
+    },
+    {
+     "nome": "Bichos que atacam",
+     "regra": {
+      "nivel": [
+       2,
+       2
+      ],
+      "tracos": [
+       "animal"
+      ],
+      "raridades": [
+       "common"
+      ],
+      "sem": [
+       "dinosaur"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-predadores",
+   "tipo": "bestiario",
+   "nome": "Predadores: Os Que Matam Gente",
+   "img": "book-embossed-bound-brown",
+   "texto": "Escrito por um caçador, terminado pela viúva dele.",
+   "caps": [
+    {
+     "nome": "Caçadores",
+     "regra": {
+      "nivel": [
+       3,
+       3
+      ],
+      "tracos": [
+       "animal"
+      ],
+      "raridades": [
+       "common"
+      ],
+      "sem": [
+       "dinosaur"
+      ]
+     }
+    },
+    {
+     "nome": "Senhores do território",
+     "regra": {
+      "nivel": [
+       4,
+       5
+      ],
+      "tracos": [
+       "animal"
+      ],
+      "raridades": [
+       "common"
+      ],
+      "sem": [
+       "dinosaur"
+      ]
+     }
+    },
+    {
+     "nome": "Bestas de cerco",
+     "regra": {
+      "nivel": [
+       6,
+       8
+      ],
+      "tracos": [
+       "animal"
+      ],
+      "raridades": [
+       "common"
+      ],
+      "sem": [
+       "dinosaur"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-dinossauros",
+   "tipo": "bestiario",
+   "nome": "Lagartos-Trovão: Dinossauros e Colossos",
+   "img": "book-symbol-triangle-silver-brown",
+   "texto": "Ninguém acreditou na autora até ela voltar com um dente do tamanho de um remo.",
+   "caps": [
+    {
+     "nome": "Dinossauros",
+     "regra": {
+      "nivel": [
+       -1,
+       18
+      ],
+      "tracos": [
+       "dinosaur"
+      ],
+      "sem": [
+       "undead"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Os últimos colossos",
+     "regra": {
+      "nivel": [
+       9,
+       20
+      ],
+      "tracos": [
+       "animal"
+      ],
+      "sem": [
+       "dinosaur"
+      ],
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "b-feras",
+   "tipo": "bestiario",
+   "nome": "Feras Encantadas",
+   "img": "book-eye-purple",
+   "texto": "Nem animal, nem monstro, garante a autora. Ela perdeu dois dedos tentando provar.",
+   "caps": [
+    {
+     "nome": "Feras menores",
+     "regra": {
+      "nivel": [
+       -1,
+       3
+      ],
+      "tracos": [
+       "beast"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    },
+    {
+     "nome": "Feras perigosas",
+     "regra": {
+      "nivel": [
+       4,
+       6
+      ],
+      "tracos": [
+       "beast"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-feras-2",
+   "tipo": "bestiario",
+   "nome": "Feras Encantadas, Tomo II: As Que Viram Lenda",
+   "img": "book-eye-red",
+   "texto": "Desta vez ela perdeu a mão. O livro é dedicado à outra.",
+   "caps": [
+    {
+     "nome": "Terrores",
+     "regra": {
+      "nivel": [
+       7,
+       10
+      ],
+      "tracos": [
+       "beast"
+      ],
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Lendas vivas",
+     "regra": {
+      "nivel": [
+       11,
+       25
+      ],
+      "tracos": [
+       "beast"
+      ],
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "b-licantropos",
+   "tipo": "bestiario",
+   "nome": "Lua Cheia: Lobisomens e Outros Trocadores de Pele",
+   "img": "book-turquoise-moon",
+   "texto": "Um calendário lunar vem costurado na contracapa. Alguém marcou datas.",
+   "caps": [
+    {
+     "nome": "Licantropos",
+     "regra": {
+      "nivel": [
+       -1,
+       12
+      ],
+      "tracos": [
+       "werecreature"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-aberracoes",
+   "tipo": "bestiario",
+   "nome": "O Que Mora Embaixo: Aberrações e Limos",
+   "img": "book-mimic",
+   "texto": "O livro é meio úmido. Ninguém sabe por quê, e é melhor não perguntar.",
+   "caps": [
+    {
+     "nome": "Aberrações pequenas",
+     "regra": {
+      "nivel": [
+       -1,
+       3
+      ],
+      "tracos": [
+       "aberration"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    },
+    {
+     "nome": "Aberrações que caçam",
+     "regra": {
+      "nivel": [
+       4,
+       6
+      ],
+      "tracos": [
+       "aberration"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    },
+    {
+     "nome": "Limos e gosmas",
+     "regra": {
+      "nivel": [
+       -1,
+       7
+      ],
+      "tracos": [
+       "ooze"
+      ],
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-aberracoes-2",
+   "tipo": "bestiario",
+   "nome": "O Que Não Devia Ter Nome",
+   "img": "book-eye-pink",
+   "texto": "As frases mudam de sentido na segunda leitura. Os templos pedem que não haja uma terceira.",
+   "caps": [
+    {
+     "nome": "Mentes estranhas",
+     "regra": {
+      "nivel": [
+       7,
+       10
+      ],
+      "tracos": [
+       "aberration"
+      ],
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Horrores",
+     "regra": {
+      "nivel": [
+       11,
+       14
+      ],
+      "tracos": [
+       "aberration"
+      ],
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "O fim da página",
+     "regra": {
+      "nivel": [
+       15,
+       25
+      ],
+      "tracos": [
+       "aberration"
+      ],
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "b-trolls-ogros",
+   "tipo": "bestiario",
+   "nome": "Grandes, Burros e com Fome: Ogros e Trolls",
+   "img": "book-face-blue",
+   "texto": "A primeira regra é fogo. A segunda é correr. A terceira é não confundir as duas.",
+   "caps": [
+    {
+     "nome": "Ogros e oni",
+     "regra": {
+      "nivel": [
+       -1,
+       8
+      ],
+      "tracos": [
+       "giant"
+      ],
+      "nome": "ogre|oni",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Trolls",
+     "regra": {
+      "nivel": [
+       -1,
+       10
+      ],
+      "tracos": [
+       "troll"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-gigantes",
+   "tipo": "bestiario",
+   "nome": "Quando o Chão Treme: Gigantes",
+   "img": "book-rounded-blue",
+   "texto": "O autor mediu as pegadas, as clavas e a distância segura. A última medida foi corrigida várias vezes.",
+   "caps": [
+    {
+     "nome": "Ciclopes e parentes menores",
+     "regra": {
+      "nivel": [
+       -1,
+       6
+      ],
+      "tracos": [
+       "giant"
+      ],
+      "semNome": "ogre|oni$|troll",
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Gigantes da terra",
+     "regra": {
+      "nivel": [
+       7,
+       9
+      ],
+      "tracos": [
+       "giant"
+      ],
+      "semNome": "ogre|oni$|onidoshi|troll",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Gigantes do fogo, das nuvens e das tumbas",
+     "regra": {
+      "nivel": [
+       10,
+       12
+      ],
+      "tracos": [
+       "giant"
+      ],
+      "semNome": "ogre|oni$|troll",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "b-gigantes-2",
+   "tipo": "bestiario",
+   "nome": "Crônica dos Titãs",
+   "img": "book-embossed-gold-red",
+   "texto": "Placas de pedra copiadas em papel. Pesa mais do que parece, e fala de coroas, runas e de quem mandava em quem.",
+   "caps": [
+    {
+     "nome": "Os senhores dos gigantes",
+     "regra": {
+      "nivel": [
+       13,
+       25
+      ],
+      "tracos": [
+       "giant",
+       "titan"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "b-dragoes-menores",
+   "tipo": "bestiario",
+   "nome": "Escamas Menores: Dracos e Dragonetes",
+   "img": "book-symbol-lightning-silver-blue",
+   "texto": "Para quem jura que viu um dragão. Quase sempre foi um destes.",
+   "caps": [
+    {
+     "nome": "Dragonetes e dracos",
+     "regra": {
+      "nivel": [
+       -1,
+       5
+      ],
+      "tracos": [
+       "dragon"
+      ],
+      "semNome": "young|adult|ancient|zombie|snake|kobold",
+      "sem": [
+       "undead"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Wyverns e dracos grandes",
+     "regra": {
+      "nivel": [
+       6,
+       11
+      ],
+      "tracos": [
+       "dragon"
+      ],
+      "semNome": "young|adult|ancient|zombie|swarm",
+      "sem": [
+       "undead"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-dragoes-jovens",
+   "tipo": "bestiario",
+   "nome": "Escamas Novas: Dragões Jovens",
+   "img": "book-embossed-jewel-gold-green",
+   "texto": "Os jovens crescem, e o livro arrisca uns palpites sobre o que vem depois.",
+   "caps": [
+    {
+     "nome": "Os da ideia",
+     "regra": {
+      "nivel": [
+       5,
+       12
+      ],
+      "tracos": [
+       "dragon"
+      ],
+      "nome": "\\(young\\)",
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Cromáticos: tomar",
+     "regra": {
+      "nivel": [
+       4,
+       13
+      ],
+      "nome": "^(red|blue|green|black|white) dragon \\(young\\)",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Metálicos: guardar",
+     "regra": {
+      "nivel": [
+       4,
+       13
+      ],
+      "nome": "^(gold|silver|bronze|copper|brass) dragon \\(young\\)",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "b-draco-1-1",
+   "tipo": "bestiario",
+   "nome": "Draconomicon, Tomo I, Parte 1: Os Cromáticos",
+   "img": "book-tooled-eye-gold-red",
+   "texto": "Capa de escama, fechos de prata e um aviso na primeira página: \"eles também leem\". A lista de donos tem quase todos os nomes riscados.",
+   "caps": [
+    {
+     "nome": "Adultos",
+     "regra": {
+      "nivel": [
+       8,
+       18
+      ],
+      "nome": "^(red|blue|green|black|white) dragon \\(adult\\)",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Anciões",
+     "regra": {
+      "nivel": [
+       12,
+       24
+      ],
+      "nome": "^(red|blue|green|black|white) dragon \\(ancient\\)",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "b-draco-1-2",
+   "tipo": "bestiario",
+   "nome": "Draconomicon, Tomo I, Parte 2: Os Metálicos",
+   "img": "book-tooled-eye-gold-red",
+   "texto": "Capa de escama, fechos de prata e um aviso na primeira página: \"eles também leem\". A lista de donos tem quase todos os nomes riscados.",
+   "caps": [
+    {
+     "nome": "Adultos",
+     "regra": {
+      "nivel": [
+       8,
+       18
+      ],
+      "nome": "^(gold|silver|bronze|copper|brass) dragon \\(adult\\)",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Anciões",
+     "regra": {
+      "nivel": [
+       12,
+       24
+      ],
+      "nome": "^(gold|silver|bronze|copper|brass) dragon \\(ancient\\)",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "b-draco-1-3",
+   "tipo": "bestiario",
+   "nome": "Draconomicon, Tomo I, Parte 3: Os da Ideia",
+   "img": "book-tooled-eye-gold-red",
+   "texto": "Capa de escama, fechos de prata e um aviso na primeira página: \"eles também leem\". A lista de donos tem quase todos os nomes riscados.",
+   "caps": [
+    {
+     "nome": "Adultos",
+     "regra": {
+      "nivel": [
+       9,
+       17
+      ],
+      "tracos": [
+       "dragon"
+      ],
+      "nome": "\\(adult\\)",
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Anciões",
+     "regra": {
+      "nivel": [
+       13,
+       22
+      ],
+      "tracos": [
+       "dragon"
+      ],
+      "nome": "\\(ancient\\)",
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "b-draco-1-4",
+   "tipo": "bestiario",
+   "nome": "Draconomicon, Tomo I, Parte 4: Os Linnorms",
+   "img": "book-tooled-eye-gold-red",
+   "texto": "Capa de escama, fechos de prata e um aviso na primeira página: \"eles também leem\". A lista de donos tem quase todos os nomes riscados.",
+   "caps": [
+    {
+     "nome": "Linnorms",
+     "regra": {
+      "nivel": [
+       7,
+       22
+      ],
+      "tracos": [
+       "dragon"
+      ],
+      "nome": "linnorm",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "b-draconomicon-2",
+   "tipo": "bestiario",
+   "nome": "Draconomicon, Tomo II: Os Arquidragões",
+   "img": "book-tooled-gold-purple",
+   "texto": "Dizem que só existe uma cópia, e que ela é guardada por um deles.",
+   "caps": [
+    {
+     "nome": "Arquidragões",
+     "regra": {
+      "nivel": [
+       17,
+       25
+      ],
+      "tracos": [
+       "dragon"
+      ],
+      "nome": "archdragon",
+      "semNome": "spellcaster",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Dragões que não morreram direito",
+     "regra": {
+      "nivel": [
+       9,
+       25
+      ],
+      "todos": [
+       "dragon",
+       "undead"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "b-fadas",
+   "tipo": "bestiario",
+   "nome": "Boas Maneiras com Fadas",
+   "img": "book-symbol-leaf-gold-green",
+   "texto": "Regra um: não aceite comida. Regra dois: não recuse comida. O resto do livro explica a diferença.",
+   "caps": [
+    {
+     "nome": "Fadas pequenas",
+     "regra": {
+      "nivel": [
+       -1,
+       2
+      ],
+      "tracos": [
+       "fey"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    },
+    {
+     "nome": "Fadas do bosque e da água",
+     "regra": {
+      "nivel": [
+       3,
+       6
+      ],
+      "tracos": [
+       "fey"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-fadas-2",
+   "tipo": "bestiario",
+   "nome": "A Corte das Fadas",
+   "img": "book-symbol-hexagram-silver-red",
+   "texto": "O texto só aparece sob a luz da lua, e às vezes elogia o leitor.",
+   "caps": [
+    {
+     "nome": "Nobres e pesadelos",
+     "regra": {
+      "nivel": [
+       7,
+       25
+      ],
+      "tracos": [
+       "fey"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "b-plantas",
+   "tipo": "bestiario",
+   "nome": "O Jardim Que Morde: Plantas e Fungos",
+   "img": "book-symbol-plant-brown",
+   "texto": "Herbário com amostras prensadas. Uma delas se mexeu.",
+   "caps": [
+    {
+     "nome": "Mudas e cogumelos",
+     "regra": {
+      "nivel": [
+       -1,
+       3
+      ],
+      "tracos": [
+       "plant",
+       "fungus"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    },
+    {
+     "nome": "Plantas que caçam",
+     "regra": {
+      "nivel": [
+       4,
+       8
+      ],
+      "tracos": [
+       "plant",
+       "fungus"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-infernais",
+   "tipo": "bestiario",
+   "nome": "Diabretes, Demônios e Outras Pragas",
+   "img": "book-purple-cross",
+   "texto": "Cópia de um manual de exorcistas, com partes riscadas pela igreja. Dá para ler contra a luz.",
+   "caps": [
+    {
+     "nome": "Demônios menores",
+     "regra": {
+      "nivel": [
+       -1,
+       6
+      ],
+      "tracos": [
+       "demon"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Diabos menores",
+     "regra": {
+      "nivel": [
+       -1,
+       6
+      ],
+      "tracos": [
+       "devil"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Outros infernais",
+     "regra": {
+      "nivel": [
+       -1,
+       6
+      ],
+      "tracos": [
+       "fiend"
+      ],
+      "sem": [
+       "demon",
+       "devil"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-infernais-2",
+   "tipo": "bestiario",
+   "nome": "Os Nomes de Baixo: Grandes Demônios e Diabos",
+   "img": "book-embossed-jewel-gold-purple",
+   "texto": "Os nomes verdadeiros foram trocados por números. Mesmo assim, não leia em voz alta.",
+   "caps": [
+    {
+     "nome": "Demônios",
+     "regra": {
+      "nivel": [
+       7,
+       25
+      ],
+      "tracos": [
+       "demon"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Diabos",
+     "regra": {
+      "nivel": [
+       7,
+       25
+      ],
+      "tracos": [
+       "devil"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "b-celestiais",
+   "tipo": "bestiario",
+   "nome": "Mensageiros do Alto",
+   "img": "book-symbol-cross-blue",
+   "texto": "Perguntas e respostas entre um noviço e um anjo. O anjo responde pouco.",
+   "caps": [
+    {
+     "nome": "Mensageiros e guardiões",
+     "regra": {
+      "nivel": [
+       -1,
+       7
+      ],
+      "tracos": [
+       "celestial"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    },
+    {
+     "nome": "As vozes maiores",
+     "regra": {
+      "nivel": [
+       8,
+       25
+      ],
+      "tracos": [
+       "celestial"
+      ],
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "b-construtos",
+   "tipo": "bestiario",
+   "nome": "Coisas que Não Deviam Andar: Construtos",
+   "img": "book-tooled-brass-brown",
+   "texto": "Um artífice explica, peça por peça, onde bater.",
+   "caps": [
+    {
+     "nome": "Bonecos, estátuas e autômatos",
+     "regra": {
+      "nivel": [
+       -1,
+       3
+      ],
+      "tracos": [
+       "construct"
+      ],
+      "unico": true,
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    },
+    {
+     "nome": "Guardiões",
+     "regra": {
+      "nivel": [
+       4,
+       7
+      ],
+      "tracos": [
+       "construct"
+      ],
+      "unico": true,
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-construtos-2",
+   "tipo": "bestiario",
+   "nome": "Golens e Máquinas de Guerra",
+   "img": "book-tooled-silver-blue",
+   "texto": "Plantas dobradas em oito. Faltam as páginas que dizem como desligar.",
+   "caps": [
+    {
+     "nome": "Golens e máquinas",
+     "regra": {
+      "nivel": [
+       8,
+       25
+      ],
+      "tracos": [
+       "construct"
+      ],
+      "unico": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "b-elementais",
+   "tipo": "bestiario",
+   "nome": "Os Elementos Vivos",
+   "img": "book-symbol-triangle-silver-blue",
+   "texto": "Quatro cadernos costurados num só: um chamuscado, um inchado de água, um cheio de areia e um que vive abrindo sozinho.",
+   "caps": [
+    {
+     "nome": "Fogo",
+     "regra": {
+      "nivel": [
+       -1,
+       7
+      ],
+      "todos": [
+       "elemental",
+       "fire"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    },
+    {
+     "nome": "Água e gelo",
+     "regra": {
+      "nivel": [
+       -1,
+       7
+      ],
+      "todos": [
+       "elemental"
+      ],
+      "tracos": [
+       "water",
+       "cold"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    },
+    {
+     "nome": "Terra e metal",
+     "regra": {
+      "nivel": [
+       -1,
+       7
+      ],
+      "todos": [
+       "elemental"
+      ],
+      "tracos": [
+       "earth",
+       "metal"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    },
+    {
+     "nome": "Ar e madeira",
+     "regra": {
+      "nivel": [
+       -1,
+       7
+      ],
+      "todos": [
+       "elemental"
+      ],
+      "tracos": [
+       "air",
+       "wood"
+      ],
+      "raridades": [
+       "common",
+       "uncommon"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-elementais-2",
+   "tipo": "bestiario",
+   "nome": "Os Elementos em Fúria",
+   "img": "book-teal-lightning",
+   "texto": "Escrito em quatro línguas ao mesmo tempo, que discutem entre si.",
+   "caps": [
+    {
+     "nome": "Tempestades com vontade",
+     "regra": {
+      "nivel": [
+       8,
+       25
+      ],
+      "tracos": [
+       "elemental"
+      ],
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "rare"
+  },
+  {
+   "id": "b-insetos",
+   "tipo": "bestiario",
+   "nome": "Em Ordem de Dor: Insetos, Aranhas e Vermes",
+   "img": "book-worn-brown-grey",
+   "texto": "A autora foi picada por 61 espécies. As manchas amarelas são unguento.",
+   "caps": [
+    {
+     "nome": "Aranhas, escorpiões e centopeias",
+     "regra": {
+      "nivel": [
+       -1,
+       11
+      ],
+      "nome": "spider|scorpion|centipede",
+      "semNome": "manticore|ogre|animated",
+      "sem": [
+       "undead"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Insetos e enxames",
+     "regra": {
+      "nivel": [
+       -1,
+       8
+      ],
+      "nome": "beetle|wasp|\\bant\\b|mantis|\\bfly\\b|dragonfly|cockroach|\\btick\\b|leech|moth\\b|ankhrav|mosquito",
+      "semNome": "behemoth|carapace|mammoth|witch",
+      "sem": [
+       "undead"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Vermes",
+     "regra": {
+      "nivel": [
+       4,
+       20
+      ],
+      "nome": "\\bworm\\b",
+      "semNome": "cult|prophet|mage-eater|necral",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "b-megeras",
+   "tipo": "bestiario",
+   "nome": "Três Cadeiras e Uma Panela: Megeras",
+   "img": "book-face-black",
+   "texto": "Cheira a sopa. A autora pede que não se leia em trio.",
+   "caps": [
+    {
+     "nome": "Megeras",
+     "regra": {
+      "nivel": [
+       -1,
+       12
+      ],
+      "tracos": [
+       "hag"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "b-genios",
+   "tipo": "bestiario",
+   "nome": "Três Desejos e Uma Cláusula: Gênios",
+   "img": "book-tooled-blue-yellow",
+   "texto": "Escrito por uma tradutora de contratos. As notas de rodapé são maiores do que o texto.",
+   "caps": [
+    {
+     "nome": "Gênios",
+     "regra": {
+      "nivel": [
+       -1,
+       9
+      ],
+      "tracos": [
+       "genie"
+      ],
+      "semNome": "shuyookh|^(janni|djinni|shaitan|efreeti|marid)$",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     },
+     "cen": {
+      "faerun": {
+       "semNome": "shuyookh|^(jann|jaathoom|jabali|zuhra|faydhaan|ifrit)$"
+      }
+     }
+    },
+    {
+     "nome": "Os shuyookh",
+     "regra": {
+      "nivel": [
+       8,
+       16
+      ],
+      "tracos": [
+       "genie"
+      ],
+      "nome": "shuyookh",
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "b-guias",
+   "tipo": "bestiario",
+   "nome": "Os Que Esperam na Porta: Guias dos Mortos",
+   "img": "book-symbol-canterbury-cross",
+   "texto": "A autora fazia partos de manhã e enterros à tarde.",
+   "caps": [
+    {
+     "nome": "Os que buscam",
+     "regra": {
+      "nivel": [
+       -1,
+       8
+      ],
+      "tracos": [
+       "psychopomp"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    },
+    {
+     "nome": "Os que julgam",
+     "regra": {
+      "nivel": [
+       9,
+       25
+      ],
+      "tracos": [
+       "psychopomp"
+      ],
+      "amplo": true,
+      "raridades": [
+       "common",
+       "uncommon",
+       "rare"
+      ]
+     }
+    }
+   ],
+   "raridade": "uncommon"
+  },
+  {
+   "id": "l-viajante",
+   "tipo": "leitura",
+   "nome": "Varísia sem Mapa Caro: Guia do Viajante",
+   "img": "book-symbol-anchor",
+   "texto": "Não recomenda nenhuma estalagem que tenha pago para ser recomendada. Por isso é tão fino.",
+   "preco": 3,
+   "caps": [
+    {
+     "nome": "Cidades e estradas"
+    },
+    {
+     "nome": "Gente e costumes"
+    },
+    {
+     "nome": "Perigos e conselhos"
+    }
+   ],
+   "cen": {
+    "faerun": {
+     "nome": "A Costa da Espada sem Mapa Caro: Guia do Viajante"
+    }
+   }
+  },
+  {
+   "id": "l-ruinas",
+   "tipo": "leitura",
+   "nome": "O Que Ficou de Pé: Thassilon e Outras Ruínas",
+   "img": "book-symbol-triangle-silver-purple",
+   "texto": "Uma ruína é uma pergunta que alguém fez muito alto. Este livro ensina a não gritar de volta.",
+   "preco": 12,
+   "caps": [
+    {
+     "nome": "Quem foram"
+    },
+    {
+     "nome": "Como reconhecer uma ruína"
+    },
+    {
+     "nome": "O que não tocar"
+    }
+   ],
+   "cen": {
+    "faerun": {
+     "nome": "O Que Ficou de Pé: Netheril e Outros Reinos Caídos"
+    }
+   }
+  },
+  {
+   "id": "l-deuses",
+   "tipo": "leitura",
+   "nome": "Bom-Dia a Todos: Os Deuses do Dia a Dia",
+   "img": "book-symbol-canterbury-cross",
+   "texto": "A ordem da autora a repreendeu por este livro. Ela agradeceu a repreensão.",
+   "preco": 4,
+   "caps": [
+    {
+     "nome": "Os da casa e da estrada"
+    },
+    {
+     "nome": "Os da espada e da balança"
+    },
+    {
+     "nome": "Os que não se chamam de noite"
+    }
+   ],
+   "cen": {
+    "faerun": {
+     "nome": "Bom-Dia a Todos: Os Deuses do Dia a Dia"
+    }
+   }
+  },
+  {
+   "id": "l-sociedades",
+   "tipo": "leitura",
+   "nome": "Ouvido na Sopa: Ordens, Guildas e Quadrilhas",
+   "img": "book-black-grey",
+   "texto": "Assinado \"Um garçom\". Ninguém olha para o garçom.",
+   "preco": 8,
+   "caps": [
+    {
+     "nome": "Os que ajudam (dizem)"
+    },
+    {
+     "nome": "Os que cobram"
+    }
+   ],
+   "cen": {
+    "faerun": {
+     "nome": "Ouvido na Sopa: Ordens, Guildas e Quadrilhas"
+    }
+   }
+  },
+  {
+   "id": "l-calendario",
+   "tipo": "leitura",
+   "nome": "Almanaque da Cozinha",
+   "img": "book-simple-brown",
+   "texto": "Meses, festas e previsões do tempo da mãe do impressor.",
+   "preco": 1,
+   "caps": [
+    {
+     "nome": "Os meses"
+    },
+    {
+     "nome": "As festas"
+    }
+   ],
+   "cen": {
+    "faerun": {
+     "nome": "Almanaque da Cozinha"
+    }
+   }
+  }
+ ]
+}

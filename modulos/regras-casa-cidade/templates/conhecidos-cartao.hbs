@@ -1,0 +1,131 @@
+<div class="cn">
+  {{#if vazio}}
+    <p class="cn-vazio">Este NPC não está nos conhecidos.</p>
+  {{else if naoConhece}}
+    <p class="cn-vazio">{{#if ehGM}}Este jogador ainda não conhece esta pessoa.{{else}}Você ainda não conhece esta pessoa.{{/if}}</p>
+  {{else}}
+  <div class="cn-corpo">
+    <aside class="cn-lado {{#if morto}}cn-morto{{/if}}">
+      <div class="cn-moldura">
+      {{#if img}}
+        <img class="cn-retrato" src="{{img}}" alt="{{nome}}" data-action="ampliar" title="Clique para ampliar">
+      {{else}}
+        <div class="cn-retrato cn-silhueta"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="22" r="12"/><path d="M8 58c0-13 10-22 24-22s24 9 24 22z"/></svg></div>
+      {{/if}}
+      {{#if morto}}<span class="cn-faixa-morto"><i class="fa-solid fa-cross"></i> Morto(a)</span>{{/if}}
+      </div>
+      {{#if miniaturas.length}}
+      <div class="cn-miniaturas">
+        {{#each miniaturas}}<span class="cn-mini {{#if oculta}}oculta{{/if}}" {{#if oculta}}data-tooltip="Escondida de alguns jogadores"{{/if}}><img src="{{src}}" alt="" class="{{#if atual}}atual{{/if}}" data-action="trocarImagem" data-src="{{src}}">{{#if oculta}}<i class="fa-solid fa-eye-slash"></i>{{/if}}</span>{{/each}}
+      </div>
+      {{/if}}
+      <div class="cn-niveis">
+        <span class="cn-rotulo">Quanto {{#if visaoMestre}}é possível conhecer{{else}}você conhece{{/if}}</span>
+        {{#each niveis}}
+          <span class="cn-nivel {{#if atual}}atual{{/if}} {{#if passado}}passado{{/if}}"><i></i>{{rotulo}}</span>
+        {{/each}}
+      </div>
+      {{#if (or atitude area)}}
+      <div class="cn-selos">
+        {{#if atitude}}<span class="cn-selo cn-at-{{atitude.id}}">{{atitude.nome}}</span>{{/if}}
+        {{#if area}}<span class="cn-selo cn-area">{{area}}</span>{{/if}}
+      </div>
+      {{/if}}
+    </aside>
+
+    <section class="cn-texto">
+      <h1 class="cn-nome">{{nome}}</h1>
+      {{#if titulo}}<p class="cn-titulo">{{titulo}}</p>{{/if}}
+      <hr>
+      {{#if aparencia}}<div class="cn-campo {{#if longo.aparencia}}cn-longo{{/if}}"><p><b>Aparência:</b> {{aparencia}}</p>{{#if longo.aparencia}}<button type="button" class="cn-mais" data-action="expandir"></button>{{/if}}</div>{{/if}}
+      {{#if personalidade}}<div class="cn-campo {{#if longo.personalidade}}cn-longo{{/if}}"><p><b>Personalidade &amp; Voz:</b> {{personalidade}}</p>{{#if longo.personalidade}}<button type="button" class="cn-mais" data-action="expandir"></button>{{/if}}</div>{{/if}}
+      {{#if historia}}<div class="cn-campo {{#if longo.historia}}cn-longo{{/if}}"><p><b>História:</b> {{historia}}</p>{{#if longo.historia}}<button type="button" class="cn-mais" data-action="expandir"></button>{{/if}}</div>{{/if}}
+      {{#if poucoAinda}}<p class="cn-dica">Conforme vocês a conhecerem melhor, mais coisas aparecem aqui.</p>{{/if}}
+      {{#if historiaTrancada}}
+        <div class="cn-trancado"><i class="fa-solid fa-lock"></i><span><b>História e família</b> — só quem tem a confiança desta pessoa conhece.</span></div>
+      {{/if}}
+      {{#if loja}}
+      <div class="cn-loja">
+        <i class="fa-solid fa-store"></i><span>{{loja.nome}}</span>
+        {{#if loja.catalogo}}<button type="button" data-action="catalogo"><i class="fa-solid fa-bell-concierge"></i> Pedir</button>{{/if}}
+        {{#if loja.pagina}}<button type="button" data-action="verLoja"><i class="fa-solid fa-book-open"></i> Ver a loja</button>{{/if}}
+        {{#if loja.ator}}<button type="button" data-action="fichaLoja"><i class="fa-solid fa-store"></i> Ficha da loja</button>{{/if}}
+      </div>
+      {{/if}}
+      {{#if lacos.length}}
+      <div class="cn-bloco">
+        <span class="cn-rotulo">Laços</span>
+        {{#each lacos}}
+        <div class="cn-laco {{#if morto}}cn-laco-morto{{/if}}">
+          {{#if img}}<img src="{{img}}" alt="">{{/if}}
+          <span>{{rotulo}} {{#if npcId}}<a data-action="outroCartao" data-id="{{npcId}}">{{nome}}</a>{{else}}<b>{{nome}}</b>{{/if}}{{#if morto}} <i class="fa-solid fa-cross" title="Morto(a)"></i>{{/if}}{{#if intimo}} <i class="fa-solid fa-lock" title="Só para quem tem a confiança"></i>{{/if}}</span>
+        </div>
+        {{/each}}
+      </div>
+      {{/if}}
+      {{#if fatosLista.length}}
+      <div class="cn-bloco">
+        <span class="cn-rotulo">{{#if visaoMestre}}Fatos{{else}}O que você sabe{{/if}}</span>
+        {{#each fatosLista}}
+        <div class="cn-fato {{#if pessoal}}cn-pessoal{{/if}}"><i class="fa-solid {{#if pessoal}}fa-heart{{else}}fa-check{{/if}}" {{#if pessoal}}title="Íntimo"{{/if}}></i><span>{{texto}}</span><span class="cn-selo {{#if so}}cn-so{{/if}}">{{rotulo}}</span></div>
+        {{/each}}
+      </div>
+      {{/if}}
+      {{#if segredosLista.length}}
+      <div class="cn-bloco cn-segredos">
+        <span class="cn-rotulo"><i class="fa-solid fa-user-secret"></i> {{#if visaoMestre}}Segredos{{else}}Segredos que você sabe{{/if}}</span>
+        {{#each segredosLista}}
+        <div class="cn-fato {{#if pessoal}}cn-pessoal{{/if}}"><i class="fa-solid fa-user-secret"></i><span>{{texto}}{{#if pessoal}} <i class="fa-solid fa-heart" title="Íntimo"></i>{{/if}}</span><span class="cn-selo {{#if so}}cn-so{{/if}}">{{rotulo}}</span></div>
+        {{/each}}
+      </div>
+      {{/if}}
+      {{#if notasPublicas.length}}
+      <div class="cn-bloco">
+        <span class="cn-rotulo">Anotações do grupo</span>
+        {{#each notasPublicas}}<p class="cn-nota"><b>{{autor}}:</b> {{texto}}</p>{{/each}}
+      </div>
+      {{/if}}
+      {{#if notasPrivadasGM.length}}
+      <div class="cn-bloco">
+        <span class="cn-rotulo">Anotações privadas dos jogadores</span>
+        {{#each notasPrivadasGM}}<p class="cn-nota cn-privada"><b>{{autor}}:</b> {{texto}}</p>{{/each}}
+      </div>
+      {{/if}}
+      {{#if podeAnotar}}
+      <div class="cn-sugerir">
+        <span class="cn-rotulo"><i class="fa-solid fa-lightbulb"></i> {{#if ehMeuPC}}Contar algo sobre o seu personagem{{else}}Sugerir um fato{{/if}}</span>
+        <div class="cn-sugerir-linha">
+          <input type="text" name="sugestao" placeholder="{{#if ehMeuPC}}ex.: Cresceu num orfanato em Magnimar{{else}}ex.: Ela não confia em nobres{{/if}}">
+          <label title="Algo pessoal"><input type="checkbox" name="sugestaoIntimo"> <i class="fa-solid fa-heart"></i></label>
+          <button type="button" data-action="sugerir"><i class="fa-solid fa-paper-plane"></i> Enviar</button>
+        </div>
+        {{#if minhasSugestoes.length}}<ul class="cn-pendentes">{{#each minhasSugestoes}}<li><i class="fa-regular fa-hourglass-half"></i> {{this}}</li>{{/each}}</ul>{{/if}}
+        <small class="cn-dica">O Mestre aprova antes de virar fato.</small>
+      </div>
+      <div class="cn-anotar">
+        <label><span class="cn-rotulo">Minha anotação pública (o grupo vê)</span><textarea data-nota="publica" rows="2">{{minhaPublica}}</textarea></label>
+        <label><span class="cn-rotulo">Minhas anotações (só eu e o Mestre)</span><textarea data-nota="privada" rows="3">{{minhaPrivada}}</textarea></label>
+      </div>
+      {{/if}}
+    </section>
+  </div>
+  {{/if}}
+
+  {{#if ehGM}}
+  <footer class="cn-mestre">
+    <label>Ver como
+      <select name="comoUsuario">
+        <option value="" {{#if comoMestre}}selected{{/if}}>Mestre (tudo)</option>
+        {{#each quemSabe}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}
+      </select>
+    </label>
+    <span class="cn-quem">
+      {{#each quemSabe}}<span class="{{#unless conhece}}nao{{/unless}}">{{nome}}: <b>{{nivel}}</b>{{#if (ne intimidade null)}} <span class="cn-int" title="Intimidade (só o Mestre vê)"><i class="fa-solid fa-heart"></i>{{intimidade}}</span>{{/if}}</span>{{/each}}
+    </span>
+    <button type="button" data-action="fatos"><i class="fa-solid fa-list-check"></i> Fatos{{#if sugestoesPendentes}} <span class="cn-badge" title="Sugestões dos jogadores">{{sugestoesPendentes}}</span>{{/if}}</button>
+    <button type="button" data-action="editar"><i class="fa-solid fa-pen"></i> Editar</button>
+    <button type="button" data-action="fichaAtor"><i class="fa-solid fa-user"></i> Abrir ficha</button>
+    <button type="button" data-action="apresentar"><i class="fa-solid fa-user-plus"></i> Apresentar</button>
+  </footer>
+  {{/if}}
+</div>

@@ -1,0 +1,77 @@
+{
+  "id": "rotr-durabilidade",
+  "title": "Regras da Casa — Materiais e Forja",
+  "description": "Durabilidade, materiais por grau, forja e runas; Pedras de Essência extraídas das criaturas. Para PF2e.",
+  "version": "1.9.0",
+  "authors": [
+    {
+      "name": "Ianse"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.371"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "7.0.0"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "rotr-sistemas-casa",
+        "type": "module",
+        "compatibility": {
+          "minimum": "1.0.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/durabilidade.css"
+  ],
+  "flags": {},
+  "packs": [
+    {
+      "name": "materiais",
+      "label": "Regras da Casa: Materiais",
+      "path": "packs/materiais",
+      "type": "Item",
+      "system": "pf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "regras",
+      "label": "Regras da Casa: Diário",
+      "path": "packs/regras",
+      "type": "JournalEntry",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "As Regras da Casa by Ianse",
+      "sorting": "a",
+      "packs": [
+        "regras",
+        "materiais"
+      ]
+    }
+  ]
+}

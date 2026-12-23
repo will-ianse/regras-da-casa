@@ -1,0 +1,123 @@
+<div class="ec">
+  <div class="ec-corpo">
+    {{#if r.pc}}<p class="ec-aviso"><i class="fa-solid fa-circle-info"></i> Personagem de jogador: nome, retrato, título, aparência, personalidade e história vêm da aba Biografia da ficha e são atualizados de lá. Aqui valem quem conhece, laços, área e imagens extras.</p>{{/if}}
+    {{#if novo}}<p class="ec-aviso"><i class="fa-solid fa-circle-info"></i> Preenchido a partir da ficha. Ainda não foi salvo nem apresentado.</p>{{/if}}
+
+    <div class="ec-topo">
+      <div class="ec-imagem">
+        <img src="{{r.img}}" alt="" class="{{#if r.morto}}ec-morto{{/if}}">
+        <button type="button" data-action="escolherImagem" title="Troca só a imagem principal"><i class="fa-solid fa-folder-open"></i> Principal</button>
+      </div>
+      <div class="ec-grade">
+        <label>Nome <input type="text" name="nome" value="{{r.nome}}"></label>
+        <label class="ec-marca" title="Retrato em preto e branco com a cruz, na lista e no cartão. Continua na mesma categoria."><input type="checkbox" name="morto" {{#if r.morto}}checked{{/if}}> <i class="fa-solid fa-cross"></i> Morto(a)</label>
+        <label>Título (uma linha) <input type="text" name="titulo" value="{{r.titulo}}"></label>
+        <label>Atitude
+          <select name="atitude">{{#each atitudes}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>
+        </label>
+        <label>Categoria
+          <input type="text" name="categoria" value="{{r.categoria}}" list="rotr-categorias-ed" placeholder="ex.: Principais, Recorrentes, Lojistas">
+          <datalist id="rotr-categorias-ed">{{#each categorias}}<option value="{{this}}"></option>{{/each}}</datalist>
+        </label>
+        <label>Também em <small>(categorias secundárias, separadas por vírgula)</small>
+          <input type="text" name="categorias2Texto" value="{{cat2}}" placeholder="ex.: Lojistas">
+        </label>
+        <label>Área
+          <input type="text" name="area" value="{{r.area}}" list="rotr-areas-ed" placeholder="ex.: Porto Velho">
+          <datalist id="rotr-areas-ed">{{#each areas}}<option value="{{this}}"></option>{{/each}}</datalist>
+        </label>
+      </div>
+    </div>
+
+    <h3>Imagens <small>(arraste para reordenar — a 1ª é a principal, a apresentação do personagem{{#if r.pc}}; num PC a principal vem da ficha{{/if}})</small></h3>
+    <div class="ec-extras">
+      {{#each fotos}}
+      <div class="ec-extra {{#if principal}}ec-principal{{/if}} {{#if oculta}}ec-oculta{{/if}}" {{#if arrastavel}}draggable="true"{{/if}} data-foto="{{i}}">
+        <img src="{{src}}" alt="" draggable="false">
+        <span class="ec-ordem">{{#if principal}}Principal{{else}}{{n}}{{/if}}</span>
+        {{#unless principal}}<button type="button" class="ec-olho" data-action="ocultarImagem" data-i="{{i}}" data-tooltip="{{#if oculta}}Escondida — veem: {{quem}}. Clique para mudar.{{else}}Todos que conhecem veem. Clique para esconder de alguns.{{/if}}"><i class="fa-solid {{#if oculta}}fa-eye-slash{{else}}fa-eye{{/if}}"></i></button>{{/unless}}
+        {{#if removivel}}<button type="button" class="ec-lixo" data-action="remImagem" data-i="{{i}}" title="Remover"><i class="fa-solid fa-trash"></i></button>{{/if}}
+      </div>
+      {{/each}}
+      <button type="button" class="ec-add" data-action="addImagem"><i class="fa-solid fa-plus"></i> Adicionar imagem</button>
+    </div>
+    <p class="ec-dica">O <i class="fa-solid fa-eye"></i> esconde uma imagem de alguns jogadores (ex.: uma roupa que ainda não viram). A principal todos veem.</p>
+
+    <h3>De longe <small>(nível “De vista”)</small></h3>
+    <div class="ec-duas">
+      <label>Como parece de longe <input type="text" name="deLonge" value="{{r.deLonge}}" placeholder="ex.: Mulher de cabelos negros com um samisen"></label>
+      <label class="ec-marca"><input type="checkbox" name="silhueta" {{#if r.silhueta}}checked{{/if}}> Mostrar só a silhueta</label>
+    </div>
+    <div class="ec-duas">
+      <label>Nome falso / como é conhecida <input type="text" name="apelido" value="{{r.apelido}}" placeholder="ex.: A Velha das Ervas"></label>
+      <label>Usar o nome falso até
+        <select name="apelidoAte">
+          <option value="0" {{#if (eq r.apelidoAte 0)}}selected{{/if}}>De vista</option>
+          <option value="1" {{#unless (eq r.apelidoAte 0)}}selected{{/unless}}>Pelo nome</option>
+        </select>
+      </label>
+    </div>
+    <p class="ec-dica">Com nome falso, quem está nesses níveis vê ele no lugar do nome real (lista, cartão, laços e chat). Do nível seguinte em diante, aparece o nome real.</p>
+
+    <h3>Conhece <small>(nível “Conhece”)</small></h3>
+    <label>Aparência <textarea name="aparencia" rows="4">{{r.aparencia}}</textarea></label>
+    <label>Personalidade &amp; Voz <textarea name="personalidade" rows="3">{{r.personalidade}}</textarea></label>
+
+    <h3>De confiança <small>(deixe em branco se este NPC não tem essa camada)</small></h3>
+    <label>História e família <textarea name="historia" rows="5">{{r.historia}}</textarea></label>
+
+    <h3>Laços <small>(família, parceiros, rivais — aparecem para quem conhece as duas pontas)</small></h3>
+    <div class="ec-lacos">
+      {{#each lacos}}
+      <div class="ec-laco">
+        <input type="text" data-laco="{{i}}" data-campo-laco="rotulo" value="{{rotulo}}" placeholder="ex.: Mãe de, Irmã adotiva de, Rival de">
+        <select data-laco="{{i}}" data-campo-laco="alvo">
+          <option value="">— escolha —</option>
+          <optgroup label="Personagens dos jogadores">{{#each opcoes.pcs}}<option value="{{v}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</optgroup>
+          <optgroup label="NPCs">{{#each opcoes.npcs}}<option value="{{v}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</optgroup>
+        </select>
+        <label class="ec-marca" title="Só aparece para quem é de confiança"><input type="checkbox" data-laco="{{i}}" data-campo-laco="intimo" {{#if intimo}}checked{{/if}}> Só confiança</label>
+        <button type="button" data-action="moverLaco" data-i="{{i}}" data-dir="-1" title="Subir" {{#if @first}}disabled{{/if}}><i class="fa-solid fa-arrow-up"></i></button>
+        <button type="button" data-action="moverLaco" data-i="{{i}}" data-dir="1" title="Descer" {{#if @last}}disabled{{/if}}><i class="fa-solid fa-arrow-down"></i></button>
+        <button type="button" data-action="remLaco" data-i="{{i}}" class="ec-perigo" title="Remover"><i class="fa-solid fa-trash"></i></button>
+      </div>
+      {{/each}}
+      <button type="button" class="ec-add" data-action="addLaco"><i class="fa-solid fa-plus"></i> Adicionar laço</button>
+    </div>
+
+    <h3>Loja <small>(arraste do diário e da lista de atores)</small></h3>
+    <div class="ec-loja">
+      <div class="ec-soltar" data-soltar="pagina"><i class="fa-solid fa-book-open"></i> {{#if loja.paginaUuid}}<b>{{loja.paginaNome}}</b><a class="ec-tirar" data-action="tirarVinculo" data-qual="pagina" data-tooltip="Tirar a página"><i class="fa-solid fa-xmark"></i></a>{{else}}Solte aqui a página (ou diário) de apresentação da loja{{/if}}</div>
+      <div class="ec-soltar" data-soltar="ator"><i class="fa-solid fa-store"></i> {{#if loja.atorUuid}}<b>{{loja.atorNome}}</b><a class="ec-tirar" data-action="tirarVinculo" data-qual="ator" data-tooltip="Tirar a ficha"><i class="fa-solid fa-xmark"></i></a>{{else}}Solte aqui a ficha (ator) da loja{{/if}}</div>
+      <label class="ec-campo-loja">Catálogo (jogadores pedem pelo cartão)
+        <select name="lojaCatalogo"><option value="">— nenhum —</option>{{#each catalogos}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>
+      <label class="ec-marca"><input type="checkbox" name="lojaLiberar" {{#if loja.liberar}}checked{{/if}}> Liberar a página da loja para os jogadores (leitura)</label>
+      {{#if (or loja.paginaUuid loja.atorUuid loja.catalogo)}}<button type="button" class="ec-perigo" data-action="limparLoja"><i class="fa-solid fa-xmark"></i> Tirar loja</button>{{/if}}
+    </div>
+
+    <h3>Quem conhece</h3>
+    <div class="ec-quem">
+      <label>Todo o grupo
+        <select name="nivelTodos">{{#each todos}}<option value="{{v}}" {{#if sel}}selected{{/if}}>{{rotulo}}</option>{{/each}}</select>
+      </label>
+      {{#each porJogador}}
+      <label>{{nome}}
+        <select data-nivel-usuario="{{id}}">{{#each opcoes}}<option value="{{v}}" {{#if sel}}selected{{/if}}>{{rotulo}}</option>{{/each}}</select>
+        <span class="ec-intimidade" title="Intimidade (0 a 10) — só o Mestre vê"><i class="fa-solid fa-heart"></i><input type="number" min="0" max="10" step="1" data-intimidade-usuario="{{id}}" value="{{intimidade}}" placeholder="—"></span>
+      </label>
+      {{/each}}
+    </div>
+    <p class="ec-dica">O nível de cada jogador é o maior entre “Todo o grupo” e o dele. Aqui você também pode diminuir. O <i class="fa-solid fa-heart"></i> é a intimidade (0 a 10) com o personagem do jogador: só o Mestre vê.</p>
+  </div>
+
+  <footer class="ec-botoes">
+    {{#if temFicha}}
+    <button type="button" data-action="importar" title="Relê as Notas da ficha"><i class="fa-solid fa-file-import"></i> Importar da ficha</button>
+    <button type="button" data-action="abrirFicha"><i class="fa-solid fa-user"></i> Ficha</button>
+    {{/if}}
+    <span class="ec-espaco"></span>
+    {{#unless novo}}<button type="button" data-action="esquecer" class="ec-perigo"><i class="fa-solid fa-trash"></i> Remover</button>{{/unless}}
+    <button type="button" data-action="verCartao"><i class="fa-solid fa-address-card"></i> Ver cartão</button>
+    <button type="button" data-action="salvar" class="ec-salvar"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+  </footer>
+</div>

@@ -1,0 +1,154 @@
+<div class="cd">
+  <nav class="cd-topo">
+    <div class="cd-abas">
+      {{#each abas}}<button type="button" class="cd-aba {{#if ativa}}ativa{{/if}}" data-action="aba" data-id="{{id}}"><i class="fa-solid fa-city"></i> {{nome}}</button>{{/each}}
+      {{#if gm}}<button type="button" class="cd-aba cd-mais" data-action="novoCaderno" data-tooltip="Novo caderno (outra cidade)"><i class="fa-solid fa-plus"></i></button>{{/if}}
+    </div>
+    {{#if gm}}
+    <span class="cd-espaco"></span>
+    {{#if caderno}}
+      {{#if visaoMestre}}
+      <button type="button" data-action="importar" data-tooltip="Importar locais de uma cena (alfinetes) ou de uma pasta de diários"><i class="fa-solid fa-file-import"></i> Importar</button>
+      <button type="button" data-action="novoLocal" data-tooltip="Local sem diário"><i class="fa-solid fa-location-dot"></i></button>
+      <button type="button" data-action="moverPinos" class="{{#if modoMover}}ligado{{/if}}" data-tooltip="{{#if modoMover}}Mover pinos ligado: arraste os pinos. Clique para desligar.{{else}}Mover pinos{{/if}}"><i class="fa-solid fa-up-down-left-right"></i></button>
+      <button type="button" data-action="atualizar" data-tooltip="Reler os diários e refazer as ligações automáticas (pessoas e lojas)"><i class="fa-solid fa-rotate"></i></button>
+      <button type="button" data-action="editarCaderno" data-tooltip="Nome e mapa da cidade"><i class="fa-solid fa-gear"></i></button>
+      {{/if}}
+    {{/if}}
+    <label class="cd-como" data-tooltip="Ver o caderno como um jogador vê">
+      <i class="fa-solid fa-eye"></i>
+      <select name="comoUsuario"><option value="">Mestre (tudo)</option>{{#each jogadores}}<option value="{{id}}" {{#if sel}}selected{{/if}}>como {{nome}}</option>{{/each}}</select>
+    </label>
+    {{/if}}
+  </nav>
+
+  {{#if caderno}}
+  <div class="cd-corpo {{#if painel}}com-painel{{/if}}">
+    <section class="cd-esq">
+      <div class="cd-mapa {{#if modoMover}}movendo{{/if}}">
+        {{#if caderno.mapa}}
+        <div class="cd-camada">
+          <img class="cd-mapa-img" src="{{caderno.mapa}}" alt="" draggable="false">
+          {{#each pinos}}
+          <button type="button" class="cd-pino {{#if sel}}sel{{/if}} {{#if segredo}}segredo{{/if}}" data-id="{{id}}" style="left:{{x}}%;top:{{y}}%;--cd-cor:{{cor}}" data-tooltip="{{dica}}{{#if segredo}} (ninguém conhece){{/if}}">
+            <span class="cd-pino-marca"><i class="fa-solid {{icone}}"></i></span><span class="cd-pino-rot">{{curto}}</span>
+          </button>
+          {{/each}}
+        </div>
+        <div class="cd-mapa-botoes">
+          <button type="button" data-action="zoomMais" data-tooltip="Aproximar"><i class="fa-solid fa-plus"></i></button>
+          <button type="button" data-action="zoomMenos" data-tooltip="Afastar"><i class="fa-solid fa-minus"></i></button>
+          <button type="button" data-action="caberMapa" data-tooltip="Mapa inteiro"><i class="fa-solid fa-expand"></i></button>
+        </div>
+        {{else}}
+        <div class="cd-sem-mapa">
+          {{#if gm}}<p>Este caderno ainda não tem mapa.</p><button type="button" data-action="editarCaderno"><i class="fa-solid fa-image"></i> Escolher a imagem do mapa</button>{{else}}<p>Sem mapa ainda.</p>{{/if}}
+        </div>
+        {{/if}}
+      </div>
+
+      {{#if bandeja.length}}
+      <div class="cd-bandeja">
+        <span class="cd-rotulo"><i class="fa-solid fa-inbox"></i> Fora do mapa — arraste para o lugar:</span>
+        {{#each bandeja}}<span class="cd-ficha" draggable="true" data-bandeja="{{id}}" style="--cd-cor:{{cor}}" data-action="selecionar" data-id="{{id}}" data-tooltip="{{dica}}"><i class="fa-solid {{icone}}"></i> {{#if numero}}{{numero}}. {{/if}}{{nome}}</span>{{/each}}
+      </div>
+      {{/if}}
+    </section>
+
+    <aside class="cd-lista">
+      <label class="cd-busca-rot"><i class="fa-solid fa-magnifying-glass"></i><input type="search" class="cd-busca" value="{{busca}}" placeholder="Buscar local"></label>
+      <ul>
+        {{#each lista}}
+        <li data-id="{{id}}" data-action="selecionar" class="{{#if sel}}sel{{/if}} {{#if segredo}}segredo{{/if}}" style="--cd-cor:{{cor}}">
+          <i class="fa-solid {{icone}} cd-li-icone"></i>
+          <span class="cd-li-n">{{numero}}</span>
+          <span class="cd-li-nome">{{nome}}</span>
+          {{#if foraDoMapa}}<i class="fa-solid fa-inbox cd-li-fora" data-tooltip="Ainda fora do mapa"></i>{{/if}}
+          {{#if segredo}}<i class="fa-solid fa-eye-slash cd-li-fora" data-tooltip="Nenhum jogador conhece"></i>{{/if}}
+        </li>
+        {{else}}
+        <li class="cd-vazio">{{#if gm}}Solte aqui (ou no mapa) uma pasta de diários ou um diário para criar locais.{{else}}Nenhum lugar ainda.{{/if}}</li>
+        {{/each}}
+      </ul>
+    </aside>
+
+    {{#if painel}}
+    <section class="cd-painel" style="--cd-cor:{{painel.cor}}">
+      <header class="cd-painel-topo">
+        <i class="fa-solid {{painel.icone}} cd-painel-icone"></i>
+        <h2>{{#if painel.numero}}{{painel.numero}}. {{/if}}{{painel.nome}}</h2>
+        {{#if painel.noMapa}}<button type="button" data-action="centralizar" data-id="{{painel.id}}" data-tooltip="Mostrar no mapa"><i class="fa-solid fa-crosshairs"></i></button>{{/if}}
+        <button type="button" data-action="fecharPainel" data-tooltip="Fechar"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <div class="cd-painel-corpo">
+        {{#if painel.gmFull}}
+        <div class="cd-gm">
+          <div class="cd-gm-botoes">
+            <button type="button" data-action="abrirDiario"><i class="fa-solid fa-book-open"></i> Diário</button>
+            <button type="button" data-action="editarLocal"><i class="fa-solid fa-pen"></i> Editar</button>
+            <button type="button" data-action="copiarLink" data-tooltip="Copia @Local[...] para colar num diário ou no chat"><i class="fa-solid fa-link"></i></button>
+            {{#if painel.noMapa}}<button type="button" data-action="tirarDoMapa" data-tooltip="Tirar o pino do mapa (volta para a bandeja)"><i class="fa-solid fa-inbox"></i></button>{{/if}}
+            <button type="button" data-action="apagarLocal" class="cd-perigo" data-tooltip="Tirar do caderno"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          <div class="cd-quem {{#if painel.quem.ninguem}}ninguem{{/if}}">
+            <span class="cd-rotulo"><i class="fa-solid fa-user-check"></i> Quem conhece este local</span>
+            <label><input type="checkbox" data-quem="todos" {{#if painel.quem.todos}}checked{{/if}}> Todo o grupo</label>
+            {{#each painel.quem.jogadores}}<label><input type="checkbox" data-quem="usuario" value="{{id}}" {{#if sel}}checked{{/if}}> {{nome}}</label>{{/each}}
+            <small>Liberar dá leitura do diário a quem conhece. Os blocos <b>Segredo</b> do texto continuam escondidos — confira com “como jogador” no topo.</small>
+          </div>
+        </div>
+        {{/if}}
+
+        {{#if painel.pessoas.length}}
+        <div class="cd-bloco">
+          <span class="cd-rotulo">Pessoas</span>
+          <div class="cd-pessoas">
+            {{#each painel.pessoas}}
+            <button type="button" class="cd-pessoa {{#if morto}}morto{{/if}}" data-action="abrirCartao" data-id="{{id}}" data-tooltip="{{titulo}}">
+              {{#if img}}<img src="{{img}}" alt="">{{else}}<span class="cd-silhueta"><i class="fa-solid fa-user"></i></span>{{/if}}
+              <span>{{nome}}{{#if morto}} <i class="fa-solid fa-cross"></i>{{/if}}</span>
+              {{#if ../painel.gmFull}}<a class="cd-tirar" data-action="tirarPessoa" data-id="{{id}}" data-tooltip="Tirar deste local"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+            </button>
+            {{/each}}
+          </div>
+        </div>
+        {{/if}}
+
+        {{#if (or painel.lojas.length painel.gmFull)}}
+        <div class="cd-bloco">
+          <span class="cd-rotulo">Lojas</span>
+          <div class="cd-lojas">
+            {{#each painel.lojas}}
+            <button type="button" class="cd-loja" data-action="abrirLoja" data-id="{{id}}"><i class="fa-solid fa-store"></i> {{nome}}{{#if dono}} <small>({{dono}})</small>{{/if}}
+              {{#if ../painel.gmFull}}<a class="cd-tirar" data-action="tirarLoja" data-id="{{id}}" data-tooltip="Tirar deste local"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+            </button>
+            {{/each}}
+            {{#if painel.gmFull}}
+            <span class="cd-add-loja"><select name="addLoja"><option value="">+ loja…</option>{{#each painel.lojasParaAdd}}<option value="{{id}}">{{nome}}</option>{{/each}}</select><button type="button" data-action="addLoja"><i class="fa-solid fa-plus"></i></button></span>
+            {{/if}}
+          </div>
+          {{#if painel.gmFull}}<small class="cd-dica">Pessoas: solte o NPC (da lista de atores) aqui no painel.</small>{{/if}}
+        </div>
+        {{/if}}
+
+        <div class="cd-texto journal-page-content">
+          {{#if painel.semDiario}}<p class="cd-dica">Local sem diário.</p>
+          {{else if painel.semTexto}}<p class="cd-dica">{{#if painel.gmFull}}O diário não tem texto.{{else}}Ainda não há nada escrito sobre este lugar.{{/if}}</p>
+          {{else}}{{{painel.html}}}{{/if}}
+        </div>
+      </div>
+    </section>
+    {{/if}}
+  </div>
+  {{else}}
+  <div class="cd-inicio">
+    {{#if gm}}
+    <h2><i class="fa-solid fa-map-location-dot"></i> Caderno da Cidade</h2>
+    <p>Crie um caderno para cada cidade, escolha a imagem do mapa e solte a pasta de diários dos locais.</p>
+    <button type="button" data-action="novoCaderno"><i class="fa-solid fa-plus"></i> Novo caderno</button>
+    {{else}}
+    <p>Vocês ainda não conhecem nenhum lugar.</p>
+    {{/if}}
+  </div>
+  {{/if}}
+</div>

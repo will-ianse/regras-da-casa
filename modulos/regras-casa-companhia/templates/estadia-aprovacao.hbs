@@ -1,0 +1,81 @@
+<div class="lv">
+  <div class="lv-livro ap-livro">
+    {{!-- Página esquerda: o cliente e o pedido --}}
+    <section class="lv-pagina lv-esq">
+      <p class="lv-tier">Pedido de Estadia</p>
+      <div class="ap-cliente">
+        <img src="{{actor.img}}" alt="">
+        <div>
+          <h2>{{actor.name}}</h2>
+          {{#if dama}}
+            <p class="lv-sub">Noite com <b>{{dama.nome}}</b><br>{{intencao}}</p>
+          {{else}}
+            <p class="lv-sub">Serviços avulsos (sem teste)</p>
+          {{/if}}
+        </div>
+        {{#if dama}}<img class="ap-dama" src="{{dama.retratos.[0]}}" alt="{{dama.nome}}">{{/if}}
+      </div>
+
+      {{#if pedido.observacao}}
+      <blockquote class="lv-citacao ap-recado"><i class="fa-solid fa-feather-pointed"></i> <b>Recado:</b><br>"{{pedido.observacao}}"</blockquote>
+      {{/if}}
+      {{#if sugestao}}<p>O jogador pretende usar: <b>{{sugestao}}</b></p>{{/if}}
+
+      <h3>A conta</h3>
+      <ul class="lv-conta">{{#each itens}}<li><span>{{nome}}</span><b>{{preco}}</b></li>{{/each}}</ul>
+      <div class="lv-total"><span>Total</span><b>{{total}}</b></div>
+      <label class="lv-check ap-check"><input type="checkbox" name="debitar" {{#if debitar}}checked{{/if}}> Debitar {{total}} das moedas de {{actor.name}}</label>
+    </section>
+
+    {{!-- Página direita: o teste --}}
+    <section class="lv-pagina lv-dir">
+      {{#if dama}}
+      <h2>O Teste da Noite</h2>
+      <h3>Estilos de {{dama.nome}}</h3>
+      <table class="ap-estilos">
+        {{#each estilos}}<tr><td><b>{{attr}}</b> <small>({{label}})</small></td><td>{{estilo}}</td><td class="ap-cd">CD {{cd}}</td></tr>{{/each}}
+      </table>
+
+      <h3>Perícia do teste</h3>
+      <select name="pericia" class="lv-campo">
+        {{#each pericias.grupos}}
+        <optgroup label="{{rotulo}}">{{#each pericias}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{nome}}</option>{{/each}}</optgroup>
+        {{/each}}
+      </select>
+      <p class="lv-sub">CD base {{base.cd}} (estilo {{base.estilo}})</p>
+
+      <h3>Modificadores</h3>
+      <div class="ap-mods">
+        {{#each mods}}
+        <label class="ap-mod {{#if marcado}}marcado{{/if}}">
+          <input type="checkbox" name="mod" value="{{id}}" {{#if marcado}}checked{{/if}}>
+          <span>{{nome}}</span><b>{{sinal}}</b>
+        </label>
+        {{/each}}
+      </div>
+
+      <h3>Ajuste livre na CD</h3>
+      <div class="ap-ajuste">
+        <input type="number" name="ajuste" value="{{ajuste}}" step="1" class="lv-campo">
+        <span class="lv-sub">Negativo facilita. Ex.: −3 para uma noite só de estudo com a Zara.</span>
+      </div>
+
+      <div class="ap-cd-final">
+        <span>CD final</span><b>{{cd}}</b>
+        <small>base {{base.cd}} • modificadores {{somaMods}} • ajuste {{ajuste}}</small>
+      </div>
+      {{else}}
+      <h2>Serviços Avulsos</h2>
+      <p class="lv-narrativa">Sem noite com cortesã: ao aprovar, os serviços são aplicados direto, por 24 horas, sem teste.</p>
+      {{/if}}
+
+      <h3>Recusar?</h3>
+      <input type="text" name="motivo" value="{{motivo}}" class="lv-campo" placeholder="Motivo (opcional, aparece para o jogador)">
+    </section>
+  </div>
+
+  <footer class="lv-barra ap-barra">
+    <button type="button" class="lv-botao lv-botao-sec ap-recusar" data-action="recusar"><i class="fa-solid fa-xmark"></i> Recusar</button>
+    <button type="button" class="lv-botao lv-botao-grande" data-action="aprovar"><i class="fa-solid fa-check"></i> {{#if dama}}Aprovar e pedir o teste{{else}}Aprovar e aplicar{{/if}}</button>
+  </footer>
+</div>

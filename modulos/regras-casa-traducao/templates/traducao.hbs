@@ -1,0 +1,17 @@
+<div class="rm rt2">
+  <p class="rt-conta"><b>{{textos}}</b> textos e <b>{{nomes}}</b> nomes traduzidos nesta mesa. <a data-action="ver">{{#if ver}}Mostrando em português{{else}}Mostrando em inglês{{/if}}</a></p>
+  <fieldset><legend>Chave do Gemini</legend>
+    {{#if tem}}<p>Guardada só neste navegador. <a data-action="testar">conferir</a> <a data-action="esquecer">apagar</a></p>
+    {{#if modelos}}<label>Modelo <select name="modelo">{{selectOptions modelos selected=modelo}}</select></label>{{/if}}
+    {{else}}<div class="rm-linha"><input type="password" name="chave" autocomplete="off" placeholder="Cole a chave aqui"><button type="button" data-action="chave">Guardar</button></div><small>Crie em aistudio.google.com, em API keys. Não mande a chave por chat.</small>{{/if}}
+    {{#if msg}}<p class="rm-ajuda">{{msg}}</p>{{/if}}
+  </fieldset>
+  {{#if est}}<fieldset><legend>Traduzindo</legend><div class="rt-barra"><i style="width:{{pct}}%"></i></div><small>{{est.feitos}} de {{est.total}}. {{est.msg}}</small><div class="rm-linha"><button type="button" data-action="parar"><i class="fa-solid fa-hand"></i> Parar</button></div></fieldset>
+  {{else}}{{#if tem}}<fieldset><legend>O que traduzir</legend>
+    <div class="rt-solte">Solte aqui uma ficha, item, diário, pasta ou compêndio</div>
+    <div class="rm-linha"><button type="button" data-action="cena">Monstros da cena</button><button type="button" data-action="combate">Combate</button><button type="button" data-action="grupo">Fichas do grupo</button></div>
+    <div class="rm-linha"><select name="pacote">{{#each pacotes}}<option value="{{id}}">{{nome}}</option>{{/each}}</select><button type="button" data-action="pacote">Traduzir</button></div>
+    <small>Texto igual em fichas diferentes é traduzido uma vez só. O que já está em português não é enviado.</small>
+  </fieldset>{{/if}}{{/if}}
+  <div class="rm-linha"><button type="button" data-action="glossario"><i class="fa-solid fa-book"></i> Termos</button><button type="button" data-action="baixar" data-tooltip="Baixa as traduções para usar em outra mesa"><i class="fa-solid fa-download"></i> Baixar</button><button type="button" data-action="juntar" data-tooltip="Junta um arquivo de traduções de outra mesa"><i class="fa-solid fa-upload"></i> Juntar</button></div>
+</div>

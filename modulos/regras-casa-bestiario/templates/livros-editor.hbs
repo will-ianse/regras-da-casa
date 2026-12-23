@@ -1,0 +1,53 @@
+{{#if biblioteca}}
+<div class="tm tm-bib"><main class="tm-pagina">
+  <div class="tm-linha tm-topo"><input type="search" name="busca" value="{{busca}}" placeholder="Procurar livro…"><label>Mundo da campanha <select name="cenario">{{#each cenarios}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label></div>
+  <p class="tm-aviso">Arraste um livro para uma ficha, loja ou saque, ou use <i class="fa-solid fa-hand-holding"></i> para entregar. Trocar o mundo refaz as histórias, os preços e a raridade (menos dos livros que você editou).</p>
+  {{#each grupos}}
+  <details data-g="{{id}}" {{#unless fechado}}open{{/unless}}>
+  <summary><h2><i class="fa-solid {{icone}}"></i> {{pasta}} <small>{{livros.length}}</small> <button type="button" data-action="novo" data-tipo="{{id}}"><i class="fa-solid fa-plus"></i> Criar</button></h2></summary>
+  <div class="tm-estante">{{#each livros}}<div class="tm-livro" data-livro="{{uuid}}" draggable="true">
+    <a data-action="abrir"><img src="{{img}}" alt="" draggable="false"><span><b>{{nome}}</b><small>{{info}}{{#if raro}} · <i class="tm-{{rar}}">{{raro}}</i>{{/if}}{{#if n}} · {{n}} {{#if (eq ../id "receitas")}}fórmulas{{else}}criaturas{{/if}}{{/if}}</small></span></a>
+    <a data-action="editar" data-tooltip="Editar"><i class="fa-solid fa-pen"></i></a><a data-action="dar" data-tooltip="Entregar a alguém"><i class="fa-solid fa-hand-holding"></i></a></div>
+  {{else}}<p class="tm-aviso">Nenhum ainda.</p>{{/each}}</div>
+  </details>
+  {{/each}}
+</main></div>
+{{else}}
+<div class="tm tm-ed">
+<main class="tm-pagina">
+  <div class="tm-dados">
+    <a data-action="capaImg" data-tooltip="Trocar a capa"><img src="{{l.img}}" alt=""></a>
+    <div>
+      <input type="text" data-c="nome" value="{{l.nome}}" placeholder="Nome do livro">
+      <textarea data-c="texto" rows="2" placeholder="Uma frase sobre o livro (aparece para os jogadores)">{{l.texto}}</textarea>
+      <input type="text" data-c="autor" value="{{l.autor}}" placeholder="Quem escreveu (dentro do mundo)">
+      <div class="tm-linha"><label>Preço <input type="number" min="0" step="any" data-c="preco" value="{{l.preco}}" placeholder="{{precoS}}"> po</label>
+      <label>Nível <input type="number" min="0" max="25" data-c="nivel" value="{{l.nivel}}" placeholder="{{nivelS}}"></label>
+      <label>Raridade <select data-c="raridade">{{#each raridades}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label></div>
+    </div>
+  </div>
+  {{#if copia}}<p class="tm-aviso">Você abriu um exemplar já entregue. Salvar muda o livro do compêndio; para a mudança chegar a este exemplar, entregue outro.</p>{{/if}}
+  <details class="tm-escrita" {{#if l.pre}}open{{/if}}><summary>Prefácio</summary><textarea data-c="pre" rows="6">{{l.pre}}</textarea>
+    <small>Cada linha é um parágrafo. Comece com <b>&gt;</b> para um relato ("&gt; texto — quem contou"), <b>!</b> para um acontecimento ("! 4707 AR | o que houve") e <b>?</b> para uma nota ao jogador, fora do personagem.</small></details>
+  <datalist id="tm-tracos">{{#each tracos}}<option value="{{id}}">{{nome}}</option>{{/each}}</datalist>
+  {{#each caps}}
+  <section class="tm-cap" data-cap="{{i}}">
+    <header><input type="text" data-nome value="{{nome}}">{{#unless @root.soLeitura}}<em>{{itens.length}}</em>{{/unless}}<a data-action="limpar" data-tooltip="Esvaziar o capítulo"><i class="fa-solid fa-eraser"></i></a><a data-action="tirarCap" data-tooltip="Tirar o capítulo"><i class="fa-solid fa-trash"></i></a></header>
+    <details class="tm-escrita" {{#if lore}}open{{/if}}><summary>Histórias do capítulo</summary><textarea data-lore rows="6">{{lore}}</textarea></details>
+    {{#unless @root.soLeitura}}<div class="tm-linha tm-puxar">
+      <label>Traço <input type="text" list="tm-tracos" data-b="traco" value="{{b.traco}}" placeholder="{{#if @root.bestas}}goblin, orc{{else}}dwarf{{/if}}"></label>
+      <label>Nome tem <input type="text" data-b="nome" value="{{b.nome}}"></label>
+      <label>Nível <input type="number" data-b="min" value="{{b.min}}" min="-1" max="25"> a <input type="number" data-b="max" value="{{b.max}}" min="-1" max="25"></label>
+      {{#if @root.bestas}}<label>De <select data-b="fonte">{{#each fontes}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>
+      {{else}}<label>Tipo <select data-b="tipo">{{#each tipos}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>{{/if}}
+      <label data-tooltip="Incluir raros e únicos"><input type="checkbox" data-b="raros" {{#if b.raros}}checked{{/if}}> raros</label>
+      <button type="button" data-action="puxar"><i class="fa-solid fa-download"></i> Puxar</button>
+    </div>
+    <div class="tm-fichas">{{#each itens}}<span><img src="{{i}}" alt="">{{n}} <small>{{l}}</small><a data-action="tirar" data-u="{{u}}"><i class="fa-solid fa-xmark"></i></a></span>{{else}}<em>Puxe do compêndio ou arraste {{#if @root.bestas}}fichas de NPC{{else}}itens{{/if}} para cá.</em>{{/each}}</div>{{/unless}}
+  </section>
+  {{/each}}
+  <button type="button" data-action="novoCap"><i class="fa-solid fa-plus"></i> Capítulo</button>
+</main>
+<footer class="tm-pe">{{#if noPack}}<button type="button" data-action="apagar"><i class="fa-solid fa-trash"></i> Apagar</button>{{/if}}<button type="button" data-action="salvar" class="tm-principal"><i class="fa-solid fa-floppy-disk"></i> Salvar no compêndio</button></footer>
+</div>
+{{/if}}

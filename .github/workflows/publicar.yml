@@ -1,0 +1,29 @@
+# A cada envio para a main: roda os testes e, se a versão de algum módulo mudou, publica uma edição nova.
+# O Foundry dos amigos lê o manifesto da última edição e oferece a atualização.
+name: Publicar
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: edicao-${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
+      - run: node ferramentas/publicar.mjs "$GITHUB_REPOSITORY" "$TAG"
+      - name: Publicar se alguma versão mudou
+        run: |
+          curl -fsSL "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/versoes.json" -o antes.json || echo '{}' > antes.json
+          if cmp -s antes.json dist/versoes.json; then echo "Nenhuma versão mudou."; exit 0; fi
+          node -e 'const f=require("fs"),a=JSON.parse(f.readFileSync("antes.json")),b=JSON.parse(f.readFileSync("dist/versoes.json"));f.writeFileSync("notas.md","Módulos atualizados:\n\n"+Object.keys(b).filter(k=>a[k]!==b[k]).map(k=>`- **${JSON.parse(f.readFileSync(`modulos/${k}/module.json`)).title}** ${b[k]}`).join("\n")+"\n")'
+          gh release create "$TAG" dist/* --title "Edição ${{ github.run_number }}" --notes-file notas.md --latest

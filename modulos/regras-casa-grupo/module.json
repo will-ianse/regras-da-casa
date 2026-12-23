@@ -1,0 +1,45 @@
+{
+  "id": "regras-casa-grupo",
+  "title": "Regras da Casa — Grupo e Viagem",
+  "description": "Ficha do grupo com estoque, montarias, vigília e folga; mapa de viagem com rotas e dias; cozinha de monstros. Para PF2e.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "Ianse"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14.371"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "7.0.0"
+        }
+      }
+    ],
+    "requires": [
+      {
+        "id": "rotr-sistemas-casa",
+        "type": "module",
+        "compatibility": {
+          "minimum": "1.0.0"
+        }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "regras-casa-cidade",
+        "type": "module",
+        "reason": "A cozinha usa os pratos para levar e os efeitos de comida."
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ]
+}

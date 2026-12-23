@@ -1,0 +1,111 @@
+<div class="rd {{#unless coluna}}rd-sem-coluna{{/unless}}">
+  {{#if grupos}}
+  <nav class="rd-grupos">
+    <button type="button" class="rd-grupo {{#if soltas.ativo}}ativo{{/if}}" data-action="grupo" data-id="" data-tooltip="Abas sem grupo. Solte uma aba aqui para tirar do grupo">Soltas <small>{{soltas.n}}</small></button>
+    {{#each grupos}}<button type="button" class="rd-grupo {{#if ativo}}ativo{{/if}}" data-action="grupo" data-id="{{id}}" draggable="true" data-tooltip="Solte uma aba aqui para guardar no grupo. Botão direito: renomear, desfazer, fechar"><i class="fa-solid fa-folder"></i> {{nome}} <small>{{n}}</small></button>{{/each}}
+    <button type="button" class="rd-mais-grupo" data-action="novoGrupo" data-tooltip="Novo grupo de abas"><i class="fa-solid fa-folder-plus"></i></button>
+  </nav>
+  {{/if}}
+  <nav class="rd-abas">
+    <div class="rd-abas-lista">
+      {{#each abas}}
+      <div class="rd-aba {{#if ativa}}ativa{{/if}}" data-id="{{id}}" draggable="true" data-action="focar" title="{{nome}}">
+        <i class="fa-solid fa-book-open rd-aba-icone"></i><span>{{nome}}</span>
+        <a class="rd-fechar" data-action="fecharAba" data-id="{{id}}" data-tooltip="Fechar aba"><i class="fa-solid fa-xmark"></i></a>
+      </div>
+      {{/each}}
+    </div>
+    <button type="button" class="rd-mais {{#unless atual}}ativa{{/unless}}" data-action="novaAba" data-tooltip="Nova aba"><i class="fa-solid fa-plus"></i></button>
+    {{#if mestre}}<button type="button" class="rd-mais" data-action="organizar" data-tooltip="Organizar os diários por tipo (Sessões, Cartas, Lojas…)"><i class="fa-solid fa-tags"></i></button>{{/if}}
+    {{#unless grupos}}<button type="button" class="rd-mais" data-action="novoGrupo" data-tooltip="Criar um grupo de abas (Lojas, Sessão 8…)"><i class="fa-solid fa-folder-plus"></i></button>{{/unless}}
+  </nav>
+
+  <nav class="rd-favs">
+    <button type="button" class="rd-estrela {{#if ehFav}}marcada{{/if}}" data-action="favorito" {{#unless atual}}disabled{{/unless}}
+      data-tooltip="{{#if ehFav}}Tirar dos favoritos{{else}}Marcar esta página como favorita{{/if}}"><i class="{{#if ehFav}}fa-solid{{else}}fa-regular{{/if}} fa-star"></i></button>
+    {{#each favoritos}}
+    <button type="button" class="rd-fav" draggable="true" data-action="abrirFav" data-uuid="{{uuid}}" data-pagina="{{pagina}}" title="{{nome}} (botão direito tira dos favoritos)">
+      <i class="fa-solid fa-book"></i> {{nome}}
+    </button>
+    {{else}}
+    <span class="rd-dica">Sem favoritos: use a ★ para marcar a página aberta.</span>
+    {{/each}}
+  </nav>
+
+  {{#if atual}}
+  <nav class="rd-nav">
+    <button type="button" data-action="voltar" {{#unless podeVoltar}}disabled{{/unless}} data-tooltip="Voltar"><i class="fa-solid fa-chevron-left"></i></button>
+    <button type="button" data-action="avancar" {{#unless podeAvancar}}disabled{{/unless}} data-tooltip="Avançar"><i class="fa-solid fa-chevron-right"></i></button>
+    <button type="button" data-action="coluna" class="{{#if coluna}}ligado{{/if}}" data-tooltip="Mostrar ou esconder as páginas"><i class="fa-solid fa-list"></i></button>
+    {{#if editavel}}
+    <button type="button" data-action="travar" class="{{#if travado}}ligado{{/if}}"
+      data-tooltip="{{#if travado}}Páginas travadas: não dá para mudar a ordem, duplicar nem excluir. Clique para destravar.{{else}}Travar as páginas (impede mudar a ordem, duplicar e excluir){{/if}}"><i class="fa-solid {{#if travado}}fa-lock{{else}}fa-lock-open{{/if}}"></i></button>
+    {{/if}}
+    <button type="button" data-action="fonte" class="{{#if fonteGrande}}ligado{{/if}}"
+      data-tooltip="{{#if fonteGrande}}Fonte maior ligada: o texto cresce quando a janela fica larga (o limite fica nas configurações do módulo). Clique para desligar.{{else}}Fonte maior quando a janela estiver larga{{/if}}"><i class="fa-solid fa-text-height"></i></button>
+    {{#if nFeitas}}<button type="button" data-action="esconderFeitas" class="{{#if esconderFeitas}}ligado{{/if}}"
+      data-tooltip="{{#if esconderFeitas}}Mostrando só as não feitas ({{nFeitas}} escondidas). Clique para mostrar todas.{{else}}Esconder as páginas feitas ({{nFeitas}}){{/if}}"><i class="fa-solid fa-list-check"></i></button>{{/if}}
+    <label class="rd-busca"><i class="fa-solid fa-magnifying-glass"></i><input type="search" class="rd-busca-paginas" placeholder="Buscar páginas" value="{{busca}}"><small class="rd-busca-contagem"></small></label>
+    <span class="rd-espaco"></span>
+    {{#if loja}}<button type="button" data-action="verLoja" data-tooltip="Abrir a loja deste lugar"><i class="fa-solid fa-store"></i></button>{{/if}}
+    {{#if noMapa}}<button type="button" data-action="noMapa" data-tooltip="Ver este lugar no mapa"><i class="fa-solid fa-map-location-dot"></i></button>{{/if}}
+    {{#if gm}}<button type="button" data-action="tipo" class="{{#if tipo}}ligado{{/if}}" data-tooltip="{{#if tipo}}Tipo: {{tipo.nome}}. Clique para mudar{{else}}Escolher o tipo (em que grupo de abas ele abre){{/if}}"><i class="fa-solid {{#if tipo}}{{tipo.icone}}{{else}}fa-tag{{/if}}"></i></button>{{/if}}
+    {{#if editavel}}
+    <button type="button" data-action="mostrar" {{#unless pagina}}disabled{{/unless}} data-tooltip="Mostrar aos jogadores"><i class="fa-solid fa-eye"></i></button>
+    <button type="button" data-action="renomearDiario" data-tooltip="Renomear o diário (ou clique duplo na aba)"><i class="fa-solid fa-book"></i><i class="fa-solid fa-i-cursor rd-mini"></i></button>
+    <button type="button" data-action="renomearPagina" {{#unless pagina}}disabled{{/unless}} data-tooltip="Renomear esta página (ou clique duplo na lista)"><i class="fa-regular fa-file-lines"></i><i class="fa-solid fa-i-cursor rd-mini"></i></button>
+    <button type="button" data-action="editar" {{#unless pagina}}disabled{{/unless}} class="{{#if editando}}ligado{{/if}}" data-tooltip="Editar esta página"><i class="fa-solid fa-pen"></i></button>
+    <button type="button" data-action="novaPagina" data-tooltip="Nova página"><i class="fa-solid fa-file-circle-plus"></i></button>
+    {{else}}
+    <span class="rd-dica" data-tooltip="Você só pode ler este diário"><i class="fa-solid fa-lock"></i> Só leitura</span>
+    {{/if}}
+    <button type="button" data-action="nativo" data-tooltip="Abrir na janela normal"><i class="fa-solid fa-up-right-from-square"></i></button>
+  </nav>
+
+  <div class="rd-corpo">
+    <ol class="rd-paginas">
+      {{#each paginas}}
+      <li data-action="pagina" data-id="{{id}}" class="{{#if atual}}atual{{/if}} {{#if feita}}rd-feita{{/if}} {{#if oculta}}rd-oculta{{/if}}" {{#if oculta}}hidden{{/if}} {{#if ../podeOrdenar}}draggable="true"{{/if}} title="Ctrl+clique abre em outra aba"><span class="rd-n">{{n}}</span><span class="rd-pnome">{{nome}}</span>{{#if ../editavel}}<a class="rd-check" data-action="marcarFeita" data-id="{{id}}" data-tooltip="{{#if feita}}Feita — clique para desmarcar{{else}}Marcar como feita{{/if}}"><i class="{{#if feita}}fa-solid fa-square-check{{else}}fa-regular fa-square{{/if}}"></i></a>{{/if}}</li>
+      {{/each}}
+    </ol>
+    <div class="rd-conteudo">
+      {{#if vazio}}
+      <div class="rd-aviso">
+        <p>Este diário ainda não tem páginas.</p>
+        {{#if editavel}}<button type="button" data-action="novaPagina"><i class="fa-solid fa-file-circle-plus"></i> Nova página</button>{{/if}}
+      </div>
+      {{else if editando}}
+      <div class="rd-edicao">
+        <div class="rd-edicao-topo">
+          <input type="text" class="rd-edicao-nome" value="{{editando.nome}}" placeholder="Nome da página">
+          <label><input type="checkbox" class="rd-edicao-mostrar" {{#if editando.mostrar}}checked{{/if}}> Mostrar título</label>
+        </div>
+        <div class="rd-edicao-editor"></div>
+        <div class="rd-edicao-botoes">
+          <button type="button" data-action="cancelar"><i class="fa-solid fa-xmark"></i> Cancelar</button>
+          <button type="button" data-action="salvar" class="rd-principal"><i class="fa-solid fa-floppy-disk"></i> Salvar</button>
+        </div>
+      </div>
+      {{else}}
+      {{#if paginaFeita}}<div class="rd-feita-faixa"><i class="fa-solid fa-square-check"></i> Página marcada como feita</div>{{/if}}
+      {{{conteudo}}}
+      {{/if}}
+    </div>
+  </div>
+  {{else}}
+  <div class="rd-inicio">
+    <h2>Nova aba</h2>
+    <label class="rd-busca rd-busca-grande"><i class="fa-solid fa-magnifying-glass"></i><input type="search" class="rd-busca-diarios" placeholder="Buscar diário pelo nome"></label>
+    <ul class="rd-resultados"></ul>
+    <h3>Vistos recentemente</h3>
+    <div class="rd-recentes">
+      {{#each recentes}}
+      <button type="button" class="rd-recente" data-action="abrirDiario" data-uuid="{{uuid}}"><i class="fa-solid fa-book-open"></i><span>{{nome}}</span></button>
+      {{else}}
+      <p class="rd-dica">Nenhum diário aberto ainda.</p>
+      {{/each}}
+    </div>
+    {{#if podeCriar}}<button type="button" class="rd-criar" data-action="criarDiario"><i class="fa-solid fa-book-medical"></i> Criar diário</button>{{/if}}
+  </div>
+  {{/if}}
+</div>

@@ -1,0 +1,6 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { recortar } from "../../modulos/rotr-sistemas-casa/scripts/viagem/recorte.js"; import { compactar, abrir } from "../../modulos/rotr-sistemas-casa/scripts/viagem/reconhecer.js";
+test("recorta lugares, caminhos e terrenos", () => {
+  const T = new Uint8Array(100); for (let i = 0; i < 100; i++) T[i] = i % 10 >= 5 ? 1 : 0; const d = { escala: 2, pinos: true, lugares: [{ id: "a", nome: "A", x: 600, y: 600 }, { id: "b", nome: "B", x: 100, y: 100 }], caminhos: [{ id: "c", tipo: "estrada", pts: [[100, 600], [600, 600], [900, 600], [1200, 600]] }, { id: "v", pts: [[600, 700], [300, 700], [600, 800]] }, { id: "f", pts: [[0, 0], [100, 0]] }], regioes: [], grade: { w: 10, h: 10, nomes: ["p", "q"], d: compactar(T) } };
+  const r = recortar(d, { x: 100, y: 100, w: 1000, h: 1000 }, { x: 500, y: 500, w: 500, h: 500 }); assert.deepEqual(r.lugares.map(l => [l.id, l.x, l.y]), [["a", 100, 100]]); assert.equal(r.escala, 2); assert.equal(r.pinos, true);
+  assert.deepEqual(r.caminhos.map(c => c.id), ["c", "v", "v-1"]); assert.deepEqual(r.caminhos[0].pts, [[0, 100], [100, 100], [400, 100], [500, 100]]); assert.equal(r.grade.w, 5); assert.deepEqual([...abrir(r.grade.d, 25)].slice(0, 5), [0, 1, 1, 1, 1]);
+});

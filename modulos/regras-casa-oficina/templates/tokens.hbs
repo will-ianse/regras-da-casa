@@ -1,0 +1,94 @@
+<div class="rt">
+  <nav class="rt-abas">{{#each abas}}<a class="{{#if ativa}}ativa{{/if}}" data-action="aba" data-aba="{{id}}"><i class="fa-solid {{icone}}"></i> {{nome}}</a>{{/each}}</nav>
+
+  {{#unless (eq aba "bordas")}}
+  <div class="rt-pasta">
+    <button type="button" data-action="pasta" data-tooltip="Escolher outra pasta"><i class="fa-solid fa-folder-open"></i></button>
+    <b>{{pastaCurta}}</b>
+    {{#if acima}}<a data-action="irPasta" data-pasta="{{acima}}"><i class="fa-solid fa-arrow-up"></i> acima</a>{{/if}}
+    {{#each subpastas}}<a data-action="irPasta" data-pasta="{{url}}">{{nome}}</a>{{/each}}
+  </div>
+  {{/unless}}
+
+  {{#if (eq aba "criar")}}
+  <div class="rt-criar">
+    <section class="rt-lista">
+      <div class="rt-filtros">
+        <input type="search" name="busca" value="{{busca}}" placeholder="Buscar pelo nome…">
+        <select name="filtro">{{selectOptions filtros selected=filtro}}</select>
+        <a data-action="marcarTodas">marcar as que aparecem</a> · <a data-action="desmarcar">limpar</a> · <a data-action="ignorarMarcadas">{{#if fora}}voltar a usar as marcadas{{else}}ignorar as marcadas{{/if}}</a>
+      </div>
+      <div class="rt-grade">
+        {{#each itens}}<figure data-action="abrirArte" data-url="{{arte}}" class="{{#if aberta}}aberta{{/if}}" data-busca="{{busca}}" data-tooltip="{{arquivo}}">
+          <canvas width="112" height="112"></canvas>
+          <input type="checkbox" data-marca="{{arte}}" {{#if marcada}}checked{{/if}} data-tooltip="Marcar para salvar">
+          {{#if token}}<i class="fa-solid fa-circle-check" data-tooltip="Já tem token"></i>{{/if}}
+          <a class="rt-ignorar" data-action="ignorar" data-tooltip="{{#if ../fora}}Voltar a usar{{else}}Ignorar: some da lista e não vai para as fichas (o arquivo continua na pasta){{/if}}"><i class="fa-solid {{#if ../fora}}fa-eye{{else}}fa-eye-slash{{/if}}"></i></a>
+          <figcaption>{{nome}}</figcaption></figure>
+        {{else}}<p class="rt-vazio">{{vazio}}</p>{{/each}}
+      </div>
+    </section>
+    <aside class="rt-editor">
+      {{#if atual}}
+      <canvas class="rt-grande" width="512" height="512"></canvas><small class="rt-dica">Arraste para mover; roda do mouse para aproximar</small>
+      <b class="rt-nome">{{atual.arquivo}}</b>
+      <label>Borda <select name="borda">{{selectOptions bordas selected=atual.borda labelAttr="nome" valueAttr="id"}}</select></label>
+      <label>Aproximar <input type="range" name="zoom" min="0.3" max="4" step="0.01" value="{{atual.aj.zoom}}"></label>
+      <label>Brilho <input type="range" name="brilho" min="50" max="160" step="1" value="{{atual.aj.brilho}}"></label>
+      <label>Contraste <input type="range" name="contraste" min="50" max="160" step="1" value="{{atual.aj.contraste}}"></label>
+      <label>Fundo <span><input type="checkbox" name="temFundo" {{#if atual.aj.fundo}}checked{{/if}}><input type="color" name="fundo" value="{{atual.corFundo}}"></span></label>
+      <div class="rt-botoes"><button type="button" data-action="espelhar"><i class="fa-solid fa-left-right"></i> Espelhar</button><button type="button" data-action="automatico"><i class="fa-solid fa-wand-magic-sparkles"></i> Automático</button></div>
+      <button type="button" class="rt-forte" data-action="salvarUm"><i class="fa-solid fa-floppy-disk"></i> {{#if atual.token}}Substituir este token{{else}}Salvar este token{{/if}}</button>
+      {{else}}<p class="rt-vazio">Clique numa imagem para ajustar. Para fazer várias de uma vez, marque as caixinhas e salve.</p>{{/if}}
+    </aside>
+  </div>
+  <footer class="rt-pe"><span data-andamento>Os tokens são gravados na mesma pasta, com “-token” no nome. A arte original não muda.</span>
+    <button type="button" class="rt-forte" data-action="salvarMarcados"><i class="fa-solid fa-floppy-disk"></i> Salvar marcados (<span data-conta>{{marcadas}}</span>)</button></footer>
+  {{/if}}
+
+  {{#if (eq aba "ligar")}}
+  <div class="rt-filtros">
+    <input type="search" name="busca" value="{{busca}}" placeholder="Buscar ficha…">
+    <label><input type="checkbox" name="subpastas" {{#if comSub}}checked{{/if}}> procurar nas subpastas</label>
+    <label data-tooltip="Troca também a imagem dos tokens destas fichas que estão na cena aberta"><input type="checkbox" name="naCena" {{#if naCena}}checked{{/if}}> trocar também os que já estão nesta cena</label>
+  </div>
+  <div class="rt-fichas">
+    {{#each fichas}}<div class="rt-ficha" data-id="{{id}}" data-busca="{{busca}}">
+      <input type="checkbox" data-ficha="{{id}}" {{#if marcada}}checked{{/if}}>
+      <span class="rt-antes"><img src="{{img}}" alt="" loading="lazy"><img src="{{src}}" alt="" loading="lazy"></span>
+      <i class="fa-solid fa-arrow-right"></i>
+      <span class="rt-nomeficha"><b>{{nome}}</b><small class="{{certeza}}">{{motivo}}</small></span>
+      <span class="rt-vars">{{#each pares}}<a data-action="variacao" data-id="{{../id}}" data-i="{{@index}}" class="{{#if fora}}fora{{/if}}" data-tooltip="{{dica}}">
+        {{#if arte}}<img src="{{arte}}" alt="" loading="lazy">{{/if}}{{#if token}}<img class="tk" src="{{token}}" alt="" loading="lazy">{{else}}<em>sem token</em>{{/if}}</a>{{/each}}</span>
+      {{#if voltar}}<button type="button" data-action="voltar" data-id="{{id}}" data-tooltip="Voltar às imagens de antes"><i class="fa-solid fa-rotate-left"></i></button>{{/if}}
+    </div>{{else}}<p class="rt-vazio">Nenhuma ficha tem imagem com o nome dela nesta pasta.</p>{{/each}}
+  </div>
+  <footer class="rt-pe"><span data-andamento>{{resumo}}</span>
+    <button type="button" class="rt-forte" data-action="ligar"><i class="fa-solid fa-link"></i> Ligar às fichas marcadas</button></footer>
+  {{/if}}
+
+  {{#if (eq aba "bordas")}}
+  <div class="rt-padroes">
+    <label>Monstros e NPCs <select name="padraoNpc">{{selectOptions bordas selected=padrao.npc labelAttr="nome" valueAttr="id"}}</select></label>
+    <label>Jogadores <select name="padraoPj">{{selectOptions bordas selected=padrao.pj labelAttr="nome" valueAttr="id"}}</select></label>
+    <button type="button" data-action="novaBorda"><i class="fa-solid fa-image"></i> Nova borda (imagem)</button>
+    <button type="button" data-action="novaCor"><i class="fa-solid fa-palette"></i> Nova borda (cor lisa)</button>
+  </div>
+  <div class="rt-bordas">{{#each bordas}}<fieldset data-borda="{{id}}">
+    <canvas width="220" height="220"></canvas>
+    <div>
+      <label>Nome <input type="text" name="nome" value="{{nome}}"></label>
+      {{#if src}}
+      <label>Tamanho <input type="number" name="zoom" min="0.5" max="2" step="0.01" value="{{zoom}}"></label>
+      <label>Posição X <input type="number" name="x" step="1" value="{{x}}"></label>
+      <label>Posição Y <input type="number" name="y" step="1" value="{{y}}"></label>
+      <label>Corte da arte (%) <input type="number" name="corte" min="50" max="100" step="0.5" value="{{corte}}"></label>
+      {{else}}
+      <label>Cor <input type="color" name="cor" value="{{cor}}"></label>
+      <label>Largura <input type="number" name="largura" min="4" max="120" step="1" value="{{largura}}"></label>
+      {{/if}}
+      <button type="button" data-action="apagarBorda" data-id="{{id}}"><i class="fa-solid fa-trash"></i> Apagar</button>
+    </div></fieldset>{{/each}}</div>
+  <p class="rt-nota">Os números são os mesmos do “Ajuste Fino da Borda” do seu criador de tokens. Mudar aqui não refaz os tokens já salvos.</p>
+  {{/if}}
+</div>

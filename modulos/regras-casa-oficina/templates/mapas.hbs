@@ -1,0 +1,55 @@
+<div class="rm">
+  {{#if semCena}}<p>Abra uma cena primeiro.</p>{{else}}
+  <p class="rm-cena"><b>{{cena}}</b> <span><a data-action="desfazer" class="{{#unless podeDesfazer}}apagado{{/unless}}" data-tooltip="Ctrl + Z"><i class="fa-solid fa-rotate-left"></i> desfazer</a> <a data-action="refazer" class="{{#unless podeRefazer}}apagado{{/unless}}" data-tooltip="Ctrl + Y"><i class="fa-solid fa-rotate-right"></i> refazer</a></span></p>
+
+  <fieldset><legend>O que ainda não viram</legend>
+    <div class="rm-linha">{{#each nevoas}}<button type="button" data-action="nevoa" data-tipo="{{tipo}}" class="{{#if ativo}}ativo{{/if}}">{{nome}}</button>{{/each}}</div>
+    {{#if comNevoa}}<label>Claridade <input type="range" name="luz" min="5" max="60" value="{{nevoa.luz}}"></label>{{/if}}
+    {{#if doMapa}}<label>Borrão <input type="range" name="borrao" min="0" max="14" value="{{nevoa.borrao}}"></label>
+    <small>Dá para adivinhar a planta e as salas secretas. Mais borrão esconde mais.</small>{{/if}}
+    {{#if semVisao}}<small class="rm-aviso">Esta cena está com a visão dos tokens desligada: não há névoa.</small>{{/if}}
+  </fieldset>
+
+  <fieldset><legend>Paredes</legend>
+    {{#if conta}}<div class="rm-conta">{{#each conta}}<span style="--cor:{{cor}}">{{n}} {{nome}}</span>{{/each}}</div>{{/if}}
+    <div class="rm-linha"><button type="button" data-action="tipoParede" data-grossas="1" class="{{#if grossas}}ativo{{/if}}" data-tooltip="Cada lado vê a parede desenhada inteira">Grossas</button><button type="button" data-action="tipoParede" data-grossas="0" class="{{#unless grossas}}ativo{{/unless}}" data-tooltip="Como o Foundry faz: a visão para na linha">Comuns</button></div>
+    <label>Espessura <span class="rm-esp"><input type="range" name="espessura" min="2" max="{{maxEsp}}" value="{{espessura}}"><b data-esp>{{espessura}}</b><button type="button" data-action="modo" data-modo="medir" class="{{#if medindo}}ativo{{/if}}" data-tooltip="Medir no desenho"><i class="fa-solid fa-ruler"></i></button></span></label>
+    <h4>Tipo do que você vai desenhar</h4>
+    <div class="rm-ferr tipos">{{#each tipos}}<button type="button" data-action="tipo" data-tipo="{{id}}" class="{{#if ativo}}ativo{{/if}}" style="--cor:{{cor}}" data-tooltip="{{dica}}"><span>{{nome}}</span></button>{{/each}}</div>
+    {{#if obst}}<div class="rm-obst">
+      <label>Modelo <select name="modelo">{{selectOptions modelos selected=obst.modelo}}</select></label>
+      <label>Nome <input type="text" name="obstNome" value="{{obst.nome}}"></label>
+      <div class="rm-tres"><label>Altura (pés) <input type="number" name="obstAltura" min="1" step="1" value="{{obst.altura}}"></label><label data-tooltip="Movimento a mais para só passar por cima, de 5 em 5. Vazio: não dá, só saltando ou escalando">Passar (+pés) <input type="number" name="obstCusto" min="0" step="5" value="{{obst.custo}}" placeholder="não"></label><label>CD escalar <input type="number" name="obstCd" min="0" value="{{obst.cd}}"></label></div>
+    </div>{{/if}}
+    {{#if vao}}<div class="rm-obst rm-vao">
+      <label>Modelo <select name="modeloVao">{{selectOptions modelosVao selected=vao.modelo}}</select></label>
+      <label>Nome <input type="text" name="vaoNome" value="{{vao.nome}}"></label>
+      <label>Queda (pés) <input type="number" name="vaoAltura" min="1" value="{{vao.altura}}"></label>
+      <label>CD para agarrar a borda <input type="number" name="vaoCD" min="1" value="{{vao.cd}}"></label>
+      <small>Contorne o vão inteiro (o espaço vazio, não os telhados). A largura do salto ele mede sozinho.</small>
+    </div>{{/if}}
+    <h4>1. Siga a parede do desenho, ou pinte o chão</h4>
+    <div class="rm-ferr tres">{{#each chao}}<button type="button" data-action="modo" data-modo="{{id}}" class="{{#if ativo}}ativo{{/if}}"><i class="fa-solid {{icone}}"></i><span>{{nome}}</span></button>{{/each}}</div>
+    {{#if (eq modo "seguir")}}<label data-tooltip="Quanto a cor da parede pode variar. Mudar refaz o último clique">Folga da cor <input type="range" name="folga" min="6" max="36" value="{{op.folga}}"></label>{{/if}}
+    {{#if (eq modo "balde")}}<label>Tolerância <input type="range" name="tolerancia" min="6" max="70" value="{{op.tolerancia}}"></label>{{/if}}
+    {{#if (eq modo "retangulo")}}<label class="rm-caixa"><input type="checkbox" name="ima" {{#if op.ima}}checked{{/if}}> Encostar na linha do desenho</label>{{/if}}
+    {{#if formas}}<div class="rm-linha"><button type="button" class="rm-forte" data-action="fazer"><i class="fa-solid fa-hammer"></i> Fazer as paredes</button><button type="button" data-action="limparChao" data-tooltip="Limpar o que ainda não virou parede"><i class="fa-solid fa-trash"></i></button></div>{{/if}}
+    <h4>2. Mexa nas paredes</h4>
+    <div class="rm-ferr tres">{{#each cortes}}<button type="button" data-action="modo" data-modo="{{id}}" class="{{#if ativo}}ativo{{/if}}" {{#if cor}}style="--cor:{{cor}}"{{/if}}><i class="fa-solid {{icone}}"></i><span>{{nome}}</span></button>{{/each}}</div>
+  </fieldset>
+
+  <fieldset><legend>Remendo</legend>
+    <div class="rm-linha"><button type="button" data-action="modo" data-modo="copiar" class="{{#if copiando}}ativo{{/if}}"><i class="fa-solid fa-crop-simple"></i> Copiar</button><button type="button" data-action="modo" data-modo="colar" class="{{#if colando}}ativo{{/if}}" {{#unless temCopia}}disabled{{/unless}}><i class="fa-solid fa-stamp"></i> Carimbar</button>{{#if remendos}}<button type="button" data-action="modo" data-modo="mover" class="{{#if movendo}}ativo{{/if}}"><i class="fa-solid fa-up-down-left-right"></i> Mover</button>{{/if}}</div>
+    <label>Beirada suave <input type="range" name="suave" min="0" max="45" value="{{op.suave}}"></label>
+    {{#if remendos}}<div class="rm-remendos">{{#each remendos}}<div data-id="{{id}}" class="{{#if oculto}}oculto{{/if}}"><img src="{{src}}" alt=""><a data-action="acharRemendo">{{nome}}</a>
+      <a data-action="verRemendo" data-tooltip="{{#if oculto}}Os jogadores veem o que está embaixo. Clique para cobrir de novo{{else}}Cobrindo. Clique para revelar o que está embaixo{{/if}}"><i class="fa-solid {{#if oculto}}fa-eye-slash{{else}}fa-eye{{/if}}"></i></a><a data-action="duplicar" data-tooltip="Duplicar: clique no mapa onde quiser outro igual"><i class="fa-solid fa-clone"></i></a><a data-action="trancar" data-tooltip="{{#if travado}}Travado: não apaga, e as ferramentas do Foundry não o movem. O botão Mover funciona. Clique para destravar{{else}}Destravado. Clique para travar{{/if}}"><i class="fa-solid {{#if travado}}fa-lock{{else}}fa-lock-open{{/if}}"></i></a>{{#unless travado}}<a data-action="tirarRemendo" data-tooltip="Apagar o remendo"><i class="fa-solid fa-trash"></i></a>{{/unless}}</div>{{/each}}</div>{{/if}}
+  </fieldset>
+  {{#if pesado}}<fieldset><legend>Tamanho do mapa</legend>
+    <small>{{pesado.tam}}{{#if pesado.leve}}. Aliviado: abre com a versão leve e carrega os pedaços nítidos de perto.{{else}}. Ocupa uns {{pesado.video}} MB da placa de vídeo de cada jogador{{#if pesado.vale}}; aliviado, uns {{pesado.videoLeve}} MB mais os pedaços à vista{{/if}}.{{/if}}</small>
+    <div class="rm-linha">{{#if pesado.leve}}<button type="button" data-action="voltarOriginal"><i class="fa-solid fa-rotate-left"></i> Mapa original</button>{{else if pesado.vale}}<button type="button" class="rm-forte" data-action="aliviar"><i class="fa-solid fa-feather"></i> Aliviar</button>{{/if}}<button type="button" data-action="dividir"><i class="fa-solid fa-table-cells-large"></i> Dividir</button></div>
+    <div class="rm-linha"><button type="button" data-action="recortar" data-tooltip="Cria uma cena só com o pedaço que você está vendo na tela"><i class="fa-solid fa-crop-simple"></i> Usar só o que estou vendo</button></div>
+  </fieldset>{{/if}}
+  <fieldset><legend>Onde a cena começa</legend><div class="rm-linha"><button type="button" data-action="comecar" data-tooltip="Guarda a posição e o zoom que você está vendo agora"><i class="fa-solid fa-crosshairs"></i> Começar daqui</button>{{#if comeco}}<button type="button" data-action="semComeco"><i class="fa-solid fa-xmark"></i> Padrão do Foundry</button>{{/if}}</div></fieldset>
+  {{#if ajuda}}<p class="rm-ajuda"><i class="fa-solid fa-circle-info"></i> {{ajuda}}</p>{{/if}}
+  {{/if}}
+</div>

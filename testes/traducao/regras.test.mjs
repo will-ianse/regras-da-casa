@@ -1,0 +1,25 @@
+import test from "node:test"; import assert from "node:assert/strict"; import * as R from "../../modulos/regras-casa-traducao/scripts/traducao/regras.js";
+const T = `<p>If it fails, it's @UUID[Compendium.pf2e.conditionitems.Item.xYT]{Slowed 1} and takes @Damage[(2d6+4)[fire],1d6[persistent,fire]] damage. DC @Check[fortitude|dc:20] in [[/gmr 1d4 #Rounds]]{1d4 rounds}.</p>`;
+test("protege e devolve comandos, mesmo com colchetes dentro", () => {
+  const p = R.proteger(T); assert.equal(p.guardados.length, 4); assert.equal(p.guardados[1], "@Damage[(2d6+4)[fire],1d6[persistent,fire]]"); assert.match(p.texto, /<x0>Slowed 1<\/x0>.*<x1\/>.*<x3>1d4 rounds<\/x3>/); assert.equal(R.devolver(p.texto, p.texto, p.guardados), T);
+  const pt = R.devolver(p.texto, "<p>Se falhar, sofre <x1/> de dano e fica <x0>lento 1</x0>. CD <x2/> por <x3>1d4 rodadas</x3>.</p>", p.guardados); assert.match(pt, /@UUID\[Compendium\.pf2e\.conditionitems\.Item\.xYT\]\{lento 1\}/);
+});
+test("recusa tradução estragada", () => {
+  const p = R.proteger(T); for (const ruim of ["", "<p>sem nada</p>", p.texto.replace("<x1/>", ""), p.texto.replace("<x1/>", "<x1/><x1/>"), p.texto.replace("<p>", "<div>"), p.texto.replace("<x1/>", "<x1/> @UUID[x]"), p.texto + "<script>1</script>", p.texto.replace("<p>", "<p onclick=1>")]) assert.equal(R.devolver(p.texto, ruim, p.guardados), null, ruim.slice(0, 60));
+});
+test("mesma chave com espaços diferentes", () => { assert.equal(R.chave("<p>a  b</p>\n"), R.chave("<p>a b</p>")); assert.notEqual(R.chave("ab"), R.chave("ba")); });
+test("só manda o que é inglês", () => {
+  for (const s of [T, "<p>30 feet.</p>", "Petrifying Glance", "Jaws", "<p>A basilisk prefers to eat petrified flesh.</p>"]) assert.ok(R.ehIngles(s), s);
+  for (const s of ["<p>O basilisco é um réptil de mau humor.</p>", "<p>Uma adaga velha, sem fio.</p>", "2d6", "@UUID[a.b]", "", "<p>12 (3)</p>", "<p>Efeito da poção no alvo</p>"]) assert.ok(!R.ehIngles(s), s);
+});
+test("lotes e pedido", () => { assert.deepEqual(R.lotes([5, 5, 5].map((n, i) => ({ id: i, texto: "x".repeat(n) })), 10).map(l => l.length), [2, 1]); const p = R.pedido([{ id: "0", tipo: "texto", texto: "the target is off-guard" }]); assert.match(p.system_instruction.parts[0].text, /off-guard = desprevenido/); assert.doesNotMatch(p.system_instruction.parts[0].text, /Thievery/); });
+test("lê resposta inteira, com cerca e cortada", () => {
+  const r = (t) => R.lerResposta({ candidates: [{ content: { parts: [{ text: "pensando", thought: true }, { text: t }] } }] }); assert.equal(r('[{"id":"0","t":"oi"}]').get("0"), "oi"); assert.equal(r('```json\n[{"id":"0","t":"oi"}]\n```').get("0"), "oi"); const c = r('[{"id":"0","t":"diz \\"oi\\""},{"id":"1","t":"cort'); assert.equal(c.get("0"), 'diz "oi"'); assert.equal(c.size, 1); assert.throws(() => R.lerResposta({ promptFeedback: { blockReason: "SAFETY" } }), /recusou/);
+});
+test("erros e modelo", () => {
+  assert.equal(R.erroDe(429, { error: { details: [{ retryDelay: "8s" }] } }).espera, 8); assert.ok(R.erroDe(429, { error: { details: [{ quotaId: "GenerateRequestsPerDayPerProject" }] } }).para); assert.match(R.erroDe(400, { error: { message: "API key not valid" } }).msg, /chave/);
+  assert.equal(R.escolherModelo(["gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-3.1-pro-preview", "gemini-3.1-flash-image-preview", "gemini-2.5-flash"]), "gemini-3.8-flash"); assert.equal(R.escolherModelo(["gemini-flash-latest", "gemini-3.8-flash"]), "gemini-flash-latest");
+});
+test("reservas quando o modelo está lotado", () => { assert.deepEqual(R.reservas(["gemini-flash-latest", "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.8-flash", "gemini-omni-flash-preview", "gemini-2.5-flash", "gemini-pro-latest"], "gemini-flash-latest"), ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"]); });
+test("nome devolvido igual volta para tentar de novo", () => { assert.ok(R.nomeIgual("Witticism", "Witticism")); assert.ok(!R.nomeIgual("Goblin", "Goblin", true)); assert.ok(R.nomeIgual("Palm an Object", "Palm an Object", true)); assert.ok(!R.nomeIgual("Trip", "Derrubar")); });
+test("marca inventada pelo Gemini some e a palavra fica", () => { assert.equal(R.devolver("<p>You are sickened.</p>", "<p>Você fica <x0>enjoado</x0>.</p>", []), "<p>Você fica enjoado.</p>"); });
