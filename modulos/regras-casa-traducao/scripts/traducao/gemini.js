@@ -50,7 +50,7 @@ export async function traduzirLista(itens, { avisar = () => {}, sinal, contexto 
   const l = itens.map((x, i) => { const p = proteger(x.texto); return { id: String(i), tipo: x.tipo, original: x.texto, texto: p.texto, guardados: p.guardados }; }); let novas = { t: {}, n: {} }, feitos = 0, desde = 0; const ficaram = [], total = l.length;
   const soltar = async () => { if (!desde) return; const x = novas; novas = { t: {}, n: {} }; desde = 0; await guardar(x); };
   const mandar = async (lote) => {
-    for (let vez = 1; ; vez++) try { return lerResposta(await gerar(pedido(lote, { glossario: ler("traducaoGlossario"), contexto, nomes: termosDoLote(lote, nomeDe), leveza: grande ? "low" : "" }), { sinal, melhores, esperar, demora: grande ? 280 : 75, avisar: (msg) => avisar({ feitos, total, msg }) })); }
+    for (let vez = 1; ; vez++) try { return lerResposta(await gerar(pedido(lote, { glossario: ler("traducaoGlossario"), contexto, nomes: termosDoLote(lote, (n) => nomeDe(n)?.split(" / ")[0] ?? null), leveza: grande ? "low" : "" }), { sinal, melhores, esperar, demora: grande ? 280 : 75, avisar: (msg) => avisar({ feitos, total, msg }) })); }
       catch (e) { if (e.name === "AbortError" || e.para || e.espera || vez >= 2) { if (e.name === "AbortError" || e.para || e.espera) throw e; return new Map(); } }
   };
   const aceitar = (lote, r, ultima = false) => lote.filter(x => {
