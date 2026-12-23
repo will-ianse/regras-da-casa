@@ -59,7 +59,7 @@ class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
           if (sinal.aborted) return { feitos: f, ficaram: ruins }; const passo = so === "nome" ? 1800 : POR, l = faltam(await p.getDocuments({ _id__in: ids.slice(i, i + passo) })).filter(x => x.tipo === so); if (!l.length) continue;
           const r = await traduzirLista(l, { sinal, grande: true, esperar, contexto: `compêndio ${p.title}`, avisar: (e) => avisar({ feitos: Math.min(ids.length, i + Math.round(Math.min(passo, ids.length - i) * e.feitos / Math.max(1, e.total))), total: ids.length, msg: `${p.title}, ${so === "nome" ? "nomes" : "textos"}. ${e.msg}` }) }); f += r.feitos; ruins.push(...r.ficaram);
         }
-        if (!sinal.aborted && ruins.length === antes) await marcar(p, so);
+        if (!sinal.aborted && ruins.length - antes <= Math.max(10, ids.length * 0.03)) await marcar(p, so); // uns poucos teimosos não seguram a fila: o botão do livro tenta de novo
       }
       return { feitos: f, ficaram: ruins };
     });
