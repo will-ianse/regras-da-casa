@@ -7,7 +7,7 @@ export const temChave = () => { try { return !!ler("geminiKey"); } catch { retur
 async function chamar(caminho, corpo, sinal, limite = 75) {
   const relogio = new AbortController(), t = setTimeout(() => relogio.abort(), limite * 1000), parou = () => relogio.abort(); sinal?.addEventListener("abort", parou, { once: true });
   let r; try { r = await fetch(BASE + caminho, { method: corpo ? "POST" : "GET", headers: { "x-goog-api-key": ler("geminiKey"), ...(corpo ? { "Content-Type": "application/json" } : {}) }, body: corpo && JSON.stringify(corpo), signal: relogio.signal }); }
-  catch (e) { if (sinal?.aborted) throw e; if (e.name === "AbortError") throw Object.assign(new Error("O Gemini demorou demais; tentando outro modelo."), { espera: 1, lotado: true }); throw Object.assign(new Error("Sem conexão com o Gemini. Confira a internet."), { espera: 10 }); } finally { clearTimeout(t); sinal?.removeEventListener("abort", parou); }
+  catch (e) { if (sinal?.aborted) throw e; if (e.name === "AbortError") throw Object.assign(new Error("O Gemini demorou demais; tentando outro modelo."), { espera: 1, lotado: true, travou: true }); throw Object.assign(new Error("Sem conexão com o Gemini. Confira a internet."), { espera: 10 }); } finally { clearTimeout(t); sinal?.removeEventListener("abort", parou); }
   const j = await r.json().catch(() => null); if (!r.ok) { const e = erroDe(r.status, j); throw Object.assign(new Error(e.msg), e); } return j;
 }
 let todos = null; // para trocar de modelo quando o escolhido está lotado
@@ -31,8 +31,8 @@ async function gerar(corpo, { sinal, avisar = () => {}, rapido = false, melhores
       if (e.diario || e.fora) { esgotados.add(modelo); if (fila.length) { modelo = fila.shift(); if (!rapido) vaga = { modelo, ate: Date.now() + 3600000 }; avisar(`Limite de hoje desse modelo acabou; usando ${modelo}.`); continue; }
         if (esperar && e.diario) { const s = ateRenovar(); avisar(`Acabou o limite grátis de hoje. Continuo sozinho em ${Math.ceil(s / 3600)} h, se esta janela ficar aberta.`); const fim = Date.now() + s * 1000; while (Date.now() < fim) await dormir(Math.min(300, Math.max(1, (fim - Date.now()) / 1000)), sinal); esgotados = new Set(); vaga = { modelo: "", ate: 0 }; modelo = usaveis()[0] ?? modelo; fila = usaveis().filter(n => n !== modelo); vez = 0; continue; } }
       if (e.name === "AbortError" || e.para || !e.espera || vez >= 16) throw e;
-      if (e.lotado && melhores && insistiu < 4) { insistiu++; avisar(`${modelo} está lotado; tentando de novo em ${15 * insistiu} s.`); await dormir(15 * insistiu, sinal); continue; } insistiu = 0;
-      if (e.lotado && !rapido && Date.now() < vaga.ate && vaga.modelo !== modelo) modelo = vaga.modelo; else if (e.lotado && fila.length) { modelo = fila.shift(); if (!rapido) vaga = { modelo, ate: Date.now() + 600000 }; avisar(`Modelo lotado; usando ${modelo}.`); } else { avisar(e.message); await dormir(e.espera, sinal); }
+      if (e.lotado && !e.travou && melhores && insistiu < 2) { insistiu++; avisar(`${modelo} está lotado; tentando de novo em ${15 * insistiu} s.`); await dormir(15 * insistiu, sinal); continue; } insistiu = 0;
+      if (e.lotado && !rapido && Date.now() < vaga.ate && vaga.modelo !== modelo) modelo = vaga.modelo; else if (e.lotado && fila.length) { modelo = fila.shift(); if (!rapido) vaga = { modelo, ate: Date.now() + 600000 }; avisar(`Modelo ${e.travou ? "travado" : "lotado"}; usando ${modelo}.`); } else { avisar(e.message); await dormir(e.espera, sinal); }
     }
   }
 }
@@ -50,7 +50,7 @@ export async function traduzirLista(itens, { avisar = () => {}, sinal, contexto 
   const l = itens.map((x, i) => { const p = proteger(x.texto); return { id: String(i), tipo: x.tipo, original: x.texto, texto: p.texto, guardados: p.guardados }; }); let novas = { t: {}, n: {} }, feitos = 0, desde = 0; const ficaram = [], total = l.length;
   const soltar = async () => { if (!desde) return; const x = novas; novas = { t: {}, n: {} }; desde = 0; await guardar(x); };
   const mandar = async (lote) => {
-    for (let vez = 1; ; vez++) try { return lerResposta(await gerar(pedido(lote, { glossario: ler("traducaoGlossario"), contexto, nomes: termosDoLote(lote, (n) => nomeDe(n)?.split(" / ")[0] ?? null), leveza: grande ? "low" : "" }), { sinal, melhores, esperar, demora: grande ? 280 : 75, avisar: (msg) => avisar({ feitos, total, msg }) })); }
+    for (let vez = 1; ; vez++) try { return lerResposta(await gerar(pedido(lote, { glossario: ler("traducaoGlossario"), contexto, nomes: termosDoLote(lote, (n) => nomeDe(n)?.split(" / ")[0] ?? null), leveza: grande ? "low" : "" }), { sinal, melhores, esperar, demora: !grande ? 75 : lote.every(x => x.tipo === "nome") ? 100 : 240, avisar: (msg) => avisar({ feitos, total, msg }) })); }
       catch (e) { if (e.name === "AbortError" || e.para || e.espera || vez >= 2) { if (e.name === "AbortError" || e.para || e.espera) throw e; return new Map(); } }
   };
   const aceitar = (lote, r, ultima = false) => lote.filter(x => {
