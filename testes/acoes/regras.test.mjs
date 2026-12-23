@@ -66,3 +66,15 @@ test("frases mais difíceis", () => {
   assert.equal(p("<p>Make a melee Strike against each enemy within your melee reach.</p>")[0], 5); assert.deepEqual(p("<p>Make a melee Strike. If it hits and deals damage, you can attempt an Athletics check to [[/act trip]] the creature you hit.</p>"), [1, 0, "trip"]);
   assert.equal(p("<p>You draw a weapon with an Interact action, then Stride. Make a ranged Strike.</p><hr /><p><strong>Special</strong> If you are Raging, that enemy is off-guard against the next Strike you make.</p>")[0], 1);
 });
+test("de quem é a mensagem: assinatura trocada vale o dono do item, salvaguarda não", () => {
+  const o = { actor: "Actor.abc123" };
+  assert.deepEqual(R.autorDaMensagem({ speaker: { actor: "x", token: "y" }, pf2e: { origin: o } }), { token: "y", ator: "x" });
+  assert.deepEqual(R.autorDaMensagem({ speaker: { alias: "Gamemaster", actor: null, token: null }, pf2e: { origin: o } }), { token: null, ator: "abc123" });
+  assert.deepEqual(R.autorDaMensagem({ speaker: {}, pf2e: { origin: { actor: "Scene.s1.Token.t1.Actor.a1" } } }), { token: "t1", ator: "a1" });
+  assert.equal(R.autorDaMensagem({ speaker: {}, pf2e: { origin: o, context: { type: "saving-throw" } } }), null);
+  assert.equal(R.autorDaMensagem({ speaker: { alias: "Mestre" } }), null);
+});
+test("Twin Feint são dois golpes; texto em português é reconhecido", () => {
+  assert.equal(R.lerAtividade("<p><strong>Requirements</strong> You are wielding two melee weapons, each in a different hand.</p><hr /><p>Make one Strike with each of your two melee weapons, both against the same target.</p>").golpe, 2);
+  assert.ok(R.emPortugues("<p>Faça um Golpe corpo a corpo.</p>") && R.emPortugues("<p>Você desfere um ataque</p>")); assert.ok(!R.emPortugues("<p>Make a melee Strike. It counts as two attacks.</p>"));
+});

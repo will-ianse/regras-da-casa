@@ -1,7 +1,7 @@
 // Desfazer uma ação: dano aplicado, espaço de magia, foco, uso, consumível, efeito e ponto de herói voltam.
 // Quem age anota, no próprio computador, o que gastou perto da mensagem, e guarda isso nela.
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { valendo, cfg, mudar, estado, registrarPedido, tirarEfeitos, combatenteDe, chave } from "./contador.js";
+import { valendo, cfg, mudar, estado, registrarPedido, tirarEfeitos, combatenteDaMensagem, chave } from "./contador.js";
 import { tirar } from "./regras.js";
 const recentes = []; // { ator, u, p, a, d?, criar?, t }
 const guardar = (x) => { const t = Date.now(); while (recentes.length && t - recentes[0].t > 6000) recentes.shift(); recentes.push({ ...x, t }); };
@@ -17,7 +17,7 @@ function aoMudarItem(i, ch, op, uid) {
 function aoMudarAtor(a, ch, op, uid) { if (uid !== game.user.id || op?.rotrAcoes) return; const p = "system.resources.focus.value", n = foundry.utils.getProperty(ch, p), v = foundry.utils.getProperty(a, p); if (typeof n === "number" && n < v) guardar({ ator: a.uuid, u: a.uuid, p, d: v - n }); }
 function aoApagarItem(i, op, uid) { if (uid === game.user.id && i.actor && i.type === "consumable" && !op?.rotrAcoes) guardar({ ator: i.actor.uuid, u: i.actor.uuid, criar: i.toObject() }); }
 function aoCriar(m, op, uid) {
-  if (uid !== game.user.id || !valendo() || !game.combats.some(c => c.started) || !m.flags?.pf2e?.origin?.uuid || m.flags.pf2e.context?.type === "damage-taken") return; const c = combatenteDe(m.speaker?.token, m.speaker?.actor), ator = c?.actor?.uuid; if (!ator) return;
+  if (uid !== game.user.id || !valendo() || !game.combats.some(c => c.started) || !m.flags?.pf2e?.origin?.uuid || m.flags.pf2e.context?.type === "damage-taken") return; const c = combatenteDaMensagem(m), ator = c?.actor?.uuid; if (!ator) return;
   setTimeout(() => { const l = recentes.filter(x => x.ator === ator && Math.abs(x.t - m.timestamp) < 2500); if (!l.length || !game.messages.has(m.id)) return; for (const x of l) recentes.splice(recentes.indexOf(x), 1); m.setFlag(MODULO, "gastos", l.map(({ ator: _a, t: _t, ...x }) => x)); }, 900);
 }
 async function devolver(g) {

@@ -16,6 +16,8 @@ const PERICIAS = ["Grapple", "Shove", "Trip", "Disarm", "Reposition", "Demoraliz
 const emSlug = (n) => n.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const somar = (t, re) => { let s = 0; for (const m of t.matchAll(re)) s += NUM[m[1].toLowerCase()] ?? 1; return s; };
 const CAN = new RegExp(`\\byou (?:can|may)\\b[^.]*\\b(?:Strikes?|Stride|Step|Interact|Leap|${PERICIAS.join("|")})\\b`);
+/** Descrição passada para o português na própria ficha: as palavras que o leitor procura (Strike, Stride…) sumiram. */
+export const emPortugues = (html) => /(^|[^\p{L}])(você|faça|ação|ações|golpe|golpes|ande)(?!\p{L})/iu.test(limpo(html));
 /** Lê a descrição (em inglês, como o PF2e a guarda). null se ela não contém outras ações. */
 export function lerAtividade(html) {
   const partes = String(html ?? "").split(/<hr\s*\/?>/i), corpo = limpo((partes.length > 1 && /<strong>\s*(Requirements?|Trigger|Frequency|Prerequisites?|Cost|Access)/i.test(partes[0]) ? partes.slice(1) : partes).join(". "));
@@ -23,7 +25,7 @@ export function lerAtividade(html) {
   const t = corpo.split(/(?<=[.;:])\s+/).filter(f => !/\b(next turn|next action|next Strike|later (this|in)|until the|for the rest of|before the end|while (you're|you are|in))\b/i.test(f) && (!/^(If|When|Whenever|Once|Each time|On a)\b/.test(f) || CAN.test(f))).join(" ");
   const vezesDe = (v) => { const m = new RegExp(`\\b${v}\\b[^.]{0,25}?\\b(twice|two times|three times|four times)`).exec(t); return m ? NUM[m[1].split(" ")[0]] ?? 2 : new RegExp(`\\b${v}\\b`).test(t) ? 1 : 0; };
   const contados = somar(t, /\b(?:make|attempt)\s+(?:up to\s+)?(a|an|one|two|three|four|another)\s+(?:[\w+-]+\s+){0,4}?Strikes?\b/gi), verbo = /(?:^|\b(?:then|and|or|can|you|either|to)\s+|[.;:,]\s+)Strike\b(?! (?:hits|deals|misses|gains))/.test(t) ? 1 : 0;
-  const cada = /\beach (?:enemy|foe|creature|target|adjacent)\b/i.test(t), ate = /\bStrike\b[^.]{0,20}\bup to (two|three|four) times/.exec(t), mais = ate ? NUM[ate[1]] : /\bStrike once with each\b|\bStrike twice\b/.test(t) ? 2 : /\bStrikes?\b[^.]{0,30}\b(?:against|to|at) each (?:enemy|foe|creature)\b/.test(t) ? 5 : 0;
+  const cada = /\beach (?:enemy|foe|creature|target|adjacent)\b/i.test(t), ate = /\bStrike\b[^.]{0,20}\bup to (two|three|four) times/.exec(t), mais = ate ? NUM[ate[1]] : /\bStrike once with each\b|\bStrike twice\b|\bone (?:melee |ranged )?Strike with each of (?:your|the) two\b/.test(t) ? 2 : /\bStrikes?\b[^.]{0,30}\b(?:against|to|at) each (?:enemy|foe|creature)\b/.test(t) ? 5 : 0;
   const golpe = Math.min(5, Math.max(contados, verbo, mais)); let andar = vezesDe("Stride"); if (andar && /\bStride\b[^.]{0,30}\b(half|half of) your Speed/i.test(t)) andar *= 0.5;
   const at = { golpe, andar, passo: vezesDe("Step"), interagir: vezesDe("Interact"), magia: /\b[Cc]ast (?:a|an|one|the)\b[^.]{0,20}\b(?:spell|cantrip)\b/.test(t) ? 1 : 0, pericias: PERICIAS.filter(p => new RegExp(`\\b${p}\\b`).test(t)).map(emSlug) };
   if (/\bLeap\b/.test(t)) at.pericias.push("leap"); if (cada && at.pericias.length) at.varias = true; // o mesmo teste contra vários
@@ -149,3 +151,14 @@ export function comeco({ atordoado = 0, semValor = false, lento = 0, acelerado =
   return { log, atordoadoResta: semValor ? null : atordoado - a };
 }
 export const REACOES_EXTRAS = { "combat-reflexes": ["Combat Reflexes", ["reactive-strike", "attack-of-opportunity"]], "tactical-reflexes": ["Tactical Reflexes", ["reactive-strike"]], "divine-reflexes": ["Divine Reflexes", ["retributive-strike", "glimpse-of-redemption", "liberating-step", "iron-command", "selfish-shield", "destructive-vengeance"]], "esoteric-reflexes": ["Esoteric Reflexes", ["implements-interruption", "amulets-abeyance", "bells-disruption"]], "quick-shield-block": ["Quick Shield Block", ["shield-block"]], "reaction-time": ["Reaction Time", ["reactive-strike", "reactive-shield", "shield-block", "intercept-attack", "not-so-fast", "clang", "shield-from-arrows"]] };
+
+/**
+ * De qual ficha é a mensagem. Módulos como o Speak As assinam o cartão como "Mestre", sem ficha:
+ * aí vale o dono do item que gerou o cartão. Salvaguarda e dano recebido não: neles o item é de quem atacou.
+ * Devolve { token, ator } (ids) ou null.
+ */
+export function autorDaMensagem({ speaker, pf2e } = {}) {
+  if (speaker?.actor || speaker?.token) return { token: speaker.token ?? null, ator: speaker.actor ?? null };
+  if (!pf2e?.origin?.actor || /saving-throw|damage-taken|flat-check/.test(pf2e.context?.type ?? "")) return null;
+  const u = pf2e.origin.actor; return { token: u.match(/Token\.(\w+)/)?.[1] ?? null, ator: u.match(/Actor\.(\w+)$/)?.[1] ?? null };
+}

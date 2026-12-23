@@ -5,7 +5,7 @@
 // Com o PF2e Automated Action Tracker ligado, este fica parado: nunca contam os dois.
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { lerMensagem, incluir, andar, voltarAndar, tirar, comeco, montar, REACOES_EXTRAS, ultima, abertaDe, lerAtividade } from "./regras.js";
+import { lerMensagem, incluir, andar, voltarAndar, tirar, comeco, montar, REACOES_EXTRAS, ultima, abertaDe, lerAtividade, autorDaMensagem, emPortugues } from "./regras.js";
 import { apiMovimento } from "../casa/dividir.js";
 import { ajusteSaltos } from "../mapas/obstaculos.js";
 import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
@@ -23,6 +23,9 @@ export function combatenteDe(tokenId, atorId) {
   const cs = lutas().flatMap(c => [...c.combatants]), t = tokenId && cs.find(c => c.tokenId === tokenId); if (t) return t;
   const l = cs.filter(c => atorId && c.actorId === atorId); return l.find(daVez) ?? l[0] ?? null;
 }
+
+/** O combatente de uma mensagem, mesmo quando outro módulo trocou a assinatura dela. */
+export const combatenteDaMensagem = (m) => { const q = autorDaMensagem({ speaker: m.speaker, pf2e: m.flags?.pf2e }); return q ? combatenteDe(q.token, q.ator) : null; };
 
 // ---- gravar, um por vez -------------------------------------------------------------------------------
 const filas = new Map();
@@ -45,24 +48,29 @@ export function opcoes(c, e = estado(c)) {
 }
 
 // ---- mensagens --------------------------------------------------------------------------------------------
+// Item com o texto passado para o português na ficha: lê o original do compêndio de onde ele veio.
+const originais = new Map(), textoDaFicha = (i) => i?._source?.system?.description?.value ?? "", fonteDe = (i) => i?._stats?.compendiumSource ?? i?.sourceId ?? null;
+const faltaOriginal = (i) => ["feat", "action"].includes(i?.type) && !!fonteDe(i) && !originais.has(fonteDe(i)) && emPortugues(textoDaFicha(i));
+const textoDe = (i) => (emPortugues(textoDaFicha(i)) && originais.get(fonteDe(i))) || textoDaFicha(i);
+async function buscarOriginais(itens) { await Promise.all([...new Set(itens.filter(faltaOriginal).map(fonteDe))].map(async u => { const d = await fromUuid(u).catch(() => null); originais.set(u, textoDaFicha(d)); })); }
 function resumo(m) {
   let i = m.item ?? null; if (!i && m.flags?.pf2e?.origin?.uuid) { try { i = fromUuidSync(m.flags.pf2e.origin.uuid); } catch { /* item que já não existe */ } } if (!i) return null;
   const custo = i.actionCost, tipo = i.type === "action" || i.type === "feat" ? custo?.type ?? (["action", "reaction", "free"].includes(i.system.actionType?.value) ? i.system.actionType.value : null) : i.type === "melee" || i.type === "weapon" ? null : custo?.type;
-  return { uuid: i.uuid, nome: i.name, slug: i.slug ?? i.name?.slugify?.(), type: i.type, tipoAcao: tipo, acoes: custo?.value ?? null, tempo: i.system.time?.value, agil: !!(i.traits?.has?.("agile") ?? i.system.traits?.value?.includes("agile")), sustenta: !!i.system.duration?.sustained, descricao: i._source?.system?.description?.value ?? "" };
+  return { uuid: i.uuid, nome: i.name, slug: i.slug ?? i.name?.slugify?.(), type: i.type, tipoAcao: tipo, acoes: custo?.value ?? null, tempo: i.system.time?.value, agil: !!(i.traits?.has?.("agile") ?? i.system.traits?.value?.includes("agile")), sustenta: !!i.system.duration?.sustained, descricao: textoDe(i) };
 }
 /** A reação que deixa golpear fora do turno (Reactive Strike e parecidas), se ainda há reação. */
 function reacaoDeGolpe(c, e) {
-  const m = montar(e.log, opcoes(c, e)), i = c.actor?.items.find(x => ["action", "feat"].includes(x.type) && (/^(reactive-strike|attack-of-opportunity)/.test(x.slug ?? "") || x.actionCost?.type === "reaction" && lerAtividade(x._source.system.description?.value)?.golpe)); if (!i) return null;
+  const m = montar(e.log, opcoes(c, e)), i = c.actor?.items.find(x => ["action", "feat"].includes(x.type) && (/^(reactive-strike|attack-of-opportunity)/.test(x.slug ?? "") || x.actionCost?.type === "reaction" && lerAtividade(textoDe(x))?.golpe)); if (!i) return null;
   return m.reacoes.some(r => !r.e && (!r.so || r.so.includes(i.slug))) ? i.name : null;
 }
 const apagadas = new Map(); // combatente → { e, onde, t }: a nova rolagem apaga a mensagem antes de criar a outra
 async function aoCriar(m) {
-  if (!mestre() || !valendo() || !lutas().length) return; const item = resumo(m), lido = lerMensagem({ flavor: m.flavor, content: m.content, pf2e: m.flags?.pf2e, tracos: (m.flags?.pf2e?.context?.traits ?? []).map(t => t?.name ?? t), semAcao: !!m.flags?.[MODULO]?.semAcao }, item); if (!lido) return;
+  if (!mestre() || !valendo() || !lutas().length) return; if (faltaOriginal(m.item)) await buscarOriginais([m.item]); const item = resumo(m), lido = lerMensagem({ flavor: m.flavor, content: m.content, pf2e: m.flags?.pf2e, tracos: (m.flags?.pf2e?.context?.traits ?? []).map(t => t?.name ?? t), semAcao: !!m.flags?.[MODULO]?.semAcao }, item); if (!lido) return;
   if (lido.k === "aplicado") { // o dano aplicado fica ligado ao último golpe ou magia com esse item
     const cs = lutas().flatMap(c => [...c.combatants]), achou = cs.map(c => ({ c, e: estado(c).log.findLast(e => e.item && e.item === lido.item) })).filter(x => x.e).sort((a, b) => b.e.t - a.e.t)[0]; if (!achou) return;
     return mudar(achou.c, (s) => { const e = s.log.find(x => x.id === achou.e.id); if (!e) return; (e.danos ??= []).push(m.id); return s; });
   }
-  const c = combatenteDe(m.speaker?.token, m.speaker?.actor); if (!c) return;
+  const c = combatenteDaMensagem(m); if (!c) return;
   return mudar(c, (s) => {
     if (lido.refeito) { // mesma ação, outra rolagem
       const g = apagadas.get(c.uuid), serve = (e) => lido.k === "ataque-magia" ? e.cat === "magia" : e.cat === lido.e.cat && e.slug === lido.e.slug; let e = null; clearTimeout(g?.espera); apagadas.delete(c.uuid);
@@ -104,11 +112,13 @@ function aoMover(t, mov, op) {
 
 // ---- turno ------------------------------------------------------------------------------------------------------
 const valor = (a, k) => { const i = a?.itemTypes?.condition?.find(x => x.slug === k); return i ? { i, v: i.value ?? i.system?.value?.value ?? null } : null; };
+/** O Workbench também diminui o Atordoado no começo do turno: aí a condição fica com ele, e aqui só as ações. */
+const workbenchReduz = () => { try { return !!game.modules.get("xdy-pf2e-workbench")?.active && !!game.settings.get("xdy-pf2e-workbench", "autoReduceStunned"); } catch { return false; } };
 async function comecar(c) {
   const combate = c.combat, a = c.actor; if (!a || estado(c).r >= combate.round && estado(c).r != null) return; // voltar o turno e avançar de novo não cobra outra vez
-  const acel = !!a.hasCondition?.("quickened"), at = valor(a, "stunned"), le = valor(a, "slowed"), semValor = !!at && !at.v, regra = cfg("acoesCondicoes"), z = regra ? comeco({ atordoado: at?.v ?? 0, semValor, lento: le?.v ?? 0, acelerado: acel }) : { log: [], atordoadoResta: null };
+  buscarOriginais(a.items.contents); const acel = !!a.hasCondition?.("quickened"), at = valor(a, "stunned"), le = valor(a, "slowed"), semValor = !!at && !at.v, regra = cfg("acoesCondicoes"), z = regra ? comeco({ atordoado: at?.v ?? 0, semValor, lento: le?.v ?? 0, acelerado: acel }) : { log: [], atordoadoResta: null };
   let sust = {}; await mudar(c, (s) => { sust = s.sust; return { r: combate.round, acel, log: z.log.map(e => ({ ...e, t: Date.now() })), sust }; });
-  if (regra && at?.v && z.atordoadoResta != null) await reduzir(at.i, z.atordoadoResta);
+  if (regra && at?.v && z.atordoadoResta != null && !workbenchReduz()) await reduzir(at.i, z.atordoadoResta);
   if (cfg("acoesSustentar")) for (const x of Object.values(sust)) if (x.r < combate.round) await perguntarSustentar(c, x.item, x);
 }
 const reduzir = (i, v) => v > 0 ? i.update({ "system.value.value": v }, { rotrAcoes: true }) : i.delete({ rotrAcoes: true });
@@ -156,5 +166,6 @@ export function registrarContador() {
   Hooks.on("createChatMessage", aoCriar); Hooks.on("deleteChatMessage", aoApagar); Hooks.on("moveToken", aoMover); Hooks.on("updateCombat", aoVirar); Hooks.on("createItem", aoGanharCondicao);
   Hooks.on("renderChatMessageHTML", ligarSustentar);
   game.socket.on(SOCKET, (d, uid) => { if (d?.tipo === "acoes-pedido" && mestre()) executar(d.p, game.users.get(uid)); });
+  if (mestre() && valendo()) for (const c of lutas()) buscarOriginais(c.combatants.contents.flatMap(x => x.actor?.items.contents ?? []));
   if (mestre() && valendo()) for (const c of lutas()) if (c.combatant && estado(c.combatant).r == null) comecar(c.combatant); // ligado no meio de um combate
 }
