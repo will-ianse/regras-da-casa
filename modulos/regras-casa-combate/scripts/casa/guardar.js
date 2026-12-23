@@ -4,8 +4,9 @@
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { pesGuardados, aindaVale } from "./guardar-regras.js";
+import { registroDe, gastasDe } from "../acoes/leitura.js";
 
-const AAT = "pf2e-auto-action-tracker", cfg = (k) => game.settings.get(MODULO, k), esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
+const cfg = (k) => game.settings.get(MODULO, k), esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
 const PRESO = { immobilized: "imobilizado", grabbed: "agarrado", restrained: "contido", paralyzed: "paralisado", petrified: "petrificado", unconscious: "inconsciente", prone: "caído" };
 export const guardarLigado = () => cfg("guardarMovimento");
 const minhaVez = (t) => { const c = t.combatant?.combat; return !!c?.started && c.combatant?.id === t.combatant.id; };
@@ -21,7 +22,7 @@ const titulo = (nome, glifo) => `<h4 class="action"><strong>${nome}</strong> <sp
 /** Por que não dá para guardar agora (texto), ou null. */
 export function porQueNaoGuarda(t) {
   if (!minhaVez(t)) return "Só no turno deste personagem."; if (guardado(t)) return "Já guardou.";
-  const g = game.modules.get(AAT)?.active ? t.combatant.flags?.[AAT]?.actionsSpent ?? 0 : 0; return g >= 3 ? "Não sobrou ação." : null;
+  return gastasDe(t) >= 3 ? "Não sobrou ação." : null;
 }
 export async function guardar(t) {
   const nao = porQueNaoGuarda(t); if (nao) return ui.notifications.warn(nao); const pes = pesGuardados(velocidade(t), cfg("guardarPct")); if (!pes) return ui.notifications.warn("Este personagem não tem deslocamento.");
@@ -33,7 +34,7 @@ export async function usar(t) {
   const f = guardado(t); if (!f || f.usando) return; if (minhaVez(t)) return ui.notifications.warn("É para usar fora do turno.");
   const p = Object.keys(PRESO).find(k => t.actor.hasCondition(k)); if (p || t.actor.isDead) return ui.notifications.warn(`${t.name} não pode andar: está ${PRESO[p] ?? "fora de combate"}.`);
   const re = cfg("guardarReacao"); // o contador anota reação com custo 0: vale o tipo
-  if (re && game.modules.get(AAT)?.active && (t.combatant.flags?.[AAT]?.log ?? []).some(l => l.type === "reaction") && !await foundry.applications.api.DialogV2.confirm({ window: { title: "Reação já usada" }, content: "<p>O contador mostra que a reação já foi gasta nesta rodada. Usar mesmo assim (tem outra reação)?</p>", rejectClose: false })) return;
+  if (re && registroDe(t).some(l => l.type === "reaction") && !await foundry.applications.api.DialogV2.confirm({ window: { title: "Reação já usada" }, content: "<p>O contador mostra que a reação já foi gasta nesta rodada. Usar mesmo assim (tem outra reação)?</p>", rejectClose: false })) return;
   await avisar(t, re ? titulo("Usa o movimento guardado", "R") : "<h4><strong>Usa o movimento guardado</strong></h4>", `<p>Anda até <b>${f.resta} pés</b>.</p>`);
   await t.setFlag(MODULO, "guardou", { ...f, usando: true });
 }

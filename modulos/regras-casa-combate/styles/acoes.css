@@ -1,0 +1,18 @@
+/* Contador de ações */
+.rotr-acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin-top: 2px; line-height: 1; font-size: 13px; pointer-events: auto; }
+.rotr-acoes .ra-bola { font-family: "Pathfinder2eActions", sans-serif; font-size: 17px; line-height: 1; color: #f3efe4; text-shadow: 0 0 2px #000, 0 0 2px #000; cursor: default; }
+.rotr-acoes a.ra-bola[data-ra]:not([data-ra=""]) { cursor: pointer; }
+.rotr-acoes .ra-bola.cheia { color: #8f8a7d; }
+.rotr-acoes .ra-bola.cheia.c-golpe { color: #e2705f; } .rotr-acoes .ra-bola.cheia.c-magia, .rotr-acoes .ra-bola.cheia.c-sustentar { color: #8ea6ff; } .rotr-acoes .ra-bola.cheia.c-mover { color: #5fc79a; }
+.rotr-acoes .ra-bola.cheia:is(.c-pericia, .c-acao, .c-item, .c-mao) { color: #d9a94a; } .rotr-acoes .ra-bola.cheia:is(.c-sistema, .c-secreta) { color: #7d7f88; }
+.rotr-acoes .ra-bola.cheia { opacity: .8; } .rotr-acoes a.ra-bola:hover { opacity: 1; filter: brightness(1.25); }
+.rotr-acoes .ra-bola.ouro:not(.cheia) { color: #ffd86b; } .rotr-acoes .ra-bola.ouro.cheia { border-bottom: 2px solid #ffd86b; }
+.rotr-acoes .ra-bola.passou { color: #ff8a5b; opacity: 1; } .rotr-acoes .ra-passou { color: #ff8a5b; font-size: 12px; text-shadow: 0 0 2px #000; }
+.rotr-acoes .ra-bola:is(.livre, .fora) { font-size: 13px; opacity: .65; } .rotr-acoes .ra-bola.fora { font-family: inherit; color: #9da0aa; }
+.rotr-acoes .ra-bola.sem { opacity: .25; }
+.rotr-acoes .ra-risco { width: 1px; height: 13px; margin: 0 2px; background: #ffffff55; }
+.rotr-acoes .ra-map { padding: 1px 4px; border-radius: 6px; background: #5a2420; color: #ffd9d2; font-size: 11px; font-weight: 700; }
+.rotr-acoes .ra-mais { color: #cfc7b4; font-size: 12px; margin-left: 1px; cursor: pointer; }
+.rotr-acoes.compacto { flex-wrap: nowrap; gap: 1px; margin: 0 0 3px; width: 100%; clear: both; } .rotr-acoes.compacto .ra-bola { font-size: 14px; }
+#pf2e-hud-tracker .combatant:has(.rotr-acoes) { height: auto; min-height: 66px; }
+.rotr-acoes-aviso .ra-botoes { display: flex; gap: 4px; } .rotr-acoes-aviso .ra-botoes button { flex: 1; } .rotr-acoes-aviso .ra-botoes button.ativo { outline: 2px solid #2f8f7f; }

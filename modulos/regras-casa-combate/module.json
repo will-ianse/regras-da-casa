@@ -1,8 +1,8 @@
 {
   "id": "regras-casa-combate",
   "title": "Regras da Casa — Combate e Fichas",
-  "description": "Régua colorida por ação, movimento guardado, entrar-atacar-sair, obstáculos, vãos e queda, cores do HUD, Ancestralidade Paragon e Baralho Harrow. Para PF2e.",
-  "version": "1.0.0",
+  "description": "Contador de ações, régua colorida por ação, movimento guardado, entrar-atacar-sair, obstáculos, vãos e queda, cores do HUD, Ancestralidade Paragon e Baralho Harrow. Para PF2e.",
+  "version": "1.1.0",
   "authors": [
     {
       "name": "Ianse"
@@ -27,12 +27,15 @@
         "id": "rotr-sistemas-casa",
         "type": "module",
         "compatibility": {
-          "minimum": "1.0.0"
+          "minimum": "1.1.0"
         }
       }
     ]
   },
   "esmodules": [
     "scripts/main.js"
+  ],
+  "styles": [
+    "styles/acoes.css"
   ]
 }

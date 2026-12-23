@@ -8,6 +8,7 @@ import { registrarGuardarInit } from "./casa/guardar.js";
 import { registrarAcoesTurnoInit, garantirAcoesTurno } from "./casa/acoes-turno.js";
 import { registrarCaminhoInit } from "./casa/caminho.js";
 import { registrarHudInit, registrarHudReady, registrarIconesSetup } from "./casa/hud.js";
+import { registrarAcoesInit, registrarAcoesReady } from "./acoes/index.js";
 import { registrarParagonInit, sincronizarParagon } from "./casa/paragon.js";
 import { registrarHarrowInit, registrarHarrowReady } from "./harrow/index.js";
 import { registrarObstaculosInit, obstaculosDe, extra } from "./mapas/obstaculos.js";
@@ -18,12 +19,13 @@ Hooks.once("init", () => {
   if (ligada("harrow")) registrarHarrowInit();
   if (ligada("obstaculos")) { registrarObstaculosInit(); registrarAtravessar(); }
   if (ligada("deslocamentos")) { registrarReguaInit(); registrarDividirInit(); registrarGuardarInit(); registrarAcoesTurnoInit(); registrarCaminhoInit(); }
-  if (ligada("hud")) registrarHudInit();
+  if (ligada("hud")) registrarHudInit(); if (ligada("acoes")) registrarAcoesInit();
 });
 Hooks.once("setup", () => { if (ligada("hud")) registrarIconesSetup(); });
 Hooks.once("ready", () => {
   const api = game.modules.get(MODULO).api;
   sincronizarParagon().catch(e => console.error("rotr | paragon", e));
+  if (ligada("acoes")) api.acoes = registrarAcoesReady();
   if (ligada("hud")) api.hud = registrarHudReady();
   if (ligada("harrow")) api.harrow = registrarHarrowReady();
   if (ligada("obstaculos")) api.mapas = { ...(api.mapas ?? {}), obstaculos: () => obstaculosDe(canvas.scene), custoExtra: extra };

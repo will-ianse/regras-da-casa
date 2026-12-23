@@ -30,6 +30,11 @@ export function extra(t, pontos) {
   if (!(pontos?.length > 1)) return 0; const pts = pontos.filter(p => p).map(p => centro(t, p)), o = ["nao", "mostrar"].includes(modo()) ? [] : obstaculosDe(t.parent);
   return (o.length ? custoExtra(pts, o.filter(x => x.vao || !alto(t, x)), pulados(t), (a, b) => medir(t, a, b)) : 0) + custoOcupados(pts, ocupados(t));
 }
+/** Diferença entre a régua (que soma obstáculos e quadrados ocupados) e o que o Stride gasta: o que foi saltado sai. */
+export function ajusteSaltos(t, pontos) {
+  if (!(pontos?.length > 1) || ["nao", "mostrar"].includes(modo()) || VOA.has(pontos.at(-1)?.action)) return 0; const pts = pontos.map(p => centro(t, p)), o = obstaculosDe(t.parent); if (!o.length) return 0;
+  return custoExtra(pts, o.filter(x => x.vao || !alto(t, x)), pulados(t), (a, b) => medir(t, a, b)) - custoExtra(pts, o.filter(x => !x.vao && x.custo && t.elevation < x.altura));
+}
 const medir = (t, a, b) => t.parent.grid.measurePath([{ x: a[0], y: a[1] }, { x: b[0], y: b[1] }]).distance;
 /** Regra da casa: quadrados de aliados (e de inimigos, no Tumble Through) como terreno difícil, em combate. */
 const TAM = ["tiny", "sm", "med", "lg", "huge", "grg"];

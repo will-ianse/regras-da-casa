@@ -1,14 +1,15 @@
 // =============================================================================
 // Entrar, atacar e sair (regra da casa): quem avisa ANTES de andar pode parar no
 // meio do Stride, atacar e sair até o quadrado livre mais próximo, no mesmo Stride. Uma vez por turno.
-// O contador de ações (AAT) pergunta por api.movimento.continuar.
+// O contador de ações pergunta por api.movimento.continuar.
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { continuar, naoPode } from "./dividir-regras.js";
 import { botoesGuardar, podeGuardar, avisar } from "./guardar.js";
 import { livresPerto } from "./caminho.js";
+import { registroDe } from "../acoes/leitura.js";
 
-const AAT = "pf2e-auto-action-tracker", ligado = () => game.settings.get(MODULO, "dividirMovimento");
+const ligado = () => game.settings.get(MODULO, "dividirMovimento");
 const turno = (t) => { const c = t.combatant?.combat; return c?.started && c.combatant?.id === t.combatant.id ? `${c.id}:${c.round}:${c.turn}` : null; };
 const marca = (t) => { const f = t.getFlag(MODULO, "dividir"); return f && f.t === turno(t) ? f : null; };
 const fins = new Map(); // o que já foi continuado, antes de a flag voltar do servidor
@@ -16,14 +17,14 @@ const fins = new Map(); // o que já foi continuado, antes de a flag voltar do s
 export async function alternarDividir(t) {
   const h = turno(t); if (!h) return ui.notifications.warn("Só no turno deste personagem, em combate.");
   const f = marca(t); if (f) { if (f.fim != null || fins.has(`${t.uuid}|${h}`)) return ui.notifications.warn("Já dividiu o movimento neste turno."); await t.unsetFlag(MODULO, "dividir"); return ui.notifications.info("Movimento dividido cancelado."); }
-  const log = t.combatant.flags?.[AAT]?.log ?? [], nao = naoPode(log.at(-1)?.category); if (nao) return ui.notifications.warn(nao);
+  const log = registroDe(t), nao = naoPode(log.at(-1)?.category); if (nao) return ui.notifications.warn(nao);
   const pes = t.actor?.movement?.speeds?.land?.value ?? 25;
   await t.setFlag(MODULO, "dividir", { t: h, antes: log.filter(l => l.category === "move").map(l => l.msgId), fim: null });
   await avisar(t, "", `<p><b>Entrar, atacar e sair</b>: anda até ${pes} pés, ataca e sai até o quadrado livre mais próximo, tudo no mesmo movimento.</p>`);
 }
 /** Já andou e já agiu depois de avisar: falta sair. */
 function saindo(t) {
-  const f = marca(t); if (!f || f.fim != null || f.saida) return null; const log = t.combatant.flags?.[AAT]?.log ?? [];
+  const f = marca(t); if (!f || f.fim != null || f.saida) return null; const log = registroDe(t);
   return log.some(l => l.category === "move" && !f.antes?.includes(l.msgId)) && log.at(-1)?.category !== "move" ? f : null;
 }
 /** Chamado pelo contador (cliente do Mestre): id do andar que este movimento continua, ou null. */
@@ -69,7 +70,7 @@ function meusTokens() { const c = game.combat; if (!c?.started) return []; retur
 function botaoDividir(t, noMenu = false) { // no menu do token o botão fica sempre, apagado quando não dá
   if (!ligado()) return []; const f = marca(t), cinza = (dica) => noMenu ? [{ icone: "fa-arrows-split-up-and-left", texto: "Entrar, atacar e sair", dica, parado: true, fazer: () => {} }] : [];
   if (!turno(t)) return cinza("Só no turno deste personagem, com o combate começado."); if (f && (f.fim != null || fins.has(`${t.uuid}|${f.t}`))) return cinza("Já usou neste turno.");
-  const andou = !f && naoPode((t.combatant.flags?.[AAT]?.log ?? []).at(-1)?.category);
+  const andou = !f && naoPode((registroDe(t)).at(-1)?.category);
   return [{ icone: "fa-arrows-split-up-and-left", texto: f ? "Movimento dividido: avisado" : "Entrar, atacar e sair", dica: andou || "Avise antes de andar: você entra, ataca e sai até o quadrado livre mais próximo, no mesmo movimento. Uma vez por turno.", ativo: !!f, parado: !!andou, fazer: () => alternarDividir(t) }];
 }
 export function lembrete(forcar = false) {
