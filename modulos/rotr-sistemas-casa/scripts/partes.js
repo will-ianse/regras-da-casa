@@ -45,7 +45,7 @@ export const PARTES = [
     configs: ["destaqueReceber", "destaqueTecla", "destaquePermissao", "destaqueAbrir"] },
   { id: "deslocamentos", modulo: "regras-casa-combate", nome: "Deslocamentos na ficha", icone: "fa-person-running",
     dica: "Deslocamentos (terrestre, voo, natação, escalada, escavação, viagem) na lateral da ficha do personagem, em pés e metros, com a montaria de quem está montado. Substitui o PF2e Speeds in Sidebar. Também a régua do movimento colorida pelas ações (verde, amarela, vermelha, roxa) e o movimento dividido (entrar, atacar e sair) e guardado, e o token que desvia sozinho dos obstáculos.",
-    configs: ["reguaCores", "reguaCoresLista", "dividirMovimento", "guardarMovimento", "guardarPct", "guardarReacao", "travaForaDoTurno", "acoesTurno", "desviar"] },
+    configs: ["reguaCores", "reguaCoresLista", "dividirMovimento", "guardarMovimento", "guardarPct", "guardarReacao", "foraDoTurno", "acoesTurno", "desviar"] },
   { id: "acoes", modulo: "regras-casa-combate", nome: "Contador de ações", icone: "fa-stopwatch",
     dica: "Conta sozinho as ações, a reação e a penalidade por ataque múltiplo de cada um, pelo chat e pelo movimento, no rastreador de combate e no PF2e HUD. Botão direito desfaz e devolve o que foi gasto. Fica parado enquanto o PF2e Automated Action Tracker estiver ligado.",
     configs: ["acoesNoRastreador", "acoesNoHud", "acoesDesfazer", "acoesCondicoes", "acoesSustentar", "acoesAvisaPassou", "acoesAvisaSobrou"] },
