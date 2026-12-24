@@ -97,9 +97,16 @@ function ligarBusca(raiz) {
   const filtrar = () => {
     const ps = limpo(campo.value).split(/\s+/).filter(Boolean); let n = 0;
     for (const l of linhas) { const t = limpo(`${l.querySelector(".rt-orig").textContent} ${l.querySelector("input, textarea").value}`), ok = ps.every(p => t.includes(p)); l.style.display = ok ? "" : "none"; if (ok) n++; }
-    conta.textContent = ps.length ? `${n} de ${linhas.length}` : `${linhas.length}`; raiz.querySelector(".dialog-content")?.scrollTo(0, 0);
+    raiz.querySelector(".rt-corrigir").classList.toggle("filtrada", !!ps.length); conta.textContent = ps.length ? `${n} de ${linhas.length}` : `${linhas.length}`; raiz.querySelector(".dialog-content")?.scrollTo(0, 0);
   };
-  campo.addEventListener("input", filtrar); campo.addEventListener("keydown", (ev) => { if (ev.key === "Enter") ev.preventDefault(); }); filtrar(); campo.focus();
+  // clicar num resultado (ou Enter no primeiro) tira o filtro e leva até ele, com o que vem em volta
+  const ir = (l) => {
+    if (!l) return; campo.value = ""; filtrar();
+    const lista = raiz.querySelector(".dialog-content"); lista.scrollTop += l.getBoundingClientRect().top - lista.getBoundingClientRect().top - raiz.querySelector(".rt-busca").offsetHeight - 8;
+    linhas.forEach(x => x.classList.toggle("rt-achado", x === l)); l.querySelector("input, textarea").focus({ preventScroll: true });
+  };
+  for (const l of linhas) l.querySelector(".rt-orig").addEventListener("click", () => { if (campo.value.trim()) ir(l); });
+  campo.addEventListener("input", filtrar); campo.addEventListener("keydown", (ev) => { if (ev.key !== "Enter") return; ev.preventDefault(); if (campo.value.trim()) ir(linhas.find(l => l.style.display !== "none")); }); filtrar(); campo.focus();
 }
 
 /** Corrigir à mão o que o Gemini traduziu numa ficha. */
