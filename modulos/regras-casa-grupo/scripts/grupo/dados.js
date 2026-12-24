@@ -4,6 +4,7 @@
 // =============================================================================
 
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
+import { naOrdem } from "./calculos.js";
 
 const num = (v, p = 0) => (Number.isFinite(Number(v)) ? Number(v) : p);
 const fmtMod = (m) => (m == null ? "—" : `${m >= 0 ? "+" : ""}${m}`);
@@ -108,3 +109,6 @@ export function cartaoCompanheiro(c) {
     volume: vol, meu: a.isOwner
   };
 }
+
+/** Os personagens do grupo na ordem da ficha (o PF2e sempre devolve em ordem alfabética, por isso ela é guardada aqui). */
+export const personagensDe = (party) => naOrdem((party?.members ?? []).filter(a => a.type === "character"), party?.getFlag?.(MODULO, "ordem") ?? []);

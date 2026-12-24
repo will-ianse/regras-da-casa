@@ -9,3 +9,6 @@ const t=c.calcularViagem({distancia:48,pes:30}); assert.equal(t.mph,3); assert.e
 const t2=c.calcularViagem({distancia:50,pes:30,terreno:"dificil"}); assert.equal(t2.mph,1.5); assert.equal(t2.texto,"4 dias e 1h20");
 const t3=c.calcularViagem({distancia:160,unidade:"km",pes:40,horasDia:24}); assert.equal(t3.texto,"1 dia e 1h");
 console.log("ok", t3);
+{ const p = [{ id: "e" }, { id: "n" }, { id: "w" }], ids = (l) => l.map(a => a.id).join("");
+  assert.equal(ids(c.naOrdem(p, [])), "enw"); assert.equal(ids(c.naOrdem(p, ["w", "e"])), "wen"); assert.equal(ids(c.naOrdem(p, ["x", "n"])), "new");
+  assert.deepEqual(c.trocarOrdem(["e", "n", "w"], "n", -1), ["n", "e", "w"]); assert.equal(c.trocarOrdem(["e", "n"], "e", -1), null); assert.equal(c.trocarOrdem(["e"], "x", 1), null); }

@@ -5,7 +5,8 @@
 
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
-import { companheirosDe, salvarCompanheiros, cartaoPersonagem, cartaoCompanheiro, donoProvavel, tipoDoCompanheiro, resumoDoGrupo } from "./dados.js";
+import { personagensDe, companheirosDe, salvarCompanheiros, cartaoPersonagem, cartaoCompanheiro, donoProvavel, tipoDoCompanheiro, resumoDoGrupo } from "./dados.js";
+import { trocarOrdem } from "./calculos.js";
 import { compartimentos, itensAgrupados, textoMoedas, cartasDoGrupo, viagem, conquistasDe, conquistasSeparadas, migrarConquistas, aflicoes, imprimirInventario, moedasComImagem, calculadora, atividadesDeFolga, folgaDoGrupo } from "./abas.js";
 import { moverItem, passarHeroi, definirVigilia, definirFolga, fichasDoGrupo } from "./acoes.js";
 
@@ -66,7 +67,7 @@ export class FichaGrupo extends HandlebarsApplicationMixin(foundry.applications.
   async _prepareContext() {
     const party = this.actor, gm = game.user.isGM;
     if (gm) migrarConquistas(party).catch(() => {});
-    const membros = (party.members ?? []).filter(a => a.type === "character");
+    const membros = personagensDe(party);
     const niveis = membros.map(a => Number(a.level) || 0);
     const atalhos = [
       ["lojas", "fa-store", "Lojas"], ["cidades", "fa-map-location-dot", "Caderno da Cidade"], ["missoes", "fa-scroll", "Quadro de missões"],
@@ -208,7 +209,7 @@ export class FichaGrupo extends HandlebarsApplicationMixin(foundry.applications.
 
   /** Personagens de quem está usando (o jogador: os dele; o Mestre: todos). */
   #meusPersonagens() {
-    const membros = (this.actor.members ?? []).filter(a => a.type === "character");
+    const membros = personagensDe(this.actor);
     return game.user.isGM ? membros : membros.filter(a => a.isOwner);
   }
 
@@ -245,11 +246,7 @@ export class FichaGrupo extends HandlebarsApplicationMixin(foundry.applications.
   // ---- Membros (Mestre) ----
   static async #moverMembro(ev, alvo) {
     if (!game.user.isGM) return;
-    const lista = foundry.utils.deepClone(this.actor.system.details.members ?? []);
-    const i = lista.findIndex(m => m.uuid === `Actor.${alvo.dataset.id}` || m.uuid?.endsWith(alvo.dataset.id)), j = i + Number(alvo.dataset.dir);
-    if (i < 0 || j < 0 || j >= lista.length) return;
-    [lista[i], lista[j]] = [lista[j], lista[i]];
-    await this.actor.update({ "system.details.members": lista });
+    const l = trocarOrdem(personagensDe(this.actor).map(a => a.id), alvo.dataset.id, Number(alvo.dataset.dir)); if (l) await this.actor.setFlag(MODULO, "ordem", l);
   }
   static async #tirarMembro(ev, alvo) {
     if (!game.user.isGM) return;
@@ -359,7 +356,7 @@ export class FichaGrupo extends HandlebarsApplicationMixin(foundry.applications.
   }
   static async #dividirMoedas() {
     if (!game.user.isGM) return;
-    const membros = (this.actor.members ?? []).filter(a => a.type === "character");
+    const membros = personagensDe(this.actor);
     const c = this.actor.inventory?.coins ?? {};
     const total = (Number(c.pp) || 0) * 1000 + (Number(c.gp) || 0) * 100 + (Number(c.sp) || 0) * 10 + (Number(c.cp) || 0);
     const r = await DialogV2.wait({ window: { title: "Dividir moedas" }, position: { width: 420 },
@@ -402,7 +399,7 @@ export class FichaGrupo extends HandlebarsApplicationMixin(foundry.applications.
   // ---- Conquistas -------------------------------------------------------------------------
   async #salvarConquistas(lista) { await this.actor.setFlag(MODULO, "conquistas", lista); }
   async #editorConquista(c = {}) {
-    const membros = (this.actor.members ?? []).filter(a => a.type === "character");
+    const membros = personagensDe(this.actor);
     const opcoes = [`<option value="">${esc(this.actor.name)} (grupo)</option>`, ...membros.map(a => `<option value="${a.id}" ${a.id === c.dono ? "selected" : ""}>${esc(a.name)}</option>`)].join("");
     return DialogV2.wait({ window: { title: c.titulo ? "Editar conquista" : "Nova conquista", icon: "fa-solid fa-trophy" }, position: { width: 480 },
       content: `<div class="rotr-cd-dlg">

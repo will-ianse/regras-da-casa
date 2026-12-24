@@ -74,3 +74,11 @@ export function calcularViagem({ distancia = 0, unidade = "milhas", pes = 30, te
     diasCorridos: Math.round((horas / hd) * 10) / 10, horasDeRelogio: dias * 24 + resto
   };
 }
+
+/** Personagens na ordem que o Mestre escolheu; quem ainda não tem lugar vai para o fim, na ordem em que veio (o PF2e entrega por nome). */
+export function naOrdem(personagens, ordem = []) {
+  const lugar = (a) => { const i = ordem.indexOf(a.id); return i < 0 ? Infinity : i; };
+  return personagens.map((a, i) => [a, lugar(a), i]).sort((x, y) => (x[1] === y[1] ? x[2] - y[2] : x[1] - y[1])).map(x => x[0]);
+}
+/** Sobe (-1) ou desce (1) um id; null se não há para onde ir. */
+export function trocarOrdem(ids, id, dir) { const i = ids.indexOf(id), j = i + dir; if (i < 0 || j < 0 || j >= ids.length) return null; const l = [...ids]; [l[i], l[j]] = [l[j], l[i]]; return l; }

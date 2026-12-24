@@ -3,7 +3,7 @@
 // =============================================================================
 
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { companheirosDe, tipoDoCompanheiro } from "./dados.js";
+import { companheirosDe, tipoDoCompanheiro, personagensDe } from "./dados.js";
 import { textoVolume } from "../casa/estoque-regras.js";
 import { horariosDaVigilia, calcularViagem, MEIOS, TERRENOS } from "./calculos.js";
 
@@ -110,7 +110,7 @@ export function cartasDoGrupo(party) {
 const desl = (a) => num(a?.movement?.speeds?.travel?.value ?? a?.movement?.speeds?.land?.value ?? a?.system?.attributes?.speed?.total ?? a?.system?.attributes?.speed?.value, 0);
 
 export function viagem(party) {
-  const membros = (party.members ?? []).filter(a => a.type === "character");
+  const membros = personagensDe(party);
   const comps = companheirosDe(party);
   const vig = party.getFlag(MODULO, "vigilia")?.turnos ?? [[], [], []];
   const pessoas = membros.map(a => {
@@ -176,7 +176,7 @@ export async function atividadesDeFolga() {
 }
 export function folgaDoGrupo(party, gerais) {
   const f = party.getFlag(MODULO, "folga") ?? {};
-  return (party.members ?? []).filter(a => a.type === "character").map(a => {
+  return personagensDe(party).map(a => {
     const proprias = a.items.filter(i => (i.system?.traits?.value ?? []).includes("downtime") && ["action", "feat"].includes(i.type)).map(i => ({ uuid: i.uuid, nome: i.name }));
     const atual = f[a.id] ?? {};
     const todas = [...proprias.map(x => ({ ...x, propria: true })), ...gerais];
@@ -199,7 +199,7 @@ export function conquistasDe(party) {
 /** Conquistas separadas: do grupo e de cada personagem (o índice é o da lista inteira). */
 export function conquistasSeparadas(party) {
   const l = conquistasDe(party).map((c, i) => ({ ...c, i }));
-  const membros = (party.members ?? []).filter(a => a.type === "character");
+  const membros = personagensDe(party);
   const marcar = (itens) => itens.map((c, k) => ({ ...c, primeiro: k === 0, ultimo: k === itens.length - 1 }));
   const secoes = [{ id: "", nome: party.name, img: party.img, grupo: true, itens: marcar(l.filter(c => !c.dono || !membros.some(a => a.id === c.dono))) }];
   for (const a of membros) secoes.push({ id: a.id, nome: a.name, img: a.img, itens: marcar(l.filter(c => c.dono === a.id)) });
@@ -222,7 +222,7 @@ export async function migrarConquistas(party) {
 const CONDICOES_AFLICAO = new Set(["drained", "doomed", "sickened", "enfeebled", "clumsy", "stupefied", "wounded", "fatigued", "blinded", "deafened", "paralyzed", "slowed", "confused", "controlled", "petrified", "persistent-damage"]);
 
 export function aflicoes(party) {
-  return (party.members ?? []).filter(a => a.type === "character").map(a => {
+  return personagensDe(party).map(a => {
     const efeitos = a.itemTypes.effect.filter(e => (e.system?.traits?.value ?? []).some(t => ["poison", "disease", "curse", "affliction"].includes(t)) || /veneno|doen[çc]a|maldi[çc][ãa]o|poison|disease|curse|affliction|stage|est[áa]gio/i.test(e.name))
       .map(e => ({ nome: e.name, img: e.img, resto: e.remainingDuration?.label ?? "", texto: e.system?.description?.value ? "" : "" }));
     const conds = (a.conditions?.active ?? []).filter(c => CONDICOES_AFLICAO.has(c.slug)).map(c => ({ nome: c.name, img: c.img, valor: c.value ?? null }));
