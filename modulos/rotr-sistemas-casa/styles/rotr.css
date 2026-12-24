@@ -2350,6 +2350,9 @@ body.rotr-hud-icones [id^="pf2e-hud"] :is(.disabled, .inactive, .greyed) i { opa
 .application.dialog:has(.rt-corrigir) .dialog-form { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
 .application.dialog:has(.rt-corrigir) .dialog-content { display: block; flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 8px; }
 .application.dialog:has(.rt-corrigir) .form-footer { flex: 0 0 auto; }
+.rt-busca { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 4px 0 8px; background: #1d1a17; }
+.rt-busca input { flex: 1; }
+.rt-busca span { font-size: 12px; opacity: .75; white-space: nowrap; }
 .rt-corrigir .rt-orig { font-size: 12px; opacity: .75; margin-bottom: 3px; }
 .rotr-viagem .rv-cores { max-height: 46vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
 .rotr-viagem .rv-cores > div { display: grid; grid-template-columns: 1fr 14px auto; gap: 3px 6px; align-items: center; }

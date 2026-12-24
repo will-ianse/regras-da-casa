@@ -90,9 +90,21 @@ export function traduzirCompendios(ids, op = {}) { const j = abrirTradutor(); re
 export function traduzirDoc(doc) { janela ??= new Tradutor(); return janela.fila([doc], doc.name); }
 export const atualizarJanela = () => { if (janela?.rendered && !janela.freio) janela.render(); };
 
+/** Busca da janela de correção: todas as palavras, sem acento, no inglês e no português. */
+function ligarBusca(raiz) {
+  const campo = raiz?.querySelector(".rt-busca input"), conta = raiz?.querySelector(".rt-busca span"); if (!campo) return;
+  const limpo = (t) => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), linhas = [...raiz.querySelectorAll(".rt-corrigir > div")];
+  const filtrar = () => {
+    const ps = limpo(campo.value).split(/\s+/).filter(Boolean); let n = 0;
+    for (const l of linhas) { const t = limpo(`${l.querySelector(".rt-orig").textContent} ${l.querySelector("input, textarea").value}`), ok = ps.every(p => t.includes(p)); l.style.display = ok ? "" : "none"; if (ok) n++; }
+    conta.textContent = ps.length ? `${n} de ${linhas.length}` : `${linhas.length}`; raiz.querySelector(".dialog-content")?.scrollTo(0, 0);
+  };
+  campo.addEventListener("input", filtrar); campo.addEventListener("keydown", (ev) => { if (ev.key === "Enter") ev.preventDefault(); }); filtrar(); campo.focus();
+}
+
 /** Corrigir à mão o que o Gemini traduziu numa ficha. */
 export async function corrigir(doc) {
   const l = partes(doc).filter(p => p.tipo === "nome" ? nomeDe(p.texto) : textoDe(chave(p.texto))); if (!l.length) return ui.notifications.info("Esta ficha ainda não tem tradução."); const uma = l.filter((p, i) => l.findIndex(q => q.texto === p.texto) === i);
-  const r = await DialogV2.prompt({ window: { title: `Corrigir tradução: ${nomeDe(doc.name) ?? doc.name}`, resizable: true }, position: { width: 760, height: 640 }, rejectClose: false, content: `<p>Deixe vazio para voltar ao inglês. O que está entre @ e colchetes são comandos do jogo: não mexa.</p><div class="rt-corrigir">${uma.map((p, i) => `<div><div class="rt-orig">${esc(p.texto.replace(/<[^>]+>/g, " ").trim())}</div>${p.tipo === "nome" ? `<input type="text" name="c${i}" value="${esc(nomeDe(p.texto))}">` : `<textarea name="c${i}" rows="${Math.min(12, 2 + Math.ceil(p.texto.length / 70))}">${esc(textoDe(chave(p.texto)))}</textarea>`}</div>`).join("")}</div>`, ok: { label: "Guardar", callback: (e, b) => uma.map((_, i) => b.form.elements[`c${i}`].value.trim()) } }); if (!r) return;
+  const r = await DialogV2.prompt({ window: { title: `Corrigir tradução: ${nomeDe(doc.name) ?? doc.name}`, resizable: true }, position: { width: 760, height: 640 }, rejectClose: false, render: (ev, d) => ligarBusca(d?.element ?? ev?.target?.element), content: `<div class="rt-busca"><input type="search" placeholder="Procurar em inglês ou português…" autocomplete="off"><span></span></div><p>Deixe vazio para voltar ao inglês. O que está entre @ e colchetes são comandos do jogo: não mexa.</p><div class="rt-corrigir">${uma.map((p, i) => `<div><div class="rt-orig">${esc(p.texto.replace(/<[^>]+>/g, " ").trim())}</div>${p.tipo === "nome" ? `<input type="text" name="c${i}" value="${esc(nomeDe(p.texto))}">` : `<textarea name="c${i}" rows="${Math.min(12, 2 + Math.ceil(p.texto.length / 70))}">${esc(textoDe(chave(p.texto)))}</textarea>`}</div>`).join("")}</div>`, ok: { label: "Guardar", callback: (e, b) => uma.map((_, i) => b.form.elements[`c${i}`].value.trim()) } }); if (!r) return;
   const n = { t: {}, n: {} }; uma.forEach((p, i) => { if (p.tipo === "nome") { if (r[i] !== nomeDe(p.texto)) n.n[p.texto] = r[i]; } else if (r[i] !== textoDe(chave(p.texto))) n.t[chave(p.texto)] = r[i]; }); if (Object.keys(n.t).length + Object.keys(n.n).length) { await guardar(n); redesenharTudo(); }
 }
