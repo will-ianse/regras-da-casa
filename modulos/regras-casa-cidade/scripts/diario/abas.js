@@ -237,3 +237,13 @@ export function escalaFonte(largura, ligado, teto = 0.5) {
 export function soltarAntes(y, { top, height }) {
   return y < top + height / 2;
 }
+
+/**
+ * Posição guardada de uma janela, sem deixar abrir encolhida ou fora da tela.
+ * Largura ou altura menor que o mínimo (guardada minimizada, por exemplo) volta ao tamanho padrão.
+ */
+export function posicaoBoa(p, tela, { min = { width: 640, height: 420 }, padrao = { width: 980, height: 720 } } = {}) {
+  const o = {}, n = (v) => typeof v === "number" && Number.isFinite(v);
+  for (const [k, t] of [["width", tela.width], ["height", tela.height]]) { const max = Math.max(min[k], t - 60), v = n(p?.[k]) && p[k] >= min[k] ? p[k] : padrao[k]; o[k] = Math.min(v, max); }
+  if (n(p?.left)) o.left = Math.max(0, Math.min(p.left, tela.width - o.width)); if (n(p?.top)) o.top = Math.max(0, Math.min(p.top, tela.height - o.height)); return o;
+}

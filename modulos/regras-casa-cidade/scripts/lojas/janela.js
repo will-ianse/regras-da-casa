@@ -738,6 +738,7 @@ export async function escolherLoja() {
 
 const lojasComAbas = () => { try { return game.settings.get(MODULO, "lojasAbas"); } catch { return false; } };
 let janelaLojas = null;
+const tela = () => ({ width: window.innerWidth, height: window.innerHeight });
 
 /** Estado inicial dos campos de uma loja (igual ao de uma janela nova). */
 function estadoLojaPadrao() {
@@ -750,10 +751,10 @@ function estadoLojaPadrao() {
 export class JanelaLojasAbas extends JanelaLoja {
   constructor(lojaId, options = {}) {
     const salvo = game.user.getFlag(MODULO, "lojasAbas") ?? {};
-    const pos = Object.fromEntries(Object.entries(salvo.posicao ?? {}).filter(([, v]) => Number.isFinite(v)));
+    const pos = Abas.posicaoBoa(salvo.posicao, tela());
     super(lojaId, foundry.utils.mergeObject({ id: "rotr-lojas", position: pos }, options));
     this.abasLojas = Abas.limpar(Abas.normalizarEstado(salvo), id => !!loja(id));
-    this.porLoja = {};
+    this.porLoja = {}; this.posBoa = pos;
   }
 
   static DEFAULT_OPTIONS = {
@@ -774,7 +775,9 @@ export class JanelaLojasAbas extends JanelaLoja {
   get title() { return "Lojas"; }
 
   #salvarDepois = foundry.utils.debounce(() => {
-    const { left, top, width, height } = this.position ?? {};
+    // Minimizada, fechando ou solta noutra janela do navegador: fica o tamanho de antes
+    const p = this.position ?? {}; if (this.rendered && !this.minimized && this.element?.ownerDocument === document && p.width >= 640 && p.height >= 420) this.posBoa = { left: p.left, top: p.top, width: p.width, height: p.height };
+    const { left, top, width, height } = this.posBoa ?? {};
     game.user.setFlag(MODULO, "lojasAbas", { abas: this.abasLojas.abas, ativa: this.abasLojas.ativa, posicao: { left, top, width, height } });
   }, 500);
 
@@ -798,7 +801,7 @@ export class JanelaLojasAbas extends JanelaLoja {
     if (!ativa) return this.close();
     this.abasLojas.ativa = ativa.id;
     this.#mostrar(ativa.uuid);
-    return this.render({ force: true });
+    return this.render({ force: true, ...(this.rendered ? {} : { position: Abas.posicaoBoa(this.posBoa, tela()) }) });
   }
 
   /** Ctrl+W: fecha a aba da loja que está na tela. */
