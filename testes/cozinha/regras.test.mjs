@@ -13,3 +13,7 @@ test("porções, CD e prato", () => {
 });
 test("nomes", () => { assert.equal(R.nomeDoPrato("Basilisk", "ensopado"), "Ensopado de basilisco"); assert.equal(R.nomeDoPrato("Giant Spider (BB)", "fritura"), "Fritura de aranha gigante"); assert.equal(R.nomeDoPrato("Owlbear", "brasa"), "Urso-coruja na brasa"); assert.equal(R.nomeDoIngrediente("fera", "Boar"), "Carne de javali"); assert.equal(R.nomeDoPrato("Xotani", "caldo"), "Caldo de xotani"); assert.equal(R.chaveDe("Cão-goblin", "brasa"), "cao-goblin--brasa"); });
 test("classes completas", () => { for (const [k, x] of Object.entries(R.CLASSES)) { assert.ok(x.preparo && x.sabor && x.icone && x.prato, k); assert.ok(R.efeitoDe(k, 3).regras.length, k); } });
+test("caderno: acha a receita pelo nome em inglês ou em português", async () => {
+  const { acharReceita, chaveDe } = await import("../../modulos/regras-casa-grupo/scripts/cozinha/regras.js"), r = { criatura: "Owlbear", metodo: "brasa", dominio: 1 }, c = { [chaveDe("Owlbear", "brasa")]: r };
+  assert.equal(acharReceita(c, "Owlbear", "brasa"), r); assert.equal(acharReceita(c, "urso-coruja", "brasa"), r); assert.equal(acharReceita(c, "Owlbear", "caldo"), null);
+});

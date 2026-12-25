@@ -82,6 +82,11 @@ export function precoSugerido(tipo, niveis) {
 }
 export const nivelSugerido = (tipo, niveis) => (niveis.length ? Math.max(0, Math.round(niveis.reduce((a, b) => a + b, 0) / niveis.length)) : 0);
 
+/** Capítulo comprido demais para um dia de estudo: reparte por nível em capítulos de até `max` fórmulas. */
+export function repartir(cap, max = 14) {
+  if (cap.itens.length <= max + 2) return [cap]; const l = [...cap.itens].sort((a, b) => a.l - b.l || a.n.localeCompare(b.n)), n = Math.ceil(l.length / max), o = [];
+  for (let i = 0; i < n; i++) { const p = l.slice(Math.round(i * l.length / n), Math.round((i + 1) * l.length / n)), a = p[0].l, b = p.at(-1).l; o.push({ ...cap, nome: `${cap.nome}, parte ${i + 1} (nível ${a === b ? a : `${a} a ${b}`})`, itens: p }); } return o;
+}
 /** Pasta do livro dentro do compêndio, pelo começo do id. */
 const PASTAS = [[/^(runas-|armas-anas-2)/, "Runas"], [/^bombas/, "Bombas"], [/^(boticario|mutagenicos)/, "Elixires e mutagênicos"], [/^venenos/, "Venenos"], [/^pocoes/, "Poções"], [/^(talismas|fulus)/, "Talismãs e fulus"], [/^armadilhas/, "Armadilhas"], [/^municao/, "Munição"], [/^cajados/, "Cajados"], [/^instrumentos/, "Instrumentos"], [/^(vestir|mao-)/, "Roupas e acessórios"], [/^(engenhocas|bancada)/, "Engenhocas"], [/^arreios/, "Arreios e bardas"], [/^esp-armas/, "Armas mágicas com nome"], [/^esp-/, "Armaduras e escudos com nome"], [/^armas-/, "Armas dos povos"],
   [/^b-(goblins|hobgoblins|orcs|gnolls|kobolds|elfos|harpias|mar|brejo|estrada)/, "Povos"], [/^b-(esqueletos|carnicais|fantasmas|vampiros|necrologium)/, "Mortos-vivos"], [/^b-(animais|predadores|dinossauros|insetos)/, "Animais"], [/^b-(feras|licantropos)/, "Feras encantadas"], [/^b-aberracoes/, "Aberrações"], [/^b-(trolls|gigantes)/, "Gigantes"], [/^b-(dragoes|draco)/, "Dragões"], [/^b-(fadas|plantas|megeras)/, "Fadas e plantas"], [/^b-(infernais|celestiais|genios|guias)/, "Outros planos"], [/^b-(construtos|elementais)/, "Construtos e elementais"]];

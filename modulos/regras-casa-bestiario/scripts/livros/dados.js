@@ -5,7 +5,7 @@
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
-import { filtrarIndice, nivelDe, periciasDoCapitulo, talentoDoCapitulo, precoSugerido, nivelSugerido, noCenario, CENARIOS, pastaDoLivro } from "./regras.js";
+import { filtrarIndice, nivelDe, periciasDoCapitulo, talentoDoCapitulo, precoSugerido, nivelSugerido, noCenario, CENARIOS, pastaDoLivro, repartir } from "./regras.js";
 import { cenario, fontesDeLivros } from "./lore.js";
 
 export const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
@@ -85,7 +85,7 @@ async function pastaDe(pack, l) {
 /** Põe cada livro na pasta do assunto. Os que o Mestre tirou da pasta do tipo ficam onde ele pôs. */
 async function arrumarPastas(pack) {
   const raizes = new Set(Object.values(TIPOS).flatMap(t => [t.pasta, t.antiga]).filter(Boolean)), muda = [];
-  for (const d of await pack.getDocuments()) { const l = lerLivro(d); if (!l || d.folder && !raizes.has(d.folder.name)) continue; const p = await pastaDe(pack, l); if (d.folder?.id !== p.id) muda.push({ _id: d.id, folder: p.id }); }
+  for (const d of await pack.getDocuments()) { const l = lerLivro(d); if (!l || d.folder && !raizes.has(d.folder.name) && !(!d.folder.folder && d.folder.name === pastaDoLivro(l))) continue; const p = await pastaDe(pack, l); if (d.folder?.id !== p.id) muda.push({ _id: d.id, folder: p.id }); }
   if (muda.length) await foundry.utils.getDocumentClass("Item").updateDocuments(muda, { pack: pack.collection });
 }
 /** Grava o livro no compêndio (novo ou no lugar do que tem o mesmo id). */
@@ -128,7 +128,8 @@ export async function sincronizarLivros({ forcar = false } = {}) {
   for (const bruto of dados.livros) {
     const def = noCenario(bruto, cen), ja = existentes.get(def.id);
     if (lerLivro(ja)?.feito) continue; // o Mestre mexeu: fica como ele deixou
-    const caps = []; for (const [i, c] of def.caps.entries()) caps.push({ id: `c${i + 1}`, nome: c.nome, itens: c.receitas ? c.receitas.map(itemDeReceita) : c.regra ? await procurar(def.tipo, { ...c.regra, ...(c.cen?.[cen] ?? {}) }) : [] });
+    let caps = []; for (const [i, c] of def.caps.entries()) caps.push({ id: `c${i + 1}`, nome: c.nome, itens: c.receitas ? c.receitas.map(itemDeReceita) : c.regra ? await procurar(def.tipo, { ...c.regra, ...(c.cen?.[cen] ?? {}) }) : [] });
+    if (def.repartir) caps = caps.flatMap(c => repartir(c)).map((c, i) => ({ ...c, id: `c${i + 1}` }));
     if (def.tipo !== "leitura" && !caps.some(c => c.itens.length)) continue;
     const { flags, ...resto } = dadosDoItem({ ...def, caps, versao: dados.versao });
     if (ja) mudar.push({ _id: ja.id, ...resto, [`flags.${MODULO}.livro`]: foundry.data.operators.ForcedReplacement.create(flags[MODULO].livro) });

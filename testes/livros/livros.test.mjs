@@ -47,3 +47,8 @@ test("textos e cenários", () => {
   assert.deepEqual(l.r, [["", "Eu vi — não ouvi.", "Zé"]]); assert.deepEqual(l.a, [["", "Caiu a estrela", "4606 AR"]]); assert.equal(escreverTexto(l), bruto);
   assert.equal(nomeNoCenario("Kholo Hunter", "faerun"), "Gnoll Hunter"); assert.equal(nomeNoCenario("Kholo Hunter", "golarion"), "Kholo Hunter"); assert.deepEqual(noCenario({ a: 1, cen: { faerun: { a: 2 } } }, "faerun"), { a: 2 });
 });
+test("livros: repartir capítulos e pasta do assunto", async () => {
+  const { repartir, pastaDoLivro } = await import("../../modulos/regras-casa-bestiario/scripts/livros/regras.js"), itens = Array.from({ length: 40 }, (_, i) => ({ u: `${i}`, n: `x${i}`, l: i % 5 }));
+  const r = repartir({ nome: "C", itens }); assert.equal(r.length, 3); assert.equal(r.reduce((s, c) => s + c.itens.length, 0), 40); assert.match(r[0].nome, /nível 0 a 1/); assert.equal(repartir({ nome: "C", itens: itens.slice(0, 15) }).length, 1);
+  assert.equal(pastaDoLivro({ id: "runas-1-1" }), "Runas"); assert.equal(pastaDoLivro({ id: "runas-1-1", pasta: "Minha" }), "Minha"); assert.equal(pastaDoLivro({ id: "esp-escudos-1" }), "Armaduras e escudos com nome");
+});

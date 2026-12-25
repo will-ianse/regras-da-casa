@@ -23,7 +23,7 @@ export async function sincronizarPovos({ forcar = false } = {}) {
     const b = await base(x); if (!b) { console.warn("reinos | povo sem par no PF2e", x.id, x.slug); continue; }
     const f = b.toObject(); delete f._id; delete f.folder;
     const dados = { ...f, name: x.nome, folder: p.folders.find(g => g.name === GRUPOS_POVOS[x.grupo])?.id ?? null, flags: { [ID]: { povo: x.id } }, system: { ...f.system, description: { ...f.system.description, value: `${descricaoPovo(x)}<hr>${x.regra ? `<p>${x.regra}</p>` : f.system.description.value}` }, ...(x.tracos ? { slug: x.id, traits: { ...f.system.traits, value: x.tracos } } : {}) } };
-    let ja = tem.get(x.id); if (ja && ja.type !== dados.type && !ja.getFlag(ID, "mexido")) { await ja.delete(op); ja = null; } // deixou de ser povo e virou herança (ou o contrário)
+    let ja = tem.get(x.id); if (ja && ja.type !== dados.type) { if (ja.getFlag(ID, "mexido")) await ja.update({ name: `${ja.name} (a sua versão antiga)`, [`flags.${ID}.povo`]: `${x.id}-antigo` }, op); else await ja.delete(op); ja = null; } // deixou de ser povo e virou herança (ou o contrário)
     if (!ja) criar.push(dados); else if (!ja.getFlag(ID, "mexido")) mudar.push({ _id: ja.id, name: dados.name, folder: dados.folder, "system.description.value": dados.system.description.value });
   }
   if (criar.length) await Item_.createDocuments(criar, op);
