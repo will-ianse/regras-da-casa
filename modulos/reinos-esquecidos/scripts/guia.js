@@ -46,7 +46,7 @@ export class Guia extends HandlebarsApplicationMixin(ApplicationV2) {
       if (p) {
         const doc = await docDoPovo(p.id), gente = this.personagens(), quem = this.ator && gente.includes(this.ator) ? this.ator : gente.find(a => a === game.user.character) ?? gente[0];
         const nomes = { h: "Herança", a: "Ancestralidade", n: "Ancestralidade" }, original = p.tipo === "n" ? doc?.name : (await fromUuid(doc?._stats?.duplicateSource ?? doc?._stats?.compendiumSource ?? "").catch(() => null))?.name;
-        ctx.p = { ...p, grupoNome: GRUPOS_POVOS[p.grupo], tem: !!doc, regra: p.tipo === "n" ? `${nomes.n} ${original ?? p.slug}, com a herança que quiser` : `${nomes[p.tipo]} própria, com as regras de ${original ?? p.slug} do PF2e` };
+        ctx.p = { ...p, grupoNome: GRUPOS_POVOS[p.grupo], tem: !!doc, regra: p.regra ? p.regra : p.tipo === "n" ? `${nomes.n} ${original ?? p.slug}, com a herança que quiser` : `${nomes[p.tipo]} própria, com as regras de ${original ?? p.slug} do PF2e` };
         ctx.gente = gente.map(a => ({ id: a.id, nome: a.name, sel: a === quem })); ctx.umSo = gente.length === 1; ctx.quem = quem?.name;
       }
     } else if (this.aba === "linguas") { ctx.linguas = guiaDasLinguas(D.linguas, emPortugues() ? "pt" : "en"); ctx.aplicadas = linguasAplicadas(); }
