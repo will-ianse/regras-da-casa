@@ -6,7 +6,7 @@
       <span>Nível médio {{nivelMedio}} · {{nPersonagens}} {{#if (eq nPersonagens 1)}}personagem{{else}}personagens{{/if}}{{#if nComp}} · {{nComp}} {{#if (eq nComp 1)}}companheiro{{else}}companheiros{{/if}}{{/if}}</span>
     </div>
     <div class="rg-atalhos">
-      {{#each atalhos}}<button type="button" data-action="atalho" data-id="{{id}}" data-tooltip="{{nome}}"><i class="fa-solid {{icone}}"></i></button>{{/each}}
+      {{#each atalhos}}<button type="button" data-action="atalho" data-id="{{id}}" class="{{#if soMestre}}mestre{{/if}}" data-tooltip="{{nome}}{{#if soMestre}} (só do Mestre){{/if}}"><i class="fa-solid {{icone}}"></i></button>{{/each}}
       {{#if gm}}<button type="button" data-action="fichaPF2e" data-tooltip="Abrir a ficha do PF2e deste grupo"><i class="fa-solid fa-table-list"></i></button>{{/if}}
     </div>
   </header>

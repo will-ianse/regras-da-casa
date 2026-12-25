@@ -71,10 +71,8 @@ export class FichaGrupo extends HandlebarsApplicationMixin(foundry.applications.
     if (gm) migrarConquistas(party).catch(() => {});
     const membros = personagensDe(party);
     const niveis = membros.map(a => Number(a.level) || 0);
-    const atalhos = [
-      ["lojas", "fa-store", "Lojas"], ["cidades", "fa-map-location-dot", "Caderno da Cidade"], ["missoes", "fa-scroll", "Quadro de missões"],
-      ["anotacoes", "fa-feather", "Anotações"], ["conhecidos", "fa-address-book", "Pessoas que conhecemos"], ["bestiario", "fa-dragon", "Bestiário"], ["harrow", "fa-diamond", "Baralho Harrow"]
-    ].filter(([p]) => ligada(p) && (p !== "harrow" || membros.some(m => game.modules.get(MODULO).api?.harrow?.harrowerDe?.(m)?.dedicacao || game.modules.get(MODULO).api?.harrow?.harrowerDe?.(m)?.ritual))).map(([id, icone, nome]) => ({ id, icone, nome }));
+    const api = game.modules.get(MODULO).api, harrower = ligada("harrow") && membros.some(m => api?.harrow?.harrowerDe?.(m)?.dedicacao || api?.harrow?.harrowerDe?.(m)?.ritual);
+    const atalhos = [...(api?.barra?.lista?.() ?? []).map(x => ({ id: x.k, icone: x.icone.replace("fa-solid ", ""), nome: x.nome, soMestre: x.soMestre })), ...(harrower ? [{ id: "harrow", icone: "fa-diamond", nome: "Baralho Harrow" }] : [])].sort((a, b) => !!a.soMestre - !!b.soMestre);
     const ctx = {
       gm, xp: gm ? { ...xpDaFicha(party), dica: historico(party) || "Nada somado ainda" } : null, aba: this.aba, nome: party.name, img: party.img,
       nivelMedio: niveis.length ? Math.round(niveis.reduce((s, n) => s + n, 0) / niveis.length) : "—",
@@ -232,8 +230,7 @@ export class FichaGrupo extends HandlebarsApplicationMixin(foundry.applications.
   }
   static #atalho(ev, alvo) {
     const api = game.modules.get(MODULO).api ?? {};
-    ({ lojas: () => api.lojas?.escolher?.(), cidades: () => api.cidades?.abrir?.(), missoes: () => api.missoes?.abrir?.(),
-      anotacoes: () => api.anotacoes?.abrir?.(), conhecidos: () => api.conhecidos?.lista?.(), bestiario: () => api.bestiario?.abrir?.(), harrow: () => api.harrow?.abrir?.() })[alvo.dataset.id]?.();
+    return alvo.dataset.id === "harrow" ? api.harrow?.abrir?.() : api.barra?.usar?.(alvo.dataset.id, ev);
   }
   static async #rolar(ev, alvo) {
     const a = game.actors.get(alvo.dataset.ator);

@@ -50,7 +50,7 @@ const doSistema = (d) => !!d && (/^pf2e\./.test(d.pack ?? "") || /^Compendium\.p
 export function partes(doc) {
   const o = [], texto = (h) => { for (const p of pedacos(h)) if (ehIngles(p)) o.push({ tipo: "texto", texto: p }); }, nome = (n, ok) => { n = String(n ?? "").trim(); if (ok && n && ehIngles(n)) o.push({ tipo: "nome", texto: n }); };
   if (!doc) return o;
-  const item = (i, dono) => { const s = i._source?.system ?? i.system, d = s?.description ?? {}; nome(i.name, doSistema(i) || dono || ehIngles(d.value ?? "")); texto(d.value); texto(d.gm); };
+  const item = (i, dono) => { const s = i._source?.system ?? i.system, d = s?.description ?? {}; if (i.type !== "deity") nome(i.name, doSistema(i) || dono || ehIngles(d.value ?? "")); texto(d.value); texto(d.gm); };
   if (doc.documentName === "Actor") { const s = doc._source?.system ?? doc.system, meu = doSistema(doc) || ehIngles(s?.details?.publicNotes ?? ""); if (doc.type !== "character") nome(doc.name, meu); texto(s?.details?.publicNotes); if (typeof s?.details?.description === "string") texto(s.details.description); for (const i of doc.items) item(i, meu && doc.type !== "character"); }
   else if (doc.documentName === "Item") item(doc, false);
   else if (doc.documentName === "JournalEntry") for (const p of doc.pages) texto(p.text?.content); else if (doc.documentName === "JournalEntryPage") texto(doc.text?.content);
@@ -62,10 +62,12 @@ export function faltam(docs) { const vistos = new Set(), o = []; for (const d of
 
 // ---- na tela -----------------------------------------------------------------------------------
 const PULA = "input, textarea, select, option, prose-mirror, [contenteditable=true], .editor-content, .rt-corrigir, script, style";
+/** Nomes de deuses não se traduzem ("Bane" também é uma magia): janelas dos Reinos e do Panteão, e o lugar da divindade na ficha. */
+const DEUSES = "[id^=reinos], [class*=reinos], [class*=panteao], [data-item-type=deity], .deity, .rl-deuses";
 /** Troca nomes inteiros (títulos, linhas da ficha). O original fica no title. */
 export function trocarNomes(raiz) {
   if (!mapa.n.size || !mostrando() || !raiz?.querySelectorAll) return; const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), l = []; let n;
-  while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t.length > 1 && t.length < 90 && mapa.n.has(t) && !n.parentElement?.closest(PULA)) l.push([n, t]); }
+  while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t.length > 1 && t.length < 90 && mapa.n.has(t) && !n.parentElement?.closest(PULA) && !n.parentElement?.closest(DEUSES)) l.push([n, t]); }
   for (const [no, t] of l) { no.nodeValue = no.nodeValue.replace(t, () => mapa.n.get(t)); if (!no.parentElement.title && !no.parentElement.dataset.tooltip) no.parentElement.title = t; }
 }
 export function ligarTela() {
@@ -74,7 +76,7 @@ export function ligarTela() {
   // Com o libWrapper, entra na fila dele (mesmo alvo do Toolbelt); sem ele, troca direto
   let pelaFila = false; try { if (game.modules.get("lib-wrapper")?.active && globalThis.libWrapper) { libWrapper.register("regras-casa-traducao", "CONFIG.ux.TextEditor.enrichHTML", function (original, html, ...resto) { return original(emPt(html), ...resto); }, "WRAPPER"); pelaFila = true; } } catch (e) { console.warn("rotr | tradução", e); }
   if (!pelaFila) T.enrichHTML = function (html, op) { return antes.call(this, emPt(html), op); };
-  const no = (h) => h instanceof HTMLElement ? h : h?.[0]; for (const h of ["renderActorSheet", "renderItemSheet", "renderChatMessageHTML"]) Hooks.on(h, (_, html) => trocarNomes(no(html))); Hooks.on("renderApplicationV2", (a, html) => { if (!/^rotr-traducao/.test(a.id)) trocarNomes(no(html)); });
+  const no = (h) => h instanceof HTMLElement ? h : h?.[0]; for (const h of ["renderActorSheet", "renderItemSheet", "renderChatMessageHTML"]) Hooks.on(h, (a, html) => { if (a?.item?.type !== "deity") trocarNomes(no(html)); }); Hooks.on("renderApplicationV2", (a, html) => { if (!/^rotr-traducao/.test(a.id)) trocarNomes(no(html)); });
 }
 export function redesenharTudo() {
   for (const a of Object.values(ui.windows ?? {})) if (a.actor || a.item || a.document) a.render(false); for (const a of foundry.applications.instances.values()) if (a.document && a.rendered) a.render(); ui.chat?.render?.({ force: true });

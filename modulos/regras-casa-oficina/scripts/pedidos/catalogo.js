@@ -24,6 +24,9 @@ export const ACOES = {
   survival: [a("track", "Rastrear", "Track"), a("cover-tracks", "Cobrir Rastros", "Cover Tracks"), a("sense-direction", "Orientar-se", "Sense Direction", "", { s: true }), SUBSISTIR],
   thievery: [a("steal", "Furtar", "Steal", "1", { d: "perception" }), a("palm-an-object", "Surrupiar", "Palm an Object", "1", { d: "perception" }), a("disable-device", "Desarmar Dispositivo", "Disable a Device", "2"), a("pick-a-lock", "Abrir Fechadura", "Pick a Lock", "2")]
 };
+/** Nomes em inglês, para quando se lembra só do original. */
+export const emIngles = (slug) => String(slug).split("-").map(p => /^(a|an|the|in|to|of|be)$/.test(p) ? p : p[0].toUpperCase() + p.slice(1)).join(" ");
+export const nomeDaAcao = (x, en) => en ? `${x.en}${x.variante ? ` (${x.variante.replaceAll("-", " ")})` : ""}` : x.nome;
 export const chaveDe = (stat, x) => `${stat}:${x.slug}${x.variante ? `:${x.variante}` : ""}`;
 export const TODAS = new Map(Object.entries(ACOES).flatMap(([stat, l]) => l.map(x => [chaveDe(stat, x), { ...x, stat }])));
 

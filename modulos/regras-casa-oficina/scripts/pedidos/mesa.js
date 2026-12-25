@@ -32,6 +32,12 @@ export function resolverCD(cd, acao) {
   return acao?.cd ? { valor: acao.cd, de: "da regra" } : null;
 }
 
+/** Texto da CD que o pedido vai usar, para mostrar antes de mandar. */
+export function previaCD(cd, defesas = DEFESAS) {
+  if (cd.modo === "numero") return Number(cd.n) > 0 ? `CD ${Math.floor(cd.n)}` : ""; if (cd.modo === "nivel") { const base = resolverCD({ ...cd, ajuste: 0 }), fim = resolverCD(cd); return fim.valor === base.valor ? `CD ${fim.valor}` : `CD ${base.valor} ${cd.ajuste > 0 ? "+" : "−"} ${Math.abs(cd.ajuste)} = ${fim.valor}`; }
+  if (cd.modo === "alvo") { const t = [...game.user.targets][0]?.document; return t?.actor ? ["fortitude", "reflex", "will", "perception"].map(k => [k, estatistica(t.actor, k)]).filter(x => x[1]).map(([k, s]) => `${defesas[k]} ${s.dc?.value ?? 10 + (s.mod ?? 0)}`).join(" · ") : ""; } return "";
+}
+
 export async function pedir({ stat, acao = null, nome, quem, modo, cd, mostrarCD = false, regra = false }) {
   if (!game.user.isGM) return; if (!quem.length) return ui.notifications.warn("Escolha para quem é o pedido: o grupo ou os tokens selecionados.");
   const m = modoFinal(modo, acao?.secreto), c = resolverCD(cd, acao), titulo = nome ?? acao?.nome ?? DEFESAS[stat] ?? stat, texto = regra && acao ? await regraDe(acao.slug) : "";

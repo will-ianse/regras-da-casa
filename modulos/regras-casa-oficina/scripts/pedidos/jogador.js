@@ -4,7 +4,7 @@
 // Mestre aceita (com a CD e o modo que quiser) ou recusa no próprio cartão.
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { ACOES, PERICIAS, SALVAMENTOS, DEFESAS, MODOS, AJUSTES, TODAS, chaveDe } from "./catalogo.js";
+import { ACOES, PERICIAS, SALVAMENTOS, DEFESAS, MODOS, AJUSTES, TODAS, chaveDe, emIngles, nomeDaAcao } from "./catalogo.js";
 import { bonus, estatistica, regraDe, resolverCD, pedir, pedidoDe, rolarPedido, resultados, doGrupo } from "./mesa.js";
 const { ApplicationV2, DialogV2 } = foundry.applications.api, h = (t) => foundry.utils.escapeHTML(String(t ?? "")), sinal = (n) => `${n >= 0 ? "+" : ""}${n}`, limpo = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const GLIFO = { 1: "A", 2: "D", 3: "T", r: "R" }, mestres = () => game.users.filter(u => u.isGM).map(u => u.id), cfg = (k) => game.settings.get(MODULO, k);
@@ -22,17 +22,19 @@ function ler(m) {
 class MinhasAcoes extends ApplicationV2 {
   static DEFAULT_OPTIONS = { id: "rotr-pedir", classes: ["rotr-pedidos", "rotr-pedir"], position: { width: 900, height: 660 }, window: { title: "Pedir uma ação", icon: "fa-solid fa-hand-point-up", resizable: true } };
   aba = "acoes"; busca = ""; escolha = null; texto = ""; quem = null; ocupado = false;
+  en = (() => { try { return localStorage.getItem("rotr.pedirEn") === "1"; } catch { return false; } })();
+  n(slug, pt) { return this.en ? emIngles(slug) : pt; }
   get ator() { const l = meus(); return l.find(a => a.id === this.quem) ?? l[0] ?? null; }
   async _renderHTML() {
     const l = meus(), a = this.ator, ps = this.pedidos(), novos = ps.filter(m => { const s = situacao(m); return !s || (s.ref && !this.rolou(m, s)); }).length; if (!a) return `<p class="pd-vazio">Você ainda não tem um personagem. Peça ao Mestre.</p>`;
-    return `<div class="pd"><nav class="pd-abas">${[["acoes", "fa-person-running", "Ações"], ["testes", "fa-dice-d20", "Só um teste"], ["pedidos", "fa-list-check", `Meus pedidos${novos ? ` (${novos})` : ""}`]].map(([id, i, n]) => `<a data-faz="aba" data-id="${id}" class="${this.aba === id ? "ativa" : ""}"><i class="fa-solid ${i}"></i> ${n}</a>`).join("")}</nav>
+    return `<div class="pd"><nav class="pd-abas">${[["acoes", "fa-person-running", "Ações"], ["testes", "fa-dice-d20", "Só um teste"], ["pedidos", "fa-list-check", `Meus pedidos${novos ? ` (${novos})` : ""}`]].map(([id, i, n]) => `<a data-faz="aba" data-id="${id}" class="${this.aba === id ? "ativa" : ""}"><i class="fa-solid ${i}"></i> ${n}</a>`).join("")}<a data-faz="lingua" class="pd-lingua ${this.en ? "on" : ""}" data-tooltip="Mostrar os nomes ${this.en ? "em português" : "em inglês"}"><i class="fa-solid fa-language"></i> ${this.en ? "EN" : "PT"}</a></nav>
       ${l.length > 1 ? `<header class="pd-topo"><div class="pd-linha"><b>Com</b>${l.map(x => `<a class="pd-quem ${x === a ? "on" : ""}" data-faz="quem" data-id="${x.id}"><img src="${h(x.img)}" alt=""> ${h(x.name)}</a>`).join("")}</div></header>` : ""}<div class="pd-corpo">${this.aba === "pedidos" ? this.listaPedidos(ps) : await this.escolher(a)}</div></div>`;
   }
   async escolher(a) {
     const e = this.escolha, item = (ch, nome, en, custo, b) => `<div class="pd-acao ${e === ch ? "on" : ""}" data-busca="${h(limpo(`${nome} ${en}`))}"><a class="pd-nome" data-faz="escolher" data-id="${h(ch)}" ${en && en !== nome ? `data-tooltip="${h(en)}"` : ""}>${custo ? `<span class="action-glyph">${GLIFO[custo]}</span> ` : ""}${h(nome)}</a>${b != null ? `<b class="pd-bonus">${sinal(b)}</b>` : ""}</div>`;
     const grupo = (t, l) => l ? `<section class="pd-grupo"><h3>${t}</h3>${l}</section>` : "", saberes = Object.entries(a.skills ?? {}).filter(([, s]) => s.lore);
-    const lista = this.aba === "acoes" ? Object.entries(ACOES).map(([st, l]) => { const b = bonus(a, st); return grupo(`${h(PERICIAS[st])} <small>${b != null ? sinal(b) : ""}</small>`, l.map(x => item(chaveDe(st, x), x.nome, `${x.en} ${PERICIAS[st]}`, x.custo, null)).join("")); }).join("")
-      : grupo("Percepção e salvamentos", Object.entries({ perception: PERICIAS.perception, ...SALVAMENTOS }).map(([k, n]) => item(`=${k}`, n, k, "", bonus(a, k))).join("")) + grupo("Perícias", Object.entries(PERICIAS).slice(1).map(([k, n]) => item(`=${k}`, n, k, "", bonus(a, k))).join("")) + grupo("Saberes", saberes.map(([k, s]) => item(`=${k}`, s.label, k, "", bonus(a, k))).join(""));
+    const lista = this.aba === "acoes" ? Object.entries(ACOES).map(([st, l]) => { const b = bonus(a, st); return grupo(`${h(this.n(st, PERICIAS[st]))} <small>${b != null ? sinal(b) : ""}</small>`, l.map(x => item(chaveDe(st, x), nomeDaAcao(x, this.en), `${this.en ? x.nome : x.en} ${PERICIAS[st]}`, x.custo, null)).join("")); }).join("")
+      : grupo("Percepção e salvamentos", Object.entries({ perception: PERICIAS.perception, ...SALVAMENTOS }).map(([k, n]) => item(`=${k}`, this.n(k, n), this.en ? n : k, "", bonus(a, k))).join("")) + grupo("Perícias", Object.entries(PERICIAS).slice(1).map(([k, n]) => item(`=${k}`, this.n(k, n), this.en ? n : k, "", bonus(a, k))).join("")) + grupo("Saberes", saberes.map(([k, s]) => item(`=${k}`, s.label, k, "", bonus(a, k))).join(""));
     return `<div class="pd-ferr"><input type="search" name="busca" value="${h(this.busca)}" placeholder="O que você quer fazer? Procure em português ou inglês…"></div><div class="pd-dois ${e ? "com" : ""}"><div class="pd-colunas">${lista}</div>${e ? await this.painel(a, e) : ""}</div>`;
   }
   async painel(a, ch) {
@@ -55,6 +57,7 @@ class MinhasAcoes extends ApplicationV2 {
   _onClose(o) { super._onClose(o); Hooks.off("targetToken", this.gancho); janela = null; }
   async fazer(b) {
     const f = b.dataset.faz, id = b.dataset.id, msg = game.messages.get(b.closest("[data-msg]")?.dataset.msg);
+    if (f === "lingua") { this.en = !this.en; try { localStorage.setItem("rotr.pedirEn", this.en ? "1" : "0"); } catch { /* sem armazenamento */ } return this.render(); }
     if (f === "aba") { this.aba = id; this.busca = ""; this.escolha = null; return this.render(); } if (f === "quem") { this.quem = id; return this.render(); } if (f === "escolher") { if (this.escolha !== id) this.texto = ""; this.escolha = id; return this.render(); } if (f === "fechar") { this.escolha = null; return this.render(); }
     if (this.ocupado) return; this.ocupado = true;
     try {
@@ -78,9 +81,9 @@ function pintar(m, el) {
   if (!p) { c.innerHTML = `<p class="pd-sub">Este pedido não vale mais.</p>`; return; } if (!game.user.isGM) { c.innerHTML = `<p class="pd-sub"><i class="fa-solid fa-hourglass-half"></i> Esperando o Mestre</p>`; return; }
   const doAlvo = p.alvo && p.acao?.defesa ? resolverCD({ modo: "alvo", alvo: p.alvo.uuid }, p.acao) : null, nivel = Math.round(doGrupo().reduce((t, a, _i, l) => t + a.level / l.length, 0)) || p.ator.level || 1;
   const o = campo.get(m.id) ?? { cd: doAlvo ? "alvo" : p.acao?.cd ? "regra" : "nada", n: 15, nivel, ajuste: 0, modo: "regras", mostrar: false }; campo.set(m.id, o); const op = (l, v) => l.map(([k, n]) => `<option value="${k}" ${String(k) === String(v) ? "selected" : ""}>${n}</option>`).join("");
-  c.className = "pd-decide"; c.innerHTML = `<div><select name="cd" aria-label="CD">${op([["nada", "Sem CD"], ...(doAlvo ? [["alvo", `CD ${doAlvo.valor} (${h(doAlvo.de)})`]] : []), ...(p.acao?.cd ? [["regra", `CD ${p.acao.cd} (da regra)`]] : []), ["numero", "Digitar a CD"], ["nivel", "CD por nível"]], o.cd)}</select>${o.cd === "numero" ? `<input type="number" name="n" value="${o.n}" min="1" max="60" aria-label="CD">` : o.cd === "nivel" ? `<input type="number" name="nivel" value="${o.nivel}" min="-1" max="20" aria-label="Nível"><select name="ajuste" aria-label="Ajuste">${op(AJUSTES.map(([v, n]) => [v, `${n}${v ? ` (${sinal(v)})` : ""}`]), o.ajuste)}</select>` : ""}</div>
+  c.className = "pd-decide"; c.innerHTML = `<div><select name="cd" aria-label="CD">${op([["nada", "Sem CD"], ...(doAlvo ? [["alvo", `CD ${doAlvo.valor} (${h(doAlvo.de)})`]] : []), ...(p.acao?.cd ? [["regra", `CD ${p.acao.cd} (da regra)`]] : []), ["numero", "Digitar a CD"], ["nivel", "CD por nível"]], o.cd)}</select>${o.cd === "numero" ? `<input type="number" name="n" value="${o.n}" min="1" max="60" aria-label="CD">` : o.cd === "nivel" ? `<input type="number" name="nivel" value="${o.nivel}" min="-1" max="20" aria-label="Nível"><select name="ajuste" aria-label="Ajuste">${op(AJUSTES.map(([v, n]) => [v, `${n}${v ? ` (${sinal(v)})` : ""}: CD ${resolverCD({ modo: "nivel", nivel: o.nivel, ajuste: v }).valor}`]), o.ajuste)}</select>` : ""}</div>
     <div><select name="modo" aria-label="Quem vê o resultado">${op(Object.entries(MODOS).map(([k, x]) => [k, k === "regras" ? `Pelas regras (${p.acao?.secreto ? "cego" : "público"})` : x[0]]), o.modo)}</select>${o.cd !== "nada" ? `<label><input type="checkbox" name="mostrar" ${o.mostrar ? "checked" : ""}> mostrar a CD</label>` : ""}</div><div><button type="button" data-r="sim"><i class="fa-solid fa-check"></i> Aceitar</button><button type="button" data-r="nao"><i class="fa-solid fa-xmark"></i> Recusar</button></div>`;
-  c.onchange = (e) => { const t = e.target; o[t.name] = t.type === "checkbox" ? t.checked : t.type === "number" || t.name === "ajuste" ? Number(t.value) : t.value; if (t.name === "cd") pintar(m, el); };
+  c.onchange = (e) => { const t = e.target; o[t.name] = t.type === "checkbox" ? t.checked : t.type === "number" || t.name === "ajuste" ? Number(t.value) : t.value; if (t.name === "cd" || t.name === "nivel") pintar(m, el); };
   let ocupado = false; c.onclick = async (e) => { const b = e.target.closest("[data-r]"); if (!b || ocupado) return; ocupado = true; try { await (b.dataset.r === "sim" ? aceitar(m, o) : recusar(m)); } catch (x) { console.error("rotr | pedido do jogador", x); ui.notifications.error(x.message); } finally { ocupado = false; } };
 }
 async function aceitar(m, o) {

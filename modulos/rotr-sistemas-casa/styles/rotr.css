@@ -2629,3 +2629,19 @@ body.rotr-selecionando .chat-scroll > ol.chat-log > li { cursor: pointer; user-s
 .rotr-mapas .rm-num { min-width: 22px; padding: 1px 4px; background: #2d5f8f; color: #fff; border-radius: 9px; text-align: center; font-size: 11px; line-height: 16px; } .rotr-mapas .rm-remendos .acesa { color: #ffc24a; }
 .rotr-mapas .rm-setas { align-items: center; } .rotr-mapas .rm-setas small { flex: 1; } .rotr-mapas .rm-setas button { flex: 0 0 30px; }
 .rotr-token-atalhos { display: flex; flex: 0 0 auto; gap: 8px; margin: 6px 10px; } .rotr-token-atalhos button { flex: 1; } .rotr-tokens .rt-caca .rt-vars a { cursor: pointer; } .rotr-tokens .rt-caca .rt-vars a:hover img { outline: 2px solid #ffc24a; }
+
+/* ---- Pedidos de 25/12, tarde ---- */
+#rotr-barra-painel { display: block; width: 420px; } #rotr-barra-painel section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 6px; }
+#rotr-barra-painel header { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 4px; color: #e9c987; } #rotr-barra-painel h4 { margin: 8px 6px 4px; padding-top: 6px; border-top: 1px solid #5a4a2c; color: #e9c987; font-size: 13px; } #rotr-barra-painel footer { padding: 6px 6px 0; color: #b3ad9f; font-size: 11px; }
+#rotr-barra-painel a { padding: 4px 6px; color: #b3ad9f; } #rotr-barra-painel a:is(:hover, .on) { color: #ffe2a0; }
+.rb-linha { display: flex; align-items: center; min-width: 0; border-radius: 5px; } .rb-linha.fora button { opacity: .45; } .rb-linha.alvo { box-shadow: 0 -2px 0 #f0c96a; } .rb-linha .rb-pega { width: 10px !important; color: #7a6a4a !important; } #rotr-barra-painel .rb-linha button { flex: 1; min-width: 0; } .rb-linha span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#rotr-olhar { position: fixed; z-index: 120; width: 300px; max-height: 340px; pointer-events: none; padding: 6px; background: #14110ceb; border: 1px solid #8a6a2c; border-radius: 10px; box-shadow: 0 6px 24px #000a; text-align: center; animation: rotr-olhar .15s ease-out; } @keyframes rotr-olhar { from { opacity: 0; } }
+#rotr-olhar :is(img, video) { display: block; width: 100%; max-height: 296px; object-fit: contain; border: none; } #rotr-olhar b { display: block; margin-top: 4px; color: #f3e6c8; font-size: 15px; }
+.rotr-pedidos .pd-abas .pd-lingua { margin-left: auto; } .rotr-pedidos .pd-previa { padding: 2px 8px; background: #3b2f1d; color: #ffe2a0; border: 1px solid #7a5a22; border-radius: 5px; }
+.rg-atalhos button.mestre { border-style: dashed; }
+.rotr-grupo .rg-atalhos { flex-wrap: wrap; justify-content: flex-end; max-width: 400px; }
+#pf2e-hud-time :is(.date, .time) { cursor: pointer; }
+.rotr-calendario .cl-estacao { margin: 6px 0 2px; font-weight: bold; color: #6a4a1c; } .rotr-calendario .cl-clima { display: flex; align-items: center; gap: 10px; } .rotr-calendario .cl-clima > i { font-size: 26px; color: #4a7391; } .rotr-calendario .cl-clima small { display: block; }
+.rotr-calendario .cl-efeitos { margin: 4px 0; padding-left: 18px; font-size: 12px; list-style: disc; } .rotr-calendario .cl-efeitos li { padding: 0; border: none; background: none; } .rotr-calendario .cl-bt { display: flex; gap: 4px; margin: 4px 0 10px; } .rotr-calendario .cl-bt button { flex: 1; height: 26px; padding: 0 4px; }
+.rotr-calendario .cl-horas { display: flex; gap: 2px; } .rotr-calendario .cl-horas button { width: auto; padding: 0 7px; } .rotr-calendario .cl-dia .cl-ceu { float: right; color: #6d8ba3; opacity: .85; } .rotr-calendario .cl-festa a { color: #7a2e1a; text-decoration: underline; } .rotr-calendario .cl-festa span { font-size: 12px; }
+.rotr-clima-chat h3 { margin: 0 0 4px; } .rotr-clima-chat ul { margin: 4px 0 0; }

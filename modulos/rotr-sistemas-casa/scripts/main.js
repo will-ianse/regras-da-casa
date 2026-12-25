@@ -12,6 +12,7 @@ import { registrarMestresInit, registrarMestresReady } from "./casa/mestres.js";
 import { registrarRegistroInit, registrarRegistroReady } from "./registro/index.js";
 import { registrarVozInit, registrarVozReady } from "./voz/index.js";
 import { registrarBarraInit, registrarBarraReady } from "./barra/index.js";
+import { registrarOlharInit } from "./olhar/index.js";
 import { registrarSelecaoReady } from "./chat/selecionar.js";
 import { registrarCalendarioInit, registrarCalendarioReady } from "./calendario/index.js";
 import { registrarDestaqueInit, registrarDestaqueReady } from "./destaque/index.js";
@@ -22,6 +23,7 @@ Hooks.once("init", () => {
   if (ligada("destaque")) registrarDestaqueInit();
   if (ligada("voz")) registrarVozInit();
   if (ligada("calendario")) registrarCalendarioInit();
+  if (ligada("olhar")) registrarOlharInit();
   registrarMorto(); registrarTema();
 });
 

@@ -15,13 +15,36 @@ async function seguir(p, permitido) {
   if (!await t.move(p.ws, { ...p.op, rotrFora: true })) return; const n = p.pes, reacao = p.tipo === "reacao";
   await ChatMessage.implementation.create({
     whisper: [...new Set([game.user.id, ...game.users.filter(u => u.isGM).map(u => u.id)])], speaker: { ...ChatMessage.implementation.getSpeaker({ actor: t.actor, token: t }), alias: t.name },
-    flavor: `<h4 class="action"><strong>Andou fora do turno</strong>${reacao ? ' <span class="action-glyph">R</span>' : ""}</h4>`, content: `<p>${n ? `${n} pés, por ` : "Por "}${reacao ? "reação" : "efeito"}${permitido ? `. ${esc(permitido)} permitiu` : ""}.</p>${permitido ? "" : `<button type="button" data-rotr-voltar><i class="fa-solid fa-rotate-left"></i> Desfazer o movimento</button>`}`,
+    flavor: `<h4 class="action"><strong>${p.mesmo ? "Andou mesmo preso" : "Andou fora do turno"}</strong>${reacao ? ' <span class="action-glyph">R</span>' : ""}</h4>`, content: `<p>${p.mesmo ? `Estava <b>${esc(p.mesmo)}</b>. ` : ""}${n ? `${n} pés, por ` : "Por "}${reacao ? "reação" : "efeito"}${permitido ? `. ${esc(permitido)} permitiu` : ""}.</p>${permitido ? "" : `<button type="button" data-rotr-voltar><i class="fa-solid fa-rotate-left"></i> Desfazer o movimento</button>`}`,
     flags: { [MODULO]: { ...(reacao ? {} : { semAcao: true }), ...(permitido ? {} : { voltar: { t: p.t, de, ate: { x: p.ws.at(-1).x, y: p.ws.at(-1).y } } }) } }
   });
 }
+// ---- condições que prendem, e o Mestre fora do turno ----------------------------------------------
+const PRESO = { paralyzed: "paralisado", petrified: "petrificado", unconscious: "inconsciente", restrained: "contido", grabbed: "agarrado", immobilized: "imobilizado" };
+const presoPor = (t) => Object.keys(PRESO).find(k => t.actor?.hasCondition?.(k)) ?? null, avisados = new Map();
+/** Um aviso por token a cada poucos segundos, para as setas do teclado não encherem a tela. */
+function avisarUma(t, texto) { const k = `${t.uuid}|${texto}`; if (Date.now() - (avisados.get(k) ?? 0) < 6000) return; avisados.set(k, Date.now()); ui.notifications.warn(texto); }
+function montarPedido(t, mov, op, tipo) { const ws = [...mov.passed.waypoints, ...(mov.pending?.waypoints ?? [])].map(w => Object.fromEntries(CAMPOS.map(k => [k, w[k]]))), de = lugar(t); return { id: foundry.utils.randomID(8), t: t.uuid, nome: t.name, de, ws, pes: pes(t, de, ws), tipo, op: { method: mov.method, showRuler: mov.showRuler, ...(op.rotrObst ? { rotrObst: op.rotrObst } : {}) } }; }
+const levado = (mov) => mov.passed.waypoints.every(w => ["displace", "blink", "teleport"].includes(w.action));
+/** Agarrado, imobilizado…: o jogador escolhe; o Mestre é avisado ou perguntado. true = barrado. */
+function barrarPreso(t, mov, op) {
+  const k = !op.rotrFora && !levado(mov) && game.settings.get(MODULO, "presoAoAndar") !== "nao" ? presoPor(t) : null; if (!k) return false; const como = PRESO[k], pergunta = game.settings.get(MODULO, "presoAoAndar") === "perguntar";
+  if (!pergunta || (game.user.isGM && game.settings.get(MODULO, "mestreForaDoTurno") !== "perguntar")) { avisarUma(t, `${t.name} está ${como}: não pode usar ações de movimento.`); return false; }
+  if (mov.method === "keyboard") { avisarUma(t, `${t.name} está ${como} e não pode andar. Arraste o token se foi outra coisa que o moveu.`); return true; } if (perguntando) return true; perguntando = true; const p = montarPedido(t, mov, op, "efeito");
+  D().wait({ window: { title: "Não pode andar" }, rejectClose: false, content: `<p><b>${esc(t.name)}</b> está <b>${como}</b> e não pode usar ações de movimento${["grabbed", "restrained", "immobilized"].includes(k) ? ". Para se soltar, use Escapar" : ""}.</p>`, buttons: [{ action: "ficar", label: "Ficar", icon: "fa-solid fa-hand", default: true }, { action: "ir", label: "Mover mesmo assim", icon: "fa-solid fa-person-running" }] })
+    .then(async r => { if (r !== "ir") return; const x = fromUuidSync(p.t); if (game.user.isGM) return x?.move(p.ws, { ...p.op, rotrFora: true }); return seguir({ ...p, mesmo: como }); }).catch(e => console.error("rotr | preso", e)).finally(() => { perguntando = false; });
+  return true;
+}
+function doMestre(t, mov, op, minhaVez) {
+  const m = game.settings.get(MODULO, "mestreForaDoTurno"); if (m === "nao" || op.rotrFora || minhaVez || levado(mov) || !t.combatant?.combat?.started) return false;
+  if (m === "avisar" || mov.method === "keyboard") { avisarUma(t, `Não é o turno de ${t.name}. Ctrl + Z desfaz.`); return false; } if (perguntando) return true; perguntando = true; const p = montarPedido(t, mov, op, "efeito");
+  D().confirm({ window: { title: "Fora do turno" }, rejectClose: false, content: `<p>Não é o turno de <b>${esc(t.name)}</b>. Mover mesmo assim${p.pes ? ` (${p.pes} pés)` : ""}?</p>`, yes: { label: "Mover" }, no: { label: "Ficar" } }).then(r => r && fromUuidSync(p.t)?.move(p.ws, { ...p.op, rotrFora: true })).catch(e => console.error("rotr | fora do turno", e)).finally(() => { perguntando = false; });
+  return true;
+}
 /** true = barrado. extra: { guardado, usar, podeGuardar } do movimento guardado. */
 export function barrar(t, mov, op, { minhaVez, usando, guardado, usar, podeGuardar }) {
-  if (game.user.isGM || op.rotrFora || modo() === "nao" || !t.combatant?.combat?.started || minhaVez || usando) return false;
+  if (barrarPreso(t, mov, op)) return true; if (game.user.isGM) return doMestre(t, mov, op, minhaVez);
+  if (op.rotrFora || modo() === "nao" || !t.combatant?.combat?.started || minhaVez || usando) return false;
   if (mov.method === "keyboard") { ui.notifications.warn(`Não é o turno de ${t.name}. Arraste o token para pedir.`); return true; } if (perguntando) return true; perguntando = true;
   const ws = [...mov.passed.waypoints, ...(mov.pending?.waypoints ?? [])].map(w => Object.fromEntries(CAMPOS.map(k => [k, w[k]]))), de = lugar(t), pede = modo() === "pedir";
   const p = { id: foundry.utils.randomID(8), t: t.uuid, nome: t.name, de, ws, pes: pes(t, de, ws), op: { method: mov.method, showRuler: mov.showRuler, ...(op.rotrObst ? { rotrObst: op.rotrObst } : {}) } };
@@ -55,5 +78,7 @@ function ligarBotao(m, html) {
 }
 export function registrarForaDoTurno() {
   game.settings.register(MODULO, "foraDoTurno", { name: "Movimento fora do turno", hint: "Em combate, quando um jogador arrasta o token fora da vez dele sem ter guardado movimento. O Mestre nunca é barrado.", scope: "world", config: true, type: String, default: "desfazer", choices: { desfazer: "Pergunta, deixa andar e o Mestre pode desfazer no chat", pedir: "Só anda se o Mestre permitir", nao: "Livre, sem trava" } });
+  game.settings.register(MODULO, "mestreForaDoTurno", { name: "Movimento fora do turno: o Mestre", hint: "O que acontece quando você arrasta um token que não é o da vez, em combate.", scope: "world", config: true, type: String, default: "avisar", choices: { avisar: "Anda e mostra um aviso", perguntar: "Pergunta antes", nao: "Livre, sem aviso" } });
+  game.settings.register(MODULO, "presoAoAndar", { name: "Andar agarrado, imobilizado ou paralisado", hint: "Vale também para Contido, Petrificado e Inconsciente. No \"Perguntar\", o Mestre só recebe o aviso, a não ser que a opção de cima também esteja em perguntar.", scope: "world", config: true, type: String, default: "perguntar", choices: { perguntar: "Pergunta antes de mover", avisar: "Move e avisa", nao: "Não avisa" } });
   Hooks.on("renderChatMessageHTML", ligarBotao); Hooks.once("ready", () => game.socket.on(SOCKET, aoReceber));
 }

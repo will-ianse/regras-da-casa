@@ -5,6 +5,7 @@
 // dados ainda chegam ao navegador); o público, numa configuração do mundo.
 // =============================================================================
 import { MODULO } from "../essencia/config.js";
+import { climaDe } from "./clima.js";
 import { ler, escrever, mais, numero, entre, acontece, MUNDOS, NOSSOS_MESES } from "./regras.js";
 const h = (t) => foundry.utils.escapeHTML(String(t ?? "")), cfg = (k) => game.settings.get(MODULO, k);
 const relogio = () => game.pf2e?.worldClock?.worldTime ?? null;
@@ -33,6 +34,15 @@ export const doDia = (iso) => eventos().filter(e => acontece(e, iso));
 /** Campos de dia, mês e ano no mundo escolhido, e o dia que está neles (null = não existe). */
 export function camposDe(iso, pre = "", w = mundo()) { const x = ler(iso, w, diferenca(w)), M = MUNDOS[w]; return `<input type="number" name="${pre}dia" value="${x.dia ?? 30}" min="1" max="31" aria-label="Dia"><select name="${pre}mes" aria-label="Mês">${M.meses.map((m, i) => `<option value="${i + 1}" ${i + 1 === x.mes ? "selected" : ""}>${m}${w === "nosso" ? "" : ` (${NOSSOS_MESES[i]})`}</option>`).join("")}</select><input type="number" name="${pre}ano" value="${x.ano}" aria-label="Ano">`; }
 export const lerCampos = (f, pre = "") => escrever(mundo(), Number(f[`${pre}ano`].value), Number(f[`${pre}mes`].value), Number(f[`${pre}dia`].value), diferenca());
+
+// ---- clima ---------------------------------------------------------------------------------------
+export const climaLigado = () => cfg("calendarioClima") !== "nao";
+export const climaDoDia = (iso) => climaLigado() ? climaDe(iso, cfg("calendarioClima"), game.world.id, (cfg("calendarioClimaDias") ?? {})[iso] ?? 0) : null;
+/** dados: null volta ao sorteio; { r } rola de novo; ou o que o Mestre fixou. */
+export async function mudarClima(iso, dados) { const d = { ...(cfg("calendarioClimaDias") ?? {}) }; if (dados == null) delete d[iso]; else d[iso] = dados; for (const k of Object.keys(d).sort().slice(0, -200)) delete d[k]; await game.settings.set(MODULO, "calendarioClimaDias", d); }
+/** Leva o relógio até a próxima vez que for "hora" (0 a 24), ou soma minutos. */
+export async function irParaHora(hora) { const t = relogio(), agora = t.hour * 3600 + t.minute * 60 + t.second, alvo = hora * 3600; await game.time.advance(((alvo - agora) % 86400 + 86400) % 86400 || 86400); }
+export const horaTexto = () => { const t = relogio(); return t ? `${String(t.hour).padStart(2, "0")}:${String(t.minute).padStart(2, "0")}` : ""; };
 
 /** O que vem no caminho até "ate". */
 export function noCaminho(ate) { const de = diaDe(), a = numero(de), b = numero(ate); return { eventos: entre(eventos(), de, ate), encomendas: encomendas().filter(x => numero(x.dia) > a && numero(x.dia) <= b) }; }
