@@ -23,11 +23,12 @@ export async function regraDe(slug) {
   return "";
 }
 
-/** CD do pedido: { modo: "nada" | "numero" | "nivel" | "alvo", n, nivel, ajuste }. */
+/** CD do pedido: { modo: "nada" | "numero" | "nivel" | "alvo", n, nivel, ajuste, alvo (uuid; sem ele, o marcado), sem (nem a CD da regra) }. */
 export function resolverCD(cd, acao) {
+  if (cd.sem) return null;
   if (cd.modo === "numero") return Number(cd.n) > 0 ? { valor: Math.floor(cd.n), de: "" } : null;
   if (cd.modo === "nivel") { const n = Math.min(20, Math.max(-1, Number(cd.nivel) || 0)); return { valor: CD_POR_NIVEL[String(n)] + (Number(cd.ajuste) || 0), de: `nível ${n}` }; }
-  if (cd.modo === "alvo") { const t = [...game.user.targets][0], s = acao?.defesa && t?.actor ? estatistica(t.actor, acao.defesa) : null; if (s) return { valor: s.dc?.value ?? 10 + (s.mod ?? 0), de: `${DEFESAS[acao.defesa]} de ${t.name}`, alvo: t.document.uuid }; }
+  if (cd.modo === "alvo") { const t = cd.alvo ? fromUuidSync(cd.alvo) : [...game.user.targets][0]?.document, s = acao?.defesa && t?.actor ? estatistica(t.actor, acao.defesa) : null; if (s) return { valor: s.dc?.value ?? 10 + (s.mod ?? 0), de: `${DEFESAS[acao.defesa]} de ${t.name}`, alvo: t.uuid }; }
   return acao?.cd ? { valor: acao.cd, de: "da regra" } : null;
 }
 

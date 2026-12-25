@@ -92,7 +92,7 @@ class Central extends ApplicationV2 {
   }
   async salvar() {
     if (!this.ultimo) return ui.notifications.info("Peça uma ação ou um teste primeiro; depois guarde."); const nome = await DialogV2.prompt({ window: { title: "Guardar pedido" }, classes: ["rotr-dlg"], rejectClose: false, content: `<div class="form-group"><label>Nome</label><input type="text" name="n" value="${h(this.ultimo.titulo)}" autofocus></div><p class="hint">Exemplo: "Emboscada", "Armadilha do corredor".</p>`, ok: { label: "Guardar", callback: (e, b) => b.form.elements.n.value.trim() } });
-    if (nome) await game.settings.set(MODULO, "pedidosSalvos", [...(game.settings.get(MODULO, "pedidosSalvos") ?? []), { id: foundry.utils.randomID(8), nome, ...this.ultimo }]);
+    if (nome) await game.settings.set(MODULO, "pedidosSalvos", [...(game.settings.get(MODULO, "pedidosSalvos") ?? []), { ...this.ultimo, id: foundry.utils.randomID(8), nome }]);
   }
   async persistente(q) {
     const tipos = Object.entries(CONFIG.PF2E.damageTypes).filter(([k]) => k !== "untyped"), r = await DialogV2.prompt({ window: { title: "Dano persistente" }, classes: ["rotr-dlg"], rejectClose: false, content: `<div class="form-group"><label>Dano</label><input type="text" name="f" value="1d6" autofocus></div><div class="form-group"><label>Tipo</label><select name="t">${tipos.map(([k, n]) => `<option value="${k}" ${k === "bleed" ? "selected" : ""}>${h(game.i18n.localize(n))}</option>`).join("")}</select></div><div class="form-group"><label>CD para parar</label><input type="number" name="c" value="15"></div>`, ok: { label: "Pôr", callback: (e, b) => ({ f: b.form.elements.f.value.trim(), t: b.form.elements.t.value, c: Number(b.form.elements.c.value) || 15 }) } });
