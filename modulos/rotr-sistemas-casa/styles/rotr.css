@@ -2508,3 +2508,16 @@ body.rotr-selecionando .chat-scroll > ol.chat-log > li { cursor: pointer; user-s
 .rotr-saque .sq-pe { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 6px 10px; background: #2a221a; border-top: 1px solid #5d4a30; }
 .rotr-saque .sq-pe > small { flex: 1; min-width: 180px; }
 .rotr-saque .sq-pe label, .rotr-saque .sq-para label { display: flex; align-items: center; gap: 6px; }
+
+/* ---- Oficina de tokens: achar imagens ---- */
+.rotr-tokens .rt-filtros select.larga { width: 260px; }
+.rotr-tokens .rt-filtros label input[type=text] { width: 170px; }
+.rotr-tokens .rt-nota.falta { color: #f2a35e; }
+.rotr-tokens .rt-caca { display: flex; align-items: center; gap: 10px; padding: 5px 8px; border: 1px solid transparent; border-bottom-color: #333947; cursor: pointer; }
+.rotr-tokens .rt-caca:hover { background: #242935; }
+.rotr-tokens .rt-caca.on, .rotr-tokens .rt-caca.sobre { border: 1px dashed #f0c96a; background: #2d3240; }
+.rotr-tokens .rt-caca.gravando { opacity: .5; pointer-events: none; }
+.rotr-tokens .rt-caca img { width: 40px; height: 40px; object-fit: cover; object-position: top; border: none; }
+.rotr-tokens .rt-caca .rt-cole { visibility: hidden; color: #f0c96a; font-size: 12px; }
+.rotr-tokens .rt-caca.on .rt-cole { visibility: visible; }
+.rotr-tokens .rt-caca button { width: auto; flex: none; padding: 0 12px; }

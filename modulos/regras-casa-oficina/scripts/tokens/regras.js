@@ -44,6 +44,14 @@ export function parear(urls) {
 /** Nome do arquivo novo: ao lado da arte, com "-token". */
 export const nomeDoToken = (urlArte) => `${semExtensao(nomeArquivo(urlArte))}-token.webp`;
 
+/** Nome livre para uma arte nova: "Goblin Warrior" → goblin-warrior.webp, depois goblin-warrior-2.webp… */
+export function nomeLivre(urls, nome) {
+  const base = palavras(nome).join("-") || "imagem", usados = new Set(urls.map(lerNome).filter(x => x.base === palavras(nome).join(" ")).map(x => x.n));
+  let n = 1; while (usados.has(n)) n++; return `${base}${n > 1 ? `-${n}` : ""}.webp`;
+}
+/** Tamanho que cabe em "maximo", sem aumentar. */
+export function caber(w, h, maximo = 1000) { const r = Math.min(1, maximo / Math.max(w, h)); return { w: Math.max(1, Math.round(w * r)), h: Math.max(1, Math.round(h * r)) }; }
+
 /** Nomes que a ficha pode ter: "Caçula (Ghoul)", "Chefe X / Warchief X" → todos, sem elite/copy. */
 export function nomesPossiveis(...nomes) {
   const saida = new Map();

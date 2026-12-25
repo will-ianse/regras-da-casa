@@ -32,3 +32,9 @@ test("sorteio", () => {
   const l = [{ token: "a" }, { token: "b" }, { token: "c" }];
   assert.equal(sortear(l, ["a", "b"]).token, "c"); assert.notEqual(sortear(l, [], "a").token, "a"); assert.equal(sortear([], []), null);
 });
+import { nomeLivre, caber } from "../../modulos/regras-casa-oficina/scripts/tokens/regras.js";
+test("nome livre para a imagem colada", () => {
+  assert.equal(nomeLivre([], "Goblin Warrior"), "goblin-warrior.webp");
+  assert.equal(nomeLivre(["x/goblin-warrior.webp", "x/goblin-warrior-token.webp", "x/goblin-warrior-2.png"], "Goblin Warrior"), "goblin-warrior-3.webp");
+  assert.deepEqual(caber(2000, 1000), { w: 1000, h: 500 }); assert.deepEqual(caber(300, 200), { w: 300, h: 200 });
+});

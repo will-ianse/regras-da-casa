@@ -10,6 +10,24 @@
   </div>
   {{/unless}}
 
+  {{#if (eq aba "cacar")}}
+  <div class="rt-filtros">
+    <input type="search" name="busca" value="{{busca}}" placeholder="Buscar criatura…">
+    <select name="fonte" class="larga">{{selectOptions fontes selected=fonte}}</select>
+    <label data-tooltip="Palavras que vão junto do nome na busca da internet">Buscar com <input type="text" name="junto" value="{{junto}}"></label>
+  </div>
+  <p class="rt-nota">1. <b>Buscar</b> abre a pesquisa de imagens no navegador. 2. Na imagem escolhida, botão direito e <b>Copiar imagem</b>. 3. Volte aqui, clique na linha da criatura e aperte <b>Ctrl + V</b>. O nome do arquivo, o tamanho e o token são feitos sozinhos. Colar outra vez cria uma variação.</p>
+  {{#if semPasta}}<p class="rt-nota falta"><i class="fa-solid fa-folder-open"></i> Escolha acima a pasta onde as imagens vão ficar.</p>{{/if}}
+  <div class="rt-fichas">
+    {{#each caca}}<div class="rt-caca" data-action="focarCaca" data-uuid="{{uuid}}" data-nome="{{ingles}}" data-busca="{{busca}}">
+      <img src="{{img}}" alt="" loading="lazy"><span class="rt-nomeficha"><b>{{nome}}</b>{{#if outro}}<small>{{outro}}</small>{{/if}}</span>
+      <span class="rt-vars">{{#each tem}}<img src="{{this}}" alt="" loading="lazy">{{/each}}</span><em class="rt-cole">Ctrl + V para colar aqui</em>
+      <button type="button" data-action="buscarNaWeb" data-nome="{{ingles}}"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
+    </div>{{else}}<p class="rt-vazio">Todas têm imagem.</p>{{/each}}
+  </div>
+  <footer class="rt-pe"><span data-andamento>{{caca.length}} sem imagem. As imagens ficam só no seu computador, na pasta escolhida.</span></footer>
+  {{/if}}
+
   {{#if (eq aba "criar")}}
   <div class="rt-criar">
     <section class="rt-lista">
