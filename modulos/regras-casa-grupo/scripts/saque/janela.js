@@ -1,7 +1,7 @@
 // Janela do saque: corpos e baús à esquerda; o que há em cada um à direita.
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { alvos, alvoDe, podeAbrir, conteudo, acoesDe, destinos, preparar, liberar, mudarCorpo, porItem, pegar, dividirMoedas, pedirEssencia, esfolar, somaDoDia, nivelDoGrupo, grupo } from "./mesa.js";
-import { emCobre, textoMoedas, TESOURO_NIVEL } from "./regras.js";
+import { emCobre, textoMoedas, TESOURO_NIVEL, QUANTO } from "./regras.js";
 import { LUGARES, TIPOS } from "./tabelas.js";
 import { pericias, cozinheiros, destrinchar } from "../cozinha/mesa.js";
 const { ApplicationV2, DialogV2 } = foundry.applications.api, h = (t) => foundry.utils.escapeHTML(String(t ?? "")), po = (n) => `${(Math.round(n * 100) / 100).toLocaleString("pt-BR")} po`;
@@ -25,14 +25,14 @@ class Saque extends ApplicationV2 {
       ${gm ? `<p class="sq-dica">Solte aqui um item de um compêndio ou da lista para acrescentar.</p>` : ""}</div>`;
   }
   rodape(l) {
-    const n = nivelDoGrupo(), falta = l.filter(x => x.tipo === "corpo" && !x.aberto).length;
-    return `<footer class="sq-pe"><label>Lugar <select name="lugar">${Object.entries(LUGARES).map(([k, v]) => `<option value="${k}" ${k === game.settings.get(MODULO, "saqueLugar") ? "selected" : ""}>${v}</option>`).join("")}</select></label><button type="button" data-faz="minhas"><i class="fa-solid fa-list"></i> Minhas bugigangas</button><small data-tooltip="Só o que o módulo sorteou. O que já estava nas fichas não entra na conta.">Hoje: ${po(somaDoDia())}. Tesouro do nível ${n} inteiro: ${po(TESOURO_NIVEL[Math.min(20, Math.max(1, n))])}</small><button type="button" class="forte" data-faz="todos" ${falta ? "" : "disabled"}><i class="fa-solid fa-lock-open"></i> Liberar todos (${falta})</button></footer>`;
+    const n = nivelDoGrupo(), s = somaDoDia(), falta = l.filter(x => x.tipo === "corpo" && !x.aberto).length;
+    return `<footer class="sq-pe"><label data-tooltip="Quanto o módulo sorteia nos corpos: moedas, bugigangas e couro">Quantidade <select name="quanto">${Object.entries(QUANTO).map(([k, q]) => `<option value="${k}" ${k === game.settings.get(MODULO, "saqueQuanto") ? "selected" : ""}>${q.nome}</option>`).join("")}</select></label><label>Lugar <select name="lugar">${Object.entries(LUGARES).map(([k, v]) => `<option value="${k}" ${k === game.settings.get(MODULO, "saqueLugar") ? "selected" : ""}>${v}</option>`).join("")}</select></label><button type="button" data-faz="minhas"><i class="fa-solid fa-list"></i> Minhas bugigangas</button><small data-tooltip="O que o módulo sorteou nos corpos liberados e o valor das Pedras de Essência que eles podem dar. O que já estava nas fichas não entra na conta.">Hoje: ${po(s.po)}${s.pedras ? ` e até ${po(s.pedras)} em pedras` : ""}. Tesouro do nível ${n} inteiro: ${po(TESOURO_NIVEL[Math.min(20, Math.max(1, n))])}</small><button type="button" class="forte" data-faz="todos" ${falta ? "" : "disabled"}><i class="fa-solid fa-lock-open"></i> Liberar todos (${falta})</button></footer>`;
   }
   _replaceHTML(r, c) { const y = [".sq-lado", ".sq-itens"].map(s => c.querySelector(s)?.scrollTop ?? 0); c.innerHTML = r; [".sq-lado", ".sq-itens"].forEach((s, i) => { const e = c.querySelector(s); if (e) e.scrollTop = y[i]; }); }
   _onFirstRender(c, o) {
     super._onFirstRender?.(c, o); const el = this.element;
     el.addEventListener("click", (e) => { const b = e.target.closest("[data-faz]"); if (!b || b.disabled) return; e.preventDefault(); this.fazer(b); });
-    el.addEventListener("change", async (e) => { if (e.target.name === "destino") this.destino = e.target.value; if (e.target.name === "lugar") await game.settings.set(MODULO, "saqueLugar", e.target.value); });
+    el.addEventListener("change", async (e) => { if (e.target.name === "destino") this.destino = e.target.value; if (e.target.name === "quanto") await game.settings.set(MODULO, "saqueQuanto", e.target.value); if (e.target.name === "lugar") await game.settings.set(MODULO, "saqueLugar", e.target.value); });
     el.addEventListener("dragover", (e) => { if (game.user.isGM) e.preventDefault(); });
     el.addEventListener("drop", async (e) => { if (!game.user.isGM) return; e.preventDefault(); const d = foundry.applications.ux.TextEditor.implementation.getDragEventData(e), i = d?.type === "Item" ? await fromUuid(d.uuid) : null, x = this.atual(); if (!i?.isOfType?.("physical") || !x) return ui.notifications.warn("Solte aqui um item físico."); await porItem(x, i); this.render(); });
   }

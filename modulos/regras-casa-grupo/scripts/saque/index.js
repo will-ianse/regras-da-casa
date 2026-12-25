@@ -2,11 +2,12 @@
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { abrirSaque, redesenhar, fichaDoSistema } from "./janela.js";
 import { ouvir, alvos } from "./mesa.js";
+import { QUANTO } from "./regras.js";
 import { morto, daCasa } from "../cozinha/mesa.js";
 
 export function registrarSaqueInit() {
   const r = (k, d) => game.settings.register(MODULO, k, { scope: "world", ...d, onChange: redesenhar });
-  r("saqueMoedas", { name: "Saque: moedas nos corpos (%)", hint: "Quanto das moedas esperadas para o nível do grupo vem dos corpos de gente. O resto é o tesouro que você põe por conta própria.", config: true, type: Number, default: 50, range: { min: 0, max: 100, step: 5 } });
+  r("saqueQuanto", { name: "Saque: quantidade nos corpos", hint: "Quanto o módulo sorteia em moedas, bugigangas e couro. As Pedras de Essência não mudam: elas já contam como tesouro, por isso o padrão é Pouco. Também dá para trocar na própria janela do Saque.", config: true, type: String, default: "pouco", choices: Object.fromEntries(Object.entries(QUANTO).map(([k, q]) => [k, q.nome])) });
   r("saqueAvisar", { name: "Saque: lembrar o Mestre no fim do combate", hint: "Se sobraram corpos na cena, o Mestre recebe um botão no chat para preparar e liberar o saque.", config: true, type: Boolean, default: true });
   game.settings.register(MODULO, "saqueFicha", { name: "Saque: baús na nossa janela", hint: "As fichas de saque do PF2e (baús, pilhas) abrem na janela da casa. As lojas do PF2e (Merchant) continuam na ficha do sistema.", scope: "world", config: true, type: Boolean, default: true, requiresReload: true });
   r("saqueLugar", { config: false, type: String, default: "" }); r("saqueMinhas", { config: false, type: String, default: "" }); r("saqueDia", { config: false, type: Object, default: {} });

@@ -53,12 +53,16 @@ export function acoesDe(x) {
 
 // ---- Mestre: preparar e liberar ------------------------------------------------------------
 const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
-export const somaDoDia = () => { const s = cfg("saqueDia"); return s?.dia === hoje() ? s.po : 0; };
+export const quanto = () => R.QUANTO[cfg("saqueQuanto")] ?? R.QUANTO.pouco;
+export const somaDoDia = () => { const s = cfg("saqueDia"); return s?.dia === hoje() ? { po: s.po ?? 0, pedras: s.pedras ?? 0 } : { po: 0, pedras: 0 }; };
+/** Valor da Pedra de Essência que o corpo ainda pode dar. */
+const pedraDe = (x) => { try { return x.token.getFlag(MODULO, "extraido") ? 0 : Number(game.modules.get(MODULO).api.essencia?.ler(x.token)?.pedra?.valor) || 0; } catch { return 0; } };
 /** Sorteia moedas e bugigangas do corpo. O que estava preparado e não foi pego é trocado. */
 export async function preparar(x) {
-  if (!game.user.isGM || x.tipo !== "corpo") return; const b = bichoDe(x.a), tipo = R.tipoDe(b, classificar(b).classe), ja = new Set(alvos().flatMap(y => (y.f?.itens ?? []).map(i => i.nome)));
-  const itens = R.bugigangasDe(tipo, b.nivel, cfg("saqueLugar"), R.lerLista(cfg("saqueMinhas")), Math.random, ja).map(i => ({ id: foundry.utils.randomID(8), qtd: 1, ...i, img: i.img || "icons/commodities/treasure/brooch-shield-grey.webp" }));
-  await x.doc.setFlag(MODULO, "saque", { aberto: x.f?.aberto ?? false, fora: x.f?.fora ?? [], itens, moedas: R.trocar(R.moedasDe(tipo, b.nivel, nivelDoGrupo(), cfg("saqueMoedas"), Math.random())) });
+  if (!game.user.isGM || x.tipo !== "corpo") return; const b = bichoDe(x.a), tipo = R.tipoDe(b, classificar(b).classe), ja = new Set(alvos().filter(y => y.uuid !== x.uuid).flatMap(y => (y.f?.itens ?? []).map(i => i.nome)));
+  const vagas = quanto().max - ja.size;   // conta as que já estão nos outros corpos da cena
+  const itens = R.bugigangasDe(tipo, b.nivel, cfg("saqueLugar"), R.lerLista(cfg("saqueMinhas")), Math.random, ja, vagas > 0 ? quanto().chance : 0).slice(0, Math.max(0, vagas)).map(i => ({ id: foundry.utils.randomID(8), qtd: 1, ...i, img: i.img || "icons/commodities/treasure/brooch-shield-grey.webp" }));
+  await x.doc.setFlag(MODULO, "saque", { aberto: x.f?.aberto ?? false, fora: x.f?.fora ?? [], itens, moedas: R.trocar(R.moedasDe(tipo, b.nivel, nivelDoGrupo(), quanto().moedas, Math.random())) });
 }
 export async function liberar(lista, abrir = true) {
   if (!game.user.isGM) return; const novos = [];
@@ -66,7 +70,7 @@ export async function liberar(lista, abrir = true) {
     if (x.tipo === "bau") { if (x.aberto !== abrir) { await x.a.update({ "ownership.default": abrir ? 1 : 0 }); if (abrir) novos.push(x); } continue; }
     if (x.aberto === abrir) continue; if (!x.pronto) { if (!abrir) continue; await preparar(x); x = alvoDe(await fromUuid(x.uuid)); }
     const conta = abrir && !x.f.contado; await x.doc.setFlag(MODULO, "saque", { ...x.f, aberto: abrir, contado: true }); if (abrir) novos.push(x);
-    if (conta) await game.settings.set(MODULO, "saqueDia", { dia: hoje(), po: Math.round((somaDoDia() + R.emCobre(x.f.moedas) / 100 + x.f.itens.reduce((s, i) => s + (i.valor || 0) * (i.qtd || 1), 0)) * 100) / 100 });
+    if (conta) await game.settings.set(MODULO, "saqueDia", { dia: hoje(), pedras: Math.round((somaDoDia().pedras + pedraDe(x)) * 100) / 100, po: Math.round((somaDoDia().po + R.emCobre(x.f.moedas) / 100 + x.f.itens.reduce((s, i) => s + (i.valor || 0) * (i.qtd || 1), 0)) * 100) / 100 });
   }
   if (novos.length) await ChatMessage.create({ speaker: { alias: "Saque" }, content: `<div class="rotr-saque-chat"><p><i class="fa-solid fa-sack"></i> Dá para revistar: <b>${novos.map(x => esc(x.nome)).join(", ")}</b>.</p><button type="button" data-rotr-saque="${novos[0].uuid}"><i class="fa-solid fa-hand"></i> Abrir o saque</button></div>` });
 }
@@ -115,7 +119,7 @@ async function fazerEssencia(d) { const q = await conferir(d); if (q?.x.token) r
 async function fazerCouro(d) {
   const q = await conferir(d), a = game.actors.get(d.ator), p = grupo(); if (!q?.x.token || !a || !p || !(q.u.isGM || a.testUserPermission(q.u, "OWNER")) || q.x.token.getFlag(MODULO, "esfolado")) return;
   const b = bichoDe(q.x.a), grau = Math.min(3, Math.max(0, Number(d.grau) || 0)); if (!R.temPele(b, classificar(b).classe)) return; await q.x.token.setFlag(MODULO, "esfolado", { por: a.id, grau });
-  const n = R.couroDe(b.tamanho, grau), bicho = nomePt(q.x.a.name).nome; if (!n.pele && !n.retalho) return contar(q.u, `<b>${esc(a.name)}</b> rasga a pele de ${esc(bicho)}. Não sobra nada que preste.`);
+  const n = R.couroDe(b.tamanho, grau, quanto().couro), bicho = nomePt(q.x.a.name).nome; if (!n.pele && !n.retalho) return contar(q.u, `<b>${esc(a.name)}</b> rasga a pele de ${esc(bicho)}. Não sobra nada que preste.`);
   const mat = R.materialDaPele(b), pack = mat && game.packs.get("rotr-durabilidade.materiais"), criar = []; let nome = `pele de ${bicho}`;
   if (pack) for (const [forma, qt] of Object.entries(n)) { if (!qt) continue; const doc = (await pack.getDocuments()).find(z => z.flags?.["rotr-durabilidade"]?.compendio?.chave === `${mat}:${forma}`); if (doc) { const o = doc.toObject(); delete o._id; o.system.quantity = qt; criar.push(o); } }
   if (!criar.length) criar.push({ name: `Pele de ${bicho}`, type: "treasure", img: b.tracos.includes("dragon") ? "icons/commodities/leather/scales-green.webp" : "icons/commodities/leather/fur-pelt-brown.webp", system: { quantity: 1, bulk: { value: n.pele || 0.1 }, price: { value: R.trocar(R.precoPele(b.nivel, b.tamanho) * [0, 0.5, 1, 1.5][grau] * 100) }, description: { value: "<p>Pele comum. Um curtidor compra.</p>" } } }); else nome = criar.map(o => `${o.system.quantity}× ${o.name}`).join(" e ");

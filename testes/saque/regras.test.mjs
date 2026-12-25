@@ -9,10 +9,11 @@ test("moedas: a soma de 1000 XP em gente dá a fatia pedida do nível", () => {
 test("dividir não perde nem cria cobre", () => { const p = R.dividir({ gp: 10, cp: 1 }, 3); assert.equal(p.reduce((s, m) => s + R.emCobre(m), 0), 1001); assert.deepEqual(R.dividir({ gp: 1 }, 0), []); });
 test("lista do Mestre e bugigangas sem repetir", () => {
   const l = R.lerLista("Coisa geral | x | 2\n# gente\nAnel | bonito | 1,5\nPente"); assert.equal(l.todos[0][3], 2); assert.equal(l.gente[0][3], 1.5); assert.equal(l.gente.length, 2);
-  const ja = new Set(); for (let i = 0; i < 60; i++) R.bugigangasDe("gente", 2, "mar", l, () => 0.1, ja); assert.equal(ja.size, 12 + 2 + 1 + 3);
+  const ja = new Set(); for (let i = 0; i < 60; i++) R.bugigangasDe("gente", 2, "mar", l, () => 0.1, ja, 100); assert.equal(ja.size, 12 + 2 + 1 + 3);
 });
 test("couro: rendimento e material", () => {
   assert.deepEqual(R.couroDe("grg", 2), { pele: 2, retalho: 0 }); assert.deepEqual(R.couroDe("lg", 3), { pele: 0, retalho: 7 }); assert.deepEqual(R.couroDe("sm", 1), { pele: 0, retalho: 1 }); assert.deepEqual(R.couroDe("med", 0), { pele: 0, retalho: 0 });
   assert.equal(R.materialDaPele(b({ nivel: 8, tracos: ["dragon"] })), "couro-dragao-padrao"); assert.equal(R.materialDaPele(b({ nivel: 6 })), "couro-monstro"); assert.equal(R.materialDaPele(b({ nivel: 3 })), null);
   assert.equal(R.temPele(b({ tamanho: "tiny" }), "fera"), false); assert.equal(R.temPele(b({}), "inseto"), false);
 });
+test("quantidade: chance zero não dá bugiganga; couro acompanha", () => { assert.equal(R.bugigangasDe("gente", 1, "", {}, Math.random, new Set(), 0).length, 0); assert.deepEqual(R.couroDe("grg", 2, 0.5), { pele: 1, retalho: 0 }); assert.deepEqual(R.couroDe("sm", 2, 0.5), { pele: 0, retalho: 1 }); assert.ok(R.QUANTO.pouco.moedas < R.QUANTO.muito.moedas); });
