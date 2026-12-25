@@ -85,6 +85,9 @@ export const PARTES = [
   { id: "diario", modulo: "regras-casa-cidade", nome: "Diário com abas", icone: "fa-book",
     dica: "Os diários abrem numa janela só, com abas (J). Desligado, voltam ao padrão do Foundry.",
     configs: ["diarioAbas", "diarioAbasJogador", "diarioFonteMax"] },
+  { id: "calendario", modulo: "rotr-sistemas-casa", nome: "Calendário", icone: "fa-calendar-days",
+    dica: "Mês inteiro com os nomes do mundo e os nossos, festas, eventos e prazos (públicos ou só do Mestre) e botões para passar os dias. Usa o relógio do PF2e, o mesmo das lojas, da comida e da viagem.",
+    configs: ["calendarioMundo", "calendarioJogadores", "calendarioFestas"] },
   { id: "morto", modulo: "rotr-sistemas-casa", nome: "\"Morto\" grande sobre o token", icone: "fa-skull",
     dica: "A condição Morto cobre o token inteiro, venha de onde vier.",
     configs: ["mortoGrande"] }
