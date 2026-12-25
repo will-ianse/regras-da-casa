@@ -33,17 +33,20 @@ const cdMagia = (v) => ({ key: "FlatModifier", selector: "spell-dc", type: "item
 /** Padrão do módulo, por id do material: { escolha?, texto: {arma, armadura}, regras: {arma: [], armadura: []} } */
 export const EFEITOS_PADRAO = {
   "adamante-baixo": {
-    texto: { arma: "Ignora a Dureza de objetos de madeira, vidro e osso (aplicar à mão).", armadura: "Resistência física 1." },
+    texto: { arma: "Ignora 3 de Dureza do alvo, do escudo que bloqueia e dos itens que atinge.", armadura: "Resistência física 1." },
     regras: { armadura: [resist("physical", 1)] }
   },
   "adamante-padrao": {
-    texto: { arma: "Trata a Dureza de objetos e escudos como metade (aplicar à mão).", armadura: "Resistência física 2." },
+    texto: { arma: "Ignora 6 de Dureza do alvo, do escudo que bloqueia e dos itens que atinge.", armadura: "Resistência física 2." },
     regras: { armadura: [resist("physical", 2)] }
   },
   "adamante-alto": {
-    texto: { arma: "Ignora metade da Dureza de objetos (aplicar à mão).", armadura: "Resistência física 3." },
+    texto: { arma: "Ignora 9 de Dureza do alvo, do escudo que bloqueia e dos itens que atinge.", armadura: "Resistência física 3." },
     regras: { armadura: [resist("physical", 3)] }
   },
+  "mitril-baixo": { texto: { arma: "Volume −1 (1 vira L).", armadura: "Volume −1, penalidade de teste 1 menor e Força requerida −1." } },
+  "mitril-padrao": { texto: { arma: "Volume −1 (1 vira L).", armadura: "Volume −1, penalidade de teste 1 menor, Força requerida −1 e penalidade de Deslocamento 1,5 m menor." } },
+  "mitril-alto": { texto: { arma: "Volume −1 (1 vira L).", armadura: "Volume −1, penalidade de teste 1 menor, Força requerida −1 e penalidade de Deslocamento 1,5 m menor." } },
   "ferro-frio-baixo": {
     texto: { armadura: "+1 de circunstância nos salvamentos contra fadas e demônios." },
     regras: { armadura: [mod("saving-throw", 1, "Ferro Frio", { predicate: [{ or: ["origin:trait:fey", "origin:trait:demon"] }] })] }

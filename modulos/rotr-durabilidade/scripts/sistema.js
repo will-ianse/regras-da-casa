@@ -38,7 +38,13 @@ export function ocultarMaterialDoPreco(item) {
     item._rdurMat = { original: { ...m }, linha };
     item.system.material = { ...m, type: null, grade: null };
     // Seda Sombria: penalidade de teste 1 menor (o Volume diminui em aplicarMaterialNoPreco)
-    if (linha.leve && item.type === "armor") {
+    // Mitril: também pede 1 a menos de Força e, do grau padrão em diante, atrapalha 1,5 m a menos
+    const mitril = linha.id.startsWith("mitril-");
+    if (mitril && item.type === "armor") {
+      if (typeof item.system.strength === "number") item.system.strength -= 1;
+      if (linha.grau !== "baixo" && typeof item.system.speedPenalty === "number") item.system.speedPenalty = Math.min(0, item.system.speedPenalty + 5);
+    }
+    if ((linha.leve || mitril) && item.type === "armor") {
       if (typeof item.system.checkPenalty === "number") item.system.checkPenalty = Math.min(0, item.system.checkPenalty + 1);
     }
   } catch (e) {

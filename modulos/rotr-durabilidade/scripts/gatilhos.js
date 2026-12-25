@@ -9,6 +9,7 @@ import { MOD, esc, ehGMAtivo, config, elemento } from "./constantes.js";
 import { ler, gerenciado } from "./calculo.js";
 import { aplicarDano } from "./estado.js";
 import { formulaDeRolar } from "./formula.js";
+import { durezaIgnorada } from "./tracos.js";
 
 // ---- Frequência -------------------------------------------------------------------
 
@@ -170,12 +171,12 @@ async function gatilhoArmadura(message, ctx) {
   if (!(await podeDesgastar(armadura))) return;
 
   const pct = Math.max(0, Number(config("percentualArmadura", 50)) || 0);
-  const parte = Math.floor(conta.soma * pct / 100);
+  const parte = Math.floor(conta.soma * pct / 100), ignora = durezaIgnorada(message.item);
   await criarCartao({
-    tipo: "armadura", itemUuid: armadura.uuid, item: armadura.name, ator: alvo.name,
+    tipo: "armadura", ignora, itemUuid: armadura.uuid, item: armadura.name, ator: alvo.name,
     motivo: `Acerto crítico de ${message.actor?.name ?? "um inimigo"}`,
-    calculo: textoConta(pct, conta, parte), rolado: parte, dureza: d.dureza,
-    efetivo: Math.max(0, parte - d.dureza)
+    calculo: textoConta(pct, conta, parte), rolado: parte, dureza: Math.max(0, d.dureza - ignora),
+    efetivo: Math.max(0, parte - Math.max(0, d.dureza - ignora))
   });
 }
 
@@ -194,7 +195,7 @@ function htmlCartao(c) {
   return `<div class="rdur-cartao rdur-${c.status}">
     <header><i class="fa-solid ${icone}"></i> <strong>${esc(c.item)}</strong> <span>— ${esc(c.ator)}</span></header>
     <p class="rdur-motivo">${esc(c.motivo)}</p>
-    <p class="rdur-conta">${c.calculo}<br>− Dureza ${c.dureza} → <b>${c.efetivo}</b> de dano no item</p>
+    <p class="rdur-conta">${c.calculo}<br>− Dureza ${c.dureza}${c.ignora ? ` (adamante ignora ${c.ignora})` : ""} → <b>${c.efetivo}</b> de dano no item</p>
     ${rodape}
   </div>`;
 }
@@ -218,7 +219,7 @@ async function resolverCartao(message, acao) {
     const item = await fromUuid(c.itemUuid);
     if (!item) return ui.notifications.warn("O item não existe mais.");
     const agora = ler(item);
-    const efetivo = Math.max(0, c.rolado - agora.dureza);
+    const efetivo = Math.max(0, c.rolado - Math.max(0, agora.dureza - (c.ignora ?? 0)));
     const r = await aplicarDano(item, efetivo);
     const mudou = r.antes.estado !== r.depois.estado;
     c.status = "aplicado";

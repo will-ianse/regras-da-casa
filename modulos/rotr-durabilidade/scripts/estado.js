@@ -4,6 +4,7 @@
 // que o Bloqueio com Escudo use a Dureza e os PV da casa.
 // =============================================================================
 
+import { porTraco } from "./tracos.js";
 import { MOD, TIPOS, ehGMAtivo, config } from "./constantes.js";
 import { calcular, ler, gerenciado, ehRobusto, pvNoSistema, estadoDe, durezaNoEstado, ehQuebrado } from "./calculo.js";
 import { ocultarMaterialDoPreco, aplicarMaterialNoPreco } from "./sistema.js";
@@ -128,6 +129,7 @@ function fimDaBase(item) {
 
 function fimDoDerivado(item) {
   aplicarMaterialNoPreco(item);
+  porTraco(item);
   if (item.type === "shield") {
     if (item._rdurEscudoQuebrado) item.system.acBonus = Math.min(1, Number(item.system.acBonus) || 0);
   } else {

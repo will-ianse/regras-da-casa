@@ -17,6 +17,7 @@ import { conferirRunasNovas } from "./runas.js";
 import { CalculadoraForja, JanelaRegrasForja, calcularEtapa, etapasDoItem, regras as regrasForja } from "./forja.js";
 import { aoRenderizarFichaAtor } from "./ficha-ator.js";
 import { BotaoDiario, gerarDiario, registrarAutoDiario, sincronizarCompendioDiario } from "./diario.js";
+import { registrarTracos, registrarAdamante } from "./tracos.js";
 import { registrarChatForja } from "./forja.js";
 
 const recalcular = foundry.utils.debounce(async () => { await recalcularTudo(); await sincronizarTodosEfeitos(); }, 300);
@@ -57,7 +58,7 @@ function registrarOpcoes() {
   game.settings.register(MOD, "regrasForja", { scope: "world", config: false, type: Object, default: {} });
   game.settings.register(MOD, "efeitosMateriais", {
     scope: "world", config: false, type: Object, default: {},
-    onChange: () => { if (ehGMAtivo()) sincronizarTodosEfeitos(); }
+    onChange: () => { registrarTracos(); if (ehGMAtivo()) sincronizarTodosEfeitos(); }
   });
   game.settings.register(MOD, "runasSoFormulas", {
     name: "Lista de runas: só as fórmulas conhecidas",
@@ -80,7 +81,7 @@ function registrarOpcoes() {
   });
   game.settings.register(MOD, "materiais", {
     scope: "world", config: false, type: Object, default: { editados: {}, novos: [] },
-    onChange: () => { invalidarTabela(); registrarTiposPF2e(); recalcular(); }
+    onChange: () => { invalidarTabela(); registrarTiposPF2e(); registrarTracos(); recalcular(); }
   });
   game.settings.register(MOD, "comunsBaixoGrau", {
     name: "Materiais comuns contam como baixo grau",
@@ -162,13 +163,13 @@ Hooks.once("init", () => {
     diario: { gerar: gerarDiario },
     forja: { calcularEtapa, etapasDoItem, regras: regrasForja, abrir: (item) => (item ? CalculadoraForja.deItem(item) : new CalculadoraForja()).render(true) }
   };
-  registrarTiposPF2e();
+  registrarTiposPF2e(); registrarTracos();
   if (!registrarClasses()) Hooks.once("setup", () => {
     if (!registrarClasses()) console.warn(`${MOD} | classes de item do PF2e não encontradas.`);
   });
 });
 
-Hooks.once("setup", () => registrarTiposPF2e());
+Hooks.once("setup", () => { registrarTiposPF2e(); registrarTracos(); registrarAdamante(); });
 Hooks.once("ready", async () => {
   registrarAutoDiario();
   sincronizarCompendioDiario().catch(e => console.warn(`${MOD} | diário no compêndio`, e));
