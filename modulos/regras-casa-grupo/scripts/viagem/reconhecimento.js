@@ -56,8 +56,8 @@ export const alisar = (g) => ({ ...g, d: compactar(limpar(abrir(g.d, g.w * g.h),
 export function montarGrade(v) { const nomes = Object.keys(TERRENOS), de = v.cores.map(c => c.terreno ? nomes.indexOf(c.terreno) : 255); return { w: v.GW, h: v.GH, nomes, d: compactar(espuma(limpar(v.grupos, v.GW, v.GH, de), v.GW, v.GH, nomes.indexOf("neve"), nomes.indexOf("agua"), v.GW * v.GH * 0.004)) }; }
 
 // ---- estradas ----------------------------------------------------------------------------------
-export async function verEstradas(s, cor, avisar = () => {}, rio = false) {
-  avisar("seguindo as linhas do mapa…"); const img = await imagem(s), a = areaDa(s), kx = a.w / img.width * 2, ky = a.h / img.height * 2, r = await trabalhar({ op: "estradas", ...(cor ? { cor, tol: rio ? 42 : 70 } : {}), rio }, img);
+export async function verEstradas(s, cor, avisar = () => {}, rio = null) {
+  avisar("seguindo as linhas do mapa…"); const img = await imagem(s), a = areaDa(s), kx = a.w / img.width * 2, ky = a.h / img.height * 2, r = await trabalhar({ op: "estradas", ...(cor ? { cor, tol: 70 } : {}), rio }, img);
   return { ...r, caminhos: r.caminhos.filter(c => !rio || c.tipo === "estrada").map(c => ({ tipo: rio ? "rio" : c.tipo, pts: c.pts.map(([x, y]) => [a.x + (x + 0.5) * kx, a.y + (y + 0.5) * ky].map(v => Math.round(v * 10) / 10)) })) };
 }
 /** Cor da linha mais escura perto de um clique, para mapas com estrada de outra cor. */
