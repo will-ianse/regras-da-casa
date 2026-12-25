@@ -11,7 +11,8 @@ import { tamanhoNaGrade } from "./estoque-regras.js";
 import { abrirAcabamento, acabamentoAberto } from "./acabamento.js";
 import { abrirEstoque } from "./galeria.js";
 import { novoCanvas } from "../../../rotr-sistemas-casa/scripts/mapas/fundo.js";
-import { aliviar, voltarOriginal, dividir, recortarCena, medir, pesadoDe, mb } from "./pesado.js";
+import { levarMapa, trazerMapa } from "./pacote-janela.js";
+import { aliviar, voltarOriginal, dividir, recortarCena, medir, pesadoDe, temOriginal, mb } from "./pesado.js";
 import { memoria, tamanhoLeve } from "./pesado-regras.js";
 import { MODELOS, sugerir, agrupar } from "../../../rotr-sistemas-casa/scripts/mapas/obst-regras.js";
 import { ESPECIES, TIPOS, PADRAO, especieDe } from "./especies.js";
@@ -54,6 +55,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       async comecar() { const p = canvas.stage.pivot, z = canvas.stage.scale.x; await canvas.scene.update({ initial: { x: Math.round(p.x), y: Math.round(p.y), scale: Math.round(z * 1000) / 1000 } }); ui.notifications.info("Pronto: quem abrir esta cena começa nesta vista."); return this.render(); },
       async semComeco() { await canvas.scene.update({ initial: { x: null, y: null, scale: null } }); return this.render(); },
       voltarOriginal() { return this.trabalharPesado("Voltando ao mapa original", () => voltarOriginal(this.cena)); },
+      levar() { return levarMapa(this.cena); }, trazer() { return trazerMapa(); },
       dividir() { return this.dividirMapa(); }, recortar() { return this.recortarMapa(); },
       limparChao() { const f = this.f, p = { formas: [f.formas, []], linhas: [f.linhas, []] }; f.formas = []; f.linhas = []; f.ultimo = null; f.pintar(); this.guardar(p); return this.render(); },
       duplicar(ev, el) { return this.duplicar(canvas.scene.tiles.get(el.closest("[data-id]").dataset.id)); },
@@ -151,7 +153,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   // ---- mapa pesado ------------------------------------------------------------------
   async #pesado(s) {
     const m = await medir(s).catch(() => null); if (!m) return null; const leve = pesadoDe(s), t = tamanhoLeve(m.w, m.h);
-    return { tam: `${m.w} × ${m.h} px${m.bytes ? `, ${mb(m.bytes)}` : ""}`, video: memoria(m.w, m.h), leve: !!leve, vale: t.k < 1, videoLeve: memoria(t.w, t.h) };
+    return { tam: `${m.w} × ${m.h} px${m.bytes ? `, ${mb(m.bytes)}` : ""}`, video: memoria(m.w, m.h), leve: !!leve, original: temOriginal(s), vale: t.k < 1, videoLeve: memoria(t.w, t.h) };
   }
   trabalharPesado(titulo, fn) {
     return this.#trabalhar(async () => { const n = ui.notifications.info(`${titulo}…`, { permanent: true, progress: true }); let i = 0; try { return await fn((t) => n.update?.({ message: `${titulo}: ${t}`, pct: Math.min(0.95, ++i / 24) })); } finally { ui.notifications.remove(n); } });

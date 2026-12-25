@@ -48,10 +48,11 @@
   </fieldset>
   {{#if pesado}}<fieldset><legend>Tamanho do mapa</legend>
     <small>{{pesado.tam}}{{#if pesado.leve}}. Aliviado: abre com a versão leve e carrega os pedaços nítidos de perto.{{else}}. Ocupa uns {{pesado.video}} MB da placa de vídeo de cada jogador{{#if pesado.vale}}; aliviado, uns {{pesado.videoLeve}} MB mais os pedaços à vista{{/if}}.{{/if}}</small>
-    <div class="rm-linha">{{#if pesado.leve}}<button type="button" data-action="voltarOriginal"><i class="fa-solid fa-rotate-left"></i> Mapa original</button>{{else if pesado.vale}}<button type="button" class="rm-forte" data-action="aliviar"><i class="fa-solid fa-feather"></i> Aliviar</button>{{/if}}<button type="button" data-action="dividir"><i class="fa-solid fa-table-cells-large"></i> Dividir</button></div>
+    <div class="rm-linha">{{#if pesado.leve}}{{#if pesado.original}}<button type="button" data-action="voltarOriginal"><i class="fa-solid fa-rotate-left"></i> Mapa original</button>{{/if}}{{else if pesado.vale}}<button type="button" class="rm-forte" data-action="aliviar"><i class="fa-solid fa-feather"></i> Aliviar</button>{{/if}}<button type="button" data-action="dividir"><i class="fa-solid fa-table-cells-large"></i> Dividir</button></div>
     <div class="rm-linha"><button type="button" data-action="recortar" data-tooltip="Cria uma cena só com o pedaço que você está vendo na tela"><i class="fa-solid fa-crop-simple"></i> Usar só o que estou vendo</button></div>
   </fieldset>{{/if}}
   <fieldset><legend>Onde a cena começa</legend><div class="rm-linha"><button type="button" data-action="comecar" data-tooltip="Guarda a posição e o zoom que você está vendo agora"><i class="fa-solid fa-crosshairs"></i> Começar daqui</button>{{#if comeco}}<button type="button" data-action="semComeco"><i class="fa-solid fa-xmark"></i> Padrão do Foundry</button>{{/if}}</div></fieldset>
+  <fieldset><legend>Outra mesa</legend><div class="rm-linha"><button type="button" data-action="levar" data-tooltip="Um arquivo só, com cena, pinos, textos e imagens"><i class="fa-solid fa-suitcase"></i> Levar este mapa</button><button type="button" data-action="trazer" data-tooltip="Abre um pacote feito em outra mesa"><i class="fa-solid fa-file-import"></i> Trazer mapa</button></div></fieldset>
   {{#if ajuda}}<p class="rm-ajuda"><i class="fa-solid fa-circle-info"></i> {{ajuda}}</p>{{/if}}
   {{/if}}
 </div>

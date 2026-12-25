@@ -1,0 +1,20 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { execFileSync } from "node:child_process"; import { writeFileSync, mkdtempSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path";
+import * as R from "../../modulos/regras-casa-oficina/scripts/mapas/pacote-regras.js";
+const b = (t) => new TextEncoder().encode(t), t = (u) => new TextDecoder().decode(u);
+test("zip: ida e volta, com acento e arquivo vazio", async () => { const z = R.juntarZip([{ nome: "pacote.json", dados: b("{}") }, { nome: "arquivos/ção.webp", dados: b("imagem ção") }, { nome: "vazio.png", dados: b("") }]), m = await R.lerZip(z); assert.deepEqual([...m.keys()], ["pacote.json", "arquivos/ção.webp", "vazio.png"]); assert.equal(t(await m.get("arquivos/ção.webp")()), "imagem ção"); assert.equal((await m.get("vazio.png")()).length, 0); assert.equal(R.crc32(b("123456789")), 0xcbf43926); });
+test("outros programas abrem o zip, e o zip deles (comprimido) abre aqui", async () => {
+  const d = mkdtempSync(join(tmpdir(), "zip-")), f = join(d, "a.zip"), g = join(d, "b.zip"); writeFileSync(f, new Uint8Array(await R.juntarZip([{ nome: "x/ação.json", dados: b("oi".repeat(500)) }]).arrayBuffer()));
+  const py = `import zipfile,sys;z=zipfile.ZipFile(sys.argv[1]);assert z.testzip() is None;print(z.namelist()[0],len(z.read(z.namelist()[0])));w=zipfile.ZipFile(sys.argv[2],'w',zipfile.ZIP_DEFLATED);w.writestr('m/pacote.json','oi'*500);w.close()`; assert.match(execFileSync("python3", ["-I", "-c", py, f, g], { env: { ...process.env, PYTHONIOENCODING: "utf8" } }).toString(), /ação\.json 1000/);
+  const { readFileSync } = await import("node:fs"), m = await R.lerZip(new Blob([readFileSync(g)])); assert.equal(t(await m.get("m/pacote.json")()).length, 1000);
+});
+test("arquivo estragado ou que não é zip avisa", async () => { await assert.rejects(R.lerZip(new Blob(["qualquer coisa"])), /não é um pacote/); const u = new Uint8Array(await R.juntarZip([{ nome: "a.png", dados: b("abcdef") }]).arrayBuffer()); u[36] ^= 1; await assert.rejects((await R.lerZip(new Blob([u]))).get("a.png")(), /estragado/); });
+test("arquivos citados: leva os da mesa, deixa os do Foundry, dos módulos e da internet", () => {
+  const c = R.citados({ a: "worlds/x/mapa.webp", b: "assets/Mapa%20Bom.jpg", c: "icons/svg/x.svg", d: "modules/jb2a/x.webm", e: "https://s.com/a.png", f: "data:image/png;base64,AA.png", g: `<p>veja foto.png</p><img src="worlds/x/foto.png?1"><img src='https://s.com/b.jpg'>`, h: "Um texto qualquer" });
+  assert.deepEqual(c.levar.sort(), ["assets/Mapa%20Bom.jpg", "worlds/x/foto.png?1", "worlds/x/mapa.webp"]); assert.deepEqual(c.modulos, ["jb2a"]); assert.equal(c.fora.length, 2);
+  const n = R.trocarCaminhos({ a: "worlds/x/mapa.webp", g: `<img src="worlds/x/foto.png?1"> worlds/x/mapa.webp` }, new Map([["worlds/x/mapa.webp", "N/1.webp"], ["worlds/x/foto.png?1", "N/2.png"]])); assert.deepEqual(n, { a: "N/1.webp", g: `<img src="N/2.png"> worlds/x/mapa.webp` });
+});
+test("links: o que vai junto fica, o resto vira texto; cópia troca as identidades", () => {
+  const A = "e5lxq4uv9WFZ4Xne", P = "OHCDREyfSyE6BhHG", s = `@UUID[JournalEntry.${A}.JournalEntryPage.${P}]{Lua} @UUID[Actor.1234567890abcdef]{Fulano} @UUID[Compendium.pf2e.x.Item.1234567890abcdef]{Item}`;
+  assert.equal(R.soltarLinks(s, new Set([A])), `@UUID[JournalEntry.${A}.JournalEntryPage.${P}]{Lua} Fulano @UUID[Compendium.pf2e.x.Item.1234567890abcdef]{Item}`); assert.equal(R.trocarIds({ x: `JournalEntry.${A}`, _id: A }, new Map([[A, "Z".repeat(16)]])).x, `JournalEntry.${"Z".repeat(16)}`);
+});
+test("nomes sem surpresa e regiões sem código", () => { assert.equal(R.nomeLimpo("a/../Mapa%20de%20Faer%C3%BBn (1).JPG?x"), "Mapa-de-Faerun-1.jpg"); assert.equal(R.nomeLimpo("../../"), "arquivo"); assert.ok(!R.extensaoBoa("x.js") && !R.extensaoBoa("x.html")); const r = R.semCodigo({ regions: [{ behaviors: [{ type: "executeScript" }, { type: "teleportToken" }] }] }); assert.equal(r.tirados, 1); assert.equal(r.cena.regions[0].behaviors.length, 1); assert.throws(() => R.conferir({ tipo: "x" }), /não é um pacote/); });

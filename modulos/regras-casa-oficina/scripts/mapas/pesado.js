@@ -13,6 +13,8 @@ const FP = () => foundry.applications.apps.FilePicker.implementation;
 const VIDEO = /\.(mp4|webm|m4v|ogv)(\?|$)/i;
 
 export const pesadoDe = (s) => s?.getFlag(MODULO, "pesado") ?? null;
+/** O mapa trazido de outra mesa pode vir sem a imagem original. */
+export const temOriginal = (s) => Object.values(pesadoDe(s) ?? {}).some(x => x.original);
 const url = (src) => /^(https?:|data:|blob:)/.test(src) ? src : foundry.utils.getRoute(src);
 async function abrir(src) {
   if (VIDEO.test(src)) throw new Error("mapa em vídeo não dá para cortar.");
@@ -36,6 +38,9 @@ export async function medir(s) {
   return medidas.get(src);
 }
 
+/** Sem a imagem original, remonta o mapa nítido com os pedaços. */
+async function inteiro(x) { const c = novoCanvas(x.w, x.h), g = c.getContext("2d"); for (const p of x.pedacos) { const { img } = await abrir(p.src); g.drawImage(img, p.x, p.y, p.w, p.h); img.close(); } return c; }
+
 // ---- aliviar --------------------------------------------------------------------------
 export async function aliviar(s, avisar = () => {}) {
   const novo = {}, ups = [], dir = await pasta(); let antes = 0, depois = 0;
@@ -51,7 +56,7 @@ export async function aliviar(s, avisar = () => {}) {
   await s.setFlag(MODULO, "pesado", novo); await s.updateEmbeddedDocuments("Level", ups); return { antes, depois };
 }
 export async function voltarOriginal(s) {
-  const f = pesadoDe(s); if (!f) return; const ups = Object.entries(f).filter(([id]) => s.levels.has(id)).map(([_id, x]) => ({ _id, "background.src": x.original }));
+  const f = pesadoDe(s); if (!temOriginal(s)) return; const ups = Object.entries(f).filter(([id, x]) => s.levels.has(id) && x.original).map(([_id, x]) => ({ _id, "background.src": x.original }));
   if (ups.length) await s.updateEmbeddedDocuments("Level", ups); await s.unsetFlag(MODULO, "pesado");
 }
 
@@ -105,7 +110,7 @@ async function criarPartes(s, ps, marca, avisar) {
   const d = s.dimensions, rect = { x: d.sceneX, y: d.sceneY, w: d.sceneWidth, h: d.sceneHeight }, f = pesadoDe(s), base = s.toObject(), viagem = s.getFlag(MODULO, "viagem"), dir = await pasta(), imgs = new Map(), criadas = [];
   // paredes grossas: guarda a parede como ela é; as bordas são refeitas em cada parte
   base.walls = paredesDoMestre(s).map(w => { const o = w.toObject(), n = natureza(w); o.sight = n.sight; o.light = n.light; if (o.flags?.[MODULO]) delete o.flags[MODULO].antes; return o; });
-  const da = async (src) => { if (!imgs.has(src)) imgs.set(src, (await abrir(src)).img); return imgs.get(src); };
+  const da = async (src) => { if (!imgs.has(src)) { const x = Object.values(f ?? {}).find(z => !z.original && z.leve === src); imgs.set(src, x ? await inteiro(x) : (await abrir(src)).img); } return imgs.get(src); };
   try {
     for (const [n, p] of ps.entries()) {
       avisar(`cena ${n + 1} de ${ps.length}`); const o = foundry.utils.deepClone(base), a = p.area, dx = -a.x, dy = -a.y, meio = (x, y) => dentroDe(a, x, y);
@@ -125,6 +130,6 @@ async function criarPartes(s, ps, marca, avisar) {
       const nova = await Scene.create(o, { keepEmbeddedIds: true }); criadas.push(nova); if (confDe(nova).grossas) await refazer(nova);
       const t = await nova.createThumbnail().catch(() => null); if (t?.thumb) await nova.update({ thumb: t.thumb });
     }
-  } finally { for (const i of imgs.values()) i.close(); }
+  } finally { for (const i of imgs.values()) i.close?.(); }
   return criadas;
 }
