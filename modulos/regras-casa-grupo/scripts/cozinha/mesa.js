@@ -6,6 +6,7 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { classificar, rende, CLASSES, METODOS, FRESCO, cdDoNivel, cdDoPrato, servem, prato, chaveDe, nomeDoIngrediente, nomePt, MINUTOS, efeitoDe } from "./regras.js";
 import { criarParaLevar, estragou, feitoEfetivo, textoValidade } from "../pontes/lojas-levar.js";
 import { aplicarEfeito } from "../pontes/lojas-pedidos.js";
+import { companheirosDe } from "../grupo/dados.js";
 const SOCKET = `module.${MODULO}`, esc = (t) => foundry.utils.escapeHTML(String(t ?? ""));
 
 export const estoque = () => game.actors.party ?? null;
@@ -24,9 +25,11 @@ export function bichoDe(a) {
   return { nome: a.name, tracos: s.traits?.value ?? [], nivel: Number(s.details?.level?.value ?? 0), int: s.abilities?.int?.mod, tamanho: s.traits?.size?.value ?? "med", imune: lista(s.attributes?.immunities), sopro: [...energia], voa, veneno };
 }
 const morto = (t) => { const hp = t.actor?.system?.attributes?.hp?.value; return t.actor?.type === "npc" && ((typeof hp === "number" && hp <= 0) || !!t.actor.statuses?.has?.("dead")); };
+/** Gente da casa não vai para a panela: montarias, companheiros, familiares, fichas de jogador e aliados do grupo. */
+const daCasa = (a) => { const amigos = game.actors.filter(x => x.type === "party").flatMap(p => companheirosDe(p).map(c => c.actorId)); return a.hasPlayerOwner || a.system?.details?.alliance === "party" || amigos.includes(a.id) || amigos.includes(a.token?.actorId); };
 /** Corpos da cena aberta, com o que dá para fazer com cada um. */
 export function corpos() {
-  return (canvas.scene?.tokens ?? []).filter(t => morto(t) && (game.user.isGM || !t.hidden)).map(t => {
+  return (canvas.scene?.tokens ?? []).filter(t => morto(t) && !daCasa(t.actor) && (game.user.isGM || !t.hidden)).map(t => {
     const b = bichoDe(t.actor), c = classificar(b), feito = t.getFlag(MODULO, "destrinchado"), liberado = !!t.getFlag(MODULO, "cozinhaLiberado");
     return { id: t.id, uuid: t.uuid, nome: t.name, img: t.texture.src, b, ...c, feito: !!feito, liberado, trava: !!c.pensa && !liberado, cd: cdDoNivel(b.nivel), porcoes: rende(b.tamanho, 2), minutos: MINUTOS[b.tamanho] ?? 20 };
   });

@@ -264,3 +264,10 @@ a.rdur-martelo-quebrado { color: #c0533d; }
 /* As janelas da forja usam o visual de cartão do módulo da casa, que trava a rolagem
    (.rotr-cartao .window-content { overflow: hidden }). Aqui a forja volta a rolar. */
 .application.rdur-forja .window-content { display: block !important; overflow-y: auto !important; overflow-x: hidden !important; }
+
+/* Temas escuros (Dorako e outros) pintam as células por baixo da nossa letra: o painel fixa as dele */
+.rdur-painel :is(table, thead, tbody, tr, th, td), .rdur-tabela :is(tbody, td), .rdur-linhas-ef :is(table, tbody, tr, th, td) { background-image: none !important; text-shadow: none; }
+.rdur-painel :is(table, thead, tbody, tr, th, td) { background-color: transparent !important; }
+.rdur-painel td, .rdur-tabela td { color: #2b1f14 !important; }
+.rdur-painel th { color: #4a3a28 !important; }
+:is(.rdur-painel, .rdur-tabela, .rdur-forja, .rdur-janela) :is(select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"])) { background: #f2ead4 !important; color: #2b1f14 !important; text-shadow: none; }

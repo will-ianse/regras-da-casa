@@ -109,12 +109,18 @@ function itemNovoOuFora(i, uid, s) {
 
 // Mensagens apagadas: poucas guardam o texto; muitas de uma vez viram uma linha só
 let apagadas = [], relogioMsg = null;
+/** O chat foi limpo: as linhas do registro vão junto. */
+async function limparRegistro() {
+  clearTimeout(relogio); primeiro = 0; pendentes.clear();
+  await (fila = fila.catch(() => {}).then(async () => { const ids = paginas().map(p => p.id); if (ids.length) await diario().deleteEmbeddedDocuments("JournalEntryPage", ids); }).catch(e => console.error(`${MODULO} | registro`, e)));
+}
 function mensagemApagada(m, _op, uid) {
   if (!souAtivo() || m.flags?.["niks-tiny-changelogs"]) return;
   apagadas.push({ m, uid });
   clearTimeout(relogioMsg);
   relogioMsg = setTimeout(() => {
     const l = apagadas; apagadas = [];
+    if (l.length > 1 && !game.messages.size) return limparRegistro();
     for (const uid of new Set(l.map(x => x.uid))) {
       const meus = l.filter(x => x.uid === uid), base = { a: null, n: game.users.get(uid)?.name ?? "?", tp: "usuario", u: uid };
       if (meus.length > 5) { por(`msgs|${uid}`, base, { k: "msgs", q: meus.length, ...(game.messages.size ? {} : { z: 1 }) }); continue; }
@@ -219,7 +225,7 @@ function completar(ol) {
   const obs = observados.get(ol);
   const rolo = ol.closest(".chat-scroll");
   const noFim = rolo ? rolo.scrollHeight - rolo.scrollTop - rolo.clientHeight < 60 : false;
-  const msgs = [...ol.querySelectorAll(":scope > [data-message-id]")];
+  const msgs = [...ol.querySelectorAll(":scope > [data-message-id]")].filter(e => game.messages.has(e.dataset.messageId));   // as apagadas ainda somem da tela aos poucos
   const t0 = msgs.length ? tempoDa(msgs[0]) : NaN;
   const visiveis = game.messages.contents.find(m => m.visible);
   const inteiro = !msgs.length || msgs[0].dataset.messageId === visiveis?.id;

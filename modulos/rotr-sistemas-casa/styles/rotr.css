@@ -2269,6 +2269,34 @@ body.rotr-hud-icones #pf2e-hud-persistent [data-panel="patch"] a:nth-of-type(3n+
 body.rotr-hud-icones #pf2e-hud-persistent [data-panel="patch"] a:nth-of-type(3n+2) > i { color: #a5d08a; }
 body.rotr-hud-icones #pf2e-hud-sidebar :is([data-action="use-action"], [data-action="cast-spell"]) > i.fa-play { color: #7fd48a; }
 body.rotr-hud-icones #pf2e-hud-sidebar [data-action="draw-item"] > i { color: #e0b04a; }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .ac > i { color: color-mix(in srgb, #9fb0c8 75%, transparent); }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .statistic > .fa-chess-rook { color: #e08a4a; }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .statistic > .fa-person-running { color: #7fcf74; }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .statistic > .fa-brain { color: #b28ae8; }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .statistic > .fa-eye { color: #63c1ea; }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .statistic > .fa-mask { color: #8d97b8; }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .statistic > .fa-hand-fist { color: #e0b04a; }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .statistic.speed > i { color: #7ed0c0; }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .statistic.heroPoints > i { color: #ffcf4a; }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .value.hp > i { color: #4fbf5a; }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .value.hp[data-rotr-vida="ferida"] > i { color: #9ccf4a; }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .value.hp[data-rotr-vida="baixa"] > i { color: #f0a52e; }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .value.hp[data-rotr-vida="critica"] > i { color: #ee4a3c; }
+body.rotr-hud-icones #pf2e-hud-persistent [data-panel="owned-actors"] .value.hp[data-rotr-vida="zero"] > i { color: #8a8a8a; }
+body.rotr-hud-icones [id^="pf2e-hud"] [data-section="alliance"][data-value="1"] > i { color: #5aa9ff; }
+body.rotr-hud-icones [id^="pf2e-hud"] [data-section="alliance"][data-value="party"] > i { color: #5aa9ff; }
+body.rotr-hud-icones [id^="pf2e-hud"] [data-section="alliance"][data-value="2"] > i { color: #fff; }
+body.rotr-hud-icones [id^="pf2e-hud"] [data-section="alliance"][data-value="neutral"] > i { color: #fff; }
+body.rotr-hud-icones [id^="pf2e-hud"] [data-section="alliance"][data-value="3"] > i { color: #ff5a4a; }
+body.rotr-hud-icones [id^="pf2e-hud"] [data-section="alliance"][data-value="opposition"] > i { color: #ff5a4a; }
+/* Amostras dos temas nas configurações */
+.rotr-temas { flex: 0 0 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; margin-top: 6px; }
+.rotr-temas > button { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; height: auto; min-height: 0; padding: 6px 8px; border: 2px solid; border-radius: 6px; font-size: 12px; line-height: 1.3; text-align: left; opacity: .85; }
+.rotr-temas > button:is(:hover, .ativo) { opacity: 1; box-shadow: 0 0 0 2px #e8c27a; }
+.rotr-temas .rt-faixas { display: flex; gap: 3px; width: 100%; } .rotr-temas .rt-faixas i { flex: 1; height: 6px; border-radius: 2px; }
+/* Quem recarregar */
+.rotr-rec-linha { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; } .rotr-rec-linha .fa-circle { font-size: 10px; }
+.rotr-anotacoes .an-rascunho { font-size: 11.5px; font-style: italic; opacity: .8; } .rotr-anotacoes .an-rascunho[hidden] { display: none; }
 body.rotr-hud-icones [id^="pf2e-hud"] :is(.disabled, .inactive, .greyed) i { opacity: .45; }
 
 /* Mapa de viagem (usa as peças da Oficina de mapas) */
@@ -2397,3 +2425,11 @@ body.rotr-hud-icones [id^="pf2e-hud"] :is(.disabled, .inactive, .greyed) i { opa
 .rotr-voz-lista h4 { margin: 8px 4px 3px; font-size: 12px; font-weight: 700; color: #c9a24a; border: none; } .rotr-voz-lista h4.jogador { color: #e5786a; } .rotr-voz-lista p { margin: 8px; opacity: .8; }
 .rotr-voz-lista .rv-itens button { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; height: 30px; min-height: 30px; margin: 0; padding: 0 6px; border: none; border-radius: 4px; background: none; color: inherit; font-size: 13px; text-align: left; cursor: pointer; } .rotr-voz-lista .rv-itens button:hover, .rotr-voz-lista .rv-itens button:focus-visible { background: #43341f; box-shadow: none; outline: none; }
 .rotr-voz-lista img { flex: none; width: 22px; height: 22px; object-fit: cover; object-position: top; border: none; border-radius: 50%; } .rotr-voz-lista .rv-itens i { width: 22px; text-align: center; }
+
+/* Temas escuros (Dorako e outros) × nossas janelas de papel: cada uma fixa fundo e letra dos seus campos */
+:is(.rotr-loja, .rotr-bestiario) :is(select, textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"])) { background: #fffaf0 !important; color: #2b1f14 !important; border: 1px solid #b9a77c; text-shadow: none; }
+:is(.rotr-loja, .rotr-bestiario) :is(input, textarea)::placeholder { color: #7a6a52 !important; opacity: 1; }
+.rotr-loja select.falta, .rotr-loja .lj-div-linha.falta input { color: #b2432f !important; border-color: #b2432f; }
+.rotr-loja .lj-carrinho h3 { color: #2b1f14 !important; background: none; text-shadow: none; }
+.rotr-editor-loja .le-rodape .le-perigo { background: #f2ead4; color: #8a2a1d; border: 1px solid #8a2a1d; }
+.rotr-cozinha .window-content { background: #efe3c8 !important; color: #2c2016 !important; }

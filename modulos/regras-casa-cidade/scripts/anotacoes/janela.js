@@ -28,6 +28,11 @@ const dataLonga = (k) => {
 };
 const hora = (t) => new Date(t).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
 
+/** O que está sendo escrito fica guardado neste navegador, por mundo e por usuário, até anotar ou descartar. */
+const chaveRascunho = () => `rotr.anotacoes.rascunho.${game.world.id}.${game.user.id}`;
+function lerRascunho() { try { const r = JSON.parse(localStorage.getItem(chaveRascunho()) ?? "null"); return r && typeof r === "object" ? r : null; } catch { return null; } }
+function gravarRascunho(r) { try { r ? localStorage.setItem(chaveRascunho(), JSON.stringify(r)) : localStorage.removeItem(chaveRascunho()); } catch { /* navegador sem espaço: segue só na memória */ } }
+
 export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(options = {}) {
     super(options);
@@ -36,7 +41,20 @@ export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
     this.rascunho = { titulo: "", texto: "", vis: "todos" };
     this.editando = null;
     this.edicao = null;
+    const g = lerRascunho();
+    if (g) {
+      this.rascunho = { titulo: String(g.titulo ?? ""), texto: String(g.texto ?? ""), vis: g.vis === "eu" ? "eu" : "todos" };
+      if (g.editando && notasDe(game.user)[g.editando]) { this.editando = g.editando; this.edicao = String(g.edicao ?? ""); }
+    }
+    window.addEventListener("pagehide", () => this.guardar());
   }
+
+  /** Guarda agora o que está escrito e ainda não foi anotado. */
+  guardar() {
+    clearTimeout(this._guardaT); const r = this.rascunho, tem = !!(r.texto.trim() || r.titulo.trim() || this.editando);
+    gravarRascunho(tem ? { ...r, editando: this.editando, edicao: this.edicao } : null); this.#marcarRascunho();
+  }
+  #marcarRascunho() { const e = this.element?.querySelector(".an-rascunho"); if (e) e.hidden = !(this.rascunho.texto.trim() || this.rascunho.titulo.trim()); }
 
   static DEFAULT_OPTIONS = {
     id: "rotr-anotacoes",
@@ -47,7 +65,7 @@ export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
       anotar: JanelaAnotacoes.#anotar, editar: JanelaAnotacoes.#editar, salvar: JanelaAnotacoes.#salvar,
       cancelar: JanelaAnotacoes.#cancelar, vis: JanelaAnotacoes.#vis, apagar: JanelaAnotacoes.#apagar,
       autor: JanelaAnotacoes.#autor, minhas: JanelaAnotacoes.#minhas, privadas: JanelaAnotacoes.#privadas,
-      ordem: JanelaAnotacoes.#ordem, limpar: JanelaAnotacoes.#limpar, visNova: JanelaAnotacoes.#visNova
+      ordem: JanelaAnotacoes.#ordem, limpar: JanelaAnotacoes.#limpar, visNova: JanelaAnotacoes.#visNova, descartar: JanelaAnotacoes.#descartar
     }
   };
 
@@ -92,6 +110,7 @@ export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
     super._onRender?.(ctx, opts);
     const el = this.element;
     if (this.filtro.busca) this.#destacar();
+    this.#marcarRascunho();
     if (this._ligadoEm === el) return;
     this._ligadoEm = el;
     el.addEventListener("focusout", (ev) => {
@@ -101,6 +120,7 @@ export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
     });
     el.addEventListener("input", (ev) => {
       const t = ev.target;
+      if (["texto", "titulo", "edicao"].includes(t.name)) { clearTimeout(this._guardaT); this._guardaT = setTimeout(() => this.guardar(), 400); }
       if (t.name === "texto" || t.name === "titulo") this.rascunho[t.name] = t.value;
       else if (t.name === "edicao") this.edicao = t.value;
       else if (t.name === "busca") {
@@ -161,11 +181,16 @@ export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
     const n = notaNova(foundry.utils.randomID(12), texto, this.rascunho.vis,
       { titulo: this.rascunho.titulo, personagem: game.user.character?.name ?? "" });
     await gravarNotas(game.user, (notas) => { notas[n.id] = n; });
-    this.rascunho = { titulo: "", texto: "", vis: this.rascunho.vis };
+    this.rascunho = { titulo: "", texto: "", vis: this.rascunho.vis }; this.guardar();
     this.render();
   }
 
-  static #visNova() { this.rascunho.vis = this.rascunho.vis === "eu" ? "todos" : "eu"; this.render(); }
+  static async #descartar() {
+    const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: "Descartar o rascunho?" }, content: "<p>O que você escreveu e ainda não anotou será apagado.</p>", rejectClose: false });
+    if (!ok) return; this.rascunho = { titulo: "", texto: "", vis: this.rascunho.vis }; this.guardar(); this.render();
+  }
+
+  static #visNova() { this.rascunho.vis = this.rascunho.vis === "eu" ? "todos" : "eu"; this.guardar(); this.render(); }
 
   static #editar(ev, alvo) {
     const n = notasDe(game.user)[alvo.dataset.id];
@@ -179,11 +204,11 @@ export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!id) return;
     if (!texto) return ui.notifications.warn("A anotação ficou vazia. Para tirar, use a lixeira.");
     await gravarNotas(game.user, (notas) => { if (notas[id]) { notas[id].texto = texto; notas[id].editado = Date.now(); } });
-    this.editando = null; this.edicao = null;
+    this.editando = null; this.edicao = null; this.guardar();
     this.render();
   }
 
-  static #cancelar() { this.editando = null; this.edicao = null; this.render(); }
+  static #cancelar() { this.editando = null; this.edicao = null; this.guardar(); this.render(); }
 
   static async #vis(ev, alvo) {
     await gravarNotas(game.user, (notas) => { const n = notas[alvo.dataset.id]; if (n) n.vis = n.vis === "eu" ? "todos" : "eu"; });

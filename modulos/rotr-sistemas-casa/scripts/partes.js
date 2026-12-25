@@ -115,11 +115,12 @@ export function registrarPartes() {
   // Botão na coluna de ícones da esquerda, por último (embaixo da lupa do Quick Insert)
   Hooks.on("renderSceneControls", (app) => { if (game.user.isGM) setTimeout(() => {
     const m = (app.element ?? document).querySelector("#scene-controls-layers"); if (!m) return; m.querySelector(".rotr-recarregar")?.closest("li").remove();
-    const li = document.createElement("li"); li.innerHTML = `<button type="button" class="control ui-control layer icon fa-solid fa-rotate rotr-recarregar" data-tooltip="Recarregar a página de todos" aria-label="Recarregar a página de todos"></button>`;
+    const li = document.createElement("li"); li.innerHTML = `<button type="button" class="control ui-control layer icon fa-solid fa-rotate rotr-recarregar" data-tooltip="Recarregar a página dos jogadores" aria-label="Recarregar a página dos jogadores"></button>`;
     li.firstChild.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); confirmarRecarregar(); }); m.append(li);
   }, 0); });
   // Quando o Mestre muda as partes, a página de todos recarrega
-  Hooks.once("ready", () => game.socket.on(`module.${MODULO}`, (p) => { if (p?.tipo === "partes-recarregar") foundry.utils.debouncedReload(); }));
+  Hooks.once("ready", () => game.socket.on(`module.${MODULO}`, (p) => { if (p?.tipo === "partes-recarregar" && (!p.para || p.para.includes(game.user.id))) foundry.utils.debouncedReload(); }));
+  Hooks.on("getUserContextOptions", (_app, opcoes) => opcoes.push({ name: "Recarregar a página deste jogador", icon: '<i class="fa-solid fa-rotate"></i>', condition: (li) => game.user.isGM && !!game.users.get(li.dataset.userId)?.active && li.dataset.userId !== game.user.id, callback: (li) => recarregarAlguns([li.dataset.userId]) }));
   // Esconde as configurações das partes desligadas
   Hooks.on("renderSettingsConfig", (app, html) => {
     const el = html instanceof HTMLElement ? html : html?.[0] ?? app.element;
@@ -167,15 +168,24 @@ export function recarregarTodos() {
   foundry.utils.debouncedReload();
 }
 
-/** Pergunta antes de recarregar todos. */
+/** Recarrega só a página de quem está na lista (ids de usuário). */
+export function recarregarAlguns(ids) {
+  const outros = ids.filter(id => id !== game.user.id);
+  if (outros.length) { game.socket.emit(`module.${MODULO}`, { tipo: "partes-recarregar", para: outros }); ui.notifications.info(`Recarregando: ${outros.map(id => game.users.get(id)?.name ?? "?").join(", ")}.`); }
+  if (ids.includes(game.user.id)) foundry.utils.debouncedReload();
+}
+
+/** Pergunta quem vai recarregar. */
 export async function confirmarRecarregar() {
-  const h = foundry.utils.escapeHTML, outros = game.users.filter(u => u.active && u.id !== game.user.id).map(u => h(u.name));
+  const h = foundry.utils.escapeHTML, eu = game.user.id, todos = game.users.filter(u => u.active).sort((a, b) => (a.id === eu) - (b.id === eu) || a.name.localeCompare(b.name));
+  const linha = (u) => `<label class="rotr-rec-linha"><input type="checkbox" name="${u.id}" ${u.id === eu && todos.length > 1 ? "" : "checked"}><i class="fa-solid fa-circle" style="color:${u.color?.css ?? u.color ?? "#999"}"></i><b>${h(u.name)}</b>${u.character ? ` <small>${h(u.character.name)}</small>` : ""}${u.id === eu ? " <small>(você)</small>" : ""}</label>`;
+  const marcados = (d) => todos.filter(u => d.element.querySelector(`[name="${u.id}"]`)?.checked).map(u => u.id);
   const r = await foundry.applications.api.DialogV2.wait({
-    window: { title: "Recarregar a página de todos?", icon: "fa-solid fa-rotate" }, classes: ["rotr-dlg"], position: { width: 420 }, rejectClose: false,
-    content: `<p>${outros.length ? `Vai recarregar a sua página e a de <b>${outros.join(", ")}</b>.` : "Só você está conectado."}</p><p>Quem estiver escrevendo algo sem salvar perde o texto, e janelas abertas se fecham.</p>`,
-    buttons: [...(outros.length ? [{ action: "todos", label: "Recarregar todos", icon: "fa-solid fa-rotate" }] : []), { action: "eu", label: "Só a minha", icon: "fa-solid fa-user" }, { action: "nao", label: "Cancelar", icon: "fa-solid fa-xmark", default: true }]
+    window: { title: "Recarregar a página de quem?", icon: "fa-solid fa-rotate" }, classes: ["rotr-dlg"], position: { width: 420 }, rejectClose: false,
+    content: `<div class="rotr-rec">${todos.map(linha).join("")}</div><p>Janelas abertas se fecham. O rascunho das Anotações do grupo é guardado; outros textos sem salvar se perdem.</p>`,
+    buttons: [{ action: "ok", label: "Recarregar os marcados", icon: "fa-solid fa-rotate", callback: (ev, b, d) => marcados(d) }, ...(todos.length > 1 ? [{ action: "todos", label: "Todos", icon: "fa-solid fa-users", callback: () => "todos" }] : []), { action: "nao", label: "Cancelar", icon: "fa-solid fa-xmark", default: true, callback: () => null }]
   });
-  if (r === "todos") recarregarTodos(); else if (r === "eu") foundry.utils.debouncedReload();
+  if (r === "todos") recarregarTodos(); else if (Array.isArray(r) && r.length) recarregarAlguns(r);
 }
 
 export async function escolherPartes() {

@@ -37,16 +37,17 @@ export function ocultarMaterialDoPreco(item) {
     if (!linha) return;
     item._rdurMat = { original: { ...m }, linha };
     item.system.material = { ...m, type: null, grade: null };
-    // Seda Sombria (e outros "leves"): Volume −1 (mínimo L) e penalidade de teste 1 menor
+    // Seda Sombria: penalidade de teste 1 menor (o Volume diminui em aplicarMaterialNoPreco)
     if (linha.leve && item.type === "armor") {
-      const b = item.system.bulk;
-      if (b && Number(b.value) > 0) b.value = Number(b.value) >= 2 ? Number(b.value) - 1 : 0.1;
       if (typeof item.system.checkPenalty === "number") item.system.checkPenalty = Math.min(0, item.system.checkPenalty + 1);
     }
   } catch (e) {
     console.warn(`${MOD} | material de ${item?.name}`, e);
   }
 }
+
+/** Um passo a menos de Volume: 2 → 1, 1 → L; L e nada ficam como estão. */
+export const menosUmVolume = (v) => { const n = Number(v) || 0; return n >= 2 ? n - 1 : n >= 1 ? 0.1 : n; };
 
 /** Fim do prepareDerivedData: devolve o material e aplica preço, nível e raridade da tabela. */
 export function aplicarMaterialNoPreco(item) {
@@ -55,6 +56,9 @@ export function aplicarMaterialNoPreco(item) {
   item.system.material = info.original;
   try {
     const { linha } = info;
+    // Mitril e Seda Sombria: Volume −1, vestido, empunhado ou guardado. Preço e categoria usam o Volume normal (_source).
+    const b = item.system.bulk;
+    if (linha.menosVolume && b) { b.value = menosUmVolume(b.value); if (typeof b.heldOrStowed === "number") b.heldOrStowed = menosUmVolume(b.heldOrStowed); }
     const base = precoChassi(linha, item);   // Base × Grau × Volume × Tipo, somado ao preço do PF2e
     if (base > 0) {
       const cp = Math.round(base * 100);

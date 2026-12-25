@@ -70,7 +70,10 @@ export function trocarNomes(raiz) {
 }
 export function ligarTela() {
   const T = foundry.applications.ux.TextEditor.implementation, antes = T.enrichHTML; if (T._rotrTraducao) return; T._rotrTraducao = true;
-  T.enrichHTML = function (html, op) { let x = null; try { if (mostrando()) x = traduzir(html); } catch (e) { console.warn("rotr | tradução", e); } return antes.call(this, x ?? html, op); };
+  const emPt = (html) => { try { return mostrando() ? traduzir(html) ?? html : html; } catch (e) { console.warn("rotr | tradução", e); return html; } };
+  // Com o libWrapper, entra na fila dele (mesmo alvo do Toolbelt); sem ele, troca direto
+  let pelaFila = false; try { if (game.modules.get("lib-wrapper")?.active && globalThis.libWrapper) { libWrapper.register("regras-casa-traducao", "CONFIG.ux.TextEditor.enrichHTML", function (original, html, ...resto) { return original(emPt(html), ...resto); }, "WRAPPER"); pelaFila = true; } } catch (e) { console.warn("rotr | tradução", e); }
+  if (!pelaFila) T.enrichHTML = function (html, op) { return antes.call(this, emPt(html), op); };
   const no = (h) => h instanceof HTMLElement ? h : h?.[0]; for (const h of ["renderActorSheet", "renderItemSheet", "renderChatMessageHTML"]) Hooks.on(h, (_, html) => trocarNomes(no(html))); Hooks.on("renderApplicationV2", (a, html) => { if (!/^rotr-traducao/.test(a.id)) trocarNomes(no(html)); });
 }
 export function redesenharTudo() {
