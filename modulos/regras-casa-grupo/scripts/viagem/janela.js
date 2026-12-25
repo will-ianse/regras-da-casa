@@ -10,7 +10,7 @@ import { viagem as doGrupo, calculadora } from "../grupo/abas.js";
 import { dentro } from "../../../rotr-sistemas-casa/scripts/mapas/regras.js";
 import { Ferramenta, acharBorda } from "./ferramenta.js";
 import { pintar } from "./desenho.js";
-import { verCores, montarGrade, verEstradas, verCidades, verEscala, verPantanos, corEm, corDebaixo, semSobras, colarGrade, alisar } from "./reconhecimento.js";
+import { verCores, montarGrade, verEstradas, verCidades, verEscala, verPantanos, corEm, corDoRio, semSobras, colarGrade, alisar } from "./reconhecimento.js";
 import { semDestino, pintarCaixas, trocarMancha } from "../../../rotr-sistemas-casa/scripts/viagem/reconhecer.js";
 import { PINOS, tipoDoPino, norma } from "../../../rotr-sistemas-casa/scripts/viagem/lugares.js";
 import { filtro, pintarPinos, calarPinos, janelaImportar, abrirLugar, lerPagina, fontes, pinosLigados } from "./pinos.js";
@@ -79,7 +79,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       const r = await perguntar(CAMINHOS[modo].nome, [["nome", "Nome (pode ficar vazio)"], ["oculto", "Escondido dos jogadores", "checkbox"]]); if (r) this.mudar(d => { d.caminhos.push({ id, tipo: modo, nome: r.nome, oculto: r.oculto, pts }); });
     },
     amostra: async (p) => { const c = await corEm(canvas.scene, p).catch(() => null); if (!c) return ui.notifications.warn("Não vi nenhuma linha aí. Aproxime e clique em cima da estrada."); this.f.usar(null); return this.estradas(c); },
-    amostraRio: async (p) => { const c = await corDebaixo(canvas.scene, p).catch(() => null); if (!c) return ui.notifications.warn("Não consegui ler a cor aí."); this.f.usar(null); return this.rios(c); },
+    amostraRio: async (p) => { const c = await corDoRio(canvas.scene, p).catch(() => null); if (!c) return ui.notifications.warn("Não vi um rio aí. Aproxime e clique em cima da linha."); this.f.usar(null); return this.rios(c); },
     apagar: ({ tipo, id }) => this.mudar(d => { d[tipo] = d[tipo].filter(x => x.id !== id); }),
     mover: ({ tipo, id, i }, p) => this.mudar(d => {
       const q = p.map(Math.round);
@@ -159,8 +159,8 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   #regiao(d, r) { d.regioes.push(r); if (d.grade && this.op.borda) d.grade = trocarMancha(d.grade, areaDa(canvas.scene), r.terreno, (x, y) => dentro([x, y], r.pts)); }
   /** Reconhece os terrenos do mapa todo ou só de dentro de um contorno. */
   terrenos(poli = null) { return this.reconhecer("Terrenos", async (av) => { const v = await verCores(canvas.scene, av, poli); v.grade = montarGrade(v); this.cores = v; if (!v.conferir) return; v.conferindo = true; v.conferir().then(() => { v.grade = montarGrade(v); }).catch(e => { console.warn("rotr | terrenos", e.message); v.falhou = true; }).finally(() => { v.conferindo = false; if (this.cores === v && this.rendered) this.render(); }); }); }
-  rios(cor) {
-    return this.reconhecer("Rios", async (av) => { const { caminhos: l } = await verEstradas(canvas.scene, cor, av, this.op.rio ?? {}); if (!l.length) return ui.notifications.warn("Não achei rios dessa cor. Aproxime mais e clique bem no meio de um.");
+  rios({ cor, ...faixa }) {
+    return this.reconhecer("Rios", async (av) => { const { caminhos: l } = await verEstradas(canvas.scene, cor, av, { ...faixa, ...this.op.rio }); if (!l.length) return ui.notifications.warn("Não achei rios dessa cor. Aproxime mais e clique bem no meio de um.");
       await this.mudar(d => { d.caminhos = d.caminhos.filter(c => !(c.auto && c.tipo === "rio" && !c.nome)).concat(l.map(c => ({ id: foundry.utils.randomID(8), nome: "", oculto: false, auto: true, ...c }))); }); ui.notifications.info(`${l.length} trechos de rio marcados. Quem viaja de barco já pode usar.`); });
   }
   estradas(cor) {

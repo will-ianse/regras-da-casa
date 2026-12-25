@@ -6,7 +6,7 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { areaDa } from "./dados.js";
 import { TERRENOS } from "./regras.js";
 import { dentro } from "../../../rotr-sistemas-casa/scripts/mapas/regras.js";
-import { limpar, espuma, compactar, abrir, simboloPerto } from "../../../rotr-sistemas-casa/scripts/viagem/reconhecer.js";
+import { lab, limpar, espuma, compactar, abrir, simboloPerto } from "../../../rotr-sistemas-casa/scripts/viagem/reconhecer.js";
 import { perguntar, temChave } from "../pontes/traducao-gemini.js";
 
 /** A imagem original do mapa (mesmo que a cena esteja aliviada). */
@@ -63,8 +63,12 @@ export async function verEstradas(s, cor, avisar = () => {}, rio = null) {
 /** Cor da linha mais escura perto de um clique, para mapas com estrada de outra cor. */
 export async function corEm(s, p) { const img = await imagem(s), a = areaDa(s), x = (p[0] - a.x) / a.w * img.width, y = (p[1] - a.y) / a.h * img.height, c = recorte(img, x - 6, y - 6, 13, 13, 13), d = c.getContext("2d").getImageData(0, 0, 13, 13).data, l = []; for (let i = 0; i < 169; i++) l.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]); const m = [0, 1, 2].map(k => l.map(v => v[k]).sort((u, v) => u - v)[84]), dif = (v) => Math.hypot(v[0] - m[0], v[1] - m[1], v[2] - m[2]); img.close(); const t = l.sort((u, v) => dif(v) - dif(u)).slice(0, 12); return dif(t[0]) < 30 ? null : [0, 1, 2].map(k => Math.round(t.reduce((q, v) => q + v[k], 0) / t.length)); }
 
-/** A cor bem debaixo do clique (rios: a linha é larga, vale o miolo). */
-export async function corDebaixo(s, p) { const img = await imagem(s), a = areaDa(s), x = (p[0] - a.x) / a.w * img.width, y = (p[1] - a.y) / a.h * img.height, d = recorte(img, x - 2.5, y - 2.5, 5, 5, 5).getContext("2d").getImageData(0, 0, 5, 5).data; img.close(); return [0, 1, 2].map(k => { const l = []; for (let i = k; i < 100; i += 4) l.push(d[i]); return l.sort((u, v) => u - v)[12]; }); }
+/** A cor do rio perto do clique: a que mais se separa do fundo em volta. Devolve { cor, forte, fraco } (o quanto ela pode variar) ou null. */
+export async function corDoRio(s, p) {
+  const img = await imagem(s), a = areaDa(s), x = (p[0] - a.x) / a.w * img.width, y = (p[1] - a.y) / a.h * img.height, d = recorte(img, x - 48, y - 48, 96, 96, 32).getContext("2d").getImageData(0, 0, 32, 32).data; img.close();
+  const c = Array.from({ length: 1024 }, (_, i) => { const r = [d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]; return { r, l: lab(...r), m: Math.hypot(i % 32 - 15.5, ((i / 32) | 0) - 15.5) }; }), fundo = [0, 1, 2].map(k => c.map(v => v.l[k]).sort((u, v) => u - v)[512]), dif = (l) => Math.hypot((l[0] - fundo[0]) * 0.4, l[1] - fundo[1], l[2] - fundo[2]);
+  const m = c.filter(v => v.m < 4).sort((u, v) => dif(v.l) - dif(u.l)).slice(0, 4), D = dif(m[1].l); if (D < 7) return null; return { cor: [0, 1, 2].map(k => Math.round(m.reduce((q, v) => q + v.r[k], 0) / m.length)), forte: Math.min(9, D * 0.42), fraco: Math.min(14, D * 0.62) };
+}
 
 /** Linhas reconhecidas que caem quase todas na água ou fora do mapa (legenda, barra de escala) não são estradas. */
 export function semSobras(caminhos, mapa) {
