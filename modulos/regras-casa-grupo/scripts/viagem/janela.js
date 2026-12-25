@@ -160,7 +160,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   /** Reconhece os terrenos do mapa todo ou só de dentro de um contorno. */
   terrenos(poli = null) { return this.reconhecer("Terrenos", async (av) => { const v = await verCores(canvas.scene, av, poli); v.grade = montarGrade(v); this.cores = v; if (!v.conferir) return; v.conferindo = true; v.conferir().then(() => { v.grade = montarGrade(v); }).catch(e => { console.warn("rotr | terrenos", e.message); v.falhou = true; }).finally(() => { v.conferindo = false; if (this.cores === v && this.rendered) this.render(); }); }); }
   rios({ cor, ...faixa }) {
-    return this.reconhecer("Rios", async (av) => { const { caminhos: l } = await verEstradas(canvas.scene, cor, av, { ...faixa, ...this.op.rio }); if (!l.length) return ui.notifications.warn("Não achei rios dessa cor. Aproxime mais e clique bem no meio de um.");
+    return this.reconhecer("Rios", async (av) => { const r = await verEstradas(canvas.scene, cor, av, { ...faixa, ...this.op.rio }), o = dadosDe(canvas.scene), l = o.grade ? semSobras(r.caminhos.map(c => ({ ...c, tipo: "", auto: true })), preparar({ area: areaDa(canvas.scene), regioes: o.regioes, base: o.base, grade: o.grade })).map(c => ({ ...c, tipo: "rio" })) : r.caminhos; if (!l.length) return ui.notifications.warn("Não achei rios dessa cor. Aproxime mais e clique bem no meio de um.");
       await this.mudar(d => { d.caminhos = d.caminhos.filter(c => !(c.auto && c.tipo === "rio" && !c.nome)).concat(l.map(c => ({ id: foundry.utils.randomID(8), nome: "", oculto: false, auto: true, ...c }))); }); ui.notifications.info(`${l.length} trechos de rio marcados. Quem viaja de barco já pode usar.`); });
   }
   estradas(cor) {
