@@ -2677,5 +2677,6 @@ body.rotr-selecionando .chat-scroll > ol.chat-log > li { cursor: pointer; user-s
 .rotr-recorte .rx-tit { color: #f0c96a; border-top: 1px solid #3a404d; padding-top: 6px; }
 .rotr-recorte .rx-previa { width: 210px; height: 210px; align-self: center; flex: none; }
 .rotr-recorte .rx-barra { display: flex; gap: 6px; }
-.rotr-recorte .rt-pe small { color: #b9b19f; }
+.rotr-recorte .rt-pe small { color: #b9b19f; flex: 1; min-width: 0; line-height: 1.25; }
+.rotr-recorte .rt-pe button { padding: 0 11px; white-space: nowrap; }
 .rotr-recorte .window-resize-handle { z-index: 2; }

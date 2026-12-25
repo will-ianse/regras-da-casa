@@ -2,7 +2,7 @@
   <aside class="rx-lado">
     <nav class="rx-modos"><button type="button" data-action="modo" data-modo="fundo" class="{{#if fundo}}rt-forte{{/if}}"><i class="fa-solid fa-eraser"></i> Limpar o fundo</button><button type="button" data-action="modo" data-modo="sai" class="{{#unless fundo}}rt-forte{{/unless}}"><i class="fa-solid fa-up-right-from-square"></i> O que sai da borda</button></nav>
     {{#if fundo}}
-    <button type="button" data-action="figura" data-tooltip="Separa a figura sozinho. Se houver mais de uma, contorne antes com o laço a parte que interessa (clique a clique, sem fechar)"><i class="fa-solid fa-person-burst"></i> Achar a figura</button>
+    <button type="button" data-action="figura" data-tooltip="Separa a figura sozinho. Pegou só um pedaço? Com o laço, clique em volta do resto sem fechar o contorno e aperte de novo: ele procura ali e soma"><i class="fa-solid fa-person-burst"></i> Achar a figura</button>
     <button type="button" data-action="borda" data-tooltip="Bom para fundo liso ou branco: entra pelas beiradas e para onde a cor muda. Ajuste na Tolerância"><i class="fa-solid fa-fill-drip"></i> Tirar o fundo liso</button>
     {{else}}
     <p class="rx-nota">Em verde, o que passa por cima da borda. O círculo dourado é a borda do token.</p>
@@ -10,6 +10,7 @@
     {{/if}}
     <div class="rx-ferramentas">{{#each ferramentas}}<button type="button" data-action="ferramenta" data-f="{{id}}" class="{{#if ativa}}rt-forte{{/if}}" data-tooltip="{{dica}}"><i class="fa-solid {{icone}}"></i> {{nome}}</button>{{/each}}</div>
     {{#unless mao}}<div class="rx-dois"><button type="button" data-action="sentido" data-v="1" class="{{#if tirar}}rt-forte{{/if}}" data-tooltip="Com Alt, faz o contrário">{{sim}}</button><button type="button" data-action="sentido" data-v="0" class="{{#unless tirar}}rt-forte{{/unless}}" data-tooltip="Com Alt, faz o contrário">{{nao}}</button></div>{{/unless}}
+    {{#if fundo}}{{#unless mao}}{{#unless tirar}}<p class="rx-nota">O que foi tirado aparece apagado, para você ver onde devolver.</p>{{/unless}}{{/unless}}{{/if}}
     {{#if pincel}}
     <label>Grossura <input type="range" name="grossura" min="2" max="300" value="{{grossura}}"><output>{{grossura}}</output></label>
     <label>Maciez <input type="range" name="fofo" min="2" max="100" value="{{fofo}}"><output>{{fofo}}</output></label>
