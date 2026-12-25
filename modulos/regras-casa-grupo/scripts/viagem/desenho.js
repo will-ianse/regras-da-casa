@@ -23,11 +23,11 @@ function tracado(l, pts, larg, cor, e, traco = 0) {
 
 /** Os terrenos reconhecidos, como uma película colorida (refeita só quando mudam). */
 let pelicula = null;
-function terrenos(c, gr, s) {
+function terrenos(c, gr, s, onde) {
   if (!gr?.d) { c.fundo.visible = false; return; } c.fundo.visible = true;
   if (pelicula?.d !== gr.d || pelicula.sprite.destroyed || pelicula.sprite.parent !== c.fundo) {
     for (const x of c.fundo.removeChildren()) x.destroy({ texture: true, baseTexture: true }); const T = abrirGrade(gr.d, gr.w * gr.h), cv = document.createElement("canvas"); cv.width = gr.w; cv.height = gr.h; const x = cv.getContext("2d"), im = x.createImageData(gr.w, gr.h), cor = gr.nomes.map(n => hex(TERRENOS[n]?.cor ?? "#000000"));
-    for (let i = 0; i < T.length; i++) { const k = cor[T[i]] ?? 0; im.data.set([k >> 16, (k >> 8) & 255, k & 255, 150], i * 4); } x.putImageData(im, 0, 0); const sp = new PIXI.Sprite(PIXI.Texture.from(cv, { scaleMode: PIXI.SCALE_MODES.NEAREST })), a = areaDa(s); sp.position.set(a.x, a.y); sp.width = a.w; sp.height = a.h; pelicula = { d: gr.d, sprite: c.fundo.addChild(sp) };
+    for (let i = 0; i < T.length; i++) { const k = cor[T[i]] ?? 0; im.data.set([k >> 16, (k >> 8) & 255, k & 255, 150], i * 4); } x.putImageData(im, 0, 0); const sp = new PIXI.Sprite(PIXI.Texture.from(cv, { scaleMode: PIXI.SCALE_MODES.NEAREST })), a = onde ?? areaDa(s); sp.position.set(a.x, a.y); sp.width = a.w; sp.height = a.h; pelicula = { d: gr.d, sprite: c.fundo.addChild(sp) };
   }
 }
 const naVista = (() => { let r = null; return { ver: () => { const t = canvas.app.renderer.screen, a = canvas.stage.toLocal({ x: 0, y: 0 }), b = canvas.stage.toLocal({ x: t.width, y: t.height }); r = [a.x - 60, a.y - 60, b.x + 60, b.y + 60]; }, ponto: ([x, y]) => x > r[0] && y > r[1] && x < r[2] && y < r[3], linha: (p) => { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, y] of p) { if (x < a) a = x; if (y < b) b = y; if (x > c) c = x; if (y > d) d = y; } return a < r[2] && b < r[3] && c > r[0] && d > r[1]; } }; })();
@@ -38,7 +38,7 @@ export function pintar(p) {
   if (!canvas.ready) return;
   const c = camada(), l = c.linhas.clear(), e = 1 / canvas.stage.scale.x, s = canvas.scene; for (const t of c.textos.removeChildren()) t.destroy();
   naVista.ver(); const d = dadosDe(s), mestre = game.user.isGM, f = p?.f;
-  terrenos(c, p && mestre && p.aba === "marcar" && p.op.terrenos ? p.cores?.grade ?? d.grade : null, s);
+  terrenos(c, p && mestre && p.aba === "marcar" && p.op.terrenos ? p.cores?.grade ?? d.grade : null, s, p?.cores?.area);
   if (p && p.aba !== "lugares") {
     if (mestre && p.aba === "marcar" && p.op.terrenos) for (const r of d.regioes) { const t = TERRENOS[r.terreno] ?? TERRENOS.planicie; l.lineStyle(1.5 * e, hex(t.cor), 0.9).beginFill(hex(t.cor), f?.alvo?.tipo === "regioes" && f.alvo.id === r.id ? 0.6 : 0.28).drawPolygon(r.pts.flat()).endFill(); }
     if (mestre || p.op.caminhos) for (const k of visiveis(d.caminhos)) { if (!naVista.linha(k.pts)) continue; const cor = hex(CAMINHOS[k.tipo]?.cor ?? "#ffffff"), aceso = f?.alvo?.tipo === "caminhos" && f.alvo.id === k.id; tracado(l, k.pts, aceso ? 9 : 6, 0x14110a, e); tracado(l, k.pts, aceso ? 6 : 3.5, aceso ? 0xffffff : cor, e, k.tipo === "trilha" && canvas.stage.scale.x < 1.2 ? 7 : 0); }

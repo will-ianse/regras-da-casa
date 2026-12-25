@@ -33,7 +33,7 @@ export class Ferramenta {
   fechar() { this.formas = []; this.linhas = []; this.ultimo = null; this.usar(null); this.g?.destroy({ children: true }); this.g = null; this.rotulos = null; this.fantasma = null; }
 
   // ---- escuta ------------------------------------------------------------------
-  #on = null;
+  #on = null; #direito = null; #descanso = 0;
   #ligar() {
     if (this.#on) return;
     const f = (ev) => this.#evento(ev), t = (ev) => this.#tecla(ev), o = { capture: true, passive: false };
@@ -68,6 +68,11 @@ export class Ferramenta {
     }
     this.shift = ev.shiftKey;
     if (ev.type === "pointermove") { this.ate = p; if (this.#livre && this.pontos.length) { const u = this.pontos.at(-1); if (Math.hypot(p[0] - u[0], p[1] - u[1]) * canvas.stage.scale.x > 4) this.pontos.push(p); } if (NAS_PAREDES.includes(this.modo) && !this.de) this.alvo = this.#paredePerto(p); if (this.modo === "mover") this.#levaRemendo(p, ev.altKey); if (this.modo === "borracha") { this.menos = ev.altKey; if (this.de) this.pontos.push(p); else this.alvo = this.#remendoEm(p); } if (this.modo === "ajustar") { if (!this.de) this.alvo = this.#pegaPerto(p); else this.para = this.#destino(p, ev.shiftKey); } if (arrastando || !ev.buttons && ["mover", "borracha"].includes(this.modo)) parar(); return this.pintar(); }
+    if (ev.button === 2) { // clique direito parado cancela o desenho; arrastar com ele continua movendo o mapa
+      if (ev.type === "pointerdown") this.#direito = [ev.clientX, ev.clientY];
+      else if (ev.type === "pointerup" && this.#direito) { const [x, y] = this.#direito; this.#direito = null; if (Math.hypot(ev.clientX - x, ev.clientY - y) < 6 && (this.pontos.length || this.de)) { this.pontos = []; this.de = null; this.pintar(); ui.notifications.info("Desenho cancelado."); } }
+      return;
+    }
     if (ev.button !== 0) return;
     parar();
     if (ev.type === "dblclick") return this.#cantos ? this.#fecharPoligono() : this.modo === "linha" ? this.#fecharLinha() : undefined;
@@ -75,6 +80,7 @@ export class Ferramenta {
     if (ev.type === "pointerup") return this.#sobe(p, ev);
   }
   #desce(p, ev) {
+    if (!this.pontos.length && (this.#cantos || this.modo === "linha") && performance.now() < this.#descanso) return; // acabou de terminar: ainda não começa outro
     this.menos = ev.altKey;
     if (this.modo === "mover") { this.alvo = this.#remendoEm(p); if (this.alvo) { this.de = p; this.para = null; } return this.pintar(); }
     if (this.modo === "borracha") { this.alvo = this.#remendoEm(p); if (!this.alvo) return ui.notifications.warn("Clique em cima de um remendo."); this.de = p; this.pontos = [p]; return this.pintar(); }
@@ -119,8 +125,8 @@ export class Ferramenta {
     this.pintar();
   }
   #forma(pts) { if (pts.length < 3) return; if (/^rec/.test(this.modo)) return this.ao.contornou(pts); const antes = this.formas; this.formas = [...antes, { pts, menos: !!this.menos }]; this.ao.chao(antes, this.formas); this.pintar(); }
-  #fecharPoligono() { const l = this.pontos; this.pontos = []; this.#forma(l); this.pintar(); }
-  #fecharLinha() { const l = this.pontos; this.pontos = []; if (l.length > 1) this.ao.linhaPronta(l); this.pintar(); }
+  #fecharPoligono() { this.#descanso = performance.now() + 700; const l = this.pontos; this.pontos = []; this.#forma(l); this.pintar(); }
+  #fecharLinha() { this.#descanso = performance.now() + 700; const l = this.pontos; this.pontos = []; if (l.length > 1) this.ao.linhaPronta(l); this.pintar(); }
   /** Gruda numa ponta de parede, ou no meio de uma; senão alinha com o ponto anterior (Shift: livre). */
   #grudar(p, antes) {
     if (this.shift) return p; const e = 1 / canvas.stage.scale.x;

@@ -10,10 +10,12 @@ import { pixels, recorte, novoCanvas } from "../../../rotr-sistemas-casa/scripts
 import { seguirLinha, CAMINHOS, TERRENOS } from "./regras.js";
 import { dadosDe, visiveis } from "./dados.js";
 import { naVista } from "./desenho.js";
-const EVENTOS = ["pointerdown", "pointermove", "pointerup", "dblclick"];
+import { recortarGuiado, Q } from "./guiado.js";
+const EVENTOS = ["pointerdown", "pointermove", "pointerup", "dblclick"], PAUSA = 700; // ms de descanso depois de terminar um desenho
+const AREAS = ["terreno", "area"];
 
 export class Ferramenta {
-  modo = null; pontos = []; cantos = []; de = null; ate = null; alvo = null; #solta = null;
+  modo = null; pontos = []; cantos = []; de = null; ate = null; alvo = null; #solta = null; #direito = null; #descanso = 0;
   constructor(ao) { this.ao = ao; }
   usar(modo) {
     this.modo = modo; this.pontos = []; this.cantos = []; this.de = this.ate = this.alvo = null; this.#solta?.(); this.#solta = null;
@@ -23,19 +25,26 @@ export class Ferramenta {
     }
     canvas.app.view.style.cursor = modo ? "crosshair" : ""; this.ao.pintar();
   }
+  get #area() { return AREAS.includes(this.modo); }
+  #largar() { this.pontos = []; this.cantos = []; this.ao.pintar(); }
   get #linha() { return this.modo in CAMINHOS; }
   #tecla(ev) {
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target?.tagName)) return; const parar = () => { ev.preventDefault(); ev.stopImmediatePropagation(); };
-    if (ev.key === "Escape") { parar(); if (this.pontos.length) { this.pontos = []; this.cantos = []; this.ao.pintar(); } else this.ao.saiu(); }
-    else if (ev.key === "Enter" && (this.#linha || this.modo === "terreno")) { parar(); this.#terminar(); }
+    if (ev.key === "Escape") { parar(); if (this.pontos.length) this.#largar(); else this.ao.saiu(); }
+    else if (ev.key === "Enter" && (this.#linha || this.#area)) { parar(); this.#terminar(); }
     else if (ev.key === "Backspace") { parar(); if (this.modo === "rota") this.ao.voltarPonto(); else if (this.cantos.length) { this.cantos.pop(); this.pontos.length = this.cantos.at(-1) ?? 0; this.ao.pintar(); } }
   }
   #evento(ev) {
     if (ev.target !== canvas.app.view && !(this.de && ev.type !== "pointerdown")) return;
     const q = canvas.canvasCoordinatesFromClient({ x: ev.clientX, y: ev.clientY }), p = [q.x, q.y], parar = () => { ev.preventDefault(); ev.stopImmediatePropagation(); };
     if (ev.type === "pointermove") { this.ate = p; if (["apagar", "ajustar"].includes(this.modo) && !this.de) this.alvo = this.#perto(p); if (this.de) parar(); return this.ao.pintar(); }
+    if (ev.button === 2) { // clique direito parado cancela o desenho; arrastar com ele continua movendo o mapa
+      if (ev.type === "pointerdown") this.#direito = [ev.clientX, ev.clientY];
+      else if (ev.type === "pointerup" && this.#direito) { const [x, y] = this.#direito; this.#direito = null; if (Math.hypot(ev.clientX - x, ev.clientY - y) < 6 && this.pontos.length) { this.#largar(); ui.notifications.info("Desenho cancelado."); } }
+      return;
+    }
     if (ev.button !== 0) return; parar();
-    if (ev.type === "dblclick") return this.#linha || this.modo === "terreno" ? this.#terminar() : undefined;
+    if (ev.type === "dblclick") return this.#linha || this.#area ? this.#terminar() : undefined;
     if (ev.type === "pointerdown") return this.#desce(p, ev);
     const { de } = this; this.de = null; if (!de) return; const andou = Math.hypot(p[0] - de[0], p[1] - de[1]) * canvas.stage.scale.x > 5;
     if (this.modo === "escala" && andou) this.ao.escala(Math.hypot(p[0] - de[0], p[1] - de[1]));
@@ -46,16 +55,28 @@ export class Ferramenta {
     if (this.modo === "rota") { const l = this.#lugar(p); return this.ao.ponto(l ? [l.x, l.y] : p, l?.nome); }
     if (this.modo === "lugar") return this.ao.lugar(p);
     if (this.modo === "apagar") { const a = this.#perto(p); return a && this.ao.apagar(a); }
-    if (this.modo === "amostra") return this.ao.amostra(p);
+    if (this.modo === "amostra") return this.ao.amostra(p); if (this.modo === "amostraRio") return this.ao.amostraRio(p);
     if (this.modo === "balde") return this.#balde(p);
     if (this.modo === "escala") { this.de = p; return; }
     if (this.modo === "ajustar") { this.alvo = this.#perto(p); if (this.alvo && this.alvo.tipo !== "regioes") this.de = p; return; }
+    if (!this.pontos.length && performance.now() < this.#descanso) return; // acabou de terminar: ainda não começa outro
     const u = this.pontos.at(-1); if (u && Math.hypot(u[0] - p[0], u[1] - p[1]) < 4 * e) return; // segundo clique do duplo clique
-    if (this.modo === "terreno") { this.pontos.push(p); this.cantos.push(this.pontos.length); return this.ao.pintar(); }
+    if (this.#area) { this.pontos.push(p); this.cantos.push(this.pontos.length); return this.ao.pintar(); }
     const fim = ev.shiftKey ? p : this.#gruda(p), meio = u && this.ao.op.seguir && !ev.altKey ? this.#seguir(u, fim) : null;
     this.pontos.push(...(meio ?? []), fim); this.cantos.push(this.pontos.length); this.ao.pintar();
   }
-  #terminar() { const l = this.pontos; this.pontos = []; this.cantos = []; if (this.modo === "terreno" ? l.length > 2 : l.length > 1) this.ao.fez(this.modo, l); this.ao.pintar(); }
+  #terminar() {
+    const l = this.pontos; this.pontos = []; this.cantos = []; if (l.length > (this.#area ? 2 : 1)) { this.#descanso = performance.now() + PAUSA; this.ao.fez(this.modo, this.modo === "terreno" && this.ao.op.borda ? this.#borda(l) : l); } this.ao.pintar();
+  }
+  /** O contorno foi por alto: acha a borda desenhada no mapa. Sem achar, fica o contorno como está. */
+  #borda(l) {
+    try {
+      const xs = l.map(p => p[0]), ys = l.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w0 = Math.max(...xs) - x0, h0 = Math.max(...ys) - y0, dm = canvas.scene.dimensions, x = Math.max(dm.sceneX, x0 - w0 * 0.3), y = Math.max(dm.sceneY, y0 - h0 * 0.3), r = { x, y, w: Math.min(dm.sceneX + dm.sceneWidth, x0 + w0 * 1.3) - x, h: Math.min(dm.sceneY + dm.sceneHeight, y0 + h0 * 1.3) - y };
+      const c = recorte(r); if (!c) return l; const cel = Math.min(200, Math.max(r.w, r.h) / 2), k = cel * Q / Math.max(r.w, r.h), n = novoCanvas(Math.max(Q, Math.round(r.w * k / Q) * Q), Math.max(Q, Math.round(r.h * k / Q) * Q)), g = n.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(c, 0, 0, n.width, n.height);
+      const kx = n.width / Q / r.w, ky = n.height / Q / r.h, a = recortarGuiado(g.getImageData(0, 0, n.width, n.height), l.map(p => [(p[0] - x) * kx, (p[1] - y) * ky]));
+      if (!a || a.parte < 0.25) { ui.notifications.info("Não achei uma borda clara aí; ficou o contorno como você desenhou."); return l; } return a.pts.map(([u, v]) => [u / kx + x, v / ky + y]);
+    } catch (e) { console.warn("rotr | viagem", e); return l; }
+  }
   #lugar(p, r = 16) { return visiveis(dadosDe(canvas.scene).lugares).map(l => ({ l, d: Math.hypot(l.x - p[0], l.y - p[1]) * canvas.stage.scale.x })).filter(x => x.d < r).sort((a, b) => a.d - b.d)[0]?.l; }
   /** Gruda num lugar ou num ponto/linha de caminho que já existe (encruzilhada). */
   #gruda(p) {
@@ -89,7 +110,7 @@ export class Ferramenta {
   }
   pintar(l, e, textos, texto, tracado) {
     const cor = Number(`0x${(CAMINHOS[this.modo]?.cor ?? TERRENOS[this.ao.op.terreno].cor).slice(1)}`);
-    if (this.pontos.length) { const pts = this.ate ? [...this.pontos, this.ate] : this.pontos; if (this.modo === "terreno" && pts.length > 2) l.lineStyle(0).beginFill(cor, 0.35).drawPolygon(pts.flat()).endFill(); if (pts.length > 1) { tracado(l, pts, 6, 0x14110a, e); tracado(l, pts, 3.5, cor, e); } }
+    if (this.pontos.length) { const pts = this.ate ? [...this.pontos, this.ate] : this.pontos; if (this.#area && pts.length > 2) l.lineStyle(0).beginFill(cor, 0.35).drawPolygon(pts.flat()).endFill(); if (pts.length > 1) { tracado(l, pts, 6, 0x14110a, e); tracado(l, pts, 3.5, cor, e); } }
     if (this.modo === "escala" && this.de && this.ate) { tracado(l, [this.de, this.ate], 6, 0x14110a, e); tracado(l, [this.de, this.ate], 3, 0xffffff, e); }
     if (this.modo === "ajustar") { for (const c of dadosDe(canvas.scene).caminhos) for (const [i, q] of c.pts.entries()) if (naVista.ponto(q)) l.lineStyle(1.5 * e, 0x14110a, 1).beginFill(this.alvo?.id === c.id && this.alvo.i === i ? 0x35d0ba : 0xffffff).drawCircle(...q, 4 * e).endFill(); if (this.de && this.ate) l.lineStyle(2 * e, 0x14110a, 1).beginFill(0x35d0ba).drawCircle(...this.ate, 7 * e).endFill(); }
   }

@@ -220,4 +220,4 @@ export function seguirLinha(img, a, b) {
   if (melhor.custo > Math.hypot(A[0] - B[0], A[1] - B[1]) * 14) return [a, b];
   return simplificar(o.reverse(), 1.2);
 }
-export const milhasTxt = (mi) => { const f = (v) => v >= 20 ? Math.round(v).toLocaleString("pt-BR") : (Math.round(v * 10) / 10).toLocaleString("pt-BR"); return `${f(mi)} mi (${f(mi * 1.609)} km)`; };
+export const milhasTxt = (mi) => { const f = (v) => v >= 20 ? Math.round(v).toLocaleString("pt-BR") : (Math.round(v * 10) / 10).toLocaleString("pt-BR"); return `${f(mi * 1.609)} km (${f(mi)} mi)`; };

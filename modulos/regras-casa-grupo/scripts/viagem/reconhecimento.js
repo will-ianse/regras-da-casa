@@ -5,7 +5,8 @@
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { areaDa } from "./dados.js";
 import { TERRENOS } from "./regras.js";
-import { limpar, espuma, compactar, simboloPerto } from "../../../rotr-sistemas-casa/scripts/viagem/reconhecer.js";
+import { dentro } from "../../../rotr-sistemas-casa/scripts/mapas/regras.js";
+import { limpar, espuma, compactar, abrir, simboloPerto } from "../../../rotr-sistemas-casa/scripts/viagem/reconhecer.js";
 import { perguntar, temChave } from "../pontes/traducao-gemini.js";
 
 /** A imagem original do mapa (mesmo que a cena esteja aliviada). */
@@ -21,10 +22,14 @@ const foto = (c) => ({ inlineData: { mimeType: "image/jpeg", data: c.toDataURL("
 
 // ---- terrenos -------------------------------------------------------------------------------
 /** Separa as cores do mapa e palpita o terreno de cada uma. Devolve { GW, GH, grupos, cores: [{ cor, terreno, foto, parte }] }. */
-export async function verCores(s, avisar = () => {}) {
-  avisar("separando as cores…"); const img = await imagem(s), r = await trabalhar({ op: "cores" }, await createImageBitmap(img)), q = img.width / r.GW, total = r.GW * r.GH;
+export async function verCores(s, avisar = () => {}, poli = null) {
+  avisar("separando as cores…"); let img = await imagem(s), dentroDe = null;
+  if (poli) { // só um pedaço: quadradinhos menores e cores escolhidas para ele
+    const a = areaDa(s), kx = img.width / a.w, ky = img.height / a.h, xs = poli.map(p => p[0]), ys = poli.map(p => p[1]), x = Math.max(a.x, Math.min(...xs)), y = Math.max(a.y, Math.min(...ys)), w = Math.min(a.x + a.w, Math.max(...xs)) - x, h = Math.min(a.y + a.h, Math.max(...ys)) - y; if (w * kx < 80 || h * ky < 80) throw new Error("a área é pequena demais; use o Contorno."); const inteira = img; img = await createImageBitmap(inteira, Math.round((x - a.x) * kx), Math.round((y - a.y) * ky), Math.round(w * kx), Math.round(h * ky)); inteira.close(); dentroDe = { x, y, w, h, poli };
+  }
+  const r = await trabalhar({ op: "cores", ...(dentroDe ? { GW: Math.round(Math.max(40, Math.min(300, img.width / 8))), K: 12 } : {}) }, await createImageBitmap(img)), q = img.width / r.GW, total = r.GW * r.GH;
   const cores = r.info.map((g, i) => { const c = document.createElement("canvas"); c.width = 440; c.height = 110; const x = c.getContext("2d"); g.pontos.forEach(([a, b], k) => { const l = q * 8; x.drawImage(img, Math.max(0, Math.min(img.width - l, (a + 0.5) * q - l / 2)), Math.max(0, Math.min(img.height - l, (b + 0.5) * q - l / 2)), l, l, k * 110, 0, 108, 110); }); return { i, cor: `rgb(${g.cor.join()})`, parte: g.n / total, linha: g.grosso < 0.02, foto: c, terreno: g.grosso < 0.02 ? "" : palpite(g.cor, g.aspera) }; });
-  const geral = recorte(img, 0, 0, img.width, img.height, 1500); img.close(); const v = { GW: r.GW, GH: r.GH, grupos: r.grupos, cores: cores.map(({ foto: f, ...c }) => ({ ...c, tela: f, foto: f.toDataURL("image/jpeg", 0.8) })) };
+  const geral = recorte(img, 0, 0, img.width, img.height, 1500); img.close(); const v = { GW: r.GW, GH: r.GH, area: dentroDe, grupos: r.grupos, cores: cores.map(({ foto: f, ...c }) => ({ ...c, tela: f, foto: f.toDataURL("image/jpeg", 0.8) })) };
   /** O palpite pela cor aparece na hora; o do Gemini chega depois, e não mexe no que o Mestre já trocou. */
   v.conferir = temChave() ? () => nomearCores(v.cores, geral) : null; return v;
 }
@@ -39,21 +44,32 @@ async function nomearCores(cores, geral) {
   const r = await perguntar([foto(geral), foto(f), { text: `A primeira imagem é um mapa de viagem inteiro. A segunda mostra amostras ampliadas dele: cada linha tem um número à esquerda e recortes de lugares do mapa com a mesma cor e textura. Diga que terreno cada número representa neste mapa, usando a legenda do mapa se houver. Opções: planicie (campo, pasto, mato ralo), colina, floresta, deserto (areia, pedra, árido), neve (gelo, geleira), pantano (charco, charneca), montanha, selva (mata tropical fechada), agua (mar, lago, água rasa), linha (só letras, bordas, estradas ou contornos, sem um terreno claro), fora (moldura ou legenda, fora do mapa). Olhe o centro de cada recorte.` }], S("ARRAY", { items: S("OBJECT", { properties: { numero: S("INTEGER"), terreno: S("STRING", { enum: tipos }) }, required: ["numero", "terreno"] }) }));
   for (const x of r ?? []) { const c = cores.find(y => y.i === x.numero); if (c && !c.linha && !c.mexido) c.terreno = x.terreno === "linha" ? "" : x.terreno === "fora" ? "barreira" : x.terreno in TERRENOS ? x.terreno : c.terreno; }
 }
+/** Cola um pedaço reconhecido na grade do mapa inteiro, só dentro do contorno. */
+export function colarGrade(inteira, area, pedaco, { x, y, w, h, poli }, base) {
+  const nomes = Object.keys(TERRENOS), g = inteira ?? { w: 500, h: Math.round(500 * area.h / area.w), nomes, d: null }, T = g.d ? abrir(g.d, g.w * g.h).map(v => Math.max(0, nomes.indexOf(g.nomes[v]))) : new Uint8Array(g.w * g.h).fill(Math.max(0, nomes.indexOf(base))), P = abrir(pedaco.d, pedaco.w * pedaco.h), cw = area.w / g.w, ch = area.h / g.h;
+  for (let j = Math.max(0, Math.floor((y - area.y) / ch)); j < g.h && area.y + j * ch < y + h; j++) for (let i = Math.max(0, Math.floor((x - area.x) / cw)); i < g.w && area.x + i * cw < x + w; i++) { const X = area.x + (i + 0.5) * cw, Y = area.y + (j + 0.5) * ch; if (X < x || Y < y || X >= x + w || Y >= y + h || !dentro([X, Y], poli)) continue; T[j * g.w + i] = nomes.indexOf(pedaco.nomes[P[Math.floor((Y - y) / h * pedaco.h) * pedaco.w + Math.floor((X - x) / w * pedaco.w)]]); }
+  return { w: g.w, h: g.h, nomes, d: compactar(T) };
+}
+/** Tira as manchinhas que os nomes escritos e os símbolos deixam. */
+export const alisar = (g) => ({ ...g, d: compactar(limpar(abrir(g.d, g.w * g.h), g.w, g.h, g.nomes.map((_, i) => i), { ciscos: 60, voltas: 4 })) });
 /** Junta as cores nos terrenos escolhidos: o que se guarda na cena. */
 export function montarGrade(v) { const nomes = Object.keys(TERRENOS), de = v.cores.map(c => c.terreno ? nomes.indexOf(c.terreno) : 255); return { w: v.GW, h: v.GH, nomes, d: compactar(espuma(limpar(v.grupos, v.GW, v.GH, de), v.GW, v.GH, nomes.indexOf("neve"), nomes.indexOf("agua"), v.GW * v.GH * 0.004)) }; }
 
 // ---- estradas ----------------------------------------------------------------------------------
-export async function verEstradas(s, cor, avisar = () => {}) {
-  avisar("seguindo as linhas do mapa…"); const img = await imagem(s), a = areaDa(s), kx = a.w / img.width * 2, ky = a.h / img.height * 2, r = await trabalhar({ op: "estradas", ...(cor ? { cor, tol: 70 } : {}) }, img);
-  return { ...r, caminhos: r.caminhos.map(c => ({ tipo: c.tipo, pts: c.pts.map(([x, y]) => [a.x + (x + 0.5) * kx, a.y + (y + 0.5) * ky].map(v => Math.round(v * 10) / 10)) })) };
+export async function verEstradas(s, cor, avisar = () => {}, rio = false) {
+  avisar("seguindo as linhas do mapa…"); const img = await imagem(s), a = areaDa(s), kx = a.w / img.width * 2, ky = a.h / img.height * 2, r = await trabalhar({ op: "estradas", ...(cor ? { cor, tol: rio ? 42 : 70 } : {}), rio }, img);
+  return { ...r, caminhos: r.caminhos.filter(c => !rio || c.tipo === "estrada").map(c => ({ tipo: rio ? "rio" : c.tipo, pts: c.pts.map(([x, y]) => [a.x + (x + 0.5) * kx, a.y + (y + 0.5) * ky].map(v => Math.round(v * 10) / 10)) })) };
 }
 /** Cor da linha mais escura perto de um clique, para mapas com estrada de outra cor. */
 export async function corEm(s, p) { const img = await imagem(s), a = areaDa(s), x = (p[0] - a.x) / a.w * img.width, y = (p[1] - a.y) / a.h * img.height, c = recorte(img, x - 6, y - 6, 13, 13, 13), d = c.getContext("2d").getImageData(0, 0, 13, 13).data, l = []; for (let i = 0; i < 169; i++) l.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]); const m = [0, 1, 2].map(k => l.map(v => v[k]).sort((u, v) => u - v)[84]), dif = (v) => Math.hypot(v[0] - m[0], v[1] - m[1], v[2] - m[2]); img.close(); const t = l.sort((u, v) => dif(v) - dif(u)).slice(0, 12); return dif(t[0]) < 30 ? null : [0, 1, 2].map(k => Math.round(t.reduce((q, v) => q + v[k], 0) / t.length)); }
 
+/** A cor bem debaixo do clique (rios: a linha é larga, vale o miolo). */
+export async function corDebaixo(s, p) { const img = await imagem(s), a = areaDa(s), x = (p[0] - a.x) / a.w * img.width, y = (p[1] - a.y) / a.h * img.height, d = recorte(img, x - 2.5, y - 2.5, 5, 5, 5).getContext("2d").getImageData(0, 0, 5, 5).data; img.close(); return [0, 1, 2].map(k => { const l = []; for (let i = k; i < 100; i += 4) l.push(d[i]); return l.sort((u, v) => u - v)[12]; }); }
+
 /** Linhas reconhecidas que caem quase todas na água ou fora do mapa (legenda, barra de escala) não são estradas. */
 export function semSobras(caminhos, mapa) {
   const r = mapa.cel * 2.4, agua = (x, y) => [[0, 0], [r, 0], [-r, 0], [0, r], [0, -r]].every(([i, j]) => ["agua", "barreira"].includes(mapa.terrenoEm(x + i, y + j))); // estrada de beira-mar encosta na água; só sai a que está mar adentro
-  return caminhos.filter(c => { if (!c.auto || c.nome) return true; let n = 0, ruim = 0; for (let k = 1; k < c.pts.length; k++) { const [x0, y0] = c.pts[k - 1], [x1, y1] = c.pts[k], q = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 20)); for (let t = 0; t < q; t++) { n++; if (agua(x0 + (x1 - x0) * t / q, y0 + (y1 - y0) * t / q)) ruim++; } } return ruim < n * 0.7; });
+  return caminhos.filter(c => { if (!c.auto || c.nome || c.tipo === "rio") return true; let n = 0, ruim = 0; for (let k = 1; k < c.pts.length; k++) { const [x0, y0] = c.pts[k - 1], [x1, y1] = c.pts[k], q = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 20)); for (let t = 0; t < q; t++) { n++; if (agua(x0 + (x1 - x0) * t / q, y0 + (y1 - y0) * t / q)) ruim++; } } return ruim < n * 0.7; });
 }
 
 // ---- cidades e escala --------------------------------------------------------------------------------

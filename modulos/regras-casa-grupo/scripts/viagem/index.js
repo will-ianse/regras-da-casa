@@ -5,13 +5,13 @@ import { pintar, apagarDesenho } from "./desenho.js";
 import { temMapa, rotaDe } from "./dados.js";
 import { pintarPinos, escalarPinos, apagarPinos, verNoMapa, importarLugares, abrirLugar } from "./pinos.js";
 
-/** Nas réguas do Foundry, ao lado das milhas, quanto tempo leva. Só nos mapas de viagem. */
+/** Nas réguas do Foundry, ao lado da distância, quanto tempo leva. Só nos mapas de viagem. */
 function tempoNasReguas() {
   for (const C of new Set([CONFIG.Canvas.rulerClass, CONFIG.Token.rulerClass])) {
     const p = C?.prototype, f = p?._getWaypointLabelContext; if (!f || p._rotrTempo) continue; p._rotrTempo = true;
     p._getWaypointLabelContext = function (w, st) {
       const c = f.call(this, w, st), km = /^k/i.test(canvas.grid.units ?? ""); if (!c || !(km || /^mi/i.test(canvas.grid.units ?? "")) || !temMapa(canvas.scene)) return c;
-      try { const mi = (w.measurement?.distance ?? 0) / (km ? 1.609 : 1); if (mi > 0) { c.units = ` ${canvas.grid.units} · ${tempoDe(mi)}`; delete c.actionCost; } } catch (e) { console.warn("rotr | régua", e); } return c;
+      try { const mi = (w.measurement?.distance ?? 0) / (km ? 1.609 : 1); if (mi > 0) { c.units = ` ${canvas.grid.units}${km ? ` (${mi >= 20 ? Math.round(mi) : Math.round(mi * 10) / 10} mi)` : ""} · ${tempoDe(mi)}`; delete c.actionCost; } } catch (e) { console.warn("rotr | régua", e); } return c;
     };
   }
 }

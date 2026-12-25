@@ -42,7 +42,7 @@
     <a data-action="esconder"><i class="fa-solid fa-eye-slash"></i> Tirar a rota do mapa</a>{{/if}}
   </fieldset>{{/if}}
   {{else if cores}}
-  <fieldset><legend>Que terreno é cada cor?</legend>
+  <fieldset><legend>Que terreno é cada cor?{{#if soPedaco}} (só da área contornada){{/if}}</legend>
     <small>Confira a película no mapa e troque o que estiver errado. Nada é gravado até você usar.{{#if conferindo}} <b>O Gemini está conferindo os palpites…</b>{{/if}}{{#if falhou}} O Gemini não respondeu; estes são os palpites pela cor.{{/if}}</small>
     <div class="rv-cores">{{#each cores}}<div><img src="{{foto}}" alt=""><i style="background:{{cor}}"></i><select data-cor="{{i}}">{{selectOptions ../escolhas selected=terreno}}</select><small>{{pct}}%</small></div>{{/each}}</div>
     <div class="rm-linha"><button type="button" class="rm-forte" data-action="usarCores"><i class="fa-solid fa-check"></i> Usar estes terrenos</button><button type="button" data-action="largarCores">Largar</button></div>
@@ -51,13 +51,14 @@
   <fieldset><legend>Reconhecer o mapa</legend>
     <div class="rm-linha"><button type="button" data-action="verTerrenos" data-tooltip="Separa o mapa pelas cores e mostra o palpite para você conferir"><i class="fa-solid fa-palette"></i> Terrenos</button><button type="button" data-action="verEstradas" data-tooltip="Procura linhas escuras: cheias são estradas, tracejadas são trilhas"><i class="fa-solid fa-road"></i> Estradas</button></div>
     <div class="rm-linha"><button type="button" data-action="verCidades" {{#unless ia}}disabled{{/unless}} data-tooltip="O Gemini lê os nomes no mapa"><i class="fa-solid fa-city"></i> Cidades</button><button type="button" data-action="verEscala" {{#unless ia}}disabled{{/unless}} data-tooltip="O Gemini lê a barra de escala"><i class="fa-solid fa-ruler-horizontal"></i> Escala</button></div>
-    {{#if temGrade}}<div class="rm-linha"><button type="button" data-action="verPantanos" {{#unless ia}}disabled{{/unless}} data-tooltip="O Gemini acha os pântanos pelo nome; eles quase nunca têm cor própria"><i class="fa-solid fa-frog"></i> Pântanos</button></div>{{/if}}
-    <small><a data-action="modo" data-modo="amostra">Estradas de outra cor? Aponte uma no mapa</a>{{#if autos}}. {{autos}} trechos reconhecidos{{/if}}{{#if temGrade}}. <a data-action="tirarGrade">Tirar os terrenos reconhecidos</a>{{/if}}{{#unless ia}}. Cidades e escala pedem a chave do Gemini (janela de tradução).{{/unless}}</small>
+    <div class="rm-linha"><button type="button" data-action="modo" data-modo="amostraRio" class="{{#if amostrandoRio}}ativo{{/if}}" data-tooltip="Clique no meio de um rio e eu sigo todos os da mesma cor"><i class="fa-solid fa-water"></i> Rios pela cor</button><button type="button" data-action="modo" data-modo="area" class="{{#if escolhendoArea}}ativo{{/if}}" data-tooltip="Contorne um pedaço que saiu errado: ele é reconhecido de novo, sozinho e com mais detalhe"><i class="fa-solid fa-draw-polygon"></i> Só uma área</button></div>
+    {{#if temGrade}}<div class="rm-linha"><button type="button" data-action="alisar" data-tooltip="Tira as manchinhas que os nomes escritos e os símbolos deixaram nos terrenos"><i class="fa-solid fa-broom"></i> Limpar nomes</button><button type="button" data-action="verPantanos" {{#unless ia}}disabled{{/unless}} data-tooltip="O Gemini acha os pântanos pelo nome; eles quase nunca têm cor própria"><i class="fa-solid fa-frog"></i> Pântanos</button></div>{{/if}}
+    <small><a data-action="modo" data-modo="amostra">Estradas de outra cor? Aponte uma no mapa</a>{{#if autos}}. {{autos}} trechos reconhecidos{{/if}}{{#if riosAuto}}. {{riosAuto}} trechos de rio (<a data-action="tirarRios">tirar</a>){{/if}}{{#if temGrade}}. <a data-action="tirarGrade">Tirar os terrenos reconhecidos</a>{{/if}}{{#unless ia}}. Cidades e escala pedem a chave do Gemini (janela de tradução).{{/unless}}</small>
   </fieldset>
   <fieldset><legend>1. Escala</legend>
     <div class="rm-linha"><button type="button" data-action="modo" data-modo="escala" class="{{#if medindo}}ativo{{/if}}"><i class="fa-solid fa-ruler"></i> Medir escala</button></div>
     <small>{{#if escala}}{{escala}}{{#if escalaDaGrade}} (pela grade da cena){{/if}}{{else}}Ainda sem escala.{{/if}}</small>
-    {{#if podeRegua}}<label class="rm-caixa" data-tooltip="A régua do Foundry mede em milhas e mostra o tempo de viagem no passo do grupo"><input type="checkbox" name="naRegua" {{#if naRegua}}checked{{/if}}> Usar esta escala na régua do Foundry{{#if quadro}} (quadro de {{quadro}}){{/if}}</label>{{/if}}
+    {{#if podeRegua}}<label class="rm-caixa" data-tooltip="A régua do Foundry mede em quilômetros e mostra o tempo de viagem no passo do grupo"><input type="checkbox" name="naRegua" {{#if naRegua}}checked{{/if}}> Usar esta escala na régua do Foundry{{#if quadro}} (quadro de {{quadro}}){{/if}}</label>{{/if}}
   </fieldset>
   <fieldset><legend>2. Lugares e caminhos</legend>
     <div class="rm-ferr tres">{{#each caminhosB}}<button type="button" data-action="modo" data-modo="{{id}}" class="{{#if ativo}}ativo{{/if}}" style="--cor:{{cor}}"><i class="fa-solid {{icone}}"></i><span>{{nome}}</span></button>{{/each}}{{#each geral}}<button type="button" data-action="modo" data-modo="{{id}}" class="{{#if ativo}}ativo{{/if}}"><i class="fa-solid {{icone}}"></i><span>{{nome}}</span></button>{{/each}}</div>
@@ -69,6 +70,7 @@
     <label>O resto do mapa é <select name="base">{{selectOptions bases selected=base}}</select></label>
     <div class="rm-ferr tipos rv-terrenos">{{#each terrenos}}<button type="button" data-action="terreno" data-id="{{id}}" class="{{#if ativo}}ativo{{/if}}" style="--cor:{{cor}}" data-tooltip="{{dica}}"><span>{{nome}}</span></button>{{/each}}</div>
     <div class="rm-linha">{{#each terrenosB}}<button type="button" data-action="modo" data-modo="{{id}}" class="{{#if ativo}}ativo{{/if}}"><i class="fa-solid {{icone}}"></i> {{nome}}</button>{{/each}}</div>
+    {{#if contornando}}<label class="rm-caixa" data-tooltip="Contorne por alto; a borda desenhada no mapa é achada pela cor e pela textura"><input type="checkbox" name="borda" {{#if op.borda}}checked{{/if}}> Achar a borda do desenho sozinho</label>{{/if}}
     {{#if (eq modo "balde")}}<label>Tolerância <input type="range" name="tolerancia" min="6" max="60" value="{{op.tolerancia}}"></label>{{/if}}
     <label class="rm-caixa"><input type="checkbox" name="terrenos" {{#if op.terrenos}}checked{{/if}}> Mostrar os terrenos pintados</label>
   </fieldset>
