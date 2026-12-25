@@ -1,5 +1,5 @@
 {
- "versao": 3,
+ "versao": 4,
  "livros": [
   {
    "id": "runas-1-1",
@@ -4420,6 +4420,1327 @@
      "nome": "Almanaque da Cozinha"
     }
    }
+  },
+  {
+   "id": "esp-armas-1-1",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo I: Lâminas",
+   "img": "book-worn-blue",
+   "texto": "Uma arma com nome já foi de alguém. O autor lista quem, quando descobriu.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Espadas e facas",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "sword",
+       "knife"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       1,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-1-2",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo I: Machados, Martelos e Maças",
+   "img": "book-symbol-axe-brown",
+   "texto": "Uma arma com nome já foi de alguém. O autor lista quem, quando descobriu.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Machados, martelos, maças e punhos",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "axe",
+       "hammer",
+       "club",
+       "flail",
+       "pick",
+       "brawling",
+       "shield"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       1,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-1-3",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo I: Hastes e Lanças",
+   "img": "book-worn-brown",
+   "texto": "Uma arma com nome já foi de alguém. O autor lista quem, quando descobriu.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Hastes e lanças",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "polearm",
+       "spear"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       1,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-1-4",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo I: Arcos, Bestas e Arremessos",
+   "img": "book-worn-red",
+   "texto": "Uma arma com nome já foi de alguém. O autor lista quem, quando descobriu.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Do que se atira",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "bow",
+       "crossbow",
+       "firearm",
+       "dart",
+       "sling",
+       "bomb",
+       "corrosive"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       1,
+       5
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-2-1",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo II: Lâminas",
+   "img": "book-worn-blue",
+   "texto": "Mais páginas arrancadas que no primeiro tomo. As que sobraram são as que ninguém teve coragem de copiar errado.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Espadas e facas",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "sword",
+       "knife"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       6,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-2-2",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo II: Machados, Martelos e Maças",
+   "img": "book-symbol-axe-brown",
+   "texto": "Mais páginas arrancadas que no primeiro tomo. As que sobraram são as que ninguém teve coragem de copiar errado.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Machados, martelos, maças e punhos",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "axe",
+       "hammer",
+       "club",
+       "flail",
+       "pick",
+       "brawling",
+       "shield"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       6,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-2-3",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo II: Hastes e Lanças",
+   "img": "book-worn-brown",
+   "texto": "Mais páginas arrancadas que no primeiro tomo. As que sobraram são as que ninguém teve coragem de copiar errado.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Hastes e lanças",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "polearm",
+       "spear"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       6,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-2-4",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo II: Arcos, Bestas e Arremessos",
+   "img": "book-worn-red",
+   "texto": "Mais páginas arrancadas que no primeiro tomo. As que sobraram são as que ninguém teve coragem de copiar errado.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Do que se atira",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "bow",
+       "crossbow",
+       "firearm",
+       "dart",
+       "sling",
+       "bomb",
+       "corrosive"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       6,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-3-1",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo III: Lâminas",
+   "img": "book-worn-blue",
+   "texto": "Cada molde vem com o nome de quem o encomendou e, embaixo, o que essa pessoa fez com ele.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Espadas e facas",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "sword",
+       "knife"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       11,
+       15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-3-2",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo III: Machados, Martelos e Maças",
+   "img": "book-symbol-axe-brown",
+   "texto": "Cada molde vem com o nome de quem o encomendou e, embaixo, o que essa pessoa fez com ele.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Machados, martelos, maças e punhos",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "axe",
+       "hammer",
+       "club",
+       "flail",
+       "pick",
+       "brawling",
+       "shield"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       11,
+       15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-3-3",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo III: Hastes e Lanças",
+   "img": "book-worn-brown",
+   "texto": "Cada molde vem com o nome de quem o encomendou e, embaixo, o que essa pessoa fez com ele.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Hastes e lanças",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "polearm",
+       "spear"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       11,
+       15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-3-4",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo III: Arcos, Bestas e Arremessos",
+   "img": "book-worn-red",
+   "texto": "Cada molde vem com o nome de quem o encomendou e, embaixo, o que essa pessoa fez com ele.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Do que se atira",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "bow",
+       "crossbow",
+       "firearm",
+       "dart",
+       "sling",
+       "bomb",
+       "corrosive"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       11,
+       15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-4-1",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo IV: Lâminas",
+   "img": "book-worn-blue",
+   "texto": "Poucas ferreiras viram uma destas prontas. Menos ainda voltaram para contar qual era a têmpera.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "rare",
+   "caps": [
+    {
+     "nome": "Espadas e facas",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "sword",
+       "knife"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       16,
+       20
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-4-2",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo IV: Machados, Martelos e Maças",
+   "img": "book-symbol-axe-brown",
+   "texto": "Poucas ferreiras viram uma destas prontas. Menos ainda voltaram para contar qual era a têmpera.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "rare",
+   "caps": [
+    {
+     "nome": "Machados, martelos, maças e punhos",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "axe",
+       "hammer",
+       "club",
+       "flail",
+       "pick",
+       "brawling",
+       "shield"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       16,
+       20
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-4-3",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo IV: Hastes e Lanças",
+   "img": "book-worn-brown",
+   "texto": "Poucas ferreiras viram uma destas prontas. Menos ainda voltaram para contar qual era a têmpera.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "rare",
+   "caps": [
+    {
+     "nome": "Hastes e lanças",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "polearm",
+       "spear"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       16,
+       20
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armas-4-4",
+   "tipo": "receitas",
+   "nome": "Armas com Nome Próprio, Tomo IV: Arcos, Bestas e Arremessos",
+   "img": "book-worn-red",
+   "texto": "Poucas ferreiras viram uma destas prontas. Menos ainda voltaram para contar qual era a têmpera.",
+   "autor": "Oda Ferrobranco, ferreira itinerante",
+   "pre": "Runa se transfere, arma com nome não. Quem forja uma destas forja também o temperamento dela, e o temperamento não aceita ser copiado pela metade: ou se segue a receita inteira, com o osso, a pena e a hora da noite, ou se tem uma espada comum e cara.\n> Errei a última linha. A espada ficou perfeita. Só não gosta de mim. — ferreira de aldeia\n? Ter a fórmula não dispensa o material: itens específicos costumam pedir um componente que só se acha viajando.",
+   "raridade": "rare",
+   "caps": [
+    {
+     "nome": "Do que se atira",
+     "regra": {
+      "tipos": [
+       "weapon"
+      ],
+      "especifico": true,
+      "grupos": [
+       "bow",
+       "crossbow",
+       "firearm",
+       "dart",
+       "sling",
+       "bomb",
+       "corrosive"
+      ],
+      "sem": [
+       "staff",
+       "wand"
+      ],
+      "nivel": [
+       16,
+       20
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armaduras-1",
+   "tipo": "receitas",
+   "nome": "O Guarda-Roupa dos Heróis, Tomo I",
+   "img": "book-embossed-steel-green",
+   "texto": "O armeiro começa pedindo desculpas às costureiras.",
+   "autor": "Mestre Bertran Cota-Curta",
+   "pre": "Todo herói de estátua está de armadura, e quase nenhuma estátua acerta a armadura. Eu as medi por dentro. Há sempre um amassado que o escultor deixou de fora.\n> Perguntei se doía. Ele disse que só quando alguém mentia por perto. — sobre um peitoral que não aceito vender",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Armaduras com história",
+     "regra": {
+      "tipos": [
+       "armor"
+      ],
+      "especifico": true,
+      "nivel": [
+       1,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armaduras-2",
+   "tipo": "receitas",
+   "nome": "O Guarda-Roupa dos Heróis, Tomo II",
+   "img": "book-embossed-steel-green",
+   "texto": "Couraças que respondem quando chamadas. O autor recomenda não chamar à toa.",
+   "autor": "Mestre Bertran Cota-Curta",
+   "pre": "Todo herói de estátua está de armadura, e quase nenhuma estátua acerta a armadura. Eu as medi por dentro. Há sempre um amassado que o escultor deixou de fora.\n> Perguntei se doía. Ele disse que só quando alguém mentia por perto. — sobre um peitoral que não aceito vender",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Armaduras com história",
+     "regra": {
+      "tipos": [
+       "armor"
+      ],
+      "especifico": true,
+      "nivel": [
+       9,
+       14
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-armaduras-3",
+   "tipo": "receitas",
+   "nome": "O Guarda-Roupa dos Heróis, Tomo III",
+   "img": "book-embossed-steel-green",
+   "texto": "Três armaduras deste tomo estão desaparecidas. O livro diz com quem.",
+   "autor": "Mestre Bertran Cota-Curta",
+   "pre": "Todo herói de estátua está de armadura, e quase nenhuma estátua acerta a armadura. Eu as medi por dentro. Há sempre um amassado que o escultor deixou de fora.\n> Perguntei se doía. Ele disse que só quando alguém mentia por perto. — sobre um peitoral que não aceito vender",
+   "raridade": "rare",
+   "caps": [
+    {
+     "nome": "Armaduras com história",
+     "regra": {
+      "tipos": [
+       "armor"
+      ],
+      "especifico": true,
+      "nivel": [
+       15,
+       20
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-escudos-1",
+   "tipo": "receitas",
+   "nome": "Atrás do Escudo, Tomo I",
+   "img": "book-embossed-blue",
+   "texto": "Escudos que já salvaram alguém. O nome do alguém vem anotado na margem.",
+   "autor": "Irmã Halda da Muralha",
+   "pre": "Escudo é a única arma que se faz pensando em outra pessoa.\n! antes da última página | A autora parou de escrever no dia do cerco. O capítulo final foi ditado.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Escudos com nome",
+     "regra": {
+      "tipos": [
+       "shield"
+      ],
+      "especifico": true,
+      "nivel": [
+       1,
+       8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "esp-escudos-2",
+   "tipo": "receitas",
+   "nome": "Atrás do Escudo, Tomo II",
+   "img": "book-embossed-blue",
+   "texto": "Os escudos deste tomo não quebram. Quem os segura, às vezes.",
+   "autor": "Irmã Halda da Muralha",
+   "pre": "Escudo é a única arma que se faz pensando em outra pessoa.\n! antes da última página | A autora parou de escrever no dia do cerco. O capítulo final foi ditado.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Escudos com nome",
+     "regra": {
+      "tipos": [
+       "shield"
+      ],
+      "especifico": true,
+      "nivel": [
+       9,
+       20
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "vestir-ii-1",
+   "tipo": "receitas",
+   "nome": "O Guarda-Roupa do Aventureiro, Tomo II: Capas e botas",
+   "img": "book-worn-green",
+   "texto": "A alfaiataria mudou de bairro e triplicou os preços. As medidas agora incluem a sombra.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Capas, botas e trajes",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "nivel": [
+       7,
+       11
+      ],
+      "uso": "worncloak|wornshoes|worngarment|wornclothing"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vestir-ii-2",
+   "tipo": "receitas",
+   "nome": "O Guarda-Roupa do Aventureiro, Tomo II: Anéis, luvas e cintos",
+   "img": "book-worn-green",
+   "texto": "A alfaiataria mudou de bairro e triplicou os preços. As medidas agora incluem a sombra.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Anéis, luvas, braceletes e cintos",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "nivel": [
+       7,
+       11
+      ],
+      "uso": "^worn",
+      "nome": "\\brings?\\b|glove|bracelet|bracers|belt|armband|gauntlet|bandolier"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vestir-ii-3",
+   "tipo": "receitas",
+   "nome": "O Guarda-Roupa do Aventureiro, Tomo II: Máscaras e chapéus",
+   "img": "book-worn-green",
+   "texto": "A alfaiataria mudou de bairro e triplicou os preços. As medidas agora incluem a sombra.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Óculos, máscaras, chapéus e colares",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "nivel": [
+       7,
+       11
+      ],
+      "uso": "wornmask|worneyepiece|wornheadwear|worncollar|wornheadband|worncirclet"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vestir-iii-1",
+   "tipo": "receitas",
+   "nome": "O Guarda-Roupa do Aventureiro, Tomo III: Capas e botas",
+   "img": "book-worn-green",
+   "texto": "Peças únicas, provadas uma vez só. O provador assina um termo.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Capas, botas e trajes",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "nivel": [
+       12,
+       20
+      ],
+      "uso": "worncloak|wornshoes|worngarment|wornclothing"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vestir-iii-2",
+   "tipo": "receitas",
+   "nome": "O Guarda-Roupa do Aventureiro, Tomo III: Anéis, luvas e cintos",
+   "img": "book-worn-green",
+   "texto": "Peças únicas, provadas uma vez só. O provador assina um termo.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Anéis, luvas, braceletes e cintos",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "nivel": [
+       12,
+       20
+      ],
+      "uso": "^worn",
+      "nome": "\\brings?\\b|glove|bracelet|bracers|belt|armband|gauntlet|bandolier"
+     }
+    }
+   ]
+  },
+  {
+   "id": "vestir-iii-3",
+   "tipo": "receitas",
+   "nome": "O Guarda-Roupa do Aventureiro, Tomo III: Máscaras e chapéus",
+   "img": "book-worn-green",
+   "texto": "Peças únicas, provadas uma vez só. O provador assina um termo.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Óculos, máscaras, chapéus e colares",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "nivel": [
+       12,
+       20
+      ],
+      "uso": "wornmask|worneyepiece|wornheadwear|worncollar|wornheadband|worncirclet"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mao-1",
+   "tipo": "receitas",
+   "nome": "O Que Cabe na Mão, Tomo I",
+   "img": "book-open-brown",
+   "texto": "Cordas, lanternas, chaves e outras coisas que decidem o dia sem fazer barulho.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Objetos de segurar",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "nivel": [
+       1,
+       5
+      ],
+      "uso": "^held",
+      "tracos": [
+       "magical"
+      ],
+      "raridades": [
+       "common"
+      ],
+      "sem": [
+       "staff",
+       "wand",
+       "artifact"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mao-2",
+   "tipo": "receitas",
+   "nome": "O Que Cabe na Mão, Tomo II",
+   "img": "book-open-brown",
+   "texto": "O mesmo autor, vinte anos depois, com menos dedos e melhores ideias.",
+   "raridade": "uncommon",
+   "caps": [
+    {
+     "nome": "Objetos de segurar",
+     "regra": {
+      "tipos": [
+       "equipment"
+      ],
+      "nivel": [
+       6,
+       10
+      ],
+      "uso": "^held",
+      "tracos": [
+       "magical"
+      ],
+      "raridades": [
+       "common"
+      ],
+      "sem": [
+       "staff",
+       "wand",
+       "artifact"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "coz-estrada",
+   "tipo": "culinaria",
+   "nome": "Panela de Estrada",
+   "img": "book-worn-brown",
+   "texto": "Manchado de gordura nas páginas boas. Dá para escolher o jantar pela mancha.",
+   "autor": "Tilda Colher-Torta, cozinheira de caravana",
+   "pre": "Trinta anos de caravana me ensinaram três coisas: o fogo pega melhor quando ninguém olha, quem reclama da comida lava a panela, e quase tudo que tenta te comer também pode ser comido.\n> Ela serviu lobo e disse que era carneiro. Repeti. — carroceiro\n? As receitas copiadas entram no caderno da cozinha do acampamento e deixam a CD 1 menor.",
+   "caps": [
+    {
+     "nome": "Bicho de mato",
+     "receitas": [
+      {
+       "nome": "Costela de lobo do carroceiro",
+       "criatura": "Wolf",
+       "metodo": "brasa",
+       "classe": "fera",
+       "nivel": 1,
+       "preparo": "Tire o cheiro com vinagre e folha de louro, a noite inteira. Sem isso, o cachorro da caravana não chega perto de você por uma semana."
+      },
+      {
+       "nome": "Javali de três fogueiras",
+       "criatura": "Boar",
+       "metodo": "ensopado",
+       "classe": "fera",
+       "nivel": 2,
+       "preparo": "Doure numa, cozinhe em outra e termine nas brasas da terceira. Se só houver uma fogueira, tenha paciência três vezes."
+      },
+      {
+       "nome": "Pernil de urso com mel roubado",
+       "criatura": "Grizzly Bear",
+       "metodo": "brasa",
+       "classe": "fera",
+       "nivel": 3,
+       "preparo": "O mel é do próprio urso, se der para achar. Pincele só no fim, senão queima."
+      },
+      {
+       "nome": "Machado assado",
+       "criatura": "Axe Beak",
+       "metodo": "fritura",
+       "classe": "ave",
+       "nivel": 2,
+       "preparo": "A ave corre mais do que cozinha. Bata as coxas com o cabo da faca até elas desistirem."
+      },
+      {
+       "nome": "Águia de desculpas",
+       "criatura": "Giant Eagle",
+       "metodo": "caldo",
+       "classe": "ave",
+       "nivel": 3,
+       "preparo": "Confira antes se ela não fala. Depois confira de novo."
+      }
+     ]
+    },
+    {
+     "nome": "Bicho de água",
+     "receitas": [
+      {
+       "nome": "Rã de panela funda",
+       "criatura": "Giant Frog",
+       "metodo": "fritura",
+       "classe": "reptil",
+       "nivel": 1,
+       "preparo": "Só as pernas, e de tampa fechada: elas pulam mesmo sem o resto."
+      },
+      {
+       "nome": "Jacaré à moda do barqueiro",
+       "criatura": "Crocodile",
+       "metodo": "brasa",
+       "classe": "reptil",
+       "nivel": 2,
+       "preparo": "O rabo é a única parte que vale a viagem. Corte em rodelas grossas."
+      },
+      {
+       "nome": "Tubarão no sal",
+       "criatura": "Great White Shark",
+       "metodo": "conserva",
+       "classe": "peixe",
+       "nivel": 4,
+       "preparo": "Troque o sal três vezes. Na primeira ele cheira a remédio; na terceira, a jantar."
+      },
+      {
+       "nome": "Tentáculo batido",
+       "criatura": "Giant Octopus",
+       "metodo": "ensopado",
+       "classe": "tentaculo",
+       "nivel": 8,
+       "preparo": "Bata quarenta vezes na pedra, contando alto. Quem perde a conta recomeça."
+      },
+      {
+       "nome": "Garra do recife na manteiga",
+       "criatura": "Reefclaw",
+       "metodo": "caldo",
+       "classe": "casca",
+       "nivel": 1,
+       "preparo": "Quebre as pinças com o cabo da espada. O dono da espada come primeiro, por justiça."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coz-patas",
+   "tipo": "culinaria",
+   "nome": "Mais de Seis Patas",
+   "img": "book-purple-gem",
+   "texto": "A capa mostra um garfo. O garfo está fugindo.",
+   "autor": "Boticário Ruvo Meiafolha",
+   "pre": "Meu mestre dizia que a repulsa é só fome mal informada. Este livro informa.\n> Depois da décima patinha você para de contar e começa a pedir. — aprendiz\n! no segundo inverno do livro | O autor passou um mês inteiro numa caverna sem ver um único boi. Voltou mais gordo.",
+   "caps": [
+    {
+     "nome": "Com veneno, sem veneno",
+     "receitas": [
+      {
+       "nome": "Espetinho de centopeia",
+       "criatura": "Giant Centipede",
+       "metodo": "fritura",
+       "classe": "inseto",
+       "nivel": -1,
+       "preparo": "Fora a cabeça e o segundo anel. O resto fica crocante em dois minutos.",
+       "elemento": "poison"
+      },
+      {
+       "nome": "Aranha caçadora na folha",
+       "criatura": "Hunting Spider",
+       "metodo": "brasa",
+       "classe": "inseto",
+       "nivel": 1,
+       "preparo": "Embrulhe em folha molhada. As patas soltam sozinhas quando está no ponto."
+      },
+      {
+       "nome": "Cauda de escorpião-gigante",
+       "criatura": "Giant Scorpion",
+       "metodo": "caldo",
+       "classe": "casca",
+       "nivel": 3,
+       "preparo": "O ferrão sai inteiro, com pinça e boa luz. O caldo cuida do que sobrou.",
+       "elemento": "poison"
+      },
+      {
+       "nome": "Verme das cavernas em postas",
+       "criatura": "Cave Worm",
+       "metodo": "conserva",
+       "classe": "inseto",
+       "nivel": 13,
+       "preparo": "Uma posta alimenta a caravana. Lave o que ele andou comendo: às vezes são moedas."
+      }
+     ]
+    },
+    {
+     "nome": "Casca dura",
+     "receitas": [
+      {
+       "nome": "Miolo de ankhrav",
+       "criatura": "Ankhrav",
+       "metodo": "brasa",
+       "classe": "casca",
+       "nivel": 3,
+       "preparo": "Asse dentro da própria casca, virada para baixo, como uma panela que já vem temperada.",
+       "elemento": "acid"
+      },
+      {
+       "nome": "Lombo de bulette",
+       "criatura": "Bulette",
+       "metodo": "ensopado",
+       "classe": "casca",
+       "nivel": 8,
+       "preparo": "A barbatana é só enfeite. O lombo fica debaixo da segunda placa e pede um dia de fogo."
+      },
+      {
+       "nome": "Remorhaz que se cozinha sozinho",
+       "criatura": "Remorhaz",
+       "metodo": "brasa",
+       "classe": "casca",
+       "nivel": 7,
+       "preparo": "Nem acenda o fogo. Abra as costas, ponha a carne ali em cima e espere ele esfriar.",
+       "elemento": "fire"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coz-gosma",
+   "tipo": "culinaria",
+   "nome": "Gosma à Mesa",
+   "img": "book-embossed-jewel-gold-green",
+   "texto": "Páginas enceradas. O motivo aparece no capítulo dois.",
+   "autor": "Dona Ismera, taverna do Balde Furado",
+   "pre": "Ninguém acredita em mim antes da sobremesa.\n> Tinha gosto do que eu mais queria comer. Isso me preocupou. — freguês\n? Gosmas quase não têm sabor próprio: o segundo ingrediente da panela manda no prato.",
+   "caps": [
+    {
+     "nome": "Gelatinas",
+     "receitas": [
+      {
+       "nome": "Cubo em cubos",
+       "criatura": "Gelatinous Cube",
+       "metodo": "conserva",
+       "classe": "gosma",
+       "nivel": 3,
+       "preparo": "Coe três vezes. Guarde o que ficar na peneira: costuma ser um anel."
+      },
+      {
+       "nome": "Pudim negro de colher",
+       "criatura": "Black Pudding",
+       "metodo": "caldo",
+       "classe": "gosma",
+       "nivel": 7,
+       "preparo": "Só em panela de pedra. A de ferro vira parte da receita."
+      },
+      {
+       "nome": "Geleia ocre",
+       "criatura": "Ochre Jelly",
+       "metodo": "conserva",
+       "classe": "gosma",
+       "nivel": 5,
+       "preparo": "Não corte: ela entende como um convite para virar duas."
+      },
+      {
+       "nome": "Macarrão de esgoto (não conte)",
+       "criatura": "Sewer Ooze",
+       "metodo": "fritura",
+       "classe": "gosma",
+       "nivel": 1,
+       "preparo": "Vinagre, limão e uma boa mentira sobre a origem."
+      }
+     ]
+    },
+    {
+     "nome": "Chapéus e raízes",
+     "receitas": [
+      {
+       "nome": "Fungo violeta grelhado",
+       "criatura": "Violet Fungus",
+       "metodo": "brasa",
+       "classe": "cogumelo",
+       "nivel": 3,
+       "preparo": "Pano no nariz até a pele escurecer. Depois é só alho."
+      },
+      {
+       "nome": "Sopa do Gritador",
+       "criatura": "Shrieker",
+       "metodo": "ensopado",
+       "classe": "cogumelo",
+       "nivel": -1,
+       "preparo": "Ele grita enquanto ferve. Cante junto que passa mais rápido."
+      },
+      {
+       "nome": "Monte de musgo refogado",
+       "criatura": "Shambler",
+       "metodo": "ensopado",
+       "classe": "planta",
+       "nivel": 6,
+       "preparo": "Escolha as folhas de dentro, que não levaram raio."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coz-feras",
+   "tipo": "culinaria",
+   "nome": "O Que Fazer com um Urso-Coruja",
+   "img": "book-worn-red",
+   "texto": "Livro grosso, escrito por alguém que sobreviveu a todos os capítulos.",
+   "autor": "Ansgar Meio-Bigode, caçador aposentado",
+   "pre": "A pergunta que mais me fazem é se tem gosto de urso ou de coruja. A resposta é que depende de que lado você mordeu.\n> A receita começa com 'primeiro, sobreviva'. Achei honesto. — leitora",
+   "caps": [
+    {
+     "nome": "Metade isso, metade aquilo",
+     "receitas": [
+      {
+       "nome": "Urso-coruja de forno enterrado",
+       "criatura": "Owlbear",
+       "metodo": "brasa",
+       "classe": "fera",
+       "nivel": 4,
+       "preparo": "Cave um buraco do tamanho dele, forre de pedra quente e cubra. Doze horas. Alguém fica acordado, por causa do cheiro e do que ele atrai."
+      },
+      {
+       "nome": "Asa de grifo com ervas",
+       "criatura": "Griffon",
+       "metodo": "brasa",
+       "classe": "ave",
+       "nivel": 4,
+       "preparo": "Peça licença ao dono, se houver dono. A asa rende mais que a coxa."
+      },
+      {
+       "nome": "Coxa de hipogrifo",
+       "criatura": "Hippogriff",
+       "metodo": "ensopado",
+       "classe": "ave",
+       "nivel": 2,
+       "preparo": "Da cintura para trás é cavalo e pede fogo lento. Não misture as duas metades na mesma panela."
+      },
+      {
+       "nome": "Lombo de manticora",
+       "criatura": "Manticore",
+       "metodo": "conserva",
+       "classe": "fera",
+       "nivel": 6,
+       "preparo": "Tire os espinhos da cauda antes de qualquer coisa. Guarde: vendem bem."
+      },
+      {
+       "nome": "Roca para cinquenta",
+       "criatura": "Roc",
+       "metodo": "ensopado",
+       "classe": "ave",
+       "nivel": 9,
+       "preparo": "Meça a panela em carroças. O pescoço sozinho é um banquete de casamento."
+      }
+     ]
+    },
+    {
+     "nome": "Olhe para o outro lado",
+     "receitas": [
+      {
+       "nome": "Basilisco de olhos vendados",
+       "criatura": "Basilisk",
+       "metodo": "caldo",
+       "classe": "reptil",
+       "nivel": 5,
+       "preparo": "Cozinhe de costas ou por um espelho até ter certeza. A certeza demora."
+      },
+      {
+       "nome": "Cocatriz ao molho pardo",
+       "criatura": "Cockatrice",
+       "metodo": "fritura",
+       "classe": "ave",
+       "nivel": 3,
+       "preparo": "As penas do pescoço ainda endurecem os dedos no dia seguinte. Use luva grossa."
+      },
+      {
+       "nome": "Hidra, uma cabeça por convidado",
+       "criatura": "Hydra",
+       "metodo": "ensopado",
+       "classe": "reptil",
+       "nivel": 6,
+       "preparo": "Corte e ferva cada pescoço antes do próximo. Esquecer a ordem resulta em mais convidados."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coz-dragoes",
+   "tipo": "culinaria",
+   "nome": "A Mesa do Dragão",
+   "img": "book-embossed-jewel-silver-purple",
+   "texto": "Encadernado em algo que ainda está morno. O preço está em outro livro.",
+   "autor": "Chef Valdemara Escama-de-Prata",
+   "pre": "Cozinhei para dois reis e para um dragão. Só o dragão devolveu o prato, e tinha razão.\n> Comi um pedaço do tamanho de um dedal. Fiquei três dias querendo morar numa caverna. — escriba da corte\n! uma vez só | O jantar terminou antes da sobremesa, porque a mãe do prato principal chegou.",
+   "caps": [
+    {
+     "nome": "Os parentes menores",
+     "receitas": [
+      {
+       "nome": "Wyverna na lenha verde",
+       "criatura": "Wyvern",
+       "metodo": "brasa",
+       "classe": "dragao",
+       "nivel": 6,
+       "preparo": "O ferrão tem veneno para uma aldeia. Corte a cauda dois palmos antes dele e enterre o resto.",
+       "elemento": "poison"
+      },
+      {
+       "nome": "Draco do rio na frigideira",
+       "criatura": "River Drake",
+       "metodo": "fritura",
+       "classe": "dragao",
+       "nivel": 3,
+       "preparo": "A bolsa de ácido fica atrás da língua. Se furar, a frigideira vira peneira.",
+       "elemento": "acid"
+      },
+      {
+       "nome": "Draco flamejante, malpassado",
+       "criatura": "Flame Drake",
+       "metodo": "brasa",
+       "classe": "dragao",
+       "nivel": 5,
+       "preparo": "Ele já vem quente por dentro. Um minuto de cada lado basta.",
+       "elemento": "fire"
+      },
+      {
+       "nome": "Draco da selva defumado",
+       "criatura": "Jungle Drake",
+       "metodo": "conserva",
+       "classe": "dragao",
+       "nivel": 6,
+       "preparo": "Fumaça de madeira doce por duas noites, com janela aberta.",
+       "elemento": "poison"
+      }
+     ]
+    },
+    {
+     "nome": "Os que têm nome",
+     "receitas": [
+      {
+       "nome": "Filé debaixo da asa",
+       "criatura": "Horned Dragon (Young)",
+       "metodo": "brasa",
+       "classe": "dragao",
+       "nivel": 8,
+       "preparo": "O único corte macio de um dragão. Sal, fogo, silêncio. Fale dele depois, nunca durante.",
+       "elemento": "poison"
+      },
+      {
+       "nome": "Caldo de tutano de dragão adulto",
+       "criatura": "Horned Dragon (Adult)",
+       "metodo": "caldo",
+       "classe": "dragao",
+       "nivel": 12,
+       "preparo": "O osso racha com cunha de ferro e marreta. Três dias de fervura. Quem mexe a panela reveza de hora em hora.",
+       "elemento": "poison"
+      }
+     ]
+    }
+   ],
+   "raridade": "rare"
   }
  ]
 }

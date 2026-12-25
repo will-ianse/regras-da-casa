@@ -1,7 +1,7 @@
 <div class="tm">
   <aside class="tm-lado">
     <div class="tm-capa"><img src="{{img}}" alt=""><b>{{nome}}</b>{{#if autor}}<i class="tm-autor">{{autor}}</i>{{/if}}<small><i class="fa-solid {{tipo.icone}}"></i> {{tipo.nome}}</small></div>
-    <nav>{{#if temPre}}<a data-action="cap" data-id="_pre" class="{{#if noPre}}ativo{{/if}}"><span>Prefácio</span></a>{{/if}}{{#each caps}}<a data-action="cap" data-id="{{id}}" class="{{#if ativo}}ativo{{/if}}"><span>{{nome}}</span><em data-tooltip="{{#if @root.bestas}}Criaturas que o grupo sabe com certeza{{else}}Fórmulas que {{@root.ator}} já sabe{{/if}}">{{n}}</em></a>{{/each}}</nav>
+    <nav>{{#if temPre}}<a data-action="cap" data-id="_pre" class="{{#if noPre}}ativo{{/if}}"><span>Prefácio</span></a>{{/if}}{{#each caps}}<a data-action="cap" data-id="{{id}}" class="{{#if ativo}}ativo{{/if}}"><span>{{nome}}</span><em data-tooltip="{{#if @root.bestas}}Criaturas que o grupo sabe com certeza{{else if @root.panela}}Receitas que já estão no caderno{{else}}Fórmulas que {{@root.ator}} já sabe{{/if}}">{{n}}</em></a>{{/each}}</nav>
     {{#if texto}}<p class="tm-texto">{{texto}}</p>{{/if}}
     {{#if gm}}<button type="button" data-action="editar"><i class="fa-solid fa-pen"></i> Editar o livro</button>{{/if}}
   </aside>
@@ -13,12 +13,14 @@
     {{#if lista}}
     {{#if pode}}
     <div class="tm-acoes">
-      {{#unless umSo}}<label>Quem estuda <select name="quem">{{#each quem}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>{{/unless}}
+      {{#unless (or umSo panela)}}<label>Quem estuda <select name="quem">{{#each quem}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select></label>{{/unless}}
       {{#if bestas}}
         <button type="button" data-action="ler" {{#if lido}}disabled{{/if}} data-tooltip="As criaturas entram no bestiário por alto: aparência, traços, faixas de defesa e PV, tipos de fraqueza e resistência"><i class="fa-solid fa-book-open"></i> {{#if lido}}Capítulo lido{{else}}Ler o capítulo{{/if}}</button>
         {{#if tudo}}<span class="tm-ok"><i class="fa-solid fa-graduation-cap"></i> O grupo já aprendeu tudo daqui</span>
         {{else}}{{#each pericias}}<button type="button" data-action="estudar" data-slug="{{slug}}" {{#if (and @root.hoje (not @root.gm))}}disabled{{/if}} data-tooltip="Um teste para o capítulo todo, contra a dificuldade de cada criatura, com +2 pelo livro aberto. Uma vez por dia do jogo."><i class="fa-solid fa-dice-d20"></i> Estudar: {{nome}} {{mod}}</button>{{/each}}
         {{#if hoje}}<small>{{ator}} já estudou este capítulo hoje.</small>{{/if}}{{/if}}
+      {{else if panela}}
+        {{#if tudo}}<span class="tm-ok"><i class="fa-solid fa-utensils"></i> Tudo daqui já está no caderno da cozinha</span>{{else}}<button type="button" data-action="copiar" data-tooltip="As receitas entram no caderno como conhecidas: CD 1 menor na panela"><i class="fa-solid fa-pen-nib"></i> Copiar para o caderno da cozinha</button>{{/if}}
       {{else}}
         {{#if tudo}}<span class="tm-ok"><i class="fa-solid fa-graduation-cap"></i> {{ator}} já sabe tudo deste capítulo</span>
         {{else}}<button type="button" data-action="receitas"><i class="fa-solid fa-hammer"></i> Estudar o capítulo (1 dia de folga)</button>{{/if}}

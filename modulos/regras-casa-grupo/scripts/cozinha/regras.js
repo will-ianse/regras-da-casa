@@ -69,7 +69,7 @@ export const precoDaPorcao = (classe, nivel) => Math.round((Math.max(0, nivel) +
 /** Porções que o corte rende, pelo grau (3 crítico … 0 falha crítica). */
 export const rende = (tamanho, grau) => { const n = PORCOES[tamanho] ?? 4; return grau >= 3 ? Math.ceil(n * 1.5) : grau === 2 ? n : grau === 1 ? Math.max(1, Math.floor(n / 2)) : 0; };
 
-const ELEMENTO = { fire: "fogo", cold: "frio", electricity: "eletricidade", acid: "ácido", sonic: "sônico", poison: "veneno" };
+export const ELEMENTO = { fire: "fogo", cold: "frio", electricity: "eletricidade", acid: "ácido", sonic: "sônico", poison: "veneno" };
 export const bonusDe = (nivel) => nivel >= 15 ? 2 : 1;
 export const resistDe = (nivel) => 1 + Math.floor(Math.max(0, nivel) / 4);
 /** Regras do PF2e e texto do que um ingrediente faz. */
@@ -102,6 +102,8 @@ export function prato(ingredientes, metodo, grau, nome) {
     efeito: usa.length ? { nome, horas, grupo: "refeicao", regras, texto: `${texto.join("; ")}.`.replace(/^./, c => c.toUpperCase()), img: CLASSES[p.classe].prato } : null,
     desc: grau <= 0 ? "Tem cheiro de erro. Quem comer vai se arrepender." : grau === 1 ? "Passou do ponto. Enche a barriga, e só." : `${m.conta} ${CLASSES[p.classe].sabor}` };
 }
+/** A receita do caderno para esta criatura e modo, mesmo que o nome esteja em português na ficha. */
+export const acharReceita = (cad, criatura, metodo) => cad[chaveDe(criatura, metodo)] ?? Object.values(cad).find(r => r.metodo === metodo && nomePt(r.criatura).nome === nomePt(criatura).nome) ?? null;
 /** Chave da receita no caderno: criatura principal + modo. */
 export const chaveDe = (criatura, metodo) => `${String(criatura).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}--${metodo}`;
 

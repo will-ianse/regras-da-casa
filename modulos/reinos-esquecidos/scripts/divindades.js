@@ -16,7 +16,9 @@ async function simbolos() {
 /** Mestre ativo: cria o compêndio ou põe em dia. O que o Mestre mudou à mão fica como está. */
 export async function sincronizarDivindades({ forcar = false } = {}) {
   await carregado; if (!game.users.activeGM?.isSelf) return 0;
-  if (!forcar && pack() && ajuste("versaoDivindades") >= D.versaoDivindades) return 0;
+  if (!forcar && pack() && ajuste("versaoDivindades") >= D.versaoDivindades) { // em dia, a não ser que outro módulo tenha trazido um deus novo
+    const tem = new Set([...await pack().getIndex({ fields: [`flags.${ID}.deus`] })].map(i => i.flags?.[ID]?.deus)); if (D.divindades.every(d => tem.has(d.id))) return 0;
+  }
   ui.notifications.info("Reinos Esquecidos: montando as divindades…");
   const p = pack() ?? await foundry.documents.collections.CompendiumCollection.createCompendium({ label: "Divindades de Faerûn", name: NOME, type: "Item" });
   const Pasta = foundry.utils.getDocumentClass("Folder"), Item_ = foundry.utils.getDocumentClass("Item"), op = { pack: p.collection, reinos: true };

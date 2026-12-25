@@ -39,9 +39,10 @@
     </div>
 
   {{else}}
+    {{#if gm}}<p class="cz-topo"><button type="button" data-action="nova"><i class="fa-solid fa-plus"></i> Receita nova</button></p>{{/if}}
     <div class="cz-receitas">{{#each receitas}}<article><img src="{{img}}" alt=""><div><h3>{{nome}} {{#if dominada}}<i class="fa-solid fa-star" data-tooltip="Dominada: CD 2 menor"></i>{{/if}}</h3>
       <p class="cz-faz">{{faz}}</p><p>{{preparo}} {{conta}}</p><p class="cz-nota">{{sabor}}</p>{{#if nota}}<p class="cz-anot">{{nota}}</p>{{/if}}
-      <small>{{metodoNome}}, por {{por}}, feita {{vezes}}×{{#if ../gm}} <a data-action="anotar" data-id="{{id}}"><i class="fa-solid fa-pen"></i> anotar</a> <a data-action="rasgar" data-id="{{id}}"><i class="fa-solid fa-trash"></i></a>{{/if}}</small></div></article>
+      <small>{{metodoNome}}, de {{bicho}}, nível {{nivel}}{{#if por}}, por {{por}}{{/if}}{{#if vezes}}, feita {{vezes}}×{{/if}}{{#if ../gm}} <a data-action="editar" data-id="{{id}}"><i class="fa-solid fa-pen"></i> editar</a> <a data-action="rasgar" data-id="{{id}}"><i class="fa-solid fa-trash"></i></a>{{/if}}</small></div></article>
     {{else}}<p class="cz-vazio">O caderno está em branco. Cada prato que dá certo vira uma receita, e a próxima vez fica mais fácil.</p>{{/each}}</div>
   {{/if}}
   </div>{{/if}}

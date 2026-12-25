@@ -3,8 +3,8 @@
 // O capítulo se enche puxando do compêndio (traço, nível, tipo) ou arrastando.
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { esc, TIPOS, lerLivro, packLivros, procurar, resumoDoDoc, gravarLivro, apagarLivro, fontesPossiveis, capa } from "./dados.js";
-import { precoSugerido, nivelSugerido, escreverTexto, CENARIOS } from "./regras.js";
+import { esc, TIPOS, lerLivro, packLivros, procurar, resumoDoDoc, gravarLivro, apagarLivro, fontesPossiveis, capa, cozinha, itemDeReceita } from "./dados.js";
+import { precoSugerido, nivelSugerido, escreverTexto, CENARIOS, pastaDoLivro } from "./regras.js";
 import { textoDe, autorDe, cenario } from "./lore.js";
 import { abrirLivroCasa } from "./janela.js";
 import { personagens } from "./estudo.js";
@@ -23,8 +23,8 @@ class Biblioteca extends HandlebarsApplicationMixin(ApplicationV2) {
   static PARTS = { main: { template: `modules/regras-casa-bestiario/templates/livros-editor.hbs`, scrollable: [".tm-pagina"] } };
   async _prepareContext() {
     const livros = (await packLivros()?.getDocuments() ?? []).filter(lerLivro);
-    return { biblioteca: true, busca: this.busca ?? "", cenarios: Object.entries(CENARIOS).map(([id, nome]) => ({ id, nome, sel: id === cenario() })), grupos: Object.entries(TIPOS).map(([id, t]) => ({ id, ...t, fechado: !!this.fechados?.has(id), livros: livros.filter(d => lerLivro(d).tipo === id).sort((a, b) => a.name.localeCompare(b.name))
-      .map(d => ({ uuid: d.uuid, nome: d.name, img: d.img, raro: { uncommon: "incomum", rare: "raro", unique: "único" }[d.system.traits.rarity] ?? "", rar: d.system.traits.rarity, info: `Nível ${d.system.level.value} · ${d.system.price.value?.toString?.() ?? ""}`, n: lerLivro(d).caps.reduce((s, c) => s + c.itens.length, 0) })) })) };
+    return { biblioteca: true, busca: this.busca ?? "", cenarios: Object.entries(CENARIOS).map(([id, nome]) => ({ id, nome, sel: id === cenario() })), grupos: Object.entries(TIPOS).map(([id, t]) => ({ id, ...t, fechado: !!this.fechados?.has(id), livros: livros.filter(d => lerLivro(d).tipo === id).length, pastas: Object.entries(Object.groupBy(livros.filter(d => lerLivro(d).tipo === id), d => d.folder && d.folder.name !== t.pasta ? d.folder.name : "")).sort(([a], [b]) => a.localeCompare(b, "pt")).map(([nome, l]) => ({ nome, livros: l.sort((a, b) => a.name.localeCompare(b.name, "pt", { numeric: true }))
+      .map(d => ({ uuid: d.uuid, nome: d.name, img: d.img, raro: { uncommon: "incomum", rare: "raro", unique: "único" }[d.system.traits.rarity] ?? "", rar: d.system.traits.rarity, info: `Nível ${d.system.level.value} · ${d.system.price.value?.toString?.() ?? ""}`, n: lerLivro(d).caps.reduce((s, c) => s + c.itens.length, 0) })) })) })) };
   }
   _onRender(c, o) {
     super._onRender?.(c, o); const el = this.element, sem = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -53,19 +53,19 @@ class EditorLivro extends HandlebarsApplicationMixin(ApplicationV2) {
     super({ id: `rotr-editor-livro-${foundry.utils.randomID(6)}` });
     const l = lerLivro(item);
     this.item = item;
-    this.l = l ? { id: l.id, tipo: l.tipo, nome: item.name, img: item.img, texto: l.texto ?? "", autor: autorDe(l), pre: escreverTexto(textoDe(l)), preco: (item.system.price.value?.copperValue ?? 0) / 100, nivel: item.system.level.value, raridade: item.system.traits.rarity,
-      caps: foundry.utils.deepClone(l.caps).map(c => ({ ...novoCap(1), ...c, lore: escreverTexto(textoDe(l, c.id)) })) } : { id: "", tipo, nome: "", img: capa(tipo === "receitas" ? "book-worn-brown" : "book-red-exclamation"), texto: "", autor: "", pre: "", preco: null, nivel: null, raridade: "common", caps: [novoCap(1)] };
+    this.l = l ? { id: l.id, tipo: l.tipo, nome: item.name, img: item.img, texto: l.texto ?? "", autor: autorDe(l), pre: escreverTexto(textoDe(l)), preco: (item.system.price.value?.copperValue ?? 0) / 100, nivel: item.system.level.value, raridade: item.system.traits.rarity, pasta: l.pasta ?? (item.pack && item.folder?.folder ? item.folder.name : pastaDoLivro(l)),
+      caps: foundry.utils.deepClone(l.caps).map(c => ({ ...novoCap(1), ...c, lore: escreverTexto(textoDe(l, c.id)) })) } : { id: "", tipo, nome: "", img: capa(tipo === "receitas" ? "book-worn-brown" : "book-red-exclamation"), texto: "", autor: "", pre: "", preco: null, nivel: null, raridade: "common", pasta: "", caps: [novoCap(1)] };
   }
   static DEFAULT_OPTIONS = {
     classes: ["rotr-cartao", "rotr-tomo", "rotr-tomo-editor"], window: { title: "Criador de livros", icon: "fa-solid fa-book-medical", resizable: true },
     position: { width: 780, height: Math.min(window.innerHeight - 80, 720) },
-    actions: { capaImg: EditorLivro.#capa, novoCap: EditorLivro.#novoCap, tirarCap: EditorLivro.#tirarCap, puxar: EditorLivro.#puxar, tirar: EditorLivro.#tirar, limpar: EditorLivro.#limpar, salvar: EditorLivro.#salvar, apagar: EditorLivro.#apagar }
+    actions: { capaImg: EditorLivro.#capa, novoCap: EditorLivro.#novoCap, tirarCap: EditorLivro.#tirarCap, puxar: EditorLivro.#puxar, receitaNova: EditorLivro.#receitaNova, doCaderno: EditorLivro.#doCaderno, mudarReceita: EditorLivro.#mudarReceita, tirar: EditorLivro.#tirar, limpar: EditorLivro.#limpar, salvar: EditorLivro.#salvar, apagar: EditorLivro.#apagar }
   };
   static PARTS = { main: { template: `modules/regras-casa-bestiario/templates/livros-editor.hbs`, scrollable: [".tm-pagina"] } };
   async _prepareContext() {
     const l = this.l, bestas = l.tipo === "bestiario", niveis = l.caps.flatMap(c => c.itens.map(i => i.l));
     const tr = bestas ? CONFIG.PF2E.creatureTraits : { ...CONFIG.PF2E.equipmentTraits, ...CONFIG.PF2E.weaponTraits, ...CONFIG.PF2E.consumableTraits };
-    return { l, bestas, soLeitura: l.tipo === "leitura", tipo: TIPOS[l.tipo], noPack: !!this.item?.pack, copia: !!this.item && !this.item.pack, precoS: precoSugerido(l.tipo, niveis), nivelS: nivelSugerido(l.tipo, niveis),
+    return { l, bestas, panela: l.tipo === "culinaria", pastas: [...new Set((packLivros()?.folders ?? []).filter(f => f.folder?.name === TIPOS[l.tipo].pasta).map(f => f.name))].sort(), soLeitura: l.tipo === "leitura", tipo: TIPOS[l.tipo], noPack: !!this.item?.pack, copia: !!this.item && !this.item.pack, precoS: precoSugerido(l.tipo, niveis), nivelS: nivelSugerido(l.tipo, niveis),
       raridades: ["common", "uncommon", "rare", "unique"].map(r => ({ id: r, nome: game.i18n.localize(CONFIG.PF2E.rarityTraits[r]), sel: r === l.raridade })),
       tracos: Object.entries(tr).map(([id, n]) => ({ id, nome: game.i18n.localize(n) })),
       caps: l.caps.map((c, i) => ({ ...c, i, tipos: TIPOS_ITEM.map(([id, nome]) => ({ id, nome, sel: id === c.b.tipo })),
@@ -78,7 +78,7 @@ class EditorLivro extends HandlebarsApplicationMixin(ApplicationV2) {
       const c = this.l.caps[cx.dataset.cap];
       cx.querySelector("[data-nome]").addEventListener("change", (ev) => { c.nome = ev.target.value; });
       cx.querySelector("[data-lore]")?.addEventListener("change", (ev) => { c.lore = ev.target.value; });
-      if (this.l.tipo === "leitura") return;
+      if (["leitura", "culinaria"].includes(this.l.tipo)) return;
       cx.querySelectorAll("[data-b]").forEach(i => i.addEventListener("change", () => { c.b[i.dataset.b] = i.type === "checkbox" ? i.checked : i.type === "number" ? Number(i.value) : i.value; }));
       cx.addEventListener("dragover", (ev) => ev.preventDefault());
       cx.addEventListener("drop", async (ev) => {
@@ -98,6 +98,13 @@ class EditorLivro extends HandlebarsApplicationMixin(ApplicationV2) {
       raridades: b.raros ? ["common", "uncommon", "rare", "unique"] : ["common", "uncommon"], ...(b.nome.trim() ? { nome: b.nome.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&") } : {}), ...(b.fonte === "amplo" ? { amplo: true } : b.fonte ? { fontes: [b.fonte] } : {}) });
     if (achou.length > 80) return ui.notifications.warn(`${achou.length} resultados: aperte o nível ou o traço (o máximo por vez é 80).`);
     const n = this.#por(c, achou); ui.notifications.info(n ? `${n} no capítulo.` : achou.length ? "Já estavam todos no capítulo." : "Nada com esse traço e nível.");
+  }
+  static async #receitaNova(ev, a) { const c = this.l.caps[a.closest("[data-cap]").dataset.cap], r = await cozinha()?.formulario({}, "Receita nova"); if (r) this.#por(c, [itemDeReceita(r)]); }
+  static async #mudarReceita(ev, a) { const c = this.l.caps[a.closest("[data-cap]").dataset.cap], i = c.itens.find(x => x.u === a.dataset.u), r = i && await cozinha()?.formulario(i.c, i.n); if (!r) return; c.itens = c.itens.filter(x => x !== i); this.#por(c, [itemDeReceita(r)]); }
+  static async #doCaderno(ev, a) {
+    const c = this.l.caps[a.closest("[data-cap]").dataset.cap], l = Object.entries(cozinha()?.caderno() ?? {}).sort((x, y) => x[1].nome.localeCompare(y[1].nome)); if (!l.length) return ui.notifications.info("O caderno da cozinha está em branco.");
+    const r = await DialogV2.prompt({ window: { title: "Receitas do caderno" }, classes: ["rotr-dlg"], rejectClose: false, content: l.map(([k, x]) => `<label style="display:block"><input type="checkbox" name="${esc(k)}"> ${esc(x.nome)}</label>`).join(""), ok: { label: "Pôr no capítulo", callback: (e, b) => l.filter(([k]) => b.form.elements[k].checked).map(([, x]) => x) } });
+    if (r?.length) this.#por(c, r.map(({ vezes: _v, por: _p, dominio: _d, ...x }) => itemDeReceita(x)));
   }
   static #novoCap() { this.l.caps.push(novoCap(this.l.caps.length + 1)); this.render(); }
   static #tirarCap(ev, a) { this.l.caps.splice(Number(a.closest("[data-cap]").dataset.cap), 1); this.render(); }

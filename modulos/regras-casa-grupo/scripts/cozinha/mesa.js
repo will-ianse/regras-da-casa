@@ -3,7 +3,7 @@
 // grupo, pratos e o caderno de receitas. Jogador pede; o Mestre ativo grava.
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { classificar, rende, CLASSES, METODOS, FRESCO, cdDoNivel, cdDoPrato, servem, prato, chaveDe, nomeDoIngrediente, nomePt, precoDaPorcao, MINUTOS, efeitoDe } from "./regras.js";
+import { classificar, rende, CLASSES, METODOS, FRESCO, cdDoNivel, cdDoPrato, servem, prato, chaveDe, acharReceita, nomeDoIngrediente, nomePt, precoDaPorcao, MINUTOS, efeitoDe } from "./regras.js";
 import { criarParaLevar, estragou, feitoEfetivo, textoValidade } from "../pontes/lojas-levar.js";
 import { aplicarEfeito } from "../pontes/lojas-pedidos.js";
 import { companheirosDe } from "../grupo/dados.js";
@@ -59,7 +59,7 @@ export async function destrinchar(uuid, ator, pericia, relogio) {
 }
 export async function cozinhar({ lista, metodo, ator, pericia, nome, servir, relogio }) {
   const ings = ingredientes(), usa = lista.map(x => ({ ...ings.find(i => i.id === x.id), usar: x.qtd })).filter(i => i.nome && i.usar > 0); if (!usa.length) return;
-  const { cd } = cdDoPrato(usa, metodo, { utensilios: temUtensilios(ator), conhecida: caderno()[chaveDe(usa[0].criatura, metodo)]?.dominio ?? 0 }), r = await rolar(ator, pericia, cd, `Cozinhar: ${nome}`); if (!r) return;
+  const { cd } = cdDoPrato(usa, metodo, { utensilios: temUtensilios(ator), conhecida: acharReceita(caderno(), usa[0].criatura, metodo)?.dominio ?? 0 }), r = await rolar(ator, pericia, cd, `Cozinhar: ${nome}`); if (!r) return;
   await mandar({ acao: "cozinhar", lista: usa.map(i => ({ id: i.id, qtd: i.usar })), metodo, ator: ator.id, nome, servir, grau: r.grau, relogio }); return true; // cancelou a rolagem: a panela fica como está
 }
 
@@ -86,17 +86,20 @@ async function gravarCorte(d) {
 async function gravarPrato(d) {
   const q = conferir(d); if (!q || !METODOS[d.metodo]) return; const ings = ingredientes(), usa = d.lista.map(x => ({ ...ings.find(i => i.id === x.id), usar: Math.floor(x.qtd) }));
   if (!usa.length || usa.some(i => !i.nome || !(i.usar > 0) || i.usar > i.qtd || i.podre)) return ui.notifications.warn("Cozinha: algum ingrediente acabou ou estragou.");
-  const nome = String(d.nome || "Prato").slice(0, 80), total = usa.reduce((s, i) => s + i.usar, 0), p = prato(usa, d.metodo, q.grau, nome), n = servem(total, d.metodo), veneno = cdDoPrato(usa, d.metodo).veneno, cd = cdDoNivel(Math.max(...usa.map(i => i.nivel)));
+  const nome = String(d.nome || "Prato").slice(0, 80), total = usa.reduce((s, i) => s + i.usar, 0), sabida = acharReceita(caderno(), usa[0].criatura, d.metodo), na = sabida?.propria ? usa.map((i, n) => n ? i : { ...i, classe: sabida.classe ?? i.classe, elemento: sabida.elemento ?? i.elemento }) : usa, p = prato(na, d.metodo, q.grau, nome), n = servem(total, d.metodo), veneno = cdDoPrato(usa, d.metodo).veneno, cd = cdDoNivel(Math.max(...usa.map(i => i.nivel)));
+  if (sabida?.sabor && q.grau >= 2) p.desc = `${METODOS[d.metodo].conta} ${sabida.sabor}`; if (sabida?.efeito && p.efeito) p.efeito.texto = `${p.efeito.texto} ${sabida.efeito}`; // o que o Mestre escreveu na receita
   const acabou = usa.filter(i => i.usar >= i.qtd).map(i => i.id), sobra = usa.filter(i => i.usar < i.qtd).map(i => ({ _id: i.id, "system.quantity": i.qtd - i.usar })); if (sobra.length) await q.p.updateEmbeddedDocuments("Item", sobra); if (acabou.length) await q.p.deleteEmbeddedDocuments("Item", acabou);
   if (d.relogio && q.u.isGM) await game.time.advance(3600);
   let linha = "", resto = n;
   if (d.servir) { const quem = (q.p.members ?? []).filter(a => a.type === "character").slice(0, n); if (p.efeito) for (const a of quem) await aplicarEfeito(a, p.efeito, null); resto = n - quem.length; if (quem.length) linha = `<p>Comem: ${quem.map(a => esc(a.name)).join(", ")}.</p>`; }
   if (resto > 0 && !p.ruim) { await criarParaLevar(q.p, null, { nome, desc: p.desc, efeito: p.efeito, validade: p.validade, img: p.img }, resto); const it = q.p.items.filter(i => i.name === nome && i.getFlag(MODULO, "levar")).at(-1); await it?.setFlag(MODULO, "levar.refeicao", true); linha += `<p>${resto} ${resto > 1 ? "porções guardadas" : "porção guardada"} no estoque do grupo.</p>`; }
-  const chave = chaveDe(usa[0].criatura, d.metodo), antes = caderno()[chave]; let nova = "";
-  if (q.grau >= 2) { const dominio = q.grau === 3 ? 2 : Math.max(1, antes?.dominio ?? 0); await game.settings.set(MODULO, "cozinhaReceitas", { ...caderno(), [chave]: { nome: antes?.nome ?? nome, metodo: d.metodo, classe: usa[0].classe, nivel: Math.max(usa[0].nivel, antes?.nivel ?? -1), elemento: usa[0].elemento ?? null, criatura: usa[0].criatura, dominio, vezes: (antes?.vezes ?? 0) + 1, por: antes?.por ?? q.a.name, nota: antes?.nota ?? "" } }); nova = !antes ? "<p><i class='fa-solid fa-book-open'></i> Receita nova no caderno.</p>" : dominio > (antes.dominio ?? 0) ? "<p><i class='fa-solid fa-star'></i> Receita dominada.</p>" : ""; }
+  const antes = sabida, chave = Object.entries(caderno()).find(([, r]) => r === antes)?.[0] ?? (antes ? Object.entries(caderno()).find(([, r]) => r.criatura === antes.criatura && r.metodo === antes.metodo)?.[0] : null) ?? chaveDe(usa[0].criatura, d.metodo); let nova = "";
+  if (q.grau >= 2) { const dominio = q.grau === 3 ? 2 : Math.max(1, antes?.dominio ?? 0); await game.settings.set(MODULO, "cozinhaReceitas", { ...caderno(), [chave]: { ...(antes ?? {}), nome: antes?.nome ?? nome, metodo: d.metodo, classe: antes?.propria ? antes.classe : usa[0].classe, nivel: Math.max(usa[0].nivel, antes?.nivel ?? -1), elemento: antes?.propria ? antes.elemento ?? null : usa[0].elemento ?? null, criatura: antes?.criatura ?? usa[0].criatura, dominio, vezes: (antes?.vezes ?? 0) + 1, por: antes?.por ?? q.a.name, nota: antes?.nota ?? "" } }); nova = !antes ? "<p><i class='fa-solid fa-book-open'></i> Receita nova no caderno.</p>" : dominio > (antes.dominio ?? 0) ? "<p><i class='fa-solid fa-star'></i> Receita dominada.</p>" : ""; }
   const mal = p.ruim ? `<p>${d.servir ? "Quem comeu faz" : "O cheiro já basta: quem provar faz"} @Check[fortitude|dc:${cd + (veneno ? 2 : 0)}] ou fica enjoado ${veneno ? 2 : 1}. O resto vai para o mato.</p>` : "";
   return cartao(q.a, nome, `<img src="${p.img}" alt=""><p><em>${esc(p.desc)}</em></p>${p.efeito ? `<p><b>${esc(p.efeito.texto)}</b> Por ${p.efeito.horas} h.</p>` : ""}${linha}${mal}${nova}`);
 }
-export const mudarReceita = (chave, dados) => { const c = foundry.utils.deepClone(caderno()); if (dados) Object.assign(c[chave], dados); else delete c[chave]; return game.settings.set(MODULO, "cozinhaReceitas", c); };
+export const gravarCaderno = (c) => game.settings.set(MODULO, "cozinhaReceitas", c);
+/** Muda (ou tira) uma receita. Se a criatura ou o modo mudarem, ela troca de página. */
+export const mudarReceita = (chave, dados) => { const c = foundry.utils.deepClone(caderno()); if (!dados) delete c[chave]; else { const r = { ...c[chave], ...dados }; delete c[chave]; c[chaveDe(r.criatura, r.metodo)] = r; } return gravarCaderno(c); };
 export function ouvir() { game.socket.on(SOCKET, (p) => { if (p?.tipo === "cozinha" && game.users.activeGM?.isSelf) gravar(p); }); }
 export { nomePt };

@@ -10,7 +10,7 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { acharPorChave, registrarLeitura, confirmarEstudo, entrada, atorDaEntrada, souGMAtivo } from "../bestiario/dados.js";
 import { recordarDoAtor } from "../bestiario/ficha.js";
 import { grauDoTeste } from "../bestiario/regras.js";
-import { lerLivro, esc } from "./dados.js";
+import { lerLivro, esc, cozinha } from "./dados.js";
 import { cenario } from "./lore.js";
 import { diaDoJogo, chaveEstudo, tentouHoje, faltam, TALENTOS } from "./regras.js";
 
@@ -54,6 +54,17 @@ async function executarLeitura({ item: uuid, cap: capId, ator, uid }, { avisar =
   if (avisar && novas.length) await falar(`<p><i class="fa-solid fa-book-open"></i> <b>${esc(quem)}</b> leu <b>${esc(cap.nome)}</b>, de <em>${esc(item.name)}</em>. No bestiário, por alto:</p>
     <p>${novas.map(f => `<a data-bt-abrir="${f.id}">${esc(f.nome)}</a>`).join(", ")}</p>`);
   return feitos;
+}
+
+// ---- Copiar (cozinha) -----------------------------------------------------------------
+export async function copiarReceitas(item, capId, actor) {
+  if (!podeLer(item)) return ui.notifications.warn("Este exemplar não está com vocês."); if (!cozinha()) return ui.notifications.warn("A cozinha do acampamento está desligada.");
+  const p = { tipo: "livro-cozinha", item: item.uuid, cap: capId, ator: actor?.id ?? "", uid: game.user.id }; if (souGMAtivo()) return gravarReceitas(p); if (!game.users.activeGM) return ui.notifications.warn("O Mestre precisa estar conectado."); game.socket.emit(SOCKET, p);
+}
+async function gravarReceitas({ item: uuid, cap: capId, ator, uid }) {
+  const item = await fromUuid(uuid), cap = capitulo(item, capId), user = game.users.get(uid); if (!cap || !user || !podeLer(item, user) || lerLivro(item).tipo !== "culinaria") return;
+  const novas = await cozinha()?.aprender(cap.itens.map(i => i.c).filter(Boolean), item.name) ?? []; if (!novas.length) return;
+  await falar(`<p><i class="fa-solid fa-utensils"></i> <b>${esc(game.actors.get(ator)?.name ?? user.name)}</b> copiou <b>${esc(cap.nome)}</b>, de <em>${esc(item.name)}</em>, para o caderno da cozinha:</p><p>${novas.map(esc).join(", ")}.</p>`);
 }
 
 // ---- Estudar (bestiário) ----------------------------------------------------------
@@ -132,7 +143,7 @@ async function responder(message, acao) {
 }
 
 export function registrarEstudo() {
-  game.socket.on(SOCKET, (p) => { if (p?.tipo === "livro-ler" && souGMAtivo()) executarLeitura(p).catch(e => console.error("rotr | livro", e)); });
+  game.socket.on(SOCKET, (p) => { if (["livro-ler", "livro-cozinha"].includes(p?.tipo) && souGMAtivo()) (p.tipo === "livro-ler" ? executarLeitura(p) : gravarReceitas(p)).catch(e => console.error("rotr | livro", e)); });
   Hooks.on("createChatMessage", (m) => { aoRolar(m).catch(e => console.error("rotr | estudo", e)); });
   Hooks.on("renderChatMessageHTML", (m, html) => {
     const cx = (html instanceof HTMLElement ? html : html?.[0])?.querySelector("[data-lv-pedido]"); if (!cx) return;

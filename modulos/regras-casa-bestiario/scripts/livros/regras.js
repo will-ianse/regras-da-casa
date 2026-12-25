@@ -51,6 +51,8 @@ export function filtrarIndice(indice, regra = {}) {
     if (!rar.includes(s.traits?.rarity ?? "common")) return false;
     if (lista(regra.tipos).length && !regra.tipos.includes(e.type)) return false;
     if (lista(regra.categorias).length && !regra.categorias.includes(s.category)) return false;
+    if (regra.especifico && !(s.specific && (s.specific.runes || s.specific.material))) return false; // arma, armadura ou escudo mágico com nome próprio
+    if (lista(regra.grupos).length && !regra.grupos.includes(s.group)) return false;
     const temTraco = !lista(regra.tracos).length || regra.tracos.some(t => tr.includes(t)), temNome = !nome || nome.test(e.name);
     if (regra.ou ? !(regra.tracos.some(t => tr.includes(t)) || nome?.test(e.name)) : !(temTraco && temNome)) return false; // `ou`: basta o traço ou o nome
     if (lista(regra.todos).some(t => !tr.includes(t))) return false;
@@ -75,9 +77,15 @@ const PRECO_FORMULA = [0.5, 1, 2, 3, 5, 8, 13, 18, 25, 35, 50, 70, 100, 150, 225
 export function precoSugerido(tipo, niveis) {
   if (!niveis.length) return 1;
   if (tipo === "receitas") return Math.max(1, Math.round(niveis.reduce((s, n) => s + PRECO_FORMULA[Math.max(0, Math.min(20, n))], 0) * 0.8));
+  if (tipo === "culinaria") return Math.max(1, Math.round(PRECO_FORMULA[Math.min(20, nivelSugerido(tipo, niveis))] * 1.5)); // livro de cozinha é barato
   return Math.max(5, Math.round(PRECO_FORMULA[Math.min(20, nivelSugerido(tipo, niveis))] * 5));
 }
 export const nivelSugerido = (tipo, niveis) => (niveis.length ? Math.max(0, Math.round(niveis.reduce((a, b) => a + b, 0) / niveis.length)) : 0);
+
+/** Pasta do livro dentro do compêndio, pelo começo do id. */
+const PASTAS = [[/^(runas-|armas-anas-2)/, "Runas"], [/^bombas/, "Bombas"], [/^(boticario|mutagenicos)/, "Elixires e mutagênicos"], [/^venenos/, "Venenos"], [/^pocoes/, "Poções"], [/^(talismas|fulus)/, "Talismãs e fulus"], [/^armadilhas/, "Armadilhas"], [/^municao/, "Munição"], [/^cajados/, "Cajados"], [/^instrumentos/, "Instrumentos"], [/^(vestir|mao-)/, "Roupas e acessórios"], [/^(engenhocas|bancada)/, "Engenhocas"], [/^arreios/, "Arreios e bardas"], [/^esp-armas/, "Armas mágicas com nome"], [/^esp-/, "Armaduras e escudos com nome"], [/^armas-/, "Armas dos povos"],
+  [/^b-(goblins|hobgoblins|orcs|gnolls|kobolds|elfos|harpias|mar|brejo|estrada)/, "Povos"], [/^b-(esqueletos|carnicais|fantasmas|vampiros|necrologium)/, "Mortos-vivos"], [/^b-(animais|predadores|dinossauros|insetos)/, "Animais"], [/^b-(feras|licantropos)/, "Feras encantadas"], [/^b-aberracoes/, "Aberrações"], [/^b-(trolls|gigantes)/, "Gigantes"], [/^b-(dragoes|draco)/, "Dragões"], [/^b-(fadas|plantas|megeras)/, "Fadas e plantas"], [/^b-(infernais|celestiais|genios|guias)/, "Outros planos"], [/^b-(construtos|elementais)/, "Construtos e elementais"]];
+export const pastaDoLivro = (l) => l?.pasta || PASTAS.find(([r]) => r.test(l?.id ?? ""))?.[1] || "";
 
 /** Dia do jogo (o relógio pode ser negativo). */
 export const diaDoJogo = (segundos) => Math.floor(Number(segundos || 0) / 86400);
