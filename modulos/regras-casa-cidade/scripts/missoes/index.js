@@ -8,10 +8,11 @@ import { registrarDadosMissoes, dados, publicar } from "./dados.js";
 import { abrirMissoes, redesenharMissoes, lateralMissoes } from "./janela.js";
 import { aoBotaoLateral } from "../diario/index.js";
 import { registrarSocketMissoes, aoRenderizarMissoes } from "./fluxo.js";
+import { registrarPrazos } from "./prazo.js";
 import { importarMissoes, abrirImportar } from "./importar.js";
 
 export function registrarMissoesInit() {
-  registrarDadosMissoes(() => { redesenharMissoes(); if (game.ready) ui.controls?.render?.({ reset: true }); });
+  registrarDadosMissoes(() => { redesenharMissoes(); if (game.ready) game.modules.get(MODULO).api?.calendario?.redesenhar?.(); if (game.ready) ui.controls?.render?.({ reset: true }); });
   // @Missao[id]{texto} em diários e mensagens
   CONFIG.TextEditor.enrichers.push({
     pattern: /@Missao\[([\w-]+)\](?:\{([^}]+)\})?/g,
@@ -35,6 +36,7 @@ export function registrarMissoesInit() {
 
 export function registrarMissoesReady() {
   registrarSocketMissoes();
+  registrarPrazos();
   aoBotaoLateral("#rotr-missoes", lateralMissoes);
   // Links @Missao fora do chat (diários, cartões)
   document.body.addEventListener("click", (ev) => {

@@ -13,6 +13,11 @@
         {{#unless aviso}}<label class="me-curto">Nível <span class="me-nivel"><input type="text" data-campo="nivel" value="{{r.nivel}}"><span class="me-olho" data-tooltip="Esconder o nível dos jogadores"><input type="checkbox" data-campo="nivelOculto" {{#if r.nivelOculto}}checked{{/if}}><i class="fa-solid fa-eye-slash"></i></span></span></label>{{/unless}}
         <label>{{#if aviso}}Válido até{{else}}Prazo{{/if}} <input type="text" data-campo="prazo" value="{{r.prazo}}" placeholder="antes da lua cheia"></label>
       </div>
+      {{#if calendario}}<div class="me-prazo">
+        {{#if campos}}<span class="me-rot">{{#if aviso}}Último dia{{else}}Dia do prazo{{/if}}</span>{{{campos}}}<span class="me-daqui">daqui a <input type="number" name="pzdias" value="{{dias}}" step="1"> dias</span>
+        <label class="me-check"><input type="checkbox" data-campo="prazoDiaOculto" {{#if r.prazoDiaOculto}}checked{{/if}}> só eu vejo a data</label><a data-action="semData" data-tooltip="Tirar a data"><i class="fa-solid fa-xmark"></i></a>
+        {{else}}<button type="button" data-action="comData"><i class="fa-solid fa-calendar-plus"></i> Marcar o dia no calendário</button>{{/if}}
+      </div>{{/if}}
       <div class="me-quem" data-soltar="quem">
         <span class="me-rot">{{#if aviso}}Quem afixou{{else}}Quem pediu{{/if}}</span>
         {{#if r.quem.img}}<img src="{{r.quem.img}}" alt="" data-action="imgQuem">{{else}}<a class="me-semimg" data-action="imgQuem" data-tooltip="Escolher imagem"><i class="fa-solid fa-user"></i></a>{{/if}}

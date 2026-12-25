@@ -9,6 +9,8 @@
 // =============================================================================
 
 import { campanha } from "../../../rotr-sistemas-casa/scripts/pontes.js";
+import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
+import { mais } from "../../../rotr-sistemas-casa/scripts/calendario/regras.js";
 import { dados, gravar } from "./dados.js";
 import { normalizarImportada, missaoNova, muralNovo, ordenadas, FUNDOS, FOLHAS } from "./regras.js";
 
@@ -52,7 +54,7 @@ function acharGuia(nome) {
   return pg ? { uuid: pg.uuid, nome: `${j.name} › ${pg.name}` } : { uuid: j.uuid, nome: j.name };
 }
 
-const CHAVES = { oculta: ["escondida"], recompensas: ["recompensas", "recompensa"] };
+const CHAVES = { oculta: ["escondida"], recompensas: ["recompensas", "recompensa"], prazoDia: ["prazoDias"] };
 const veio = (bruto, k) => (CHAVES[k] ?? [k]).some(c => bruto?.[c] !== undefined);
 
 /** Lê o JSON e devolve [{ muralNome, opcoesMural, missoes:[...] }]. */
@@ -103,6 +105,8 @@ export async function importarMissoes(texto, muralAtualId = null) {
       r.itens = itens;
       if (sobra.length) r.texto = [r.texto, ...sobra].filter(Boolean).join(", ");
     }
+    const hoje = game.modules.get(MODULO).api?.calendario?.hoje?.();
+    n.prazoDia = hoje && n.prazoDias !== null ? mais(hoje, n.prazoDias) : null; delete n.prazoDias;
     const quem = await acharQuem(n.quemNome);
     const guia = acharGuia(n.guiaNome);
     if (n.guiaNome && !guia) avisos.push(`diário guia não achado: ${n.guiaNome}`);

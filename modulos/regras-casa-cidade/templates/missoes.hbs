@@ -43,7 +43,7 @@
         {{#if pagina.quem.nome}}<span class="ms-quem {{#if pagina.podeQuem}}link{{/if}}" {{#if pagina.podeQuem}}data-action="quem" data-tooltip="Ver o cartão"{{/if}}>{{#if pagina.quem.img}}<img src="{{pagina.quem.img}}" alt="">{{/if}}{{#if pagina.aviso}}Por{{else}}Pedido por{{/if}} <b>{{pagina.quem.nome}}</b></span>{{/if}}
         {{#if pagina.local}}<span><i class="fa-solid fa-location-dot"></i> {{pagina.local}}</span>{{/if}}
         {{#if pagina.nivel}}<span {{#if pagina.nivelOculto}}class="ms-so-mestre" data-tooltip="Os jogadores não veem o nível"{{/if}}><i class="fa-solid fa-signal"></i> Nível {{pagina.nivel}}{{#if pagina.nivelOculto}} <i class="fa-solid fa-eye-slash"></i>{{/if}}</span>{{/if}}
-        {{#if pagina.prazo}}<span><i class="fa-solid fa-hourglass-half"></i> {{pagina.prazo}}</span>{{/if}}
+        {{#if pagina.prazoTexto}}<span class="ms-prazo {{pagina.prazoClasse}}"><i class="fa-solid fa-hourglass-half"></i> {{pagina.prazoTexto}}{{#if pagina.prazoFalta}} <b>{{pagina.prazoFalta}}</b>{{/if}}{{#if pagina.prazoSo}} <i class="fa-solid fa-eye-slash" data-tooltip="Os jogadores não veem a data"></i>{{/if}}</span>{{/if}}
       </div>
       {{#if pagina.img}}<a class="ms-imagem" data-action="zoom" data-titulo="{{pagina.titulo}}"><img src="{{pagina.img}}" alt=""></a>{{/if}}
       <div class="ms-texto">{{{pagina.textoHTML}}}</div>
@@ -111,7 +111,7 @@
         {{#if quem}}<span><i class="fa-solid fa-user"></i> {{quem}}</span>{{/if}}
         {{#if recompensa}}<span><i class="fa-solid fa-coins"></i> {{recompensa}}{{#if alternativas}} <em>ou…</em>{{/if}}</span>{{/if}}
         {{#if nivel}}<span {{#if nivelOculto}}class="ms-so-mestre"{{/if}}><i class="fa-solid fa-signal"></i> Nv {{nivel}}{{#if nivelOculto}} <i class="fa-solid fa-eye-slash" data-tooltip="Os jogadores não veem o nível"></i>{{/if}}</span>{{/if}}
-        {{#if prazo}}<span><i class="fa-solid fa-hourglass-half"></i> {{prazo}}</span>{{/if}}
+        {{#if prazoCurto}}<span class="ms-prazo {{prazoClasse}}"><i class="fa-solid fa-hourglass-half"></i> {{prazoCurto}}{{#if prazoSo}} <i class="fa-solid fa-eye-slash" data-tooltip="Os jogadores não veem a data"></i>{{/if}}</span>{{/if}}
         {{#if nela}}<span><i class="fa-solid fa-user-check"></i> {{nela}}</span>{{/if}}
         {{#if entregas}}<span><i class="fa-solid fa-box"></i> entregue {{entregas}}×</span>{{/if}}
       </div>

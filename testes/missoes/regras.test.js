@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   lerMoedas, textoMoedas, dividir, projecaoPublica, reordenar, ordenadas, visivel, inclinacao,
-  aceitar, concluir, mudarEstado, escalar, textoRecompensa, folhaDe, missaoNova, muralNovo
+  aceitar, concluir, mudarEstado, escalar, textoRecompensa, folhaDe, missaoNova, muralNovo, prazoDe, venceram, normalizarImportada
 } from "../../modulos/regras-casa-cidade/scripts/missoes/regras.js";
 
 test("lerMoedas entende po, pp, pc, pl e número solto como po", () => {
@@ -222,3 +222,18 @@ test("mural fechado: jogadores só recebem as missões aceitas", async () => {
   assert.equal(visivel(m, { fechado: true, meus: ["B"] }), false);
   assert.equal(visivel(m, { fechado: true, meus: ["A"] }), true);
 });
+
+test("prazo com data: quanto falta e o dia do prazo ainda vale", () => {
+  const m = { prazoDia: "2007-12-31", estado: "aceita" };
+  assert.equal(prazoDe(m, "2007-12-29").texto, "faltam 2 dias"); assert.equal(prazoDe(m, "2007-12-30").texto, "vence amanhã"); assert.equal(prazoDe(m, "2007-12-31").texto, "vence hoje"); assert.equal(prazoDe(m, "2008-01-03").texto, "venceu há 3 dias");
+  assert.equal(prazoDe({ ...m, estado: "concluida" }, "2008-01-03"), null); assert.equal(prazoDe({ estado: "aberta" }, "2008-01-03"), null);
+});
+test("vence uma vez só, quando o dia termina, e só o que está correndo", () => {
+  const l = { a: { id: "a", prazoDia: "2007-12-31", estado: "aberta" }, b: { id: "b", prazoDia: "2007-12-31", estado: "concluida" }, c: { id: "c", prazoDia: "2008-01-20", estado: "aceita" } }, v = (de, ate) => venceram(l, de, ate).map(x => x.id);
+  assert.deepEqual(v("2007-12-30", "2007-12-31"), []); assert.deepEqual(v("2007-12-31", "2008-01-01"), ["a"]); assert.deepEqual(v("2008-01-01", "2008-01-02"), []); assert.deepEqual(v("2007-12-29", "2008-02-01"), ["a", "c"]);
+});
+test("data só do Mestre não vai para os jogadores", () => {
+  const mu = { ...muralNovo("m", "M"), estado: "aberto" }, x = (o) => ({ ...missaoNova("q", "m"), oculta: false, prazoDia: "2007-12-31", ...o });
+  assert.equal(projecaoPublica({ murais: { m: mu }, missoes: { q: x({}) } }).missoes.q.prazoDia, "2007-12-31"); const s = projecaoPublica({ murais: { m: mu }, missoes: { q: x({ prazoDiaOculto: true }) } }).missoes.q; assert.ok(!("prazoDia" in s) && !("prazoDiaOculto" in s));
+});
+test("importar aceita prazo em dias", () => { assert.equal(normalizarImportada({ prazoDias: 10 }).prazoDias, 10); assert.equal(normalizarImportada({}).prazoDias, null); });

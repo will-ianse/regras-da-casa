@@ -4,9 +4,11 @@
 
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { dados, gravar } from "./dados.js";
+import { mais, numero } from "../../../rotr-sistemas-casa/scripts/calendario/regras.js";
 import { FOLHAS, lerMoedas, textoMoedas, recompensaVazia } from "./regras.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
+const CAL = () => game.modules.get(MODULO).api?.calendario;
 const FP = () => foundry.applications.apps?.FilePicker?.implementation ?? globalThis.FilePicker;
 
 class EditorMissao extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -28,6 +30,7 @@ class EditorMissao extends HandlebarsApplicationMixin(ApplicationV2) {
       salvar: EditorMissao.#salvar, cancelar: function () { this.close(); },
       addRec: EditorMissao.#addRec, rmRec: EditorMissao.#rmRec, rmItem: EditorMissao.#rmItem,
       limparQuem: EditorMissao.#limparQuem, limparGuia: EditorMissao.#limparGuia,
+      comData() { const h = CAL()?.hoje?.(); if (h) { this.r.prazoDia = mais(h, 7); this.render(); } }, semData() { this.r.prazoDia = null; this.r.prazoDiaOculto = false; this.render(); },
       img: EditorMissao.#img, imgQuem: EditorMissao.#imgQuem
     }
   };
@@ -41,7 +44,9 @@ class EditorMissao extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async _prepareContext() {
     const murais = Object.values(dados().murais).sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0));
+    const cal = CAL(), hoje = cal?.hoje?.();
     return {
+      calendario: !!hoje, campos: hoje && this.r.prazoDia ? cal.campos(this.r.prazoDia, "pz") : "", dias: hoje && this.r.prazoDia ? numero(this.r.prazoDia) - numero(hoje) : 0,
       r: this.r, aviso: this.r.tipo === "aviso", multiplas: this.r.recompensas.length > 1,
       recs: this.r.recompensas.map((x, i) => ({ ...x, i, n: i + 1 })),
       murais: murais.map(m => ({ id: m.id, nome: m.nome, sel: m.id === this.r.mural })),
@@ -67,6 +72,11 @@ class EditorMissao extends HandlebarsApplicationMixin(ApplicationV2) {
       else this.r[c] = v;
     };
     el.addEventListener("input", (ev) => ler(ev.target));
+    el.addEventListener("change", (ev) => {
+      if (!ev.target.name?.startsWith("pz")) return; const el2 = this.element, cal = CAL(), c = (n) => el2.querySelector(`[name=${n}]`);
+      const iso = ev.target.name === "pzdias" ? mais(cal.hoje(), Math.round(Number(ev.target.value) || 0)) : cal.lerCampos({ pzdia: c("pzdia"), pzmes: c("pzmes"), pzano: c("pzano") }, "pz");
+      if (!iso) ui.notifications.warn("Esse dia não existe nesse mês."); else this.r.prazoDia = iso; this.render();
+    });
     el.addEventListener("change", (ev) => { ler(ev.target); if (ev.target.dataset.campo === "tipo") this.render(); });
     el.addEventListener("dragover", (ev) => { if (ev.target.closest?.("[data-soltar]")) ev.preventDefault(); });
     el.addEventListener("drop", (ev) => this.#soltar(ev));

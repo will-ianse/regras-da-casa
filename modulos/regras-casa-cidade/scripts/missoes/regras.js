@@ -3,6 +3,8 @@
 // o que os jogadores podem ver.
 // =============================================================================
 
+import { numero } from "../../../rotr-sistemas-casa/scripts/calendario/regras.js";
+
 export const FOLHAS = {
   pergaminho: "Pergaminho", papel: "Papel", couro: "Couro", papiro: "Papiro", tabua: "Tábua de madeira"
 };
@@ -62,7 +64,7 @@ export const estadoMural = (mu) => (mu?.estado && ESTADOS_MURAL[mu.estado]) ? mu
 export const ehAviso = (m) => m?.tipo === "aviso";
 export const missaoNova = (id, mural, ordem = 0, tipo = "missao") => ({
   id, mural, ordem, tipo: tipo === "aviso" ? "aviso" : "missao", titulo: tipo === "aviso" ? "Novo aviso" : "Nova missão", resumo: "", texto: "", img: "", folha: "",
-  quem: { nome: "", img: "", npcId: "" }, local: "", nivel: "", prazo: "",
+  quem: { nome: "", img: "", npcId: "" }, local: "", nivel: "", prazo: "", prazoDia: null, prazoDiaOculto: false,
   livre: false, recompensas: tipo === "aviso" ? [] : [recompensaVazia()], estado: "aberta", aceitaPor: [], entregas: 0,
   oculta: true, guia: null, notas: "", dificuldade: "", criado: 0, atualizado: 0
 });
@@ -117,6 +119,8 @@ export function projecaoPublica(d) {
     const c = { ...m };
     if (m.nivelOculto || d.murais[m.mural]?.nivelOculto) delete c.nivel;
     delete c.nivelOculto;
+    if (m.prazoDiaOculto) delete c.prazoDia;
+    delete c.prazoDiaOculto;
     for (const k of SO_MESTRE) delete c[k];
     missoes[m.id] = c;
   }
@@ -142,6 +146,16 @@ export function mudarEstado(m, estado) {
   if (!ESTADOS[estado]) throw new Error(`estado inválido: ${estado}`);
   return { ...m, estado };
 }
+
+// ---- Prazo com data (o dia do prazo ainda vale; vence quando ele termina) ------------
+const correndo = (m) => !!m?.prazoDia && !ENCERRADAS.includes(m.estado);
+/** Quanto falta: { faltam, texto, classe }. Encerrada ou sem data: null. */
+export function prazoDe(m, hoje) {
+  if (!correndo(m) || !hoje) return null; const n = numero(m.prazoDia) - numero(hoje);
+  return { faltam: n, texto: n > 1 ? `faltam ${n} dias` : n === 1 ? "vence amanhã" : n === 0 ? "vence hoje" : n === -1 ? "venceu ontem" : `venceu há ${-n} dias`, classe: n < 0 ? "venceu" : n <= 3 ? "perto" : "" };
+}
+/** Missões cujo dia de prazo terminou ao passar de "de" para "ate". */
+export const venceram = (missoes, de, ate) => Object.values(missoes ?? {}).filter(m => correndo(m) && numero(m.prazoDia) >= numero(de) && numero(m.prazoDia) < numero(ate));
 
 // ---- Posição livre no mural -------------------------------------------------------
 export const TAM = { w: 220, h: 200 };
@@ -171,7 +185,7 @@ export function normalizarImportada(o = {}) {
   const guia = typeof o.guia === "object" && o.guia ? o.guia.nome : o.guia;
   return {
     id: txt(o.id, 40), tipo: o.tipo === "aviso" ? "aviso" : "missao", mural: txt(o.mural, 200), titulo: txt(o.titulo, 200) || "Sem título", resumo: txt(o.resumo, 200), texto: txt(o.texto),
-    local: txt(o.local, 200), nivel: txt(o.nivel, 20), prazo: txt(o.prazo, 200), img: txt(o.img, 500),
+    local: txt(o.local, 200), nivel: txt(o.nivel, 20), prazo: txt(o.prazo, 200), prazoDias: Number.isFinite(o.prazoDias) ? Math.max(0, Math.round(o.prazoDias)) : null, img: txt(o.img, 500),
     folha: FOLHAS[o.folha] ? o.folha : "", livre: !!o.livre, nivelOculto: !!o.nivelOculto, oculta: o.escondida !== false,
     quemNome: txt(quem, 200), guiaNome: txt(guia, 300), notas: txt(o.notas), dificuldade: txt(o.dificuldade, 300),
     recompensas: recompensas.length || o.tipo === "aviso" ? recompensas : [recompensaVazia()]

@@ -5,7 +5,7 @@
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 import { dados, gravar } from "./dados.js";
-import { ESTADOS, FOLHAS, FUNDOS, folhaDe, ordenadas, muraisOrdenados, visivel, inclinacao, ehAviso, escalaJanela, estadoMural, ESTADOS_MURAL,
+import { ESTADOS, FOLHAS, FUNDOS, folhaDe, ordenadas, muraisOrdenados, visivel, inclinacao, ehAviso, escalaJanela, estadoMural, prazoDe, ESTADOS_MURAL,
   textoRecompensa, textoMoedas, missaoNova, muralNovo, posicaoAuto, limitarCaixa } from "./regras.js";
 import { pedirAceite, largarLivre, marcarAceita, concluirMissao, definirEstado, tirarQuem, nomesDe } from "./fluxo.js";
 import { editarMissao } from "./editor.js";
@@ -21,6 +21,11 @@ const curto = (s, n = 140) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…
 /** Texto simples vira parágrafos; HTML passa como está. */
 const comoHTML = (t) => /<[a-z][\s\S]*>/i.test(t ?? "") ? t : String(t ?? "").split(/\n{2,}|\n/).filter(x => x.trim()).map(p => `<p>${h(p)}</p>`).join("");
 
+/** O prazo escrito e o do calendário, juntos, para o cartaz e para a página. */
+function prazoNaTela(m) {
+  const c = game.modules.get(MODULO).api?.calendario, dia = m.prazoDia && c?.ler ? c.ler(m.prazoDia) : "", p = dia ? prazoDe(m, c.hoje()) : null;
+  return { prazoTexto: [m.prazo, dia].filter(Boolean).join(" · "), prazoFalta: p ? `(${p.texto})` : "", prazoCurto: p ? p.texto : m.prazo || dia, prazoClasse: p?.classe ?? "", prazoSo: !!dia && game.user.isGM && !!m.prazoDiaOculto };
+}
 function carimbo(m) {
   if (m.livre) return null;
   if (m.estado === "aceita") return { texto: "Aceita", sub: nomesDe(m), classe: "aceita" };
@@ -87,7 +92,7 @@ export class JanelaMissoes extends HandlebarsApplicationMixin(ApplicationV2) {
       return {
         id: x.id, aviso: ehAviso(x), titulo: x.titulo || "Sem título", resumo: curto(x.resumo?.trim() || semTags(x.texto)),
         quem: x.quem?.nome ?? "", recompensa: recs[0] ?? "", alternativas: recs.length > 1,
-        nivel: x.nivel, nivelOculto: gm && !!(x.nivelOculto || atual.nivelOculto), prazo: x.prazo, livre: !!x.livre, entregas: x.entregas ?? 0,
+        nivel: x.nivel, nivelOculto: gm && !!(x.nivelOculto || atual.nivelOculto), ...prazoNaTela(x), livre: !!x.livre, entregas: x.entregas ?? 0,
         nela: x.livre ? nomesDe(x) : "", carimbo: carimbo(x), oculta: !!x.oculta,
         encerrada: ["concluida", "falhou"].includes(x.estado),
         folha: folhaDe(x, atual), rot: inclinacao(x.id), img: x.img, fixa: !!x.fixa, ...caixa, z: i + 1
@@ -119,7 +124,7 @@ export class JanelaMissoes extends HandlebarsApplicationMixin(ApplicationV2) {
     const minhaNela = (m.aceitaPor ?? []).some(q => q.tipo === "ator" && meus.includes(q.id));
     return {
       aviso, nivelOculto: gm && !!(m.nivelOculto || mural?.nivelOculto),
-      ...m, titulo: m.titulo || "Sem título",
+      ...m, ...prazoNaTela(m), titulo: m.titulo || "Sem título",
       textoHTML: await TE().enrichHTML(comoHTML(m.texto), { secrets: gm }),
       notasHTML: gm && m.notas ? await TE().enrichHTML(comoHTML(m.notas), { secrets: true }) : "",
       recompensas, alternativas: recompensas.length > 1,
