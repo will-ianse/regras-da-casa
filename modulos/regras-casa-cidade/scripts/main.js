@@ -11,6 +11,7 @@ import { registrarDiarioInit, registrarDiarioReady, ligarBotoesLaterais } from "
 import { registrarMissoesInit, registrarMissoesReady } from "./missoes/index.js";
 import { registrarAnotacoesInit, registrarAnotacoesReady } from "./anotacoes/index.js";
 import { registrarCidadesInit, registrarCidadesReady } from "./cidades/index.js";
+import { registrarCadernoInit, registrarCadernoReady } from "./caderno/index.js";
 import { registrarArquivo } from "./casa/arquivo.js";
 
 publicar("lojas/levar.js", levar); publicar("lojas/pedidos.js", pedidos);
@@ -33,7 +34,7 @@ Hooks.once("init", () => {
       return true;
     }
   });
-  registrarConhecidosInit(); registrarLojasInit(); registrarDiarioInit(); registrarMissoesInit(); registrarAnotacoesInit(); registrarCidadesInit(); registrarArquivo();
+  registrarConhecidosInit(); registrarLojasInit(); registrarDiarioInit(); registrarMissoesInit(); registrarAnotacoesInit(); registrarCidadesInit(); registrarCadernoInit(); registrarArquivo();
 });
 
 Hooks.once("ready", async () => {
@@ -44,6 +45,7 @@ Hooks.once("ready", async () => {
   if (ligada("missoes")) api.missoes = registrarMissoesReady();
   if (ligada("anotacoes")) api.anotacoes = registrarAnotacoesReady();
   if (ligada("cidades")) api.cidades = registrarCidadesReady();
+  if (ligada("caderno")) api.caderno = registrarCadernoReady();
   if (ligada("lojas")) api.lojas = await registrarLojasReady();
 });
 Hooks.on("renderChatMessageHTML", (message, html) => { if (ligada("conhecidos")) aoRenderizarConhecidos(message, html); });

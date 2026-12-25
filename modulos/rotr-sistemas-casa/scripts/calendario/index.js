@@ -1,7 +1,7 @@
 // Calendário da mesa — ligação com o Foundry.
 import { MODULO } from "../essencia/config.js";
 import { abrirCalendario, redesenhar } from "./janela.js";
-import { ouvir, eventos, gravarEvento, diaDe } from "./mesa.js";
+import { ouvir, eventos, gravarEvento, diaDe, lerDia } from "./mesa.js";
 import { MUNDOS } from "./regras.js";
 export function registrarCalendarioInit() {
   const r = (k, d) => game.settings.register(MODULO, k, { scope: "world", ...d, onChange: () => { if (game.ready) redesenhar(); } });
@@ -12,4 +12,4 @@ export function registrarCalendarioInit() {
   game.keybindings.register(MODULO, "calendarioAbrir", { name: "Calendário: abrir", editable: [], onDown: () => { abrirCalendario(); return true; } });
   Hooks.on("getSceneControlButtons", (c) => { const g = c.tokens; if (g?.tools && (game.user.isGM || game.settings.get(MODULO, "calendarioJogadores"))) g.tools.rotrCalendario = { name: "rotrCalendario", title: "Calendário", icon: "fa-solid fa-calendar-days", button: true, visible: true, order: Object.keys(g.tools).length + 1, onChange: () => abrirCalendario() }; });
 }
-export function registrarCalendarioReady() { ouvir(redesenhar); return { abrir: abrirCalendario, eventos, gravarEvento, hoje: diaDe }; }
+export function registrarCalendarioReady() { ouvir(redesenhar); return { abrir: abrirCalendario, eventos, gravarEvento, hoje: diaDe, ler: (iso) => lerDia(iso).texto }; }
