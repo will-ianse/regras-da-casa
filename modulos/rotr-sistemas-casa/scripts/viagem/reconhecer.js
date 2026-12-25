@@ -121,6 +121,14 @@ export function pintarCaixas(grade, area, caixas, terreno) {
   for (const c of caixas) { const X = (c.x0 + c.x1) / 2, Y = (c.y0 + c.y1) / 2, rx = Math.max(cw * 1.5, (c.x1 - c.x0) * 0.6), ry = Math.max(ch * 1.5, (c.y1 - c.y0) * 0.6); for (let j = Math.max(0, Math.floor((Y - ry - area.y) / ch)); j < Math.min(grade.h, (Y + ry - area.y) / ch); j++) for (let i = Math.max(0, Math.floor((X - rx - area.x) / cw)); i < Math.min(grade.w, (X + rx - area.x) / cw); i++) { const k = j * grade.w + i; if (Math.hypot((area.x + (i + 0.5) * cw - X) / rx, (area.y + (j + 0.5) * ch - Y) / ry) <= 1 && !fixo.has(T[k])) T[k] = novo; } }
   return { ...grade, nomes, d: compactar(T) };
 }
+/** A área foi contornada de novo: a mancha antiga do mesmo terreno que ela cobre sai do que ficou para fora. dentro(x, y) em coordenadas da cena. */
+export function trocarMancha(grade, area, terreno, dentro) {
+  const W = grade.w, H = grade.h, n = W * H, T = abrir(grade.d, n), v = grade.nomes.indexOf(terreno), cw = area.w / W, ch = area.h / H; if (v < 0) return grade; const R = new Uint8Array(n); let nova = 0; for (let i = 0; i < n; i++) if (dentro(area.x + (i % W + 0.5) * cw, area.y + (((i / W) | 0) + 0.5) * ch)) { R[i] = 1; nova++; }
+  const visto = new Uint8Array(n), T2 = T.slice(); let mudou = false; for (let s = 0; s < n; s++) { if (!R[s] || visto[s] || T[s] !== v) continue; const l = [s]; visto[s] = 1; for (let k = 0; k < l.length; k++) { const i = l[k], x = i % W; for (const j of [x ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < n && !visto[j] && T[j] === v) { visto[j] = 1; l.push(j); } } if (l.length > nova * 1.4) continue; for (const i of l) if (!R[i]) { T2[i] = 255; mudou = true; } }
+  if (!mudou) return grade; const A = T2.map((t, i) => t === v && R[i] ? 254 : t); // o vazio toma o vizinho de fora, não a própria mancha
+  let f = []; for (let i = 0; i < n; i++) if (A[i] === 255) f.push(i); while (f.length) { const o = [], por = []; for (const i of f) { const x = i % W, q = [x ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W].find(j => j >= 0 && j < n && A[j] < 254); if (q === undefined) o.push(i); else por.push([i, A[q]]); } if (!por.length) { for (const i of o) A[i] = v; break; } for (const [i, t] of por) A[i] = t; f = o; }
+  return { ...grade, d: compactar(A.map(t => t === 254 ? v : t)) };
+}
 /** Rede pequena de linhas automáticas que não chega a nenhum lugar marcado é sombra de morro ou letra. Só vale com lugares suficientes no mapa. */
 export function semDestino(caminhos, lugares, largura) {
   if (lugares.length < 10) return caminhos; const C = Math.max(4, largura / 700), perto = largura / 130, r = redes(caminhos, C), boas = new Set();

@@ -7,10 +7,11 @@ import { preparar, TERRENOS, CAMINHOS, calcularRota, resumo, acampamentos, ponto
 import { areaDa, dadosDe, escalaDe, mapaPronto, temMapa, rotaDe, visiveis, porNaRegua, tirarDaRegua, naRegua } from "./dados.js";
 import { MEIOS, calcularViagem, duracaoTxt } from "../grupo/calculos.js";
 import { viagem as doGrupo, calculadora } from "../grupo/abas.js";
-import { Ferramenta } from "./ferramenta.js";
+import { dentro } from "../../../rotr-sistemas-casa/scripts/mapas/regras.js";
+import { Ferramenta, acharBorda } from "./ferramenta.js";
 import { pintar } from "./desenho.js";
 import { verCores, montarGrade, verEstradas, verCidades, verEscala, verPantanos, corEm, corDebaixo, semSobras, colarGrade, alisar } from "./reconhecimento.js";
-import { semDestino, pintarCaixas } from "../../../rotr-sistemas-casa/scripts/viagem/reconhecer.js";
+import { semDestino, pintarCaixas, trocarMancha } from "../../../rotr-sistemas-casa/scripts/viagem/reconhecer.js";
 import { PINOS, tipoDoPino, norma } from "../../../rotr-sistemas-casa/scripts/viagem/lugares.js";
 import { filtro, pintarPinos, calarPinos, janelaImportar, abrirLugar, lerPagina, fontes, pinosLigados } from "./pinos.js";
 import { temChave } from "../pontes/traducao-gemini.js";
@@ -50,7 +51,9 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       tirarGrade() { return this.mudar(d => { d.grade = null; }); },
       verEstradas() { return this.estradas(null); },
       verCidades() { return this.reconhecer("Cidades", async (av) => { const { lista: l, faltou, total, motivo } = await verCidades(canvas.scene, av); await this.mudar(d => { for (const c of l) { const x = d.lugares.find(y => Math.hypot(y.x - c.x, y.y - c.y) < 20); if (!x) d.lugares.push({ id: foundry.utils.randomID(8), nome: c.nome, oculto: false, x: c.x, y: c.y, auto: true, ...(c.tipo in PINOS ? { tipo: c.tipo } : {}) }); } this.#sobras(d); }); ui.notifications.info(`${l.length} lugares lidos no mapa.${faltou ? ` ${faltou} de ${total} pedaços ficaram sem ler${motivo ? `: ${motivo}` : "."} Clique em Cidades de novo mais tarde; o que já está marcado não repete.` : ""}`, { permanent: !!faltou }); }); },
-      verPantanos() { return this.reconhecer("Pântanos", async (av) => { const { lista: l, faltou, motivo } = await verPantanos(canvas.scene, av); if (l.length) await this.mudar(d => { if (d.grade) d.grade = pintarCaixas(d.grade, areaDa(canvas.scene), l, "pantano"); }); ui.notifications.info(`${l.length ? `Pântanos marcados: ${l.map(x => x.nome).join(", ")}.` : "Nenhum pântano com nome no mapa."}${faltou ? ` Uma parte do mapa ficou sem ler${motivo ? `: ${motivo}` : "."}` : ""}`, { permanent: true }); }); },
+      verPantanos() { return this.reconhecer("Pântanos", async (av) => { const { lista: l, faltou, motivo } = await verPantanos(canvas.scene, av); if (l.length) { // a caixa do Gemini diz onde; a borda sai do desenho
+        const bordas = l.map(c => { av(`achando a borda: ${c.nome}`); const X = (c.x0 + c.x1) / 2, Y = (c.y0 + c.y1) / 2, rx = (c.x1 - c.x0) * 0.8, ry = Math.max((c.y1 - c.y0) * 0.8, rx * 0.6); return acharBorda(Array.from({ length: 24 }, (_, i) => [X + rx * Math.cos(i * Math.PI / 12), Y + ry * Math.sin(i * Math.PI / 12)])); });
+        await this.mudar(d => { const sem = l.filter((_, i) => !bordas[i]); if (sem.length && d.grade) d.grade = pintarCaixas(d.grade, areaDa(canvas.scene), sem, "pantano"); l.forEach((c, i) => { if (!bordas[i]) return; d.regioes = d.regioes.filter(r => r.auto !== c.nome); this.#regiao(d, { id: foundry.utils.randomID(8), terreno: "pantano", auto: c.nome, pts: bordas[i].map(p => p.map(v => Math.round(v * 10) / 10)) }); }); }); } ui.notifications.info(`${l.length ? `Pântanos marcados: ${l.map(x => x.nome).join(", ")}.` : "Nenhum pântano com nome no mapa."}${faltou ? ` Uma parte do mapa ficou sem ler${motivo ? `: ${motivo}` : "."}` : ""}`, { permanent: true }); }); },
       verEscala() { return this.reconhecer("Escala", async (av) => { const e = await verEscala(canvas.scene, av); if (!e) return ui.notifications.warn("Não achei a barra de escala. Use Medir."); await this.mudar(d => { d.escala = e.milhasPorPx; }); ui.notifications.info(`Escala lida da barra de ${e.texto}. Confira medindo uma distância conhecida.`); }); },
       limpar() { this.pontos = []; this.calcular(); return this.render(); },
       tirarPonto(ev, el) { this.pontos.splice(Number(el.dataset.i), 1); this.calcular(); return this.render(); },
@@ -72,7 +75,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     fez: async (modo, l) => {
       if (modo === "area") { this.f.usar(null); return this.terrenos(l); }
       const pts = (modo === "terreno" ? l : simplificar(l, 1.5)).map(p => p.map(v => Math.round(v * 10) / 10)), id = foundry.utils.randomID(8);
-      if (modo === "terreno") return this.mudar(d => { d.regioes.push({ id, terreno: this.op.terreno, pts }); });
+      if (modo === "terreno") return this.mudar(d => { this.#regiao(d, { id, terreno: this.op.terreno, pts }); });
       const r = await perguntar(CAMINHOS[modo].nome, [["nome", "Nome (pode ficar vazio)"], ["oculto", "Escondido dos jogadores", "checkbox"]]); if (r) this.mudar(d => { d.caminhos.push({ id, tipo: modo, nome: r.nome, oculto: r.oculto, pts }); });
     },
     amostra: async (p) => { const c = await corEm(canvas.scene, p).catch(() => null); if (!c) return ui.notifications.warn("Não vi nenhuma linha aí. Aproxime e clique em cima da estrada."); this.f.usar(null); return this.estradas(c); },
@@ -153,6 +156,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     try { await fn((t) => { const m = n.element?.querySelector?.("p") ?? n.element; n.update?.({ message: `${titulo}: ${t}` }); if (!n.update && m) m.textContent = `${titulo}: ${t}`; }); } catch (e) { console.error("rotr | reconhecer", e); ui.notifications.error(`${titulo}: ${e.message}`); } finally { ui.notifications.remove(n); this.ocupado = false; this.element?.classList.remove("ocupado"); if (this.rendered) this.render(); }
   }
   #sobras(d) { if (d.grade) d.caminhos = semSobras(d.caminhos, preparar({ area: areaDa(canvas.scene), regioes: d.regioes, base: d.base, grade: d.grade })); const rio = (c) => c.auto && c.tipo === "rio"; d.caminhos = [...semDestino(d.caminhos.filter(c => !rio(c)), d.lugares, areaDa(canvas.scene).w), ...d.caminhos.filter(rio)]; }
+  #regiao(d, r) { d.regioes.push(r); if (d.grade && this.op.borda) d.grade = trocarMancha(d.grade, areaDa(canvas.scene), r.terreno, (x, y) => dentro([x, y], r.pts)); }
   /** Reconhece os terrenos do mapa todo ou só de dentro de um contorno. */
   terrenos(poli = null) { return this.reconhecer("Terrenos", async (av) => { const v = await verCores(canvas.scene, av, poli); v.grade = montarGrade(v); this.cores = v; if (!v.conferir) return; v.conferindo = true; v.conferir().then(() => { v.grade = montarGrade(v); }).catch(e => { console.warn("rotr | terrenos", e.message); v.falhou = true; }).finally(() => { v.conferindo = false; if (this.cores === v && this.rendered) this.render(); }); }); }
   rios(cor) {

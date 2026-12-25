@@ -14,6 +14,16 @@ import { recortarGuiado, Q } from "./guiado.js";
 const EVENTOS = ["pointerdown", "pointermove", "pointerup", "dblclick"], PAUSA = 700; // ms de descanso depois de terminar um desenho
 const AREAS = ["terreno", "area"];
 
+/** A borda desenhada no mapa perto deste contorno, ou null. */
+export function acharBorda(l) {
+  try {
+    const xs = l.map(p => p[0]), ys = l.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w0 = Math.max(...xs) - x0, h0 = Math.max(...ys) - y0, dm = canvas.scene.dimensions, x = Math.max(dm.sceneX, x0 - w0 * 0.3), y = Math.max(dm.sceneY, y0 - h0 * 0.3), r = { x, y, w: Math.min(dm.sceneX + dm.sceneWidth, x0 + w0 * 1.3) - x, h: Math.min(dm.sceneY + dm.sceneHeight, y0 + h0 * 1.3) - y };
+    const c = recorte(r); if (!c) return null; const cel = Math.min(200, Math.max(r.w, r.h) / 2), k = cel * Q / Math.max(r.w, r.h), n = novoCanvas(Math.max(Q, Math.round(r.w * k / Q) * Q), Math.max(Q, Math.round(r.h * k / Q) * Q)), g = n.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(c, 0, 0, n.width, n.height);
+    const kx = n.width / Q / r.w, ky = n.height / Q / r.h, a = recortarGuiado(g.getImageData(0, 0, n.width, n.height), l.map(p => [(p[0] - x) * kx, (p[1] - y) * ky]));
+    if (!a || a.parte < 0.25) return null; return a.pts.map(([u, v]) => [u / kx + x, v / ky + y]);
+  } catch (e) { console.warn("rotr | viagem", e); return null; }
+}
+
 export class Ferramenta {
   modo = null; pontos = []; cantos = []; de = null; ate = null; alvo = null; #solta = null; #direito = null; #descanso = 0;
   constructor(ao) { this.ao = ao; }
@@ -69,14 +79,7 @@ export class Ferramenta {
     const l = this.pontos; this.pontos = []; this.cantos = []; if (l.length > (this.#area ? 2 : 1)) { this.#descanso = performance.now() + PAUSA; this.ao.fez(this.modo, this.modo === "terreno" && this.ao.op.borda ? this.#borda(l) : l); } this.ao.pintar();
   }
   /** O contorno foi por alto: acha a borda desenhada no mapa. Sem achar, fica o contorno como está. */
-  #borda(l) {
-    try {
-      const xs = l.map(p => p[0]), ys = l.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w0 = Math.max(...xs) - x0, h0 = Math.max(...ys) - y0, dm = canvas.scene.dimensions, x = Math.max(dm.sceneX, x0 - w0 * 0.3), y = Math.max(dm.sceneY, y0 - h0 * 0.3), r = { x, y, w: Math.min(dm.sceneX + dm.sceneWidth, x0 + w0 * 1.3) - x, h: Math.min(dm.sceneY + dm.sceneHeight, y0 + h0 * 1.3) - y };
-      const c = recorte(r); if (!c) return l; const cel = Math.min(200, Math.max(r.w, r.h) / 2), k = cel * Q / Math.max(r.w, r.h), n = novoCanvas(Math.max(Q, Math.round(r.w * k / Q) * Q), Math.max(Q, Math.round(r.h * k / Q) * Q)), g = n.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(c, 0, 0, n.width, n.height);
-      const kx = n.width / Q / r.w, ky = n.height / Q / r.h, a = recortarGuiado(g.getImageData(0, 0, n.width, n.height), l.map(p => [(p[0] - x) * kx, (p[1] - y) * ky]));
-      if (!a || a.parte < 0.25) { ui.notifications.info("Não achei uma borda clara aí; ficou o contorno como você desenhou."); return l; } return a.pts.map(([u, v]) => [u / kx + x, v / ky + y]);
-    } catch (e) { console.warn("rotr | viagem", e); return l; }
-  }
+  #borda(l) { const b = acharBorda(l); if (!b) ui.notifications.info("Não achei uma borda clara aí; ficou o contorno como você desenhou."); return b ?? l; }
   #lugar(p, r = 16) { return visiveis(dadosDe(canvas.scene).lugares).map(l => ({ l, d: Math.hypot(l.x - p[0], l.y - p[1]) * canvas.stage.scale.x })).filter(x => x.d < r).sort((a, b) => a.d - b.d)[0]?.l; }
   /** Gruda num lugar ou num ponto/linha de caminho que já existe (encruzilhada). */
   #gruda(p) {
