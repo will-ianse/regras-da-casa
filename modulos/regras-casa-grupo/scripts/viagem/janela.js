@@ -10,7 +10,7 @@ import { viagem as doGrupo, calculadora } from "../grupo/abas.js";
 import { dentro } from "../../../rotr-sistemas-casa/scripts/mapas/regras.js";
 import { Ferramenta, acharBorda } from "./ferramenta.js";
 import { pintar } from "./desenho.js";
-import { verCores, montarGrade, verEstradas, verCidades, verEscala, verPantanos, corEm, corDoRio, semSobras, colarGrade, alisar } from "./reconhecimento.js";
+import { verCores, montarGrade, verEstradas, verCidades, verEscala, verPantanos, corEm, corDoRio, semSobras, colarGrade, alisar, palpitePelaGrade } from "./reconhecimento.js";
 import { semDestino, pintarCaixas, trocarMancha } from "../../../rotr-sistemas-casa/scripts/viagem/reconhecer.js";
 import { PINOS, tipoDoPino, norma } from "../../../rotr-sistemas-casa/scripts/viagem/lugares.js";
 import { filtro, pintarPinos, calarPinos, janelaImportar, abrirLugar, lerPagina, fontes, pinosLigados } from "./pinos.js";
@@ -158,7 +158,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   #sobras(d) { if (d.grade) d.caminhos = semSobras(d.caminhos, preparar({ area: areaDa(canvas.scene), regioes: d.regioes, base: d.base, grade: d.grade })); const rio = (c) => c.auto && c.tipo === "rio"; d.caminhos = [...semDestino(d.caminhos.filter(c => !rio(c)), d.lugares, areaDa(canvas.scene).w), ...d.caminhos.filter(rio)]; }
   #regiao(d, r) { d.regioes.push(r); if (d.grade && this.op.borda) d.grade = trocarMancha(d.grade, areaDa(canvas.scene), r.terreno, (x, y) => dentro([x, y], r.pts)); }
   /** Reconhece os terrenos do mapa todo ou só de dentro de um contorno. */
-  terrenos(poli = null) { return this.reconhecer("Terrenos", async (av) => { const v = await verCores(canvas.scene, av, poli); v.grade = montarGrade(v); this.cores = v; if (!v.conferir) return; v.conferindo = true; v.conferir().then(() => { v.grade = montarGrade(v); }).catch(e => { console.warn("rotr | terrenos", e.message); v.falhou = true; }).finally(() => { v.conferindo = false; if (this.cores === v && this.rendered) this.render(); }); }); }
+  terrenos(poli = null) { return this.reconhecer("Terrenos", async (av) => { const v = await verCores(canvas.scene, av, poli); palpitePelaGrade(v, dadosDe(canvas.scene).grade, areaDa(canvas.scene)); v.grade = montarGrade(v); this.cores = v; if (!v.conferir) return; v.conferindo = true; v.conferir().then(() => { v.grade = montarGrade(v); }).catch(e => { console.warn("rotr | terrenos", e.message); v.falhou = true; }).finally(() => { v.conferindo = false; if (this.cores === v && this.rendered) this.render(); }); }); }
   rios({ cor, ...faixa }) {
     return this.reconhecer("Rios", async (av) => { const r = await verEstradas(canvas.scene, cor, av, { ...faixa, ...this.op.rio }), o = dadosDe(canvas.scene), l = o.grade ? semSobras(r.caminhos.map(c => ({ ...c, tipo: "", auto: true })), preparar({ area: areaDa(canvas.scene), regioes: o.regioes, base: o.base, grade: o.grade })).map(c => ({ ...c, tipo: "rio" })) : r.caminhos; if (!l.length) return ui.notifications.warn("Não achei rios dessa cor. Aproxime mais e clique bem no meio de um.");
       await this.mudar(d => { d.caminhos = d.caminhos.filter(c => !(c.auto && c.tipo === "rio" && !c.nome)).concat(l.map(c => ({ id: foundry.utils.randomID(8), nome: "", oculto: false, auto: true, ...c }))); }); ui.notifications.info(`${l.length} trechos de rio marcados. Quem viaja de barco já pode usar.`); });

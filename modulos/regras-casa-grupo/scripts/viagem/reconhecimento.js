@@ -27,7 +27,7 @@ export async function verCores(s, avisar = () => {}, poli = null) {
   if (poli) { // só um pedaço: quadradinhos menores e cores escolhidas para ele
     const a = areaDa(s), kx = img.width / a.w, ky = img.height / a.h, xs = poli.map(p => p[0]), ys = poli.map(p => p[1]), x = Math.max(a.x, Math.min(...xs)), y = Math.max(a.y, Math.min(...ys)), w = Math.min(a.x + a.w, Math.max(...xs)) - x, h = Math.min(a.y + a.h, Math.max(...ys)) - y; if (w * kx < 80 || h * ky < 80) throw new Error("a área é pequena demais; use o Contorno."); const inteira = img; img = await createImageBitmap(inteira, Math.round((x - a.x) * kx), Math.round((y - a.y) * ky), Math.round(w * kx), Math.round(h * ky)); inteira.close(); dentroDe = { x, y, w, h, poli };
   }
-  const r = await trabalhar({ op: "cores", ...(dentroDe ? { GW: Math.round(Math.max(40, Math.min(300, img.width / 8))), K: 12 } : {}) }, await createImageBitmap(img)), q = img.width / r.GW, total = r.GW * r.GH;
+  const r = await trabalhar({ op: "cores", ...(dentroDe ? { GW: Math.round(Math.max(40, Math.min(300, img.width / 15))), K: 14 } : {}) }, await createImageBitmap(img)), q = img.width / r.GW, total = r.GW * r.GH;
   const cores = r.info.map((g, i) => { const c = document.createElement("canvas"); c.width = 440; c.height = 110; const x = c.getContext("2d"); g.pontos.forEach(([a, b], k) => { const l = q * 8; x.drawImage(img, Math.max(0, Math.min(img.width - l, (a + 0.5) * q - l / 2)), Math.max(0, Math.min(img.height - l, (b + 0.5) * q - l / 2)), l, l, k * 110, 0, 108, 110); }); return { i, cor: `rgb(${g.cor.join()})`, parte: g.n / total, linha: g.grosso < 0.02, foto: c, terreno: g.grosso < 0.02 ? "" : palpite(g.cor, g.aspera) }; });
   const geral = recorte(img, 0, 0, img.width, img.height, 1500); img.close(); const v = { GW: r.GW, GH: r.GH, area: dentroDe, grupos: r.grupos, cores: cores.map(({ foto: f, ...c }) => ({ ...c, tela: f, foto: f.toDataURL("image/jpeg", 0.8) })) };
   /** O palpite pela cor aparece na hora; o do Gemini chega depois, e não mexe no que o Mestre já trocou. */
@@ -49,6 +49,12 @@ export function colarGrade(inteira, area, pedaco, { x, y, w, h, poli }, base) {
   const nomes = Object.keys(TERRENOS), g = inteira ?? { w: 500, h: Math.round(500 * area.h / area.w), nomes, d: null }, T = g.d ? abrir(g.d, g.w * g.h).map(v => Math.max(0, nomes.indexOf(g.nomes[v]))) : new Uint8Array(g.w * g.h).fill(Math.max(0, nomes.indexOf(base))), P = abrir(pedaco.d, pedaco.w * pedaco.h), cw = area.w / g.w, ch = area.h / g.h;
   for (let j = Math.max(0, Math.floor((y - area.y) / ch)); j < g.h && area.y + j * ch < y + h; j++) for (let i = Math.max(0, Math.floor((x - area.x) / cw)); i < g.w && area.x + i * cw < x + w; i++) { const X = area.x + (i + 0.5) * cw, Y = area.y + (j + 0.5) * ch; if (X < x || Y < y || X >= x + w || Y >= y + h || !dentro([X, Y], poli)) continue; T[j * g.w + i] = nomes.indexOf(pedaco.nomes[P[Math.floor((Y - y) / h * pedaco.h) * pedaco.w + Math.floor((X - x) / w * pedaco.w)]]); }
   return { w: g.w, h: g.h, nomes, d: compactar(T) };
+}
+/** O palpite de cada cor do pedaço, pelo que o mapa inteiro já diz ali: vale o terreno mais comum debaixo dela. */
+export function palpitePelaGrade(v, inteira, area) {
+  if (!inteira?.d || !v.area) return; const T = abrir(inteira.d, inteira.w * inteira.h), { x, y, w, h } = v.area, n = v.cores.map(() => ({}));
+  for (let i = 0; i < v.GW * v.GH; i++) { const X = x + (i % v.GW + 0.5) / v.GW * w, Y = y + (((i / v.GW) | 0) + 0.5) / v.GH * h, t = inteira.nomes[T[Math.min(inteira.h - 1, Math.floor((Y - area.y) / area.h * inteira.h)) * inteira.w + Math.min(inteira.w - 1, Math.floor((X - area.x) / area.w * inteira.w))]], c = n[v.grupos[i]]; c[t] = (c[t] ?? 0) + 1; }
+  n.forEach((c, i) => { const l = Object.entries(c).sort((a, b) => b[1] - a[1]), s = l.reduce((q, e) => q + e[1], 0); if (l.length && l[0][1] > s * 0.45) v.cores[i].terreno = l[0][0]; });
 }
 /** Tira as manchinhas que os nomes escritos e os símbolos deixam. */
 export const alisar = (g) => ({ ...g, d: compactar(limpar(abrir(g.d, g.w * g.h), g.w, g.h, g.nomes.map((_, i) => i), { ciscos: 60, voltas: 4 })) });
