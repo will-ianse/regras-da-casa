@@ -25,7 +25,7 @@
 .rotr-galeria-remendos .re-topo { display: flex; gap: 6px; }
 .rotr-galeria-remendos .re-topo :is(input, select) { flex: 1; min-width: 0; }
 .rotr-galeria-remendos .re-topo button { flex: none; width: auto; }
-.rotr-galeria-remendos .re-grade { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; align-content: start; }
+.rotr-galeria-remendos .re-grade { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; align-content: start; grid-auto-rows: max-content; }
 .rotr-galeria-remendos figure { margin: 0; border: 1px solid #4a5060; border-radius: 8px; overflow: hidden; background: #232732; }
 .rotr-galeria-remendos figure[hidden] { display: none; }
 .rotr-galeria-remendos figure:hover { border-color: #f0c96a; }
