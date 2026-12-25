@@ -82,7 +82,7 @@ export function calcularRota(m, pontos, { via = "terra", preferirEstrada = false
         const q = de ? [de[0] + (p[0] - de[0]) * j / n, de[1] + (p[1] - de[1]) * j / n] : p, id = nos.push(q) - 1; if (larga && (!k || (k === c.pts.length - 1 && j === n))) pontas.add(id);
         if (ant !== null && corre) {
           const px = dist(nos[ant], q), h0 = corre.altura(ic, corrido), h1 = corre.altura(ic, corrido + px); corrido += px;
-          const um = (desce) => { const f = desce === null ? rio.parado : desce ? rio.abaixo : rio.acima; return { fator: f, rel: f / rio.parado, nome: `${c.nome || "Rio"}${desce === null || rio.abaixo === rio.acima ? "" : desce ? ", rio abaixo" : ", rio acima"}`, tipo: "rio" }; };
+          const um = (desce) => { const f = desce === null ? rio.parado : desce ? rio.abaixo : rio.acima; return { fator: f, rel: f / rio.parado, nome: [c.nome, desce === null || rio.abaixo === rio.acima ? (c.nome ? "" : "Rio, água parada") : c.nome ? (desce ? "rio abaixo" : "rio acima") : desce ? "Rio abaixo" : "Rio acima"].filter(Boolean).join(", "), tipo: "rio" }; };
           const s = um(h0 === null || h1 === null || h0 === h1 ? null : h0 > h1), v = um(h0 === null || h1 === null || h0 === h1 ? null : h0 < h1); liga(ant, id, px / s.fator, s, px / v.fator, v);
         } else if (ant !== null) { const meio = [(q[0] + nos[ant][0]) / 2, (q[1] + nos[ant][1]) / 2], f = c.tipo === "trilha" ? DEGRAU(TERRENOS[m.terrenoEm(...meio)].fator) : 1; liga(ant, id, dist(nos[ant], q) / f, { fator: f, nome: c.nome || CAMINHOS[c.tipo].nome, tipo: c.tipo }); }
         ant = id;

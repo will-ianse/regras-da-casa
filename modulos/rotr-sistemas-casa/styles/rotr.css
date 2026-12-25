@@ -2656,6 +2656,7 @@ body.rotr-selecionando .chat-scroll > ol.chat-log > li { cursor: pointer; user-s
 .rotr-viagem .rv-tabela summary { cursor: pointer; color: #f0c96a; padding: 2px 0; }
 .rotr-viagem .rv-tabela table { width: 100%; margin: 4px 0; border-collapse: collapse; background: none; font-size: 12px; }
 .rotr-viagem .rv-tabela :is(th, td) { padding: 2px 4px; text-align: right; color: #ece6d8; background: none; border-bottom: 1px solid #ffffff14; }
+.rotr-viagem .rv-tabela td { white-space: nowrap; font-size: 11.5px; }
 .rotr-viagem .rv-tabela :is(th, td):first-child { text-align: left; }
 .rotr-viagem .rv-tabela th { color: #b9b19f; font-weight: 400; }
 .rotr-viagem .rv-tabela td i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
