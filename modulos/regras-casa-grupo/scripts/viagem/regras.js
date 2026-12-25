@@ -124,7 +124,7 @@ export function calcularRota(m, pontos, { via = "terra", preferirEstrada = false
         const i = u - NC, p = nos[i];
         for (const [j, cj, s] of arestas[i] ?? []) if (tentar(u, NC + j, c + cj)) porOnde[j] = s;
         for (const j of juntas[i]) if (tentar(u, NC + j, c + dist(p, nos[j]))) porOnde[j] = larga ? porOnde[i] ?? { fator: rio?.parado ?? 1, rel: 1, nome: "Rio", tipo: "rio" } : null;
-        for (const v of celulas(p, pontas.has(i) ? 2 : 1)) if (tentar(u, v, c + dist(p, centro(v)) / F(v) * fora)) { /* saiu da estrada */ }
+        for (const v of celulas(p, pontas.has(i) ? 3 : 1)) if (tentar(u, v, c + dist(p, centro(v)) / F(v) * fora)) { /* saiu da estrada */ }
       }
     }
     if (custo[FIM] === Infinity) return null;
