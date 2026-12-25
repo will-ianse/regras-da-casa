@@ -1,15 +1,24 @@
 // Saque — ligação com o Foundry.
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { abrirSaque, redesenhar, fichaDoSistema } from "./janela.js";
-import { ouvir, alvos } from "./mesa.js";
+import { ouvir, alvos, alvoDe, podeAbrir } from "./mesa.js";
 import { QUANTO } from "./regras.js";
 import { morto, daCasa } from "../cozinha/mesa.js";
 
+/** Clique duplo num monstro caído abre o saque: o Mestre sempre; o jogador, só o que foi liberado. */
+function cliqueDuplo() {
+  const proto = CONFIG.Token?.objectClass?.prototype; if (!proto || proto._rotrSaque) return; proto._rotrSaque = true;
+  const corpo = (t) => { if (!game.settings.get(MODULO, "saqueClique") || !t?.document || !morto(t.document) || daCasa(t.actor)) return null; const x = alvoDe(t.document); return x?.tipo === "corpo" && podeAbrir(x) ? x : null; }, ver = proto._canView, duplo = proto._onClickLeft2;
+  proto._canView = function (user, ev) { return (user === game.user && !user.isGM && !!corpo(this)) || ver.call(this, user, ev); };
+  proto._onClickLeft2 = function (ev) { const alt = ev?.altKey ?? ev?.nativeEvent?.altKey, x = alt ? null : corpo(this); return x ? void abrirSaque(x.uuid) : duplo.call(this, ev); };
+}
 export function registrarSaqueInit() {
   const r = (k, d) => game.settings.register(MODULO, k, { scope: "world", ...d, onChange: redesenhar });
   r("saqueQuanto", { name: "Saque: quantidade nos corpos", hint: "Quanto o módulo sorteia em moedas, bugigangas e couro. As Pedras de Essência não mudam: elas já contam como tesouro, por isso o padrão é Pouco. Também dá para trocar na própria janela do Saque.", config: true, type: String, default: "pouco", choices: Object.fromEntries(Object.entries(QUANTO).map(([k, q]) => [k, q.nome])) });
   r("saqueAvisar", { name: "Saque: lembrar o Mestre no fim do combate", hint: "Se sobraram corpos na cena, o Mestre recebe um botão no chat para preparar e liberar o saque.", config: true, type: Boolean, default: true });
   game.settings.register(MODULO, "saqueFicha", { name: "Saque: baús na nossa janela", hint: "As fichas de saque do PF2e (baús, pilhas) abrem na janela da casa. As lojas do PF2e (Merchant) continuam na ficha do sistema.", scope: "world", config: true, type: Boolean, default: true, requiresReload: true });
+  r("saqueClique", { name: "Saque: clique duplo no corpo abre o saque", hint: "Vale para monstros caídos. Para abrir a ficha, segure Alt no clique duplo ou use o botão Ficha na janela.", config: true, type: Boolean, default: true });
+  Hooks.once("setup", cliqueDuplo);
   r("saqueLugar", { config: false, type: String, default: "" }); r("saqueMinhas", { config: false, type: String, default: "" }); r("saqueDia", { config: false, type: Object, default: {} });
   Hooks.on("getSceneControlButtons", (c) => { const g = c.tokens; if (g?.tools) g.tools.rotrSaque = { name: "rotrSaque", title: "Saque (corpos e baús)", icon: "fa-solid fa-sack", button: true, visible: true, order: Object.keys(g.tools).length + 1, onChange: () => abrirSaque() }; });
   for (const k of ["updateToken", "deleteToken", "canvasReady"]) Hooks.on(k, () => redesenhar());

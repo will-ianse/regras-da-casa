@@ -5,7 +5,10 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { unirFormas, paredesDoChao, semRepetir, cortar, diferenca } from "../../../rotr-sistemas-casa/scripts/mapas/regras.js";
 import { nevoaDe, preverNevoa } from "./nevoa.js";
 import { confDe, refazer, paredesDoMestre, natureza, gravar, OPC } from "./grossas.js";
-import { bruto, copiar, aplicar, remendosDe } from "./remendo.js";
+import { bruto, copiar, aplicar, remendosDe, numerosDe, apagarParte } from "./remendo.js";
+import { extrasDe } from "./pecas-regras.js";
+import { comoTeto, perguntarLuz } from "./pecas.js";
+import { alinharCena, desfazerGrade, procurarGrade, gradeAntes, empurrar } from "./grade.js";
 import { abrirImagem, endereco } from "./estoque.js";
 import { tamanhoNaGrade } from "./estoque-regras.js";
 import { abrirAcabamento, acabamentoAberto } from "./acabamento.js";
@@ -22,6 +25,8 @@ const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applicat
 const AJUDA = {
   seguir: "Acerte a espessura e clique bem no meio de uma parede: ele a segue pelo desenho. Clique em outras para somar; Alt + clique tira uma linha errada.",
   mover: "Arraste um remendo. Alt + arrastar duplica. Com o mouse nele, Shift + roda gira e Ctrl + roda muda o tamanho.",
+  borracha: "Passe em cima do remendo para apagar só aquela parte. Alt devolve o que foi apagado. Shift + roda muda o tamanho.",
+  grade: "Em rosa, a grade do Foundry. Puxe um retângulo de canto a canto sobre vários quadros do desenho (quanto mais, melhor) e diga quantos são.",
   retangulo: "Puxe um retângulo sobre o chão da sala, sem a parede. Alt tira um pedaço.",
   poligono: "Clique em cada canto do chão; duplo clique ou Enter fecha. Shift deixa reto.",
   livre: "Segure e contorne o chão (cavernas). Solte para fechar.",
@@ -61,6 +66,9 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       duplicar(ev, el) { return this.duplicar(canvas.scene.tiles.get(el.closest("[data-id]").dataset.id)); },
       estoque() { abrirEstoque(); }, acabar() { return this.acabar(); },
       paraEstoque(ev, el) { return this.paraEstoque(canvas.scene.tiles.get(el.closest("[data-id]").dataset.id)); },
+      async luzRemendo(ev, el) { const t = canvas.scene.tiles.get(el.closest("[data-id]").dataset.id), r = t && await perguntarLuz(t); if (!r) return; return this.mudar(() => t.update({ [`flags.${MODULO}.luz`]: r.luz, [`flags.${MODULO}.teto`]: r.teto, ...comoTeto(r.teto) }, OPC)); },
+      acharGrade() { return this.procurar(); }, voltarGrade() { return this.naGrade(() => desfazerGrade(this.cena)); },
+      empurrar(ev, el) { const [x, y] = el.dataset.para.split(",").map(Number); return this.naGrade(() => empurrar(this.cena, x, y)); },
       desfazer() { return this.desfazer(); },
       refazer() { return this.refazer(); },
       trancar(ev, el) { const t = canvas.scene.tiles.get(el.closest("[data-id]").dataset.id); return t?.update({ locked: !t.locked }, OPC).then(() => this.render()); },
@@ -75,7 +83,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   vao = { modelo: "telhado", nome: "Vão entre telhados", altura: 15, cd: 15 };
   /** Os dados que o desenho recebe, pelo tipo escolhido; null se não é obstáculo. */
   #dadosObst() { const { nome, altura, custo, cd } = this.obst; return this.op.tipo === "obstaculo" ? { nome, altura, custo, cd } : this.op.tipo === "buraco" ? { nome: this.vao.nome, altura: this.vao.altura, cd: this.vao.cd, vao: true } : null; }
-  op = { tipo: "parede", folga: 16, tolerancia: 28, ima: true, suave: 12 };
+  op = { tipo: "parede", folga: 16, tolerancia: 28, ima: true, suave: 12, borracha: 0.5 };
   feitos = []; desfeitos = []; nativo = false; ocupado = false;
   f = new Ferramenta({
     op: this.op, chao: (a, b) => { this.guardar({ formas: [a, b] }); this.render(); },
@@ -86,6 +94,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     paredes: (modo) => paredesDoMestre(canvas.scene).filter(w => ["apagar", "ajustar", "tipo"].includes(modo) || natureza(w).tipo === "solida"),
     parede: (modo, w, p, q) => this.naParede(modo, w, p, q),
     medir: (d) => { this.modo(null); return this.gravarParedes({ espessura: Math.max(2, Math.round(d)) }); },
+    numeros: () => numerosDe(canvas.scene), apagarParte: (t, l, r, volta) => this.mudar(() => apagarParte(t, l, r, volta)), grade: (r) => this.medirGrade(r),
     copiou: (r) => this.copiou(r), contornou: (l) => this.contornou(l), colou: (p) => this.colou(p)
   });
 
@@ -95,7 +104,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   async _prepareContext() {
     const s = this.cena; if (!s) return { semCena: true };
     const n = nevoaDe(s), c = confDe(s), m = this.f.modo, bt = (id, nome, icone) => ({ id, nome, icone, ativo: m === id });
-    const minhas = paredesDoMestre(s);
+    const minhas = paredesDoMestre(s), nums = numerosDe(s);
     const conta = {}; for (const w of minhas) { const k = especieDe(w); conta[k] = (conta[k] ?? 0) + 1; }
     return {
       tipos: TIPOS.map(id => ({ id, ...ESPECIES[id], ativo: this.op.tipo === id })), conta: Object.entries(conta).map(([k, n]) => ({ n, cor: ESPECIES[k].cor, nome: k === "invisivel" ? "Janela ou invisível" : ESPECIES[k].nome })),
@@ -105,7 +114,8 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       chao: [bt("seguir", "Seguir parede", "fa-route"), bt("retangulo", "Retângulo", "fa-vector-square"), bt("poligono", "Cantos", "fa-draw-polygon"), bt("livre", "Mão livre", "fa-signature"), bt("balde", "Balde", "fa-fill-drip")],
       cortes: [bt("ajustar", "Ajustar", "fa-bezier-curve"), bt("linha", "Parede", "fa-grip-lines"), bt("porta", "Porta", "fa-door-closed"), bt("dupla", "Dupla", "fa-dungeon"), bt("secreta", "Secreta", "fa-user-secret"), bt("janela", "Janela", "fa-window-maximize"), bt("vao", "Passagem", "fa-archway"), bt("tipo", "Trocar tipo", "fa-paint-roller"), bt("apagar", "Apagar", "fa-eraser")].map(b => ({ ...b, cor: b.id === "linha" || b.id === "tipo" ? ESPECIES[this.op.tipo].cor : ESPECIES[b.id]?.cor })),
       formas: this.f.formas.length + this.f.linhas.length, movendo: m === "mover", op: this.op, ajuda: AJUDA[m] ?? "", modo: m, medindo: m === "medir", copiando: m === "copiar", recLivre: m === "recLivre", recPontos: m === "recPontos", temArea: !!this.#area, colando: m === "colar", temCopia: !!this.f.carimbo, podeDesfazer: this.feitos.length > 0, podeRefazer: this.desfeitos.length > 0, ocupado: this.ocupado,
-      remendos: remendosDe(s).map(t => ({ id: t.id, nome: t.getFlag(MODULO, "remendo"), src: t.texture.src, oculto: t.hidden, travado: t.locked }))
+      apagando: m === "borracha", alinhando: m === "grade", grade: s.grid.size, comGrade: !!gradeAntes(s),
+      remendos: remendosDe(s).map(t => ({ id: t.id, num: nums.get(t.id), acesa: !!t.getFlag(MODULO, "luz") || !!t.getFlag(MODULO, "teto"), nome: (t.getFlag(MODULO, "remendo") ?? "").replace(/^Remendo \d+$/, "Remendo"), src: t.texture.src, oculto: t.hidden, travado: t.locked })).sort((a, b) => a.num - b.num)
     };
   }
   async _onFirstRender(c, o) { await super._onFirstRender?.(c, o); window.addEventListener("keydown", this.#teclas, { capture: true }); }
@@ -119,8 +129,9 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     ev.preventDefault(); ev.stopImmediatePropagation(); if (ev.repeat && this.ocupado) return;
     if (volta) { if (!this.f.voltarPonto()) this.desfazer(); } else this.refazer();
   };
+  async _preRender(c, o) { this.altura = this.element?.querySelector(".window-content")?.scrollTop ?? 0; await super._preRender?.(c, o); }
   async _onRender(c, o) {
-    await super._onRender?.(c, o);
+    await super._onRender?.(c, o); const wc = this.element.querySelector(".window-content"); if (wc) wc.scrollTop = this.altura;
     const el = this.element, q = (n) => el.querySelector(`[name=${n}]`);
     this.f.pintar();
     q("modelo")?.addEventListener("change", (ev) => { const o = MODELOS.find(x => x.id === ev.target.value); this.obst = o ? { modelo: o.id, nome: o.nome, altura: o.altura, custo: o.custo, cd: o.cd } : { ...this.obst, modelo: "" }; this.render(); });
@@ -138,6 +149,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     q("folga")?.addEventListener("input", (ev) => { this.op.folga = Number(ev.target.value); });
     q("folga")?.addEventListener("change", () => this.f.reseguir());
     q("tolerancia")?.addEventListener("input", (ev) => { this.op.tolerancia = Number(ev.target.value); });
+    q("borracha")?.addEventListener("input", (ev) => { this.op.borracha = Number(ev.target.value); this.f.pintar(); });
     q("suave")?.addEventListener("input", (ev) => { this.op.suave = Number(ev.target.value); });
     q("suave")?.addEventListener("change", () => this.recopiar());
     q("ima")?.addEventListener("change", (ev) => { this.op.ima = ev.target.checked; });
@@ -313,12 +325,26 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     });
   }
 
+  // ---- grade -------------------------------------------------------------------------
+  /** Mexer na grade redesenha a cena: a ferramenta volta depois, para conferir. */
+  naGrade(fn) { return this.#trabalhar(async () => { this.voltarModo = "grade"; try { await fn(); } finally { setTimeout(() => { this.voltarModo = null; }, 6000); } }); }
+  async medirGrade(r) {
+    const g = this.cena.grid.size, n = await DialogV2.prompt({ window: { title: "Alinhar a grade" }, classes: ["rotr-dlg"], rejectClose: false, content: `<p>Quantos quadros do desenho cabem no retângulo que você puxou?</p><div class="form-group"><label>Na largura</label><input type="number" name="c" min="1" value="${Math.max(1, Math.round(r.w / g))}" autofocus></div><div class="form-group"><label>Na altura</label><input type="number" name="l" min="1" value="${Math.max(1, Math.round(r.h / g))}"></div>`,
+      ok: { label: "Alinhar", callback: (ev, b) => ["c", "l"].map(k => Math.max(1, Math.floor(Number(b.form.elements[k].value) || 1))) } }); if (!n) return;
+    return this.naGrade(() => alinharCena(this.cena, { lado: (r.w / n[0] * n[0] + r.h / n[1] * n[1]) / (n[0] + n[1]), x: r.x, y: r.y }));
+  }
+  async procurar() {
+    const a = await procurarGrade().catch(e => { this.#falhou(e); return null; }); if (a === null) return ui.notifications.warn("Não achei uma grade desenhada neste mapa. Puxe um retângulo sobre alguns quadros."); if (!a) return;
+    const ok = await DialogV2.confirm({ window: { title: "Alinhar a grade" }, rejectClose: false, content: `<p>Achei no desenho quadros de <b>${a.lado.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} px</b>, uns ${Math.round(this.cena.width / a.lado)} × ${Math.round(this.cena.height / a.lado)}. A grade da cena está com ${this.cena.grid.size} px.</p><p>Alinhar? Paredes, luzes e tokens vão junto, e dá para voltar.</p>`, yes: { label: "Alinhar" }, no: { label: "Cancelar" } });
+    if (ok) return this.naGrade(() => alinharCena(this.cena, a));
+  }
+
   // ---- remendo ---------------------------------------------------------------------
   #area = null;
   moverRemendo(t, [x, y], copia) {
     return this.mudar(async () => {
       if (!copia) return gravar(this.cena, "update", "Tile", [{ _id: t.id, x: Math.round(x), y: Math.round(y) }]);
-      return aplicar(this.cena, { src: t.texture.src, w: t.width, h: t.height, nome: t.getFlag(MODULO, "remendo") }, { x, y, giro: t.rotation, espelho: t.texture.scaleX < 0 });
+      return aplicar(this.cena, { src: t.texture.src, w: t.width, h: t.height, nome: t.getFlag(MODULO, "remendo"), extras: extrasDe(t.flags?.[MODULO]) }, { x, y, giro: t.rotation, espelho: t.texture.scaleX < 0 });
     });
   }
   /** Põe um remendo que já existe no carimbo, para repetir onde quiser. */
@@ -326,7 +352,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!t) return;
     try {
       const i = await foundry.canvas.loadTexture(t.texture.src), img = i.baseTexture.resource.source, c = novoCanvas(img.width, img.height); c.getContext("2d").drawImage(img, 0, 0);
-      this.#area = null; this.f.carimbo = { pedaco: { canvas: c, w: t.width, h: t.height, src: t.texture.src, nome: t.getFlag(MODULO, "remendo") }, giro: t.rotation, espelho: t.texture.scaleX < 0, tamanho: 1 };
+      this.#area = null; this.f.carimbo = { pedaco: { canvas: c, w: t.width, h: t.height, src: t.texture.src, nome: t.getFlag(MODULO, "remendo"), extras: extrasDe(t.flags?.[MODULO]) }, giro: t.rotation, espelho: t.texture.scaleX < 0, tamanho: 1 };
       return this.modo("colar");
     } catch (e) { console.warn("rotr | mapas", e); ui.notifications.error("Não consegui abrir a imagem desse remendo."); }
   }
@@ -344,9 +370,9 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   async acabar() { const a = this.#area; if (!a) return; await this.modo(null); return this.#acabamento(a.canvas, a.canvas.width / a.r.w * a.grade).catch(e => this.#falhou(e)); }
   #acabamento(canvas, porQuadrado, contorno) { return abrirAcabamento({ canvas, porQuadrado, contorno, usar: (p) => this.#noCarimbo(p), guardou: (i, p) => this.#noCarimbo({ ...p, nome: i.nome, src: endereco(i) }) }); }
   /** Põe no carimbo algo medido em quadrados. */
-  #noCarimbo({ canvas, qw, qh, nome, src = null }) { if (!this.rendered || !this.cena) return; const g = this.cena.grid.size; this.#area = null; this.f.carimbo = { pedaco: { canvas, w: qw * g, h: qh * g, src, nome }, giro: 0, espelho: false, tamanho: 1 }; return this.modo("colar"); }
-  async paraEstoque(t) { if (t) try { const c = await abrirImagem(t.texture.src, 2048); await abrirAcabamento({ canvas: c, porQuadrado: c.width / t.width * this.cena.grid.size, nome: t.getFlag(MODULO, "remendo"), limpo: true }); } catch (e) { this.#falhou(e); } }
-  async doEstoque(i) { const c = await abrirImagem(endereco(i)), t = tamanhoNaGrade(i, 1, c.width, c.height); return this.#noCarimbo({ canvas: c, qw: t.w, qh: t.h, nome: i.nome, src: endereco(i) }); }
+  #noCarimbo({ canvas, qw, qh, nome, src = null, extras = {} }) { if (!this.rendered || !this.cena) return; const g = this.cena.grid.size; this.#area = null; this.f.carimbo = { pedaco: { canvas, w: qw * g, h: qh * g, src, nome, extras }, giro: 0, espelho: false, tamanho: 1 }; return this.modo("colar"); }
+  async paraEstoque(t) { if (t) try { const c = await abrirImagem(t.texture.src, 2048); await abrirAcabamento({ canvas: c, porQuadrado: c.width / t.width * this.cena.grid.size, nome: t.getFlag(MODULO, "remendo"), extras: extrasDe(t.flags?.[MODULO]), limpo: true }); } catch (e) { this.#falhou(e); } }
+  async doEstoque(i) { const c = await abrirImagem(endereco(i)), t = tamanhoNaGrade(i, 1, c.width, c.height); return this.#noCarimbo({ canvas: c, qw: t.w, qh: t.h, nome: i.nome, src: endereco(i), extras: extrasDe(i) }); }
   colou([x, y]) {
     const { pedaco, giro, espelho, tamanho } = this.f.carimbo;
     return this.mudar(() => aplicar(this.cena, pedaco, { x, y, giro, espelho, tamanho }));
@@ -358,7 +384,7 @@ let painel = null;
 export async function carimbar(i) { if (!canvas.scene) return ui.notifications.warn("Abra uma cena primeiro."); if (!painel?.rendered) { painel = new Painel(); await painel.render({ force: true }); } return painel.doEstoque(i); }
 /** Arrastado da galeria para o mapa. */
 export async function soltar(i, [x, y]) {
-  const c = i.qw > 0 ? null : await abrirImagem(endereco(i), 512), t = tamanhoNaGrade(i, canvas.scene.grid.size, c?.width, c?.height), fn = () => aplicar(canvas.scene, { src: endereco(i), nome: i.nome, ...t }, { x, y });
+  const c = i.qw > 0 ? null : await abrirImagem(endereco(i), 512), t = tamanhoNaGrade(i, canvas.scene.grid.size, c?.width, c?.height), fn = () => aplicar(canvas.scene, { src: endereco(i), nome: i.nome, extras: extrasDe(i), ...t }, { x, y });
   return painel?.rendered ? painel.mudar(fn) : fn();
 }
 export function abrirMapas() {
@@ -367,5 +393,5 @@ export function abrirMapas() {
   painel = new Painel(); painel.render({ force: true }); return painel;
 }
 /** A cena mudou: as formas pintadas não valem mais. */
-export function cenaMudou() { if (!painel?.rendered) return; painel.f.fechar(); painel.f.esquecerPontos(); painel.feitos = []; painel.desfeitos = []; painel.nativo = false; painel.render(); }
+export function cenaMudou() { if (!painel?.rendered) return; painel.f.fechar(); painel.f.esquecerPontos(); painel.feitos = []; painel.desfeitos = []; painel.nativo = false; if (painel.voltarModo) painel.f.usar(painel.voltarModo); painel.render(); }
 export const painelAberto = () => painel?.rendered ? painel : null;

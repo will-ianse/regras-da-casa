@@ -89,7 +89,7 @@ class Acabamento extends HandlebarsApplicationMixin(ApplicationV2) {
   usar() { try { const p = this.pronto(), { nome } = this.#campos(); this.d.usar({ ...p, nome }); return this.close(); } catch (e) { ui.notifications.error(`Não deu certo: ${e.message}`); } }
   async guardar() {
     if (this.gravando) return; this.gravando = true; this.element.classList.add("ocupado");
-    try { const p = this.pronto(), c = this.#campos(), i = await guardarNoEstoque(await emBlob(p.canvas), { ...c, qw: p.qw, qh: p.qh }, this.d.troca); ui.notifications.info(`"${i.nome}" está no estoque.`); await this.close(); this.d.guardou?.(i, p); }
+    try { const p = this.pronto(), c = this.#campos(), i = await guardarNoEstoque(await emBlob(p.canvas), { ...c, qw: p.qw, qh: p.qh, ...(this.d.extras ?? {}) }, this.d.troca); ui.notifications.info(`"${i.nome}" está no estoque.`); await this.close(); this.d.guardou?.(i, p); }
     catch (e) { console.error("rotr | estoque", e); ui.notifications.error(`Não consegui guardar: ${e.message}`); } finally { this.gravando = false; this.element?.classList.remove("ocupado"); }
   }
 }

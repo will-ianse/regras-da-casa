@@ -4,7 +4,7 @@
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { preparar, TERRENOS, CAMINHOS, calcularRota, resumo, acampamentos, pontoEm, milhasTxt, simplificar } from "./regras.js";
-import { areaDa, dadosDe, escalaDe, mapaPronto, temMapa, rotaDe, visiveis } from "./dados.js";
+import { areaDa, dadosDe, escalaDe, mapaPronto, temMapa, rotaDe, visiveis, porNaRegua, tirarDaRegua, naRegua } from "./dados.js";
 import { MEIOS, calcularViagem, duracaoTxt } from "../grupo/calculos.js";
 import { viagem as doGrupo, calculadora } from "../grupo/abas.js";
 import { Ferramenta } from "./ferramenta.js";
@@ -94,21 +94,21 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     this.rota = { ...r, ...resumo(r, esc, m.mph), camp: acampamentos(r, esc, m.mph, m.horasDia), mph: m.mph, horasDia: m.horasDia, escala: esc, meio: m.meio.nome, de: this.pontos[0].nome ?? "", ate: this.pontos.at(-1).nome ?? "", andou: 0 };
     pintar(this);
   }
-  #tempo(h, hd) { const d = Math.floor(h / hd + 1e-6), r = h - d * hd; return [d ? `${d} dia${d > 1 ? "s" : ""}` : "", r > 0.05 || !d ? duracaoTxt(Math.max(1, r * 60)) : ""].filter(Boolean).join(" e "); }
+  tempo(h, hd) { const d = Math.floor(h / hd + 1e-6), r = h - d * hd; return [d ? `${d} dia${d > 1 ? "s" : ""}` : "", r > 0.05 || !d ? duracaoTxt(Math.max(1, r * 60)) : ""].filter(Boolean).join(" e "); }
 
   async _prepareContext() {
     const s = canvas.scene; if (!s) return { semCena: true };
     const gm = game.user.isGM, d = dadosDe(s), m = this.f.modo, e = escalaDe(s), c = this.meio(), bt = (id, nome, icone, cor) => ({ id, nome, icone, cor, ativo: m === id });
     const r = this.rota, dias = r ? Math.ceil(r.horas / r.horasDia - 0.02) : 0, comida = r && this.party ? doGrupo(this.party).comida.porPessoa : null, naMesa = rotaDe(s);
-    const andando = naMesa ? { falta: this.#tempo(Math.max(0, naMesa.horas - naMesa.andou), naMesa.horasDia), chegou: naMesa.andou >= naMesa.horas - 0.01, de: naMesa.de, ate: naMesa.ate } : null;
+    const andando = naMesa ? { falta: this.tempo(Math.max(0, naMesa.horas - naMesa.andou), naMesa.horasDia), chegou: naMesa.andou >= naMesa.horas - 0.01, de: naMesa.de, ate: naMesa.ate } : null;
     const vistos = visiveis(d.lugares), q = norma(this.buscaLugar);
     return {
       temPinos: pinosLigados(s), verPinos: game.settings.get(MODULO, "viagemPinos"), buscaLugar: this.buscaLugar, comeco: s.initial?.x != null || s.initial?.scale != null, temFonte: fontes().length > 0, semTexto: vistos.filter(l => !lerPagina(l)).length,
       tiposPino: Object.entries(PINOS).map(([id, t]) => ({ id, ...t, n: vistos.filter(l => tipoDoPino(l) === id).length, apagado: filtro.has(id) })).filter(t => t.n),
       achados: vistos.filter(l => !filtro.has(tipoDoPino(l))).map(l => { const t = PINOS[tipoDoPino(l)], pg = lerPagina(l); return { id: l.id, nome: l.nome, busca: norma(l.nome), icone: t.icone, cor: t.cor, texto: !!pg, oculto: l.oculto }; }).sort((a, b) => b.texto - a.texto || a.nome.localeCompare(b.nome)), q,
       gm, cena: s.name, aba: gm || this.aba !== "marcar" ? this.aba : "rota", semMapa: !temMapa(s) && !e, op: this.op, modo: m, ajuda: AJUDA[m] ?? "", podeDesfazer: this.feitos.length > 0, calc: c, tracando: m === "rota", erro: this.erro, naMesa: andando,
-      pontos: this.pontos.map((p, i) => ({ i, letra: String.fromCharCode(65 + i % 26), nome: p.nome ?? "ponto no mapa" })), escala: e ? `${milhasTxt(e * 100)} a cada 100 px` : "", escalaDaGrade: e && !d.escala,
-      rota: r && { dist: milhasTxt(r.milhas), tempo: this.#tempo(r.horas, r.horasDia), hd: r.horasDia, dias, trechos: r.trechos.map(t => ({ nome: t.nome, dist: milhasTxt(t.milhas), tempo: this.#tempo(t.horas, r.horasDia), lento: t.fator < 1, cor: CAMINHOS[t.tipo]?.cor ?? "#9aa0ac", passo: t.fator < 0.4 ? "um terço da velocidade" : t.fator < 1 ? "metade da velocidade" : "" })),
+      pontos: this.pontos.map((p, i) => ({ i, letra: String.fromCharCode(65 + i % 26), nome: p.nome ?? "ponto no mapa" })), escala: e ? `${milhasTxt(e * 100)} a cada 100 px` : "", escalaDaGrade: e && !d.escala, podeRegua: d.escala > 0, naRegua: naRegua(s), quadro: naRegua(s) ? milhasTxt(s.grid.distance) : "",
+      rota: r && { dist: milhasTxt(r.milhas), tempo: this.tempo(r.horas, r.horasDia), hd: r.horasDia, dias, trechos: r.trechos.map(t => ({ nome: t.nome, dist: milhasTxt(t.milhas), tempo: this.tempo(t.horas, r.horasDia), lento: t.fator < 1, cor: CAMINHOS[t.tipo]?.cor ?? "#9aa0ac", passo: t.fator < 0.4 ? "um terço da velocidade" : t.fator < 1 ? "metade da velocidade" : "" })),
         comida: comida === null ? null : { tem: comida, falta: Math.max(0, dias - comida) } },
       caminhosB: [bt("estrada", "Estrada", "fa-road", CAMINHOS.estrada.cor), bt("trilha", "Trilha", "fa-shoe-prints", CAMINHOS.trilha.cor), bt("rio", "Rio, barco", "fa-water", CAMINHOS.rio.cor)], geral: [bt("lugar", "Lugar", "fa-location-dot"), bt("ajustar", "Ajustar", "fa-up-down-left-right"), bt("apagar", "Apagar", "fa-eraser")],
       terrenosB: [bt("terreno", "Contorno", "fa-draw-polygon"), bt("balde", "Balde", "fa-fill-drip")], medindo: m === "escala", tracaLinha: m in CAMINHOS,
@@ -121,7 +121,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     await super._onRender?.(c, o); const q = (n) => this.element.querySelector(`[name=${n}]`), muda = (n, fn) => q(n)?.addEventListener("change", (ev) => fn(ev.target));
     muda("meio", (t) => { this.conta = { ...this.conta, meio: t.value, horasDia: undefined }; this.calcular(); this.render(); });
     muda("pes", (t) => { this.conta.pes = Math.max(5, Number(t.value) || 25); this.calcular(); this.render(); }); muda("horasDia", (t) => { this.conta.horasDia = Math.min(24, Math.max(1, Number(t.value) || 8)); this.calcular(); this.render(); });
-    muda("preferir", (t) => { this.op.preferir = t.checked; this.calcular(); this.render(); }); muda("base", (t) => this.mudar(d => { d.base = t.value; }));
+    muda("preferir", (t) => { this.op.preferir = t.checked; this.calcular(); this.render(); }); muda("naRegua", async (t) => { const sim = t.checked; await this.mudar(d => { if (sim) delete d.semRegua; else d.semRegua = true; }); await (sim ? porNaRegua : tirarDaRegua)(canvas.scene); this.render(); }); muda("base", (t) => this.mudar(d => { d.base = t.value; }));
     for (const n of ["seguir", "relogio"]) muda(n, (t) => { this.op[n] = t.checked; }); muda("terrenos", (t) => { this.op.terrenos = t.checked; pintar(this); }); q("tolerancia")?.addEventListener("input", (ev) => { this.op.tolerancia = Number(ev.target.value); });
     for (const s of this.element.querySelectorAll("[data-cor]")) s.addEventListener("change", () => { Object.assign(this.cores.cores.find(c => c.i === Number(s.dataset.cor)), { terreno: s.value, mexido: true }); this.cores.grade = montarGrade(this.cores); pintar(this); });
     muda("verPinos", (t) => game.settings.set(MODULO, "viagemPinos", t.checked)); const bl = q("buscaLugar"), filtra = () => { const w = norma(this.buscaLugar).split(" "); for (const e of this.element.querySelectorAll("[data-nome]")) e.hidden = !w.every(x => e.dataset.nome.includes(x)); };
@@ -135,9 +135,9 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   // ---- marcar (Mestre) -----------------------------------------------------------------
   async mudar(fn) {
     if (!game.user.isGM) return; const s = canvas.scene, antes = foundry.utils.deepClone(dadosDe(s)), d = foundry.utils.deepClone(antes); fn(d);
-    this.feitos.push(antes); if (this.feitos.length > 40) this.feitos.shift(); await s.setFlag(MODULO, "viagem", d); this.f.alvo = null; if (this.pontos.length > 1) this.calcular(); return this.render();
+    this.feitos.push(antes); if (this.feitos.length > 40) this.feitos.shift(); await s.setFlag(MODULO, "viagem", d); if (d.escala !== antes.escala && !d.semRegua) await porNaRegua(s); this.f.alvo = null; if (this.pontos.length > 1) this.calcular(); return this.render();
   }
-  async desfazer() { const d = this.feitos.pop(); if (!d) return; await canvas.scene.setFlag(MODULO, "viagem", d); if (this.pontos.length > 1) this.calcular(); return this.render(); }
+  async desfazer() { const d = this.feitos.pop(); if (!d) return; const e = escalaDe(canvas.scene); await canvas.scene.setFlag(MODULO, "viagem", d); if (d.escala && d.escala !== e && !d.semRegua) await porNaRegua(canvas.scene); if (this.pontos.length > 1) this.calcular(); return this.render(); }
   trocar(tipo, id, fn) { return this.mudar(d => { const x = d[tipo].find(y => y.id === id); if (x) Object.assign(x, fn(x)); }); }
   async editar(tipo, id) { const x = dadosDe(canvas.scene)[tipo].find(y => y.id === id); if (!x) return; const r = await perguntar(tipo === "lugares" ? "Lugar" : "Caminho", [["nome", "Nome"], ["oculto", "Escondido dos jogadores", "checkbox"]], x); if (r) return this.trocar(tipo, id, () => r); }
 
@@ -157,7 +157,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   async mostrar() { if (!this.rota || !game.user.isGM) return; const { pts, segs, camp, trechos, ...r } = this.rota; await canvas.scene.unsetFlag(MODULO, "rota"); await canvas.scene.setFlag(MODULO, "rota", { ...r, pts, segs: segs.map(x => ({ px: x.px, fator: x.fator })), camp }); ui.notifications.info("A rota aparece no mapa de todos."); }
   chat() {
     const r = this.rota; if (!r) return;
-    return ChatMessage.create({ speaker: ChatMessage.getSpeaker(), content: `<div class="rotr-viagem-chat"><h3><i class="fa-solid fa-route"></i> ${esc(r.de || "Daqui")} até ${esc(r.ate || "o destino")}</h3><p><b>${this.#tempo(r.horas, r.horasDia)}</b> de viagem (${r.horasDia} h por dia), ${milhasTxt(r.milhas)}.<br>${esc(r.meio)}.</p><ul>${r.trechos.map(t => `<li>${esc(t.nome)}: ${milhasTxt(t.milhas)}, ${this.#tempo(t.horas, r.horasDia)}</li>`).join("")}</ul></div>` });
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker(), content: `<div class="rotr-viagem-chat"><h3><i class="fa-solid fa-route"></i> ${esc(r.de || "Daqui")} até ${esc(r.ate || "o destino")}</h3><p><b>${this.tempo(r.horas, r.horasDia)}</b> de viagem (${r.horasDia} h por dia), ${milhasTxt(r.milhas)}.<br>${esc(r.meio)}.</p><ul>${r.trechos.map(t => `<li>${esc(t.nome)}: ${milhasTxt(t.milhas)}, ${this.tempo(t.horas, r.horasDia)}</li>`).join("")}</ul></div>` });
   }
   /** Leva o token do grupo pela rota mostrada: um dia de viagem ou até o fim. */
   async andar(quanto) {
@@ -179,7 +179,9 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     } catch (e) { console.error("rotr | viagem", e); ui.notifications.error(`Não deu certo: ${e.message}`); } finally { this.ocupado = false; this.element?.classList.remove("ocupado"); this.render(); }
   }
 }
-let painel = null;
+/** Tempo de viagem de uma distância em milhas, no passo escolhido no painel (ou no do grupo). */
+export function tempoDe(mi) { const p = painel ?? (parado ??= new Painel()), m = p.meio(); return m.mph > 0 ? p.tempo(mi / m.mph, m.horasDia) : ""; }
+let painel = null, parado = null;
 export const painelAberto = () => painel?.rendered ? painel : null;
 export function abrirViagem() {
   if (painel?.rendered) return painel.close(); if (!canvas.scene) return;

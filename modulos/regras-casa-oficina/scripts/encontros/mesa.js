@@ -75,6 +75,11 @@ export async function porNaCena(e) {
 }
 export async function tirarDaCena(e) { const l = nossos(e).map(t => t.id); if (l.length) await canvas.scene.deleteEmbeddedDocuments("Token", l); return l.length; }
 export const daCena = (e) => { const ids = new Set(e.itens.flatMap(i => i.tokens)); return canvas.scene.tokens.filter(t => t.getFlag(MODULO, "encontro") === e.id || ids.has(t.id)); };
+/** Uma mensagem só, para os Mestres, com a iniciativa de todos os monstros. */
+async function avisarIniciativas(c, ids) {
+  const h = (t) => foundry.utils.escapeHTML(String(t ?? "")), g = new Map(); for (const x of ids.map(i => c.combatants.get(i)).filter(x => x?.initiative != null)) { const l = g.get(x.name) ?? []; l.push(x.initiative); g.set(x.name, l); }
+  const l = [...g].map(([n, v]) => [n, v.sort((a, b) => b - a)]).sort((a, b) => b[1][0] - a[1][0]); if (l.length) await ChatMessage.create({ whisper: game.users.filter(u => u.isGM).map(u => u.id), speaker: { alias: "Iniciativa" }, content: `<div class="rotr-inic"><b>Iniciativa dos monstros</b><ul>${l.map(([n, v]) => `<li>${h(n)} <b>${v.join(", ")}</b></li>`).join("")}</ul></div>` });
+}
 /** Revela, põe todos no combate (com o grupo que estiver na cena) e rola a iniciativa dos monstros. */
 export async function comecar(e, { revelar = true } = {}) {
   const cena = canvas.scene, l = daCena(e); if (!l.length) return null;
@@ -82,5 +87,5 @@ export async function comecar(e, { revelar = true } = {}) {
   const Classe = getDocumentClass("Combat"); let c = game.combats.viewed; if (!c || (c.scene && c.scene.id !== cena.id)) c = await Classe.create({ scene: cena.id, active: true });
   const pcs = cena.tokens.filter(t => !t.hidden && t.actor?.type === "character" && t.actor.hasPlayerOwner), tem = new Set(c.combatants.map(x => x.tokenId)), entra = [...pcs, ...l].filter(t => !tem.has(t.id) && t.actor?.type !== "hazard" || (t.actor?.type === "hazard" && t.actor.system.details?.isComplex && !tem.has(t.id)));
   if (entra.length) await c.createEmbeddedDocuments("Combatant", entra.map(t => ({ tokenId: t.id, sceneId: cena.id, actorId: t.actorId, hidden: t.hidden })));
-  const ids = new Set(l.map(t => t.id)), rolar = c.combatants.filter(x => ids.has(x.tokenId) && x.initiative === null).map(x => x.id); if (rolar.length) await c.rollInitiative(rolar, { skipDialog: true, messageOptions: { rollMode: "gmroll", messageMode: "gm" } }); ui.sidebar?.changeTab?.("combat", "primary"); return c;
+  const ids = new Set(l.map(t => t.id)), rolar = c.combatants.filter(x => ids.has(x.tokenId) && x.initiative === null).map(x => x.id); if (rolar.length) { await c.rollInitiative(rolar, { skipDialog: true, createMessage: false }); await avisarIniciativas(c, rolar); } ui.sidebar?.changeTab?.("combat", "primary"); return c;
 }

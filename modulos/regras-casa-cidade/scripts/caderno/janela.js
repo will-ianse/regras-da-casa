@@ -3,7 +3,7 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 import { abrirImagem } from "../../../rotr-sistemas-casa/scripts/zoom/zoom.js";
 import { TIPOS, combina, ordenar } from "./regras.js";
-import { achados, criar, mudar, apagar, entregar, doDocumento, jogadores, notas, anotar, lido, marcarLido, lugares, pessoas, missoes } from "./mesa.js";
+import { achados, segredosDe, criar, mudar, apagar, entregar, doDocumento, jogadores, notas, anotar, lido, marcarLido, lugares, pessoas, missoes } from "./mesa.js";
 import { abrirCidades } from "../cidades/janela.js";
 import { abrirCartao } from "../conhecidos/cartao.js";
 import { abrirMissoes } from "../missoes/janela.js";
@@ -32,9 +32,10 @@ class Caderno extends ApplicationV2 {
     return partes.filter(Boolean).join("") || `<p class="cp-vazio">${b ? "Nada com essas palavras." : "Nada nesta estante."}</p>`;
   }
   async leitura(a, gm) {
-    const t = TIPOS[a.tipo], ns = notas(a.id), minha = game.user.getFlag(MODULO, "cadernoNotas")?.[a.id] ?? "", js = jogadores();
+    const t = TIPOS[a.tipo], ns = notas(a.id), minha = game.user.getFlag(MODULO, "cadernoNotas")?.[a.id] ?? "", js = jogadores(), seg = gm ? await segredosDe(a) : "";
     return `${gm ? `<div class="cp-mestre"><b>Quem lê</b><button type="button" data-faz="ver" data-id="todos" class="${a.ver.todos ? "on" : ""}">Todos</button>${js.map(u => `<button type="button" data-faz="ver" data-id="${u.id}" class="${a.ver.todos || a.ver.usuarios.includes(u.id) ? "on" : ""}">${h(u.character?.name ?? u.name)}</button>`).join("")}<span></span>${a.origem ? `<a data-faz="origem" data-id="${h(a.origem)}" data-tooltip="Abrir o original"><i class="fa-solid fa-link"></i></a>` : ""}<a data-faz="editar" data-tooltip="Mudar"><i class="fa-solid fa-pen"></i></a><a data-faz="apagar" data-tooltip="Apagar do caderno"><i class="fa-solid fa-trash"></i></a></div>` : ""}
       <div class="cp-folha ${a.tipo}"><h2>${h(a.titulo)}</h2>${dataDe(a.dia) ? `<p class="cp-data">${h(dataDe(a.dia))}</p>` : ""}${a.img ? `<img class="cp-img" src="${h(a.img)}" alt="${h(a.titulo)}" data-faz="ampliar">` : ""}<div class="cp-texto">${await TE().enrichHTML(a.html, { secrets: false, relativeTo: a.pagina })}</div>${!a.img && !a.html ? `<p class="cp-vazio">Sem texto.</p>` : ""}</div>
+      ${seg ? `<div class="cp-segredo"><h3><i class="fa-solid fa-user-secret"></i> Só você lê</h3>${await TE().enrichHTML(seg, { secrets: true })}</div>` : ""}
       <div class="cp-notas"><h3>Anotações sobre isto</h3>${ns.filter(n => n.u.id !== game.user.id || !this.anotando).map(n => `<p><b style="--c:${n.u.color?.css ?? "#7a5a22"}">${h(n.u.character?.name ?? n.u.name)}</b> ${h(n.texto).replace(/\n/g, "<br>")}</p>`).join("")}${this.como ? "" : this.anotando ? `<textarea name="nota" rows="3" placeholder="O que vocês descobriram? Todos do grupo leem.">${h(minha)}</textarea><button type="button" data-faz="guardarNota"><i class="fa-solid fa-check"></i> Guardar</button>` : `<button type="button" data-faz="anotar"><i class="fa-solid fa-feather-pointed"></i> ${minha ? "Mudar a minha" : "Anotar"}</button>`}</div>`;
   }
   _replaceHTML(r, c) { const y = [".cp-lista", ".cp-ler"].map(s => c.querySelector(s)?.scrollTop ?? 0), mesma = c.dataset.aberto === String(this.aberto), foco = document.activeElement?.name === "busca" && c.contains(document.activeElement); c.innerHTML = r; c.dataset.aberto = String(this.aberto); const l = c.querySelector(".cp-lista"), a = c.querySelector(".cp-ler"); if (l) l.scrollTop = y[0]; if (a && mesma) a.scrollTop = y[1]; if (foco) { const i = c.querySelector("[name=busca]"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }

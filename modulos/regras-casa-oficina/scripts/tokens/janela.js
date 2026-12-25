@@ -32,7 +32,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
     id: "rotr-tokens", classes: ["rotr-tokens"], position: { width: 980, height: 800 },
     window: { title: "Oficina de tokens", icon: "fa-solid fa-circle-user", resizable: true },
     actions: {
-      aba(ev, el) { this.aba = el.dataset.aba; this.busca = ""; return this.render(); },
+      aba(ev, el) { this.daCaca = null; this.aba = el.dataset.aba; this.busca = ""; return this.render(); },
       pasta() { return new (FP())({ type: "folder", current: this.pasta, callback: (p) => this.irPara(p) }).render(true); },
       irPasta(ev, el) { return this.irPara(el.dataset.pasta); },
       abrirArte(ev, el) { if (ev.target.closest("input")) return; return this.abrirArte(el.dataset.url); },
@@ -48,6 +48,8 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
       ligar() { return this.ligar(); },
       buscarNaWeb(ev, el) { window.open(`https://www.google.com/search?udm=2&q=${encodeURIComponent(`${el.dataset.nome} ${this.junto}`.trim())}`, "_blank", "noopener"); this.focar(el.closest(".rt-caca")); },
       focarCaca(ev, el) { this.focar(el); },
+      alinhar(ev, el) { ev.stopPropagation(); return this.alinhar(el.dataset.arte, el.closest(".rt-caca").dataset.uuid); },
+      voltarCaca() { this.aba = "cacar"; this.atual = null; this.daCaca = null; this.busca = ""; return this.render(); },
       voltar(ev, el) { return this.voltar(el.dataset.id); },
       novaBorda() { return new (FP())({ type: "image", callback: (src) => this.novaBorda({ src, zoom: 1, x: 0, y: 0, corte: 96 }) }).render(true); },
       novaCor() { return this.novaBorda({ cor: "#d4af37", largura: 24 }); },
@@ -59,6 +61,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
   fonte = "mundo"; junto = "fantasy creature art"; alvoCaca = null;
   aba = "criar"; busca = ""; filtro = "sem"; comSub = true; naCena = false;
   pasta = ""; marcadas = new Set(); atual = null; fichas = new Map();
+  daCaca = null; versao = 1; // daCaca: a ficha de onde veio a imagem que está sendo alinhada
   #arquivos = null; #subpastas = []; #artes = new Map(); #fila = []; #ativas = 0; #grande = null; #ocupada = false;
 
   constructor(o) {
@@ -110,7 +113,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
 
   // ---- tela -------------------------------------------------------------------
   async _prepareContext() {
-    const c = { aba: this.aba, busca: this.busca, bordas: this.bordas, abas: [["cacar", "Achar imagens", "fa-magnifying-glass"], ["criar", "Criar tokens", "fa-crop-simple"], ["ligar", "Ligar às fichas", "fa-link"], ["bordas", "Bordas", "fa-ring"]].map(([id, nome, icone]) => ({ id, nome, icone, ativa: id === this.aba })) };
+    const c = { v: this.versao, daCaca: this.daCaca && { nome: fromUuidSync(this.daCaca, { strict: false })?.name ?? "a lista" }, aba: this.aba, busca: this.busca, bordas: this.bordas, abas: [["cacar", "Achar imagens", "fa-magnifying-glass"], ["criar", "Criar tokens", "fa-crop-simple"], ["ligar", "Ligar às fichas", "fa-link"], ["bordas", "Bordas", "fa-ring"]].map(([id, nome, icone]) => ({ id, nome, icone, ativa: id === this.aba })) };
     if (this.aba === "bordas") return { ...c, padrao: ler("tokensPadrao") };
     const urls = await this.lerPasta();
     Object.assign(c, { pastaCurta: this.pasta.split("/").slice(-2).join(" / ") || "Data", acima: this.pasta.includes("/") ? pastaDe(this.pasta) : "", subpastas: this.#subpastas });
@@ -234,7 +237,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
   async salvar(urls) {
     if (this.#ocupada) return;
     if (!urls.length) return ui.notifications.warn("Marque pelo menos uma imagem (a caixinha no canto).");
-    const troca = urls.filter(u => this.tokens.get(u));
+    const troca = this.daCaca ? [] : urls.filter(u => this.tokens.get(u)); // recém-colada: o token foi feito agora, não precisa perguntar
     if (troca.length) {
       const ok = await DialogV2.confirm({
         window: { title: "Substituir tokens?" }, rejectClose: false,
@@ -260,11 +263,24 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
       }
       await game.settings.set(MODULO, "tokensAjustes", Object.fromEntries(this.ajustes));
     } finally { this.#ocupada = false; }
-    this.#arquivos = null; this.fichas.clear();
+    this.#arquivos = null; this.fichas.clear(); this.versao++; await refrescar(urls.map(u => this.tokens.get(u)).filter(Boolean));
+    if (feitos && this.daCaca) { this.aba = "cacar"; this.atual = null; this.daCaca = null; }
     if (urls.includes(this.atual) && this.filtro === "sem") this.atual = null;
     await this.render();
     if (falhas.length) ui.notifications.error(`Não salvou: ${falhas.join("; ")}`, { permanent: true });
     if (feitos) ui.notifications.info(`${feitos} token${feitos > 1 ? "s salvos" : " salvo"}. Na aba "Ligar às fichas" você põe nas fichas.`);
+  }
+
+  /** Da lista "Achar imagens" direto para o encaixe na borda. */
+  async alinhar(arte, uuid) { this.daCaca = uuid ?? null; if (uuid) this.alvoCaca = uuid; this.aba = "criar"; this.filtro = "todas"; this.busca = ""; this.atual = arte; return this.render(); }
+  /** Aberta pela janela de token de uma ficha: "achar" (a linha dela pronta para colar) ou "alinhar" (a imagem que ela usa). */
+  async daFicha(a, oque) {
+    if (oque === "achar") { this.fonte = "mundo"; this.alvoCaca = a.uuid; this.daCaca = null; this.aba = "cacar"; this.busca = a.name; return this.render(); }
+    const srcs = [a.prototypeToken.texture.src, a.img].filter(Boolean).map(s => decod(s.split("?")[0])), dono = (s) => !/^(https?:|systems\/|modules\/|icons\/)/.test(s), pasta = pastaDe(srcs.find(dono) ?? "");
+    if (!pasta) return ui.notifications.warn(`${a.name} ainda usa uma imagem do sistema. Use "Achar imagem" primeiro.`);
+    if (pasta !== this.pasta) { this.pasta = pasta; this.#arquivos = null; this.marcadas.clear(); this.fichas.clear(); }
+    const p = parear(await this.lerPasta()).find(x => x.arte && [x.arte, x.token].some(u => u && srcs.includes(decod(u)))); if (!p) { this.render(); return ui.notifications.warn("Não achei na pasta a arte sem borda deste token. Sem ela não dá para alinhar de novo."); }
+    return this.alinhar(p.arte, null);
   }
 
   // ---- achar imagens: buscar na internet, colar e já virar retrato e token -----------
@@ -275,7 +291,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
       const as = this.fonte === "cena" ? [...new Set((canvas.scene?.tokens ?? []).map(t => t.baseActor ?? game.actors.get(t.actorId)).filter(Boolean))] : [...game.actors];
       l = as.filter(a => TIPOS.includes(a.type) && (sem(a.img) || a.uuid === this.alvoCaca)).map(a => { const org = a._stats?.compendiumSource ? fromUuidSync(a._stats.compendiumSource, { strict: false }) : null; return { uuid: a.uuid, nome: a.name, ingles: org?.flags?.babele?.originalName ?? org?.name ?? a.name, img: a.img }; });
     } else { const p = game.packs.get(this.fonte); l = p ? [...await p.getIndex()].filter(i => TIPOS.includes(i.type) && sem(i.img)).map(i => ({ uuid: i.uuid, nome: i.name, ingles: i.flags?.babele?.originalName ?? i.originalName ?? i.name, img: i.img })) : []; }
-    const lista = l.sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map(x => { const tem = pares.filter(p => p.base === palavras(x.ingles).join(" ") && p.arte); return { ...x, outro: x.ingles !== x.nome ? x.ingles : "", busca: palavras(`${x.nome} ${x.ingles}`).join(" "), tem: tem.map(p => p.token ?? p.arte) }; });
+    const lista = l.sort((a, b) => a.nome.localeCompare(b.nome, "pt")).map(x => { const tem = pares.filter(p => p.base === palavras(x.ingles).join(" ") && p.arte); return { ...x, outro: x.ingles !== x.nome ? x.ingles : "", busca: palavras(`${x.nome} ${x.ingles}`).join(" "), tem: tem.map(p => ({ src: p.token ?? p.arte, arte: p.arte })) }; });
     const packs = game.packs.filter(p => p.documentName === "Actor").map(p => [p.collection, p.title]).sort((a, b) => a[1].localeCompare(b[1]));
     return { caca: lista, junto: this.junto, fonte: this.fonte, fontes: { mundo: "Fichas do mundo sem imagem", cena: "Fichas desta cena sem imagem", ...Object.fromEntries(packs) }, semPasta: !this.pasta };
   }
@@ -400,7 +416,16 @@ const mudancaDa = (a, n) => ({ img: n.img, "prototypeToken.texture.src": n.src, 
   [`flags.${MODULO}.tokens`]: { lista: n.lista, antes: a.getFlag(MODULO, "tokens")?.antes ?? { img: a.img, src: a.prototypeToken.texture.src, sorteio: a.prototypeToken.randomImg } } });
 const iguais = (a, b) => JSON.stringify((a ?? []).map(v => v.token)) === JSON.stringify((b ?? []).map(v => v.token));
 
+/** O arquivo foi trocado no mesmo lugar: tira a imagem velha da memória e redesenha os tokens dela. */
+async function refrescar(srcs) {
+  for (const s of srcs.map(x => x.split("?")[0])) for (const t of canvas.tokens?.placeables ?? []) {
+    if (decod(t.document.texture.src ?? "") !== decod(s)) continue;
+    try { const b = t.texture?.baseTexture, r = b?.resource; if (!r) continue; const i = await carregar(`${foundry.utils.getRoute(s)}?v=${Date.now()}`), bmp = await createImageBitmap(i); if (r.source !== undefined) r.source = bmp; b.update(); } catch (e) { console.warn("rotr | tokens: imagem nova só ao recarregar", e); } break;
+  }
+}
 let janela = null;
+/** O atalho da janela de token da ficha. */
+export async function abrirDaFicha(a, oque) { const j = abrirOficina(); if (!j) return; await new Promise(z => setTimeout(z, 50)); return j.daFicha(a, oque); }
 export function abrirOficina() {
   if (!game.user.isGM) return;
   if (!janela?.rendered) janela = new Oficina();

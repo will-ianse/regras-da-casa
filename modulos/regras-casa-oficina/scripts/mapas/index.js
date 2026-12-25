@@ -6,9 +6,10 @@ import { registrarPesado } from "./pesado.js";
 import { abrirMapas, cenaMudou, painelAberto, carimbar, soltar } from "./janela.js";
 import { registrarPacote, levarMapa, trazerMapa, receberPacote } from "./pacote-janela.js";
 import { registrarEstoque, abrirEstoque } from "./galeria.js";
+import { registrarLuzes } from "./pecas.js";
 
 export function registrarMapasInit() {
-  registrarNevoa(); registrarPesado(); registrarPacote(); registrarEstoque({ carimbar, soltar });
+  registrarNevoa(); registrarPesado(); registrarPacote(); registrarEstoque({ carimbar, soltar }); registrarLuzes();
   Hooks.once("setup", registrarGrossas);
   Hooks.on("getSceneControlButtons", (controles) => {
     if (!game.user.isGM) return;

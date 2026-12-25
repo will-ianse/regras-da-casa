@@ -44,12 +44,15 @@ const precoDe = (i) => { const g = i.price?.value?.goldValue ?? i.system.price?.
 /** Ações do corpo (essência, carne, couro), com o melhor do grupo para cada uma. */
 export function acoesDe(x) {
   if (x.tipo !== "corpo") return []; const api = game.modules.get(MODULO).api ?? {}, b = bichoDe(x.a), c = classificar(b), pcs = personagensDe(grupo() ?? { members: [] }), r = [];
-  const melhor = () => pcs.map(a => ({ a, p: pericias(a, "corte")[0] })).filter(z => z.p).sort((m, n) => n.p.mod - m.p.mod)[0], quem = (z) => z ? `Melhor chance: ${z.a.name}, ${z.p.nome} ${z.p.mod >= 0 ? "+" : ""}${z.p.mod}` : "";
+  const melhor = (para = "corte") => pcs.map(a => ({ a, p: pericias(a, para)[0] })).filter(z => z.p).sort((m, n) => n.p.mod - m.p.mod)[0], quem = (z) => z ? `Melhor chance: ${z.a.name}, ${z.p.nome} ${z.p.mod >= 0 ? "+" : ""}${z.p.mod}` : "";
   if (api.essencia) r.push({ id: "essencia", icone: "fa-gem", nome: "Extrair pedra", feito: !!x.token.getFlag(MODULO, "extraido"), dica: "Pede o teste de Extrair Essência no chat" });
   if (api.cozinha && !c.nao) r.push({ id: "carne", icone: "fa-drumstick-bite", nome: "Destrinchar", feito: !!x.token.getFlag(MODULO, "destrinchado"), trava: !!c.pensa && !x.token.getFlag(MODULO, "cozinhaLiberado"), cd: cdDoNivel(b.nivel), dica: quem(melhor()) });
   if (R.temPele(b, c.classe) && !(c.pensa && !b.tracos.includes("dragon"))) r.push({ id: "couro", icone: "fa-scroll", nome: "Esfolar", feito: !!x.token.getFlag(MODULO, "esfolado"), cd: cdDoNivel(b.nivel), dica: quem(melhor()) });
+  if (!c.nao) for (const t of glandulasDe(b)) r.push({ id: `glandula:${t}`, icone: t === "poison" ? "fa-skull-crossbones" : "fa-vial", nome: R.GLANDULAS[t].curto, feito: !!x.token.getFlag(MODULO, "glandulas")?.[t], cd: cdDoNivel(b.nivel), dica: quem(melhor("glandula")) });
   return r;
 }
+/** Glândulas que valem a pena: veneno, sopro e golpe de energia. */
+const glandulasDe = (b) => [...new Set([...(b.veneno ? ["poison"] : []), ...b.sopro, ...b.golpe])].filter(t => t in R.GLANDULAS);
 
 // ---- Mestre: preparar e liberar ------------------------------------------------------------
 const hoje = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
@@ -60,8 +63,8 @@ const pedraDe = (x) => { try { return x.token.getFlag(MODULO, "extraido") ? 0 : 
 /** Sorteia moedas e bugigangas do corpo. O que estava preparado e não foi pego é trocado. */
 export async function preparar(x) {
   if (!game.user.isGM || x.tipo !== "corpo") return; const b = bichoDe(x.a), tipo = R.tipoDe(b, classificar(b).classe), ja = new Set(alvos().filter(y => y.uuid !== x.uuid).flatMap(y => (y.f?.itens ?? []).map(i => i.nome)));
-  const vagas = quanto().max - ja.size;   // conta as que já estão nos outros corpos da cena
-  const itens = R.bugigangasDe(tipo, b.nivel, cfg("saqueLugar"), R.lerLista(cfg("saqueMinhas")), Math.random, ja, vagas > 0 ? quanto().chance : 0).slice(0, Math.max(0, vagas)).map(i => ({ id: foundry.utils.randomID(8), qtd: 1, ...i, img: i.img || "icons/commodities/treasure/brooch-shield-grey.webp" }));
+  const notavel = quanto().max > 0 && (tipo === "dragao" || b.nivel >= nivelDoGrupo() + 2), vagas = Math.max(quanto().max - ja.size, notavel ? 1 : 0);   // conta as que já estão nos outros corpos da cena
+  const itens = R.bugigangasDe(tipo, b.nivel, cfg("saqueLugar"), R.lerLista(cfg("saqueMinhas")), Math.random, ja, vagas > 0 ? quanto().chance : 0, notavel).slice(0, Math.max(0, vagas)).map(i => ({ id: foundry.utils.randomID(8), qtd: 1, ...i, img: i.img || "icons/commodities/treasure/brooch-shield-grey.webp" }));
   await x.doc.setFlag(MODULO, "saque", { aberto: x.f?.aberto ?? false, fora: x.f?.fora ?? [], itens, moedas: R.trocar(R.moedasDe(tipo, b.nivel, nivelDoGrupo(), quanto().moedas, Math.random())) });
 }
 export async function liberar(lista, abrir = true) {
@@ -88,8 +91,11 @@ export const pedirEssencia = (x) => mandar({ acao: "essencia", uuid: x.uuid });
 export async function esfolar(x, ator, pericia) {
   const b = bichoDe(x.a), r = await rolar(ator, pericia, cdDoNivel(b.nivel), `Esfolar: ${x.nome}`); if (r) return mandar({ acao: "couro", uuid: x.uuid, ator: ator.id, grau: r.grau });
 }
+export async function recolher(x, tipo, ator, pericia) {
+  const b = bichoDe(x.a), r = await rolar(ator, pericia, cdDoNivel(b.nivel), `${R.GLANDULAS[tipo].curto}: ${x.nome}`); if (r) return mandar({ acao: "glandula", uuid: x.uuid, ator: ator.id, grau: r.grau, glandula: tipo });
+}
 let fila = Promise.resolve();
-const executar = (d) => (fila = fila.catch(() => {}).then(() => ({ pegar: fazerPegar, dividir: fazerDividir, essencia: fazerEssencia, couro: fazerCouro })[d.acao]?.(d)).catch(e => { console.error("rotr | saque", e); ui.notifications.error(`Saque: ${e.message}`); }));
+const executar = (d) => (fila = fila.catch(() => {}).then(() => ({ pegar: fazerPegar, dividir: fazerDividir, essencia: fazerEssencia, couro: fazerCouro, glandula: fazerGlandula })[d.acao]?.(d)).catch(e => { console.error("rotr | saque", e); ui.notifications.error(`Saque: ${e.message}`); }));
 async function conferir(d) { const u = game.users.get(d.uid), x = alvoDe(await fromUuid(d.uuid)); return u && podeAbrir(x, u) ? { u, x } : null; }
 const contar = (u, html) => ChatMessage.create({ speaker: { alias: "Saque" }, content: `<p class="rotr-saque-linha"><i class="fa-solid fa-sack"></i> ${html}</p>`, author: u.id });
 
@@ -125,5 +131,15 @@ async function fazerCouro(d) {
   if (!criar.length) criar.push({ name: `Pele de ${bicho}`, type: "treasure", img: b.tracos.includes("dragon") ? "icons/commodities/leather/scales-green.webp" : "icons/commodities/leather/fur-pelt-brown.webp", system: { quantity: 1, bulk: { value: n.pele || 0.1 }, price: { value: R.trocar(R.precoPele(b.nivel, b.tamanho) * [0, 0.5, 1, 1.5][grau] * 100) }, description: { value: "<p>Pele comum. Um curtidor compra.</p>" } } }); else nome = criar.map(o => `${o.system.quantity}× ${o.name}`).join(" e ");
   for (const o of criar) { const igual = p.items.find(i => i.name === o.name && i.type === "treasure" && precoDe(i) === precoDe({ system: { price: { value: { goldValue: R.emCobre(o.system.price.value) / 100 } } } })); if (igual) await igual.update({ "system.quantity": qtdDe(igual) + o.system.quantity }); else await p.createEmbeddedDocuments("Item", [o]); }
   return contar(q.u, `<b>${esc(a.name)}</b> ${["", "aproveita o que dá", "tira a pele limpa", "tira a pele inteira, sem um furo"][grau]}: ${esc(nome)} no estoque do grupo.`);
+}
+async function fazerGlandula(d) {
+  const q = await conferir(d), a = game.actors.get(d.ator), p = grupo(), t = d.glandula, G = R.GLANDULAS[t]; if (!q?.x.token || !a || !p || !G || !(q.u.isGM || a.testUserPermission(q.u, "OWNER")) || q.x.token.getFlag(MODULO, "glandulas")?.[t]) return;
+  const b = bichoDe(q.x.a); if (classificar(b).nao || !glandulasDe(b).includes(t)) return; const grau = Math.min(3, Math.max(0, Number(d.grau) || 0)), bicho = nomePt(q.x.a.name).nome, cd = cdDoNivel(b.nivel); await q.x.token.setFlag(MODULO, "glandulas", { [t]: { por: a.id, grau } });
+  const n = R.dosesDe(b.tamanho, grau); if (!n) return contar(q.u, `<b>${esc(a.name)}</b> fura a glândula de ${esc(bicho)}. ${t === "poison" ? `O veneno espirra: @Check[fortitude|dc:${cd}] ou fica enjoado 1.` : `Espirra em quem está perto: @Check[reflex|dc:${cd}|basic] contra @Damage[${1 + Math.floor(Math.max(0, b.nivel) / 5)}d6[${t}]].`}`);
+  const molde = R.moldeDe(t, b.nivel, q.x.a.name), pack = game.packs.get("pf2e.equipment-srd"), e = (await pack.getIndex()).find(i => i.name === molde), o = e ? (await pack.getDocument(e._id)).toObject() : null; if (!o) return ui.notifications.error(`Saque: não achei "${molde}" no compêndio do PF2e.`);
+  const nome = `${G.item} ${bicho}`, preco = Math.max(5, Math.round(R.emCobre(o.system.price?.value) / 4)); delete o._id; foundry.utils.mergeObject(o, { name: nome, system: { quantity: n, price: { value: { pp: 0, ...R.trocar(preco) } }, identification: { unidentified: { name: "" } } }, flags: { [MODULO]: { glandula: { tipo: t, criatura: q.x.a.name, nivel: b.nivel } } } });
+  o.system.description.value = `<p><em>Tirado de ${esc(bicho)}. Ainda bruto: vale um quarto do preparado e funciona como ${esc(molde)}.</em></p>${o.system.description.value}`;
+  const igual = p.items.find(i => i.name === nome && i.getFlag(MODULO, "glandula")?.nivel === b.nivel); if (igual) await igual.update({ "system.quantity": qtdDe(igual) + n }); else await p.createEmbeddedDocuments("Item", [o]);
+  return contar(q.u, `<b>${esc(a.name)}</b> ${["", "salva um pouco", "retira com cuidado", "retira tudo, sem perder uma gota"][grau]}: ${n}× ${esc(nome)} no estoque do grupo.`);
 }
 export function ouvir() { game.socket.on(SOCKET, (p) => { if (p?.tipo === "saque" && game.users.activeGM?.isSelf) executar(p); }); }

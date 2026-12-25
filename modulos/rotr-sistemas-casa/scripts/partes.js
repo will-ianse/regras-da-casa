@@ -84,7 +84,7 @@ export const PARTES = [
     configs: ["cozinhaJogadores"] },
   { id: "saque", modulo: "regras-casa-grupo", nome: "Saque de corpos e baús", icone: "fa-sack",
     dica: "O Mestre prepara e libera os corpos caídos; os jogadores pegam moedas, itens e bugigangas numa janela só, com Extrair pedra, Destrinchar e Esfolar. Os baús do PF2e abrem na mesma janela.",
-    configs: ["saqueQuanto", "saqueAvisar", "saqueFicha"] },
+    configs: ["saqueQuanto", "saqueAvisar", "saqueClique", "saqueFicha"] },
   { id: "viagem", modulo: "regras-casa-grupo", nome: "Mapa de viagem", icone: "fa-route",
     dica: "Num mapa de região, o Mestre marca escala, cidades, estradas, rios e terrenos, à mão ou deixando o módulo reconhecer o desenho do mapa. Todos traçam rotas e veem distância, dias de viagem, onde acampam e se a comida dá. O token do grupo anda pela rota.",
     configs: [] },

@@ -1,11 +1,22 @@
 // Mapa de viagem — ligação com o Foundry.
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { abrirViagem, painelAberto, cenaMudou } from "./janela.js";
+import { abrirViagem, painelAberto, cenaMudou, tempoDe } from "./janela.js";
 import { pintar, apagarDesenho } from "./desenho.js";
 import { temMapa, rotaDe } from "./dados.js";
 import { pintarPinos, escalarPinos, apagarPinos, verNoMapa, importarLugares, abrirLugar } from "./pinos.js";
 
+/** Nas réguas do Foundry, ao lado das milhas, quanto tempo leva. Só nos mapas de viagem. */
+function tempoNasReguas() {
+  for (const C of new Set([CONFIG.Canvas.rulerClass, CONFIG.Token.rulerClass])) {
+    const p = C?.prototype, f = p?._getWaypointLabelContext; if (!f || p._rotrTempo) continue; p._rotrTempo = true;
+    p._getWaypointLabelContext = function (w, st) {
+      const c = f.call(this, w, st), km = /^k/i.test(canvas.grid.units ?? ""); if (!c || !(km || /^mi/i.test(canvas.grid.units ?? "")) || !temMapa(canvas.scene)) return c;
+      try { const mi = (w.measurement?.distance ?? 0) / (km ? 1.609 : 1); if (mi > 0) { c.units = ` ${canvas.grid.units} · ${tempoDe(mi)}`; delete c.actionCost; } } catch (e) { console.warn("rotr | régua", e); } return c;
+    };
+  }
+}
 export function registrarViagemInit() {
+  Hooks.once("ready", tempoNasReguas);
   game.settings.register(MODULO, "viagemPinos", { scope: "client", config: false, type: Boolean, default: true, onChange: () => pintarPinos() });
   Hooks.on("getSceneControlButtons", (c) => {
     const g = c.tokens; if (!g?.tools || !(game.user.isGM || temMapa(canvas.scene))) return;

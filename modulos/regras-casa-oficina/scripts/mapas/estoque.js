@@ -1,6 +1,7 @@
 // Estoque de remendos — arquivos. Fica fora do mundo, numa pasta comum: vale em todas as mesas deste Foundry.
 //  regras-da-casa/estoque/<imagem>  e  estoque.json = { v: 1, itens: { [arquivo]: { nome, cat, qw, qh, em, fora? } } }
 import { juntar } from "./estoque-regras.js";
+import { PECAS } from "./pecas-regras.js";
 import { novoCanvas } from "../../../rotr-sistemas-casa/scripts/mapas/fundo.js";
 export const PASTA = "regras-da-casa/estoque", INDICE = "estoque.json";
 const FP = () => foundry.applications.apps.FilePicker.implementation;
@@ -16,8 +17,9 @@ async function lerIndice() {
 }
 /** Todos os itens, mais as imagens postas à mão na pasta. */
 export async function listar() {
-  let arquivos = []; try { arquivos = (await FP().browse("data", PASTA)).files.map(f => decodeURIComponent(f.split("/").pop())); } catch { return []; }
-  return juntar((await lerIndice()).itens, arquivos);
+  let arquivos = [], vazia = false; try { arquivos = (await FP().browse("data", PASTA)).files.map(f => decodeURIComponent(f.split("/").pop())); } catch { vazia = true; }
+  const itens = vazia ? {} : (await lerIndice()).itens, casa = Object.fromEntries(Object.entries(PECAS).map(([k, p]) => [k, { ...p, ...(itens[k] ?? {}) }]));
+  return juntar({ ...itens, ...casa }, arquivos);
 }
 let fila = Promise.resolve();
 /** Uma mudança por vez, sempre em cima do que está gravado. */
@@ -31,8 +33,8 @@ const EXT = { "image/webp": "webp", "image/png": "png", "image/jpeg": "jpg", "im
 const nomear = (nome, tipo) => `${(nome || "recorte").slugify({ strict: true }).slice(0, 40) || "recorte"}-${foundry.utils.randomID(6)}.${EXT[tipo] ?? "webp"}`;
 export const emBlob = (c) => new Promise((ok, no) => c.toBlob(x => x ? ok(x) : no(new Error("o navegador não gerou a imagem.")), "image/webp", 0.95));
 /** Guarda uma imagem nova. `troca`: o item que ela substitui na lista (a imagem velha continua na pasta, para as cenas que já a usam). */
-export async function guardarNoEstoque(blob, { nome, cat, qw, qh }, troca) {
-  await criarPasta(); const arquivo = nomear(nome, blob.type), src = await enviar(arquivo, blob), item = { nome, cat, qw, qh, em: Date.now(), ...(src.startsWith("http") ? { src } : {}) };
+export async function guardarNoEstoque(blob, { nome, cat, qw, qh, ...resto }, troca) {
+  await criarPasta(); const arquivo = nomear(nome, blob.type), src = await enviar(arquivo, blob), item = { nome, cat, qw, qh, ...resto, em: Date.now(), ...(src.startsWith("http") ? { src } : {}) };
   await mudarIndice((l) => { l[arquivo] = item; if (troca) l[troca] = { ...(l[troca] ?? {}), fora: true }; }); return { arquivo, ...item };
 }
 export const aceita = (f) => !!EXT[f.type];

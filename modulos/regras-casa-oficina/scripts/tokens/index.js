@@ -2,7 +2,7 @@
 import { campanha } from "../../../rotr-sistemas-casa/scripts/pontes.js";
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { sortear } from "./regras.js";
-import { abrirOficina, BORDAS_INICIAIS } from "./janela.js";
+import { abrirOficina, abrirDaFicha, BORDAS_INICIAIS } from "./janela.js";
 
 const listaDe = (token) => {
   const l = (token.baseActor ?? game.actors.get(token.actorId))?.getFlag(MODULO, "tokens")?.lista;
@@ -34,6 +34,15 @@ export function registrarTokensInit() {
     const t = controles.tokens ?? controles.token; if (!t?.tools || !game.user.isGM) return;
     t.tools.rotrTokens = { name: "rotrTokens", title: "Oficina de tokens", icon: "fa-solid fa-circle-user", order: Object.keys(t.tools).length + 1, button: true, visible: true, onChange: () => abrirOficina() };
   });
+
+  // Janela de token (a do protótipo, na ficha, e a do token no mapa): atalhos ao lado da imagem
+  const atalhos = (app, el) => {
+    el = el instanceof HTMLElement ? el : el?.[0]; const a = app.actor ?? app.token?.actor ?? app.document?.actor ?? app.token?.parent, base = a?.isToken ? game.actors.get(a.id) : a;
+    if (!game.user.isGM || !base?.prototypeToken || base.pack || !el || el.querySelector(".rotr-token-atalhos")) return; const campo = el.querySelector("[name='texture.src']")?.closest(".form-group"); if (!campo) return;
+    const d = document.createElement("div"); d.className = "rotr-token-atalhos"; d.innerHTML = `<button type="button" data-o="achar"><i class="fa-solid fa-magnifying-glass"></i> Achar imagem</button><button type="button" data-o="alinhar"><i class="fa-solid fa-crop-simple"></i> Alinhar com a borda</button>`;
+    d.addEventListener("click", (ev) => { const b = ev.target.closest("[data-o]"); if (!b) return; ev.preventDefault(); ev.stopPropagation(); app.close(); abrirDaFicha(base, b.dataset.o); }); (el.querySelector("nav.tabs, nav.sheet-tabs") ?? campo).after(d);
+  };
+  for (const n of ["PrototypeTokenConfig", "TokenConfig"]) Hooks.on(`render${n}`, atalhos);
 
   Hooks.on("renderTokenHUD", (hud, html) => {
     const doc = hud.object?.document, el = html instanceof HTMLElement ? html : html?.[0];

@@ -3,7 +3,7 @@
 // grupo, pratos e o caderno de receitas. Jogador pede; o Mestre ativo grava.
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { classificar, rende, CLASSES, METODOS, FRESCO, cdDoNivel, cdDoPrato, servem, prato, chaveDe, nomeDoIngrediente, nomePt, MINUTOS, efeitoDe } from "./regras.js";
+import { classificar, rende, CLASSES, METODOS, FRESCO, cdDoNivel, cdDoPrato, servem, prato, chaveDe, nomeDoIngrediente, nomePt, precoDaPorcao, MINUTOS, efeitoDe } from "./regras.js";
 import { criarParaLevar, estragou, feitoEfetivo, textoValidade } from "../pontes/lojas-levar.js";
 import { aplicarEfeito } from "../pontes/lojas-pedidos.js";
 import { companheirosDe } from "../grupo/dados.js";
@@ -16,13 +16,14 @@ export const cozinheiros = () => { const m = (estoque()?.members ?? []).filter(a
 
 /** O bicho, do jeito que as regras entendem. */
 export function bichoDe(a) {
-  const s = a.system ?? {}, energia = new Set(), itens = a.items ?? []; let veneno = false;
+  const s = a.system ?? {}, energia = new Set(), golpe = new Set(), itens = a.items ?? []; let veneno = false;
   for (const i of itens) {
     const t = i.system?.traits?.value ?? [], d = i.system?.description?.value ?? ""; if (t.includes("poison") || Object.values(i.system?.damageRolls ?? {}).some(x => x.damageType === "poison")) veneno = true;
     if (/breath|sopro/i.test(i.name)) for (const e of ["fire", "cold", "electricity", "acid", "sonic", "poison"]) if (t.includes(e) || new RegExp(`\\[${e}\\]|,\\s*${e}|${e} damage`).test(d)) energia.add(e);
   }
+  for (const i of itens) if (i.type === "melee") for (const x of Object.values(i.system?.damageRolls ?? {})) if (["acid", "fire", "cold", "electricity", "sonic"].includes(x.damageType)) golpe.add(x.damageType);
   const lista = (l) => (l ?? []).map(x => x.type); const sp = a.movement?.speeds ?? {}, voa = !!(sp.fly ?? s.attributes?.speed?.otherSpeeds?.some?.(x => x.type === "fly"));
-  return { nome: a.name, tracos: s.traits?.value ?? [], nivel: Number(s.details?.level?.value ?? 0), int: s.abilities?.int?.mod, tamanho: s.traits?.size?.value ?? "med", imune: lista(s.attributes?.immunities), sopro: [...energia], voa, veneno };
+  return { nome: a.name, tracos: s.traits?.value ?? [], nivel: Number(s.details?.level?.value ?? 0), int: s.abilities?.int?.mod, tamanho: s.traits?.size?.value ?? "med", imune: lista(s.attributes?.immunities), sopro: [...energia], golpe: [...golpe], voa, veneno };
 }
 export const morto = (t) => { const hp = t.actor?.system?.attributes?.hp?.value; return t.actor?.type === "npc" && ((typeof hp === "number" && hp <= 0) || !!t.actor.statuses?.has?.("dead")); };
 /** Gente da casa não vai para a panela: montarias, companheiros, familiares, fichas de jogador e aliados do grupo. */
@@ -44,7 +45,7 @@ export const temUtensilios = (a) => [estoque(), a, ...cozinheiros()].filter(Bool
 
 /** Perícias que servem: a melhor entre as possíveis fica marcada. */
 export function pericias(a, para) {
-  const base = para === "corte" ? ["survival", "nature"] : ["crafting", "survival"], saber = para === "corte" ? /hunt|butcher|ca[cç]a|a[cç]oug/i : /cook|cozin|culin|baker|gastro|chef|taver/i;
+  const base = para === "corte" ? ["survival", "nature"] : para === "glandula" ? ["survival", "nature", "crafting", "medicine"] : ["crafting", "survival"], saber = ["corte", "glandula"].includes(para) ? /hunt|butcher|ca[cç]a|a[cç]oug/i : /cook|cozin|culin|baker|gastro|chef|taver/i;
   const l = Object.entries(a?.skills ?? {}).filter(([k, s]) => base.includes(k) || (s.lore && (saber.test(k) || saber.test(s.label ?? "")))).map(([id, s]) => ({ id, nome: s.label, mod: s.check?.mod ?? s.mod ?? 0 })).sort((x, y) => y.mod - x.mod); return l;
 }
 export async function rolar(ator, pericia, cd, rotulo) {
@@ -79,7 +80,7 @@ async function gravarCorte(d) {
   const nome = nomeDoIngrediente(c.classe, t.actor.name), k = CLASSES[c.classe], veneno = c.veneno && q.grau < 3; // corte perfeito tira o veneno
   const igual = q.p.items.find(i => { const f = i.getFlag(MODULO, "ingrediente"); return f && i.name === nome && f.criatura === t.actor.name && f.nivel === b.nivel && f.veneno === veneno && Math.abs(feitoEfetivo(f) - game.time.worldTime) < 3600; });
   if (igual) await igual.update({ "system.quantity": Number(igual.quantity) + n });
-  else await q.p.createEmbeddedDocuments("Item", [{ name: nome, type: "treasure", img: k.icone, system: { quantity: n, bulk: { value: 0.1 }, description: { value: `<p><em>${esc(k.sabor)}</em></p><p><strong>Preparo.</strong> ${esc(k.preparo)}</p><p><strong>No prato:</strong> ${esc(efeitoDe(c.classe, b.nivel, c.elemento).texto.join("; "))}.${veneno ? " <strong>Venenoso:</strong> o caldo resolve; nos outros modos, a CD sobe 2." : ""}</p><p><small>Cru, dura ${FRESCO} h. Cozinhe na Cozinha do acampamento.</small></p>` } }, flags: { [MODULO]: { ingrediente: { classe: c.classe, nivel: b.nivel, elemento: c.elemento, veneno, criatura: t.actor.name, feitoEm: game.time.worldTime } } } }]);
+  else await q.p.createEmbeddedDocuments("Item", [{ name: nome, type: "treasure", img: k.icone, system: { quantity: n, bulk: { value: 0.1 }, price: { value: ((c2) => ({ gp: Math.floor(c2 / 100), sp: Math.floor(c2 % 100 / 10), cp: c2 % 10 }))(precoDaPorcao(c.classe, b.nivel)) }, description: { value: `<p><em>${esc(k.sabor)}</em></p><p><strong>Preparo.</strong> ${esc(k.preparo)}</p><p><strong>No prato:</strong> ${esc(efeitoDe(c.classe, b.nivel, c.elemento).texto.join("; "))}.${veneno ? " <strong>Venenoso:</strong> o caldo resolve; nos outros modos, a CD sobe 2." : ""}</p><p><small>Cru, dura ${FRESCO} h. Cozinhe na Cozinha do acampamento.</small></p>` } }, flags: { [MODULO]: { ingrediente: { classe: c.classe, nivel: b.nivel, elemento: c.elemento, veneno, criatura: t.actor.name, feitoEm: game.time.worldTime } } } }]);
   return cartao(q.a, `Destrinchar ${t.name}`, `<p>${esc(q.a.name)} ${["", "salva o que dá", "faz um corte limpo", "aproveita até o osso"][q.grau]}: <b>${n} ${n > 1 ? "porções" : "porção"}</b> de ${esc(nome.toLowerCase())} no estoque do grupo.</p>${veneno ? "<p>Cuidado: ainda tem veneno na carne.</p>" : ""}`);
 }
 async function gravarPrato(d) {

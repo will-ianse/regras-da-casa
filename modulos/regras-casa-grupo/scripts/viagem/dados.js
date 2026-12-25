@@ -21,3 +21,10 @@ export function mapaPronto(s) {
   if (pronto?.chave !== chave) pronto = { chave, m: preparar({ area: areaDa(s), regioes: d.regioes, grade: d.grade, caminhos: visiveis(d.caminhos), base: d.base in TERRENOS ? d.base : "planicie" }) };
   return pronto.m;
 }
+/** A escala do mapa também na grade da cena: a régua do Foundry passa a medir em milhas. A de antes fica guardada. */
+export async function porNaRegua(s) {
+  const e = dadosDe(s).escala; if (!(e > 0)) return; const v = e * s.grid.size, distance = Number(v.toPrecision(4)); if (naRegua(s)) return;
+  await s.update({ grid: { distance, units: "mi" }, ...(s.getFlag(MODULO, "reguaAntes") ? {} : { [`flags.${MODULO}.reguaAntes`]: { distance: s.grid.distance, units: s.grid.units } }) });
+}
+export async function tirarDaRegua(s) { const a = s.getFlag(MODULO, "reguaAntes"); await s.update({ grid: a ?? { distance: 5, units: "ft" } }); if (a) await s.unsetFlag(MODULO, "reguaAntes"); }
+export const naRegua = (s) => { const e = dadosDe(s).escala; return e > 0 && s.grid.units === "mi" && Math.abs(s.grid.distance / (e * s.grid.size) - 1) < 0.005; };

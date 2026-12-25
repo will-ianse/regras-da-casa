@@ -57,6 +57,7 @@
   <fieldset><legend>1. Escala</legend>
     <div class="rm-linha"><button type="button" data-action="modo" data-modo="escala" class="{{#if medindo}}ativo{{/if}}"><i class="fa-solid fa-ruler"></i> Medir escala</button></div>
     <small>{{#if escala}}{{escala}}{{#if escalaDaGrade}} (pela grade da cena){{/if}}{{else}}Ainda sem escala.{{/if}}</small>
+    {{#if podeRegua}}<label class="rm-caixa" data-tooltip="A régua do Foundry mede em milhas e mostra o tempo de viagem no passo do grupo"><input type="checkbox" name="naRegua" {{#if naRegua}}checked{{/if}}> Usar esta escala na régua do Foundry{{#if quadro}} (quadro de {{quadro}}){{/if}}</label>{{/if}}
   </fieldset>
   <fieldset><legend>2. Lugares e caminhos</legend>
     <div class="rm-ferr tres">{{#each caminhosB}}<button type="button" data-action="modo" data-modo="{{id}}" class="{{#if ativo}}ativo{{/if}}" style="--cor:{{cor}}"><i class="fa-solid {{icone}}"></i><span>{{nome}}</span></button>{{/each}}{{#each geral}}<button type="button" data-action="modo" data-modo="{{id}}" class="{{#if ativo}}ativo{{/if}}"><i class="fa-solid {{icone}}"></i><span>{{nome}}</span></button>{{/each}}</div>

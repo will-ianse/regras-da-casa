@@ -27,6 +27,11 @@ export function semSegredos(html) {
   const d = new DOMParser().parseFromString(`<body>${html ?? ""}</body>`, "text/html"); d.querySelectorAll("section.secret, .secret, [data-visibility=gm], .gm-only, script").forEach(e => e.remove());
   const c = d.createTreeWalker(d.body, NodeFilter.SHOW_COMMENT), l = []; while (c.nextNode()) l.push(c.currentNode); l.forEach(n => n.remove()); return d.body.innerHTML.trim();
 }
+/** Só o que é do Mestre: os blocos Segredo do original (ou do próprio achado), para ele ler no caderno. */
+export async function segredosDe(a) {
+  if (!game.user.isGM) return ""; const doc = a.origem ? await fromUuid(a.origem).catch(() => null) : null, html = doc?.documentName === "JournalEntry" ? [...doc.pages].filter(p => p.type === "text").map(p => p.text?.content ?? "").join("") : doc?.documentName === "Item" ? `${doc.system?.description?.value ?? ""}${doc.system?.description?.gm ? `<section class="secret">${doc.system.description.gm}</section>` : ""}` : doc?.text?.content ?? "";
+  return [html, a.html].flatMap(t => [...new DOMParser().parseFromString(`<body>${t}</body>`, "text/html").querySelectorAll("section.secret")]).map(e => e.innerHTML).filter((t, i, l) => t.trim() && l.indexOf(t) === i).join("<hr>");
+}
 /** Um documento (diário, página, item) vira dados de achado. */
 export function doDocumento(doc) {
   if (doc.documentName === "JournalEntryPage") return { titulo: doc.name, tipo: palpite(`${doc.name} ${doc.parent?.name ?? ""}`), html: semSegredos(doc.text?.content), img: doc.type === "image" ? doc.src : "", origem: doc.uuid };

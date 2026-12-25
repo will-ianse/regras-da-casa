@@ -12,7 +12,7 @@ const relogio = () => game.pf2e?.worldClock?.worldTime ?? null;
 export function diaDe(t = game.time.worldTime) { const r = relogio(); return r ? r.plus({ seconds: t - game.time.worldTime }).toISODate() : null; }
 export const mundo = () => cfg("calendarioMundo");
 /** Diferença entre o ano do mundo e o do relógio por baixo. */
-export const diferenca = () => mundo() === "faerun" ? cfg("calendarioAnoFR") : (game.pf2e.worldClock.year ?? 0) - relogio().year;
+export const diferenca = (w = mundo()) => w === "faerun" ? cfg("calendarioAnoFR") : (game.pf2e.worldClock.year ?? 0) - relogio().year;
 export const lerDia = (iso) => ler(iso, mundo(), diferenca());
 
 const diario = () => game.journal.find(j => j.getFlag(MODULO, "calendario")) ?? null;
@@ -31,7 +31,7 @@ export function encomendas() { let t = {}; try { t = game.settings.get(MODULO, "
 export const doDia = (iso) => eventos().filter(e => acontece(e, iso));
 
 /** Campos de dia, mês e ano no mundo escolhido, e o dia que está neles (null = não existe). */
-export function camposDe(iso, pre = "") { const x = lerDia(iso), M = MUNDOS[mundo()]; return `<input type="number" name="${pre}dia" value="${x.dia ?? 30}" min="1" max="31" aria-label="Dia"><select name="${pre}mes" aria-label="Mês">${M.meses.map((m, i) => `<option value="${i + 1}" ${i + 1 === x.mes ? "selected" : ""}>${m}${mundo() === "golarion" ? ` (${NOSSOS_MESES[i]})` : ""}</option>`).join("")}</select><input type="number" name="${pre}ano" value="${x.ano}" aria-label="Ano">`; }
+export function camposDe(iso, pre = "", w = mundo()) { const x = ler(iso, w, diferenca(w)), M = MUNDOS[w]; return `<input type="number" name="${pre}dia" value="${x.dia ?? 30}" min="1" max="31" aria-label="Dia"><select name="${pre}mes" aria-label="Mês">${M.meses.map((m, i) => `<option value="${i + 1}" ${i + 1 === x.mes ? "selected" : ""}>${m}${w === "nosso" ? "" : ` (${NOSSOS_MESES[i]})`}</option>`).join("")}</select><input type="number" name="${pre}ano" value="${x.ano}" aria-label="Ano">`; }
 export const lerCampos = (f, pre = "") => escrever(mundo(), Number(f[`${pre}ano`].value), Number(f[`${pre}mes`].value), Number(f[`${pre}dia`].value), diferenca());
 
 /** O que vem no caminho até "ate". */

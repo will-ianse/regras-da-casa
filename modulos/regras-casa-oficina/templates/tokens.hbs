@@ -16,12 +16,12 @@
     <select name="fonte" class="larga">{{selectOptions fontes selected=fonte}}</select>
     <label data-tooltip="Palavras que vão junto do nome na busca da internet">Buscar com <input type="text" name="junto" value="{{junto}}"></label>
   </div>
-  <p class="rt-nota">1. <b>Buscar</b> abre a pesquisa de imagens no navegador. 2. Na imagem escolhida, botão direito e <b>Copiar imagem</b>. 3. Volte aqui, clique na linha da criatura e aperte <b>Ctrl + V</b>. O nome do arquivo, o tamanho e o token são feitos sozinhos. Colar outra vez cria uma variação.</p>
+  <p class="rt-nota">1. <b>Buscar</b> abre a pesquisa de imagens no navegador. 2. Na imagem escolhida, botão direito e <b>Copiar imagem</b>. 3. Volte aqui, clique na linha da criatura e aperte <b>Ctrl + V</b>. O nome do arquivo, o tamanho e o token são feitos sozinhos. Colar outra vez cria uma variação. Para acertar o rosto dentro da borda, clique na imagem que apareceu na linha.</p>
   {{#if semPasta}}<p class="rt-nota falta"><i class="fa-solid fa-folder-open"></i> Escolha acima a pasta onde as imagens vão ficar.</p>{{/if}}
   <div class="rt-fichas">
     {{#each caca}}<div class="rt-caca" data-action="focarCaca" data-uuid="{{uuid}}" data-nome="{{ingles}}" data-busca="{{busca}}">
       <img src="{{img}}" alt="" loading="lazy"><span class="rt-nomeficha"><b>{{nome}}</b>{{#if outro}}<small>{{outro}}</small>{{/if}}</span>
-      <span class="rt-vars">{{#each tem}}<img src="{{this}}" alt="" loading="lazy">{{/each}}</span><em class="rt-cole">Ctrl + V para colar aqui</em>
+      <span class="rt-vars">{{#each tem}}<a data-action="alinhar" data-arte="{{arte}}" data-tooltip="Clique para alinhar com a borda"><img src="{{src}}?v={{@root.v}}" alt="" loading="lazy"></a>{{/each}}</span><em class="rt-cole">Ctrl + V para colar aqui</em>
       <button type="button" data-action="buscarNaWeb" data-nome="{{ingles}}"><i class="fa-solid fa-magnifying-glass"></i> Buscar</button>
     </div>{{else}}<p class="rt-vazio">Todas têm imagem.</p>{{/each}}
   </div>
@@ -48,6 +48,7 @@
     </section>
     <aside class="rt-editor">
       {{#if atual}}
+      {{#if daCaca}}<button type="button" data-action="voltarCaca"><i class="fa-solid fa-arrow-left"></i> Voltar para {{daCaca.nome}}</button>{{/if}}
       <canvas class="rt-grande" width="512" height="512"></canvas><small class="rt-dica">Arraste para mover; roda do mouse para aproximar</small>
       <b class="rt-nome">{{atual.arquivo}}</b>
       <label>Borda <select name="borda">{{selectOptions bordas selected=atual.borda labelAttr="nome" valueAttr="id"}}</select></label>

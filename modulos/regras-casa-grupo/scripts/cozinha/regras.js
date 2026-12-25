@@ -62,8 +62,10 @@ export function classificar(b) {
   let classe = t.has("ooze") ? "gosma" : t.has("fungus") ? "cogumelo" : t.has("plant") ? "planta" : t.has("dragon") ? "dragao" : null;
   classe ??= RX.find(([, r]) => r.test(b.nome))?.[0] ?? (t.has("aberration") ? "estranha" : t.has("aquatic") ? "peixe" : b.voa && t.has("animal") ? "ave" : "fera");
   const elemento = ["fire", "cold", "electricity", "acid", "sonic", "poison"].find(e => b.sopro?.includes(e)) ?? ["fire", "cold", "electricity", "acid", "sonic", "poison"].find(e => b.imune?.includes(e)) ?? null;
-  return { classe, elemento: classe === "gosma" && elemento === "acid" ? null : elemento, veneno: !!b.veneno, pensa: Number(b.int ?? -5) >= -1 };
+  return { classe, elemento: classe === "gosma" && elemento === "acid" ? null : elemento, veneno: !!b.veneno, pensa: classe !== "dragao" && Number(b.int ?? -5) >= -1 };
 }
+/** Quanto vale uma porção crua, em peças de cobre. Carne de dragão é iguaria. */
+export const precoDaPorcao = (classe, nivel) => Math.round((Math.max(0, nivel) + 1) * 3 * (classe === "dragao" ? 8 : 1));
 /** Porções que o corte rende, pelo grau (3 crítico … 0 falha crítica). */
 export const rende = (tamanho, grau) => { const n = PORCOES[tamanho] ?? 4; return grau >= 3 ? Math.ceil(n * 1.5) : grau === 2 ? n : grau === 1 ? Math.max(1, Math.floor(n / 2)) : 0; };
 
