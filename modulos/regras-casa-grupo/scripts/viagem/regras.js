@@ -71,7 +71,7 @@ export function calcularRota(m, pontos, { via = "terra", preferirEstrada = false
   const corre = larga && rio ? correnteza(m) : null;
   const centro = (i) => [area.x + (i % W + 0.5) * cel, area.y + (Math.floor(i / W) + 0.5) * cel];
   // nós das estradas, repartidas em pedaços curtos
-  const nos = [], arestas = [], liga = (a, b, c, s, c2 = c, s2 = s) => { (arestas[a] ??= []).push([b, c, s]); (arestas[b] ??= []).push([a, c2, s2]); };
+  const pontas = new Set(), nos = [], arestas = [], liga = (a, b, c, s, c2 = c, s2 = s) => { (arestas[a] ??= []).push([b, c, s]); (arestas[b] ??= []).push([a, c2, s2]); };
   for (const [ic, c] of m.caminhos.entries()) {
     let corrido = 0;
     if ((c.tipo === "rio") !== (via === "agua")) continue;
@@ -79,7 +79,7 @@ export function calcularRota(m, pontos, { via = "terra", preferirEstrada = false
     c.pts.forEach((p, k) => {
       const de = k ? c.pts[k - 1] : null, n = de ? Math.max(1, Math.ceil(dist(de, p) / (cel * 1.5))) : 1;
       for (let j = 1; j <= n; j++) {
-        const q = de ? [de[0] + (p[0] - de[0]) * j / n, de[1] + (p[1] - de[1]) * j / n] : p, id = nos.push(q) - 1;
+        const q = de ? [de[0] + (p[0] - de[0]) * j / n, de[1] + (p[1] - de[1]) * j / n] : p, id = nos.push(q) - 1; if (larga && (!k || (k === c.pts.length - 1 && j === n))) pontas.add(id);
         if (ant !== null && corre) {
           const px = dist(nos[ant], q), h0 = corre.altura(ic, corrido), h1 = corre.altura(ic, corrido + px); corrido += px;
           const um = (desce) => { const f = desce === null ? rio.parado : desce ? rio.abaixo : rio.acima; return { fator: f, rel: f / rio.parado, nome: `${c.nome || "Rio"}${desce === null || rio.abaixo === rio.acima ? "" : desce ? ", rio abaixo" : ", rio acima"}`, tipo: "rio" }; };
@@ -95,7 +95,8 @@ export function calcularRota(m, pontos, { via = "terra", preferirEstrada = false
   const celulas = (p, r) => { const o = [], a = Math.floor((p[0] - area.x) / cel), b = Math.floor((p[1] - area.y) / cel); for (let y = Math.max(0, b - r); y <= Math.min(H - 1, b + r); y++) for (let x = Math.max(0, a - r); x <= Math.min(W - 1, a + r); x++) { const i = y * W + x; if (F(i)) o.push(i); } return o; };
   const fora = preferirEstrada ? 2.5 : 1, tot = NC + nos.length + 1;
   // encruzilhadas: caminhos diferentes que se encostam
-  const juntas = nos.map((p, i) => nosPerto(p, cel * 0.8).filter(j => j !== i));
+  const juntas = nos.map((p, i) => nosPerto(p, cel * (pontas.has(i) ? 2.6 : 0.8)).filter(j => j !== i)); // a linha do rio costuma parar um pouco antes da foz ou do outro rio
+  for (const i of pontas) for (const j of juntas[i]) if (!juntas[j].includes(i)) juntas[j].push(i);
 
   for (let k = 1; k < pontos.length; k++) {
     const A = pontos[k - 1], B = pontos[k], custo = new Float64Array(tot).fill(Infinity), veio = new Int32Array(tot).fill(-1), porOnde = new Array(nos.length), FIM = tot - 1, fila = new Fila();
@@ -118,12 +119,12 @@ export function calcularRota(m, pontos, { via = "terra", preferirEstrada = false
           else if (dx && dy && (!F(y * W + a) || !F(b * W + x))) continue;
           tentar(u, v, c + Math.hypot(dx, dy) * cel * inv * fora);
         }
-        for (const i of nosPerto(centro(u), cel * 0.8)) tentar(u, NC + i, c + dist(centro(u), nos[i]) / fu * fora);
+        for (const i of nosPerto(centro(u), cel * (larga ? 3 : 0.8))) if (!larga || pontas.has(i) || dist(centro(u), nos[i]) < cel * 0.8) tentar(u, NC + i, c + dist(centro(u), nos[i]) / fu * fora);
       } else {
         const i = u - NC, p = nos[i];
         for (const [j, cj, s] of arestas[i] ?? []) if (tentar(u, NC + j, c + cj)) porOnde[j] = s;
-        for (const j of juntas[i]) if (tentar(u, NC + j, c + dist(p, nos[j]))) porOnde[j] = null;
-        for (const v of celulas(p, 1)) if (tentar(u, v, c + dist(p, centro(v)) / F(v) * fora)) { /* saiu da estrada */ }
+        for (const j of juntas[i]) if (tentar(u, NC + j, c + dist(p, nos[j]))) porOnde[j] = larga ? porOnde[i] ?? { fator: rio?.parado ?? 1, rel: 1, nome: "Rio", tipo: "rio" } : null;
+        for (const v of celulas(p, pontas.has(i) ? 2 : 1)) if (tentar(u, v, c + dist(p, centro(v)) / F(v) * fora)) { /* saiu da estrada */ }
       }
     }
     if (custo[FIM] === Infinity) return null;

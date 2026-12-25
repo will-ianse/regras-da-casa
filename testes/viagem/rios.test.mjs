@@ -2,7 +2,7 @@ import test from "node:test"; import assert from "node:assert/strict";
 import * as R from "../../modulos/regras-casa-grupo/scripts/viagem/regras.js"; import * as A from "../../modulos/regras-casa-grupo/scripts/viagem/rios.js";
 const area = { x: 0, y: 0, w: 2000, h: 1000 }, mar = { terreno: "agua", pts: [[-1, -1], [400, -1], [400, 1001], [-1, 1001]] };
 const rio = { tipo: "rio", nome: "", pts: [[1800, 500], [390, 500]] }, faz = (caminhos, mais = []) => R.preparar({ area, regioes: [mar, ...mais], caminhos });
-const horas = (r, mph) => R.resumo(r, 0.01, mph).horas;
+const m0 = R.preparar({ area, caminhos: [] }).cel; const horas = (r, mph) => R.resumo(r, 0.01, mph).horas;
 test("a água corre para o mar, seja qual for a ordem do desenho", () => {
   assert.equal(A.correnteza(faz([rio])).sentido(0), 1); assert.equal(A.correnteza(faz([{ ...rio, pts: rio.pts.toReversed() }])).sentido(0), -1);
   assert.equal(A.correnteza(faz([{ ...rio, sentido: -1 }])).sentido(0), -1); // palavra do Mestre
@@ -26,4 +26,8 @@ test("limpar: sai a linha da costa e a segunda margem, fica o rio com a foz", ()
 test("tabela de terrenos", () => {
   const t = R.tabelaDeTerrenos("terra", 2.5, 8), p = t.find(x => x.nome === "Pântano"); assert.ok(Math.abs(p.kmh - 2.5 * 1.609 / 3) < 0.01); assert.equal(t[0].nome, "Estrada"); assert.ok(p.trilha > p.kmh);
   const b = R.tabelaDeTerrenos("agua", 3, 24, A.fatoresDoRio(3, 3, 0.5)); assert.ok(b[1].kmh > b[0].kmh && b[2].kmh < b[0].kmh); assert.ok(b[1].kmDia < b[0].kmDia); // atraca à noite
+});
+test("rio repartido e que para antes da foz ainda leva ao mar", () => {
+  const m = faz([{ tipo: "rio", pts: [[1800, 500], [1200, 500]] }, { tipo: "rio", pts: [[1200 - m0 * 2, 500], [400 + m0 * 2, 500]] }]), r = R.calcularRota(m, [[1700, 500], [100, 500]], { via: "agua", rio: A.fatoresDoRio(3, 3) });
+  assert.ok(r); const t = R.resumo(r, 0.01, 3).trechos; assert.equal(t.length, 2, t.map(x => x.nome).join("; "));
 });
