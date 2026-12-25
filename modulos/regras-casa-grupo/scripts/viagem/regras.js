@@ -3,6 +3,7 @@
 // como rede exata, a rota mais rápida entre os pontos e onde o grupo acampa.
 // =============================================================================
 import { abrir as abrirGrade } from "../../../rotr-sistemas-casa/scripts/viagem/reconhecer.js";
+import { aguaLarga, aguaPerto, correnteza } from "./rios.js";
 /** Terrenos: fator de velocidade do PF2e (difícil = metade, muito difícil = um terço, 0 = não passa a pé). */
 export const TERRENOS = {
   planicie: { nome: "Planície, campo", fator: 1, cor: "#c9d36a" },
@@ -59,24 +60,31 @@ export function preparar({ area, regioes = [], caminhos = [], base = "planicie",
 const VIZ = []; for (const [x, y] of [[1, 0], [0, 1], [1, 1], [1, -1], [2, 1], [1, 2], [2, -1], [1, -2]]) VIZ.push([x, y], [-x, -y]);
 
 /** A rota mais rápida que passa pelos pontos, ou null. via: "terra" | "agua" | "ar". */
-export function calcularRota(m, pontos, { via = "terra", preferirEstrada = false } = {}) {
+export function calcularRota(m, pontos, { via = "terra", preferirEstrada = false, rio = null } = {}) {
   if (pontos.length < 2) return null;
   const pts = [pontos[0]], segs = [];
   const por = (p, s) => { const u = pts.at(-1), px = dist(u, p); if (px < 1e-6) return; pts.push(p); segs.push({ px, ...s }); };
   if (via === "ar") { for (const p of pontos.slice(1)) por(p, { fator: 1, nome: "Pelo ar", tipo: "ar" }); return { pts, segs }; }
   const { W, H, cel, area, g, nomes } = m, NC = W * H;
-  const fat = nomes.map(n => via === "agua" ? (TERRENOS[n].agua ? 1 : 0) : TERRENOS[n].fator), F = (i) => fat[g[i]];
+  const fat = nomes.map(n => via === "agua" ? (TERRENOS[n].agua ? 1 : 0) : TERRENOS[n].fator), larga = via === "agua" ? aguaLarga(m).L : null, F = (i) => larga && !larga[i] && fat[g[i]] ? (rioEm.has(i) ? 0 : 1) : fat[g[i]]; // de barco: o quadradinho de água em cima de um rio traçado é o rio, com a correnteza dele
+  const rioEm = new Set(); if (larga) for (const c of m.caminhos) if (c.tipo === "rio") for (let k = 1; k < c.pts.length; k++) { const a = c.pts[k - 1], b = c.pts[k], n = Math.ceil(dist(a, b) / cel) + 1; for (let t = 0; t <= n; t++) { const x = Math.floor((a[0] + (b[0] - a[0]) * t / n - area.x) / cel), y = Math.floor((a[1] + (b[1] - a[1]) * t / n - area.y) / cel); for (let j = y - 1; j <= y + 1; j++) for (let i = x - 1; i <= x + 1; i++) if (i >= 0 && j >= 0 && i < W && j < H) rioEm.add(j * W + i); } }
+  const corre = larga && rio ? correnteza(m) : null;
   const centro = (i) => [area.x + (i % W + 0.5) * cel, area.y + (Math.floor(i / W) + 0.5) * cel];
   // nós das estradas, repartidas em pedaços curtos
-  const nos = [], arestas = [], liga = (a, b, c, s) => { (arestas[a] ??= []).push([b, c, s]); (arestas[b] ??= []).push([a, c, s]); };
-  for (const c of m.caminhos) {
+  const nos = [], arestas = [], liga = (a, b, c, s, c2 = c, s2 = s) => { (arestas[a] ??= []).push([b, c, s]); (arestas[b] ??= []).push([a, c2, s2]); };
+  for (const [ic, c] of m.caminhos.entries()) {
+    let corrido = 0;
     if ((c.tipo === "rio") !== (via === "agua")) continue;
     let ant = null;
     c.pts.forEach((p, k) => {
       const de = k ? c.pts[k - 1] : null, n = de ? Math.max(1, Math.ceil(dist(de, p) / (cel * 1.5))) : 1;
       for (let j = 1; j <= n; j++) {
         const q = de ? [de[0] + (p[0] - de[0]) * j / n, de[1] + (p[1] - de[1]) * j / n] : p, id = nos.push(q) - 1;
-        if (ant !== null) { const meio = [(q[0] + nos[ant][0]) / 2, (q[1] + nos[ant][1]) / 2], f = c.tipo === "trilha" ? DEGRAU(TERRENOS[m.terrenoEm(...meio)].fator) : 1; liga(ant, id, dist(nos[ant], q) / f, { fator: f, nome: c.nome || CAMINHOS[c.tipo].nome, tipo: c.tipo }); }
+        if (ant !== null && corre) {
+          const px = dist(nos[ant], q), h0 = corre.altura(ic, corrido), h1 = corre.altura(ic, corrido + px); corrido += px;
+          const um = (desce) => { const f = desce === null ? rio.parado : desce ? rio.abaixo : rio.acima; return { fator: f, rel: f / rio.parado, nome: `${c.nome || "Rio"}${desce === null || rio.abaixo === rio.acima ? "" : desce ? ", rio abaixo" : ", rio acima"}`, tipo: "rio" }; };
+          const s = um(h0 === null || h1 === null || h0 === h1 ? null : h0 > h1), v = um(h0 === null || h1 === null || h0 === h1 ? null : h0 < h1); liga(ant, id, px / s.fator, s, px / v.fator, v);
+        } else if (ant !== null) { const meio = [(q[0] + nos[ant][0]) / 2, (q[1] + nos[ant][1]) / 2], f = c.tipo === "trilha" ? DEGRAU(TERRENOS[m.terrenoEm(...meio)].fator) : 1; liga(ant, id, dist(nos[ant], q) / f, { fator: f, nome: c.nome || CAMINHOS[c.tipo].nome, tipo: c.tipo }); }
         ant = id;
       }
     });
@@ -130,7 +138,7 @@ export function calcularRota(m, pontos, { via = "terra", preferirEstrada = false
         // reparte pelo terreno que atravessa
         const a = solto[i], b = solto[j], n = Math.max(1, Math.ceil(dist(a, b) / (cel / 2))); let ult = null, ini = 0;
         const em = (t) => [a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n];
-        for (let t = 0; t <= n; t++) { const nome = t < n ? m.terrenoEm(...em(t + 0.5)) : null; if (nome === ult) continue; if (ult !== null) por(em(t), { fator: fat[nomes.indexOf(ult)] || 1, nome: TERRENOS[ult].nome, tipo: "fora", terreno: ult }); ult = nome; ini = t; }
+        for (let t = 0; t <= n; t++) { const nome = t < n ? m.terrenoEm(...em(t + 0.5)) : null; if (nome === ult) continue; if (ult !== null) por(em(t), { fator: fat[nomes.indexOf(ult)] || 1, nome: via === "agua" ? "Mar ou lago" : TERRENOS[ult].nome, tipo: "fora", terreno: ult }); ult = nome; ini = t; }
         i = j;
       }
     };
@@ -151,7 +159,7 @@ export function resumo(rota, escala, mph) {
   const trechos = []; let mi = 0, horas = 0;
   for (const s of rota.segs) {
     const d = s.px * escala, h = mph > 0 ? d / (mph * s.fator) : 0; mi += d; horas += h;
-    const u = trechos.at(-1); if (u && u.nome === s.nome && u.tipo === s.tipo && u.fator === s.fator) { u.milhas += d; u.horas += h; } else trechos.push({ nome: s.nome, tipo: s.tipo, fator: s.fator, milhas: d, horas: h });
+    const u = trechos.at(-1); if (u && u.nome === s.nome && u.tipo === s.tipo && u.fator === s.fator) { u.milhas += d; u.horas += h; } else trechos.push({ nome: s.nome, tipo: s.tipo, fator: s.fator, ...(s.rel ? { rel: s.rel } : {}), milhas: d, horas: h });
   }
   return { milhas: mi, horas, trechos: enxugar(trechos) };
 }
@@ -177,6 +185,15 @@ export function acampamentos(rota, escala, mph, horasDia) {
   const { horas } = resumo(rota, escala, mph), o = []; if (!(mph > 0) || horasDia >= 24) return o;
   for (let d = 1; d * horasDia < horas - 0.05 && d < 400; d++) o.push({ dia: d, p: pontoEm(rota, escala, mph, d * horasDia).p });
   return o;
+}
+
+/** O que cada terreno faz com a velocidade, no passo escolhido: [{ nome, cor, kmh, kmDia, cem (horas para 100 km), nota }]. */
+export function tabelaDeTerrenos(via, mph, horasDia, rio = null) {
+  const kmh = mph * 1.609, l = (nome, cor, f, nota, rel = f) => ({ nome, cor, kmh: kmh * rel, kmDia: kmh * f * horasDia, cem: f > 0 && kmh > 0 ? 100 / (kmh * f) : Infinity, nota });
+  if (via === "ar") return [l("Pelo ar", "#9aa0ac", 1, "o terreno embaixo não importa")];
+  if (via === "agua") return [l("Mar ou lago", TERRENOS.agua.cor, 1, "velocidade do barco"), l("Rio abaixo", CAMINHOS.rio.cor, rio?.abaixo ?? 1, "a água empurra", rio ? rio.abaixo / rio.parado : 1), l("Rio acima", "#2f6fa8", rio?.acima ?? 1, rio?.puxado ? "a água é mais forte que o barco: vai puxado da margem" : "a água segura", rio ? rio.acima / rio.parado : 1)];
+  const modo = (f) => f === 1 ? "velocidade normal" : f > 0.4 ? "metade da velocidade" : f ? "um terço da velocidade" : "", o = [l("Estrada", CAMINHOS.estrada.cor, 1, "velocidade normal em qualquer terreno")];
+  for (const t of Object.values(TERRENOS)) if (t.fator) o.push({ ...l(t.nome, t.cor, t.fator, modo(t.fator)), trilha: DEGRAU(t.fator) > t.fator ? kmh * DEGRAU(t.fator) : 0 }); return o;
 }
 
 /** Diminui os pontos de uma linha sem mudar o desenho. */

@@ -3,7 +3,8 @@
 // terrenos; todos traçam rotas e veem distância, tempo, dias e comida.
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { preparar, TERRENOS, CAMINHOS, calcularRota, resumo, acampamentos, pontoEm, milhasTxt, simplificar } from "./regras.js";
+import { preparar, TERRENOS, CAMINHOS, calcularRota, resumo, acampamentos, pontoEm, milhasTxt, simplificar, tabelaDeTerrenos } from "./regras.js";
+import { limparRios, correnteza, CORRENTES, fatoresDoRio } from "./rios.js";
 import { areaDa, dadosDe, escalaDe, mapaPronto, temMapa, rotaDe, visiveis, porNaRegua, tirarDaRegua, naRegua } from "./dados.js";
 import { MEIOS, calcularViagem, duracaoTxt } from "../grupo/calculos.js";
 import { viagem as doGrupo, calculadora } from "../grupo/abas.js";
@@ -16,6 +17,7 @@ import { PINOS, tipoDoPino, norma } from "../../../rotr-sistemas-casa/scripts/vi
 import { filtro, pintarPinos, calarPinos, janelaImportar, abrirLugar, lerPagina, fontes, pinosLigados } from "./pinos.js";
 import { temChave } from "../pontes/traducao-gemini.js";
 const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api;
+const kmTxt = (v) => (v >= 20 ? Math.round(v) : Math.round(v * 10) / 10).toLocaleString("pt-BR");
 const esc = (t) => foundry.utils.escapeHTML(String(t ?? ""));
 const AJUDA = {
   rota: "Clique no começo, nos lugares por onde passa e na chegada. Backspace tira o último ponto.",
@@ -25,6 +27,7 @@ const AJUDA = {
   amostra: "Clique bem em cima de uma estrada: procuro no mapa inteiro as linhas dessa cor.",
   amostraRio: "Aproxime e clique no meio de um rio: procuro no mapa inteiro as linhas finas dessa cor. Mares e lagos ficam de fora.",
   area: "Contorne o pedaço que saiu errado; duplo clique fecha, botão direito cancela. Eu separo as cores só dele, com mais detalhe.",
+  corrente: "As setas mostram para onde a água corre. Clique num rio para inverter.",
   ajustar: "Arraste lugares e pontos dos caminhos.", apagar: "Clique num lugar, caminho ou terreno para apagar."
 };
 AJUDA.trilha = AJUDA.rio = AJUDA.estrada;
@@ -45,7 +48,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       modo(ev, el) { this.f.usar(this.f.modo === el.dataset.modo ? null : el.dataset.modo); return this.render(); },
       terreno(ev, el) { this.op.terreno = el.dataset.id; if (!["terreno", "balde"].includes(this.f.modo)) this.f.usar("terreno"); return this.render(); },
       desfazer() { return this.desfazer(); },
-      alisar() { return this.mudar(d => { if (d.grade) d.grade = alisar(d.grade); }); }, tirarRios() { return this.mudar(d => { d.caminhos = d.caminhos.filter(c => !(c.auto && c.tipo === "rio" && !c.nome)); }); },
+      alisar() { return this.mudar(d => { if (d.grade) d.grade = alisar(d.grade); }); }, arrumarRios() { return this.arrumarRios(); }, tirarRios() { return this.mudar(d => { d.caminhos = d.caminhos.filter(c => !(c.auto && c.tipo === "rio" && !c.nome)); }); },
       verTerrenos() { return this.terrenos(); },
       usarCores() { const g = this.cores?.grade, onde = this.cores?.area; this.cores = null; return g && this.mudar(d => { d.grade = onde ? colarGrade(d.grade, areaDa(canvas.scene), g, onde, d.base) : g; this.#sobras(d); }); }, largarCores() { this.cores = null; return this.render(); },
       tirarGrade() { return this.mudar(d => { d.grade = null; }); },
@@ -66,7 +69,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   };
   static PARTS = { main: { template: `modules/regras-casa-grupo/templates/viagem.hbs`, scrollable: [".rm", ".rv-lista"] } };
 
-  aba = "rota"; buscaLugar = ""; op = { seguir: true, borda: true, terrenos: true, caminhos: true, terreno: "floresta", tolerancia: 24, preferir: true, relogio: true }; conta = {}; pontos = []; rota = null; feitos = []; ocupado = false;
+  aba = "rota"; buscaLugar = ""; op = { corrente: "media", atracar: true, seguir: true, borda: true, terrenos: true, caminhos: true, terreno: "floresta", tolerancia: 24, preferir: true, relogio: true }; conta = {}; pontos = []; rota = null; feitos = []; ocupado = false;
   f = new Ferramenta({
     op: this.op, pintar: () => pintar(this), saiu: () => { this.f.usar(null); this.render(); },
     ponto: (p, nome) => { this.pontos.push({ p, nome }); this.calcular(); this.render(); }, voltarPonto: () => { this.pontos.pop(); this.calcular(); this.render(); },
@@ -80,6 +83,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     },
     amostra: async (p) => { const c = await corEm(canvas.scene, p).catch(() => null); if (!c) return ui.notifications.warn("Não vi nenhuma linha aí. Aproxime e clique em cima da estrada."); this.f.usar(null); return this.estradas(c); },
     amostraRio: async (p) => { const c = await corDoRio(canvas.scene, p).catch(() => null); if (!c) return ui.notifications.warn("Não vi um rio aí. Aproxime e clique em cima da linha."); this.f.usar(null); return this.rios(c); },
+    corrente: (id) => this.mudar(d => { const i = d.caminhos.findIndex(c => c.id === id), c = d.caminhos[i]; if (!c) return; const s = correnteza(mapaPronto(canvas.scene)).sentido(i); c.sentido = s === 1 ? -1 : 1; }),
     apagar: ({ tipo, id }) => this.mudar(d => { d[tipo] = d[tipo].filter(x => x.id !== id); }),
     mover: ({ tipo, id, i }, p) => this.mudar(d => {
       const q = p.map(Math.round);
@@ -94,10 +98,12 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     const p = this.party, c = calculadora(p ?? { getFlag: () => null }, this.conta, p ? doGrupo(p).minimo || 25 : 25), m = MEIOS.find(x => x.id === c.meio.id);
     return { ...c, mph: calcularViagem({ distancia: 1, pes: c.pes, horasDia: c.horasDia }).mph, via: m?.voo ? "ar" : m?.agua ? "agua" : "terra" };
   }
+  /** Rio acima e abaixo no barco escolhido. Quem navega dia e noite no mar atraca à noite no rio (12 h de água por dia). */
+  rio(m) { return fatoresDoRio(m.mph, CORRENTES[this.op.corrente]?.[1] ?? 0, this.op.atracar && m.horasDia > 12 ? 12 / m.horasDia : 1); }
   calcular() {
     this.erro = null; this.rota = null; const s = canvas.scene, esc = escalaDe(s); if (this.pontos.length < 2) return pintar(this);
     if (!esc) { this.erro = game.user.isGM ? "Falta a escala: na aba Marcar, use Medir escala." : "O Mestre ainda não marcou a escala deste mapa."; return pintar(this); }
-    const m = this.meio(), r = calcularRota(mapaPronto(s), this.pontos.map(x => x.p), { via: m.via, preferirEstrada: this.op.preferir });
+    const m = this.meio(), r = calcularRota(mapaPronto(s), this.pontos.map(x => x.p), { via: m.via, preferirEstrada: this.op.preferir, rio: this.rio(m) });
     if (!r) { this.erro = m.via === "agua" ? "De barco não dá para chegar lá pelas águas marcadas." : "Não há caminho por terra até lá."; return pintar(this); }
     this.rota = { ...r, ...resumo(r, esc, m.mph), camp: acampamentos(r, esc, m.mph, m.horasDia), mph: m.mph, horasDia: m.horasDia, escala: esc, meio: m.meio.nome, de: this.pontos[0].nome ?? "", ate: this.pontos.at(-1).nome ?? "", andou: 0 };
     pintar(this);
@@ -114,9 +120,11 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       temPinos: pinosLigados(s), verPinos: game.settings.get(MODULO, "viagemPinos"), buscaLugar: this.buscaLugar, comeco: s.initial?.x != null || s.initial?.scale != null, temFonte: fontes().length > 0, semTexto: vistos.filter(l => !lerPagina(l)).length,
       tiposPino: Object.entries(PINOS).map(([id, t]) => ({ id, ...t, n: vistos.filter(l => tipoDoPino(l) === id).length, apagado: filtro.has(id) })).filter(t => t.n),
       achados: vistos.filter(l => !filtro.has(tipoDoPino(l))).map(l => { const t = PINOS[tipoDoPino(l)], pg = lerPagina(l); return { id: l.id, nome: l.nome, busca: norma(l.nome), icone: t.icone, cor: t.cor, texto: !!pg, oculto: l.oculto }; }).sort((a, b) => b.texto - a.texto || a.nome.localeCompare(b.nome)), q,
+      deBarco: c.via === "agua", correntes: Object.fromEntries(Object.entries(CORRENTES).map(([k, [n]]) => [k, n])), podeAtracar: c.horasDia > 12, vendoTabela: this.vendoTabela, corrigindoCorrente: m === "corrente", temRios: d.caminhos.some(k => k.tipo === "rio"),
+      tabela: tabelaDeTerrenos(c.via, c.mph, c.horasDia, this.rio(c)).map(t => ({ ...t, kmh: kmTxt(t.kmh), kmDia: Math.round(t.kmDia).toLocaleString("pt-BR"), cem: t.cem < Infinity ? this.tempo(t.cem, c.horasDia) : "", trilha: t.trilha ? kmTxt(t.trilha) : "" })), passoTxt: `${c.meio.nome}, ${c.pes} pés, ${c.horasDia} h por dia`,
       gm, cena: s.name, aba: gm || this.aba !== "marcar" ? this.aba : "rota", semMapa: !temMapa(s) && !e, op: this.op, modo: m, ajuda: AJUDA[m] ?? "", podeDesfazer: this.feitos.length > 0, calc: c, tracando: m === "rota", erro: this.erro, naMesa: andando,
       pontos: this.pontos.map((p, i) => ({ i, letra: String.fromCharCode(65 + i % 26), nome: p.nome ?? "ponto no mapa" })), escala: e ? `${milhasTxt(e * 100)} a cada 100 px` : "", escalaDaGrade: e && !d.escala, podeRegua: d.escala > 0, naRegua: naRegua(s), quadro: naRegua(s) ? milhasTxt(s.grid.distance) : "",
-      rota: r && { dist: milhasTxt(r.milhas), tempo: this.tempo(r.horas, r.horasDia), hd: r.horasDia, dias, trechos: r.trechos.map(t => ({ nome: t.nome, dist: milhasTxt(t.milhas), tempo: this.tempo(t.horas, r.horasDia), lento: t.fator < 1, cor: CAMINHOS[t.tipo]?.cor ?? "#9aa0ac", passo: t.fator < 0.4 ? "um terço da velocidade" : t.fator < 1 ? "metade da velocidade" : "" })),
+      rota: r && { dist: milhasTxt(r.milhas), tempo: this.tempo(r.horas, r.horasDia), hd: r.horasDia, dias, trechos: r.trechos.map(t => ({ nome: t.nome, dist: milhasTxt(t.milhas), tempo: this.tempo(t.horas, r.horasDia), lento: t.fator < 1, cor: CAMINHOS[t.tipo]?.cor ?? "#9aa0ac", passo: [`${kmTxt(r.mph * (t.rel ?? t.fator) * 1.609)} km/h`, t.tipo === "rio" ? "" : t.fator < 0.4 ? "um terço da velocidade" : t.fator < 1 ? "metade da velocidade" : ""].filter(Boolean).join(", ") })),
         comida: comida === null ? null : { tem: comida, falta: Math.max(0, dias - comida) } },
       caminhosB: [bt("estrada", "Estrada", "fa-road", CAMINHOS.estrada.cor), bt("trilha", "Trilha", "fa-shoe-prints", CAMINHOS.trilha.cor), bt("rio", "Rio, barco", "fa-water", CAMINHOS.rio.cor)], geral: [bt("lugar", "Lugar", "fa-location-dot"), bt("ajustar", "Ajustar", "fa-up-down-left-right"), bt("apagar", "Apagar", "fa-eraser")],
       terrenosB: [bt("terreno", "Contorno", "fa-draw-polygon"), bt("balde", "Balde", "fa-fill-drip")], medindo: m === "escala", tracaLinha: m in CAMINHOS,
@@ -130,6 +138,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     muda("meio", (t) => { this.conta = { ...this.conta, meio: t.value, horasDia: undefined }; this.calcular(); this.render(); });
     muda("pes", (t) => { this.conta.pes = Math.max(5, Number(t.value) || 25); this.calcular(); this.render(); }); muda("horasDia", (t) => { this.conta.horasDia = Math.min(24, Math.max(1, Number(t.value) || 8)); this.calcular(); this.render(); });
     muda("preferir", (t) => { this.op.preferir = t.checked; this.calcular(); this.render(); }); muda("naRegua", async (t) => { const sim = t.checked; await this.mudar(d => { if (sim) delete d.semRegua; else d.semRegua = true; }); await (sim ? porNaRegua : tirarDaRegua)(canvas.scene); this.render(); }); muda("base", (t) => this.mudar(d => { d.base = t.value; }));
+    muda("corrente", (t) => { this.op.corrente = t.value; this.calcular(); this.render(); }); muda("atracar", (t) => { this.op.atracar = t.checked; this.calcular(); this.render(); }); this.element.querySelector("details.rv-tabela")?.addEventListener("toggle", (ev) => { this.vendoTabela = ev.target.open; });
     for (const n of ["seguir", "relogio", "borda"]) muda(n, (t) => { this.op[n] = t.checked; }); muda("terrenos", (t) => { this.op.terrenos = t.checked; pintar(this); }); q("tolerancia")?.addEventListener("input", (ev) => { this.op.tolerancia = Number(ev.target.value); });
     for (const s of this.element.querySelectorAll("[data-cor]")) s.addEventListener("change", () => { Object.assign(this.cores.cores.find(c => c.i === Number(s.dataset.cor)), { terreno: s.value, mexido: true }); this.cores.grade = montarGrade(this.cores); pintar(this); });
     muda("verPinos", (t) => game.settings.set(MODULO, "viagemPinos", t.checked)); const bl = q("buscaLugar"), filtra = () => { const w = norma(this.buscaLugar).split(" "); for (const e of this.element.querySelectorAll("[data-nome]")) e.hidden = !w.every(x => e.dataset.nome.includes(x)); };
@@ -160,9 +169,11 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   /** Reconhece os terrenos do mapa todo ou só de dentro de um contorno. */
   terrenos(poli = null) { return this.reconhecer("Terrenos", async (av) => { const v = await verCores(canvas.scene, av, poli); palpitePelaGrade(v, dadosDe(canvas.scene).grade, areaDa(canvas.scene)); v.grade = montarGrade(v); this.cores = v; if (!v.conferir) return; v.conferindo = true; v.conferir().then(() => { v.grade = montarGrade(v); }).catch(e => { console.warn("rotr | terrenos", e.message); v.falhou = true; }).finally(() => { v.conferindo = false; if (this.cores === v && this.rendered) this.render(); }); }); }
   rios({ cor, ...faixa }) {
-    return this.reconhecer("Rios", async (av) => { const r = await verEstradas(canvas.scene, cor, av, { ...faixa, ...this.op.rio }), o = dadosDe(canvas.scene), l = o.grade ? semSobras(r.caminhos.map(c => ({ ...c, tipo: "", auto: true })), preparar({ area: areaDa(canvas.scene), regioes: o.regioes, base: o.base, grade: o.grade })).map(c => ({ ...c, tipo: "rio" })) : r.caminhos; if (!l.length) return ui.notifications.warn("Não achei rios dessa cor. Aproxime mais e clique bem no meio de um.");
+    return this.reconhecer("Rios", async (av) => { const r = await verEstradas(canvas.scene, cor, av, { ...faixa, ...this.op.rio }), o = dadosDe(canvas.scene), l = limparRios(r.caminhos, preparar({ area: areaDa(canvas.scene), regioes: o.regioes, base: o.base, grade: o.grade }), simplificar); if (!l.length) return ui.notifications.warn("Não achei rios dessa cor. Aproxime mais e clique bem no meio de um.");
       await this.mudar(d => { d.caminhos = d.caminhos.filter(c => !(c.auto && c.tipo === "rio" && !c.nome)).concat(l.map(c => ({ id: foundry.utils.randomID(8), nome: "", oculto: false, auto: true, ...c }))); }); ui.notifications.info(`${l.length} trechos de rio marcados. Quem viaja de barco já pode usar.`); });
   }
+  /** Os rios já marcados: tira as linhas que só acompanham a margem. */
+  async arrumarRios() { let antes = 0, depois = 0; await this.mudar(d => { const auto = (c) => c.auto && c.tipo === "rio" && !c.nome, v = d.caminhos.filter(auto); antes = v.length; const l = limparRios(v.map(({ id: _i, sentido: _s, ...c }) => c), preparar({ area: areaDa(canvas.scene), regioes: d.regioes, base: d.base, grade: d.grade }), simplificar).map(c => ({ ...c, id: foundry.utils.randomID(8) })); depois = l.length; d.caminhos = d.caminhos.filter(c => !auto(c)).concat(l); }); ui.notifications.info(`Rios: de ${antes} trechos ficaram ${depois}.`); }
   estradas(cor) {
     return this.reconhecer("Estradas", async (av) => { const { caminhos: l } = await verEstradas(canvas.scene, cor, av); if (!l.length) return ui.notifications.warn("Não achei linhas de estrada. Tente apontar uma no mapa.");
       await this.mudar(d => { d.caminhos = d.caminhos.filter(c => !c.auto || c.tipo === "rio").concat(l.map(c => ({ id: foundry.utils.randomID(8), nome: "", oculto: false, auto: true, ...c }))); this.#sobras(d); }); ui.notifications.info(`${l.filter(c => c.tipo === "estrada").length} trechos de estrada e ${l.filter(c => c.tipo === "trilha").length} de trilha.`); });

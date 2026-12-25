@@ -47,7 +47,7 @@ export class Ferramenta {
   #evento(ev) {
     if (ev.target !== canvas.app.view && !(this.de && ev.type !== "pointerdown")) return;
     const q = canvas.canvasCoordinatesFromClient({ x: ev.clientX, y: ev.clientY }), p = [q.x, q.y], parar = () => { ev.preventDefault(); ev.stopImmediatePropagation(); };
-    if (ev.type === "pointermove") { this.ate = p; if (["apagar", "ajustar"].includes(this.modo) && !this.de) this.alvo = this.#perto(p); if (this.de) parar(); return this.ao.pintar(); }
+    if (ev.type === "pointermove") { this.ate = p; if (["apagar", "ajustar", "corrente"].includes(this.modo) && !this.de) this.alvo = this.#perto(p); if (this.de) parar(); return this.ao.pintar(); }
     if (ev.button === 2) { // clique direito parado cancela o desenho; arrastar com ele continua movendo o mapa
       if (ev.type === "pointerdown") this.#direito = [ev.clientX, ev.clientY];
       else if (ev.type === "pointerup" && this.#direito) { const [x, y] = this.#direito; this.#direito = null; if (Math.hypot(ev.clientX - x, ev.clientY - y) < 6 && this.pontos.length) { this.#largar(); ui.notifications.info("Desenho cancelado."); } }
@@ -65,6 +65,7 @@ export class Ferramenta {
     if (this.modo === "rota") { const l = this.#lugar(p); return this.ao.ponto(l ? [l.x, l.y] : p, l?.nome); }
     if (this.modo === "lugar") return this.ao.lugar(p);
     if (this.modo === "apagar") { const a = this.#perto(p); return a && this.ao.apagar(a); }
+    if (this.modo === "corrente") { const a = this.#perto(p); return a && this.ao.corrente(a.id); }
     if (this.modo === "amostra") return this.ao.amostra(p); if (this.modo === "amostraRio") return this.ao.amostraRio(p);
     if (this.modo === "balde") return this.#balde(p);
     if (this.modo === "escala") { this.de = p; return; }
@@ -88,12 +89,12 @@ export class Ferramenta {
     return m ? m.q : p;
   }
   #perto(p) {
-    const e = 1 / canvas.stage.scale.x, d = dadosDe(canvas.scene), l = this.#lugar(p, 12); if (l) return { tipo: "lugares", id: l.id }; let m = null;
-    for (const c of d.caminhos) for (let i = 0; i < c.pts.length; i++) {
+    const e = 1 / canvas.stage.scale.x, d = dadosDe(canvas.scene), soRio = this.modo === "corrente", l = soRio ? null : this.#lugar(p, 12); if (l) return { tipo: "lugares", id: l.id }; let m = null;
+    for (const c of d.caminhos) if (!soRio || c.tipo === "rio") for (let i = 0; i < c.pts.length; i++) {
       if (this.modo === "ajustar") { const a = Math.hypot(c.pts[i][0] - p[0], c.pts[i][1] - p[1]); if (a < 11 * e && (!m || a < m.a)) m = { a, tipo: "caminhos", id: c.id, i }; }
       else if (i) { const a = projetar(p, [...c.pts[i - 1], ...c.pts[i]]).d; if (a < 9 * e && (!m || a < m.a)) m = { a, tipo: "caminhos", id: c.id }; }
     }
-    if (m || this.modo === "ajustar") return m; const r = this.ao.op.terrenos ? d.regioes.findLast(r => dentro(p, r.pts)) : null; return r ? { tipo: "regioes", id: r.id } : null;
+    if (m || soRio || this.modo === "ajustar") return m; const r = this.ao.op.terrenos ? d.regioes.findLast(r => dentro(p, r.pts)) : null; return r ? { tipo: "regioes", id: r.id } : null;
   }
   /** Entre dois cliques, segue a linha desenhada no mapa; devolve os pontos do meio. */
   #seguir(a, b) {

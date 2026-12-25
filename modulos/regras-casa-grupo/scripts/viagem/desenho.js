@@ -1,7 +1,8 @@
 // Mapa de viagem — o que aparece por cima do mapa: caminhos, terrenos, lugares e a rota.
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { CAMINHOS, TERRENOS } from "./regras.js";
-import { dadosDe, rotaDe, visiveis, areaDa } from "./dados.js";
+import { correnteza } from "./rios.js";
+import { mapaPronto, dadosDe, rotaDe, visiveis, areaDa } from "./dados.js";
 import { pinosLigados } from "./pinos.js";
 import { abrir as abrirGrade } from "../../../rotr-sistemas-casa/scripts/viagem/reconhecer.js";
 const hex = (c) => Number(`0x${c.slice(1)}`);
@@ -42,11 +43,17 @@ export function pintar(p) {
   if (p && p.aba !== "lugares") {
     if (mestre && p.aba === "marcar" && p.op.terrenos) for (const r of d.regioes) { const t = TERRENOS[r.terreno] ?? TERRENOS.planicie; l.lineStyle(1.5 * e, hex(t.cor), 0.9).beginFill(hex(t.cor), f?.alvo?.tipo === "regioes" && f.alvo.id === r.id ? 0.6 : 0.28).drawPolygon(r.pts.flat()).endFill(); }
     if (mestre || p.op.caminhos) for (const k of visiveis(d.caminhos)) { if (!naVista.linha(k.pts)) continue; const cor = hex(CAMINHOS[k.tipo]?.cor ?? "#ffffff"), aceso = f?.alvo?.tipo === "caminhos" && f.alvo.id === k.id; tracado(l, k.pts, aceso ? 9 : 6, 0x14110a, e); tracado(l, k.pts, aceso ? 6 : 3.5, aceso ? 0xffffff : cor, e, k.tipo === "trilha" && canvas.stage.scale.x < 1.2 ? 7 : 0); }
+    if (f?.modo === "corrente") setas(l, mapaPronto(s), e);
     const pinos = pinosLigados(s) && game.settings.get(MODULO, "viagemPinos"), ls = visiveis(d.lugares).filter(x => (!pinos || f?.alvo?.id === x.id || canvas.stage.scale.x > 0.6) && naVista.ponto([x.x, x.y])), nomes = ls.length < 70 && canvas.stage.scale.x > 0.15; for (const x of ls) { const aceso = f?.alvo?.tipo === "lugares" && f.alvo.id === x.id; l.lineStyle(2 * e, 0x14110a, 1).beginFill(aceso ? 0xffffff : x.oculto ? 0x8a8f9c : 0xf0c96a).drawCircle(x.x, x.y, 6 * e).endFill(); if (nomes || aceso) texto(c.textos, x.nome, [x.x, x.y - 8 * e], e, x.oculto ? 0xb0b5c2 : 0xffffff, 14); }
   }
   const r = p?.rota ?? rotaDe(s); if (r?.pts?.length > 1) pintarRota(l, c.textos, r, e);
   if (p?.pontos?.length) for (const [i, q] of p.pontos.entries()) { l.lineStyle(2 * e, 0x14110a, 1).beginFill(0x35d0ba).drawCircle(...q.p, 8 * e).endFill(); texto(c.textos, String.fromCharCode(65 + i % 26), [q.p[0], q.p[1] + 7 * e], e, 0xffffff, 12); }
   if (f?.modo) f.pintar(l, e, c.textos, texto, tracado);
+}
+/** Setas para onde cada rio corre. Sem seta: não deu para saber. */
+function setas(l, m, e) {
+  const { sentido } = correnteza(m); m.caminhos.forEach((c, i) => { if (c.tipo !== "rio" || !naVista.linha(c.pts)) return; const v = sentido(i); if (!v) return; const vao = 60 * e; let falta = vao / 2;
+    for (let k = 1; k < c.pts.length; k++) { const a = c.pts[k - 1], b = c.pts[k], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (!d) continue; const ux = (b[0] - a[0]) / d * v, uy = (b[1] - a[1]) / d * v; let t = falta; for (; t <= d; t += vao) { const x = a[0] + (b[0] - a[0]) * t / d, y = a[1] + (b[1] - a[1]) * t / d; if (!naVista.ponto([x, y])) continue; const T = 8 * e; l.lineStyle(1.5 * e, 0x14110a, 1).beginFill(0xffffff).drawPolygon([x + ux * T, y + uy * T, x - ux * T * 0.6 - uy * T * 0.75, y - uy * T * 0.6 + ux * T * 0.75, x - ux * T * 0.6 + uy * T * 0.75, y - uy * T * 0.6 - ux * T * 0.75]).endFill(); } falta = t - d; } });
 }
 function pintarRota(l, textos, r, e) {
   tracado(l, r.pts, 8, 0x14110a, e); tracado(l, r.pts, 4.5, 0x35d0ba, e);
