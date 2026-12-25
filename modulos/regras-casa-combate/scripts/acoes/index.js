@@ -1,9 +1,10 @@
 // Contador de ações — configurações e ligação.
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { registrarContador, valendo, estado, AAT } from "./contador.js";
-import { registrarDesfazer } from "./desfazer.js";
+import { registrarDesfazer, registrarMenuDoChat } from "./desfazer.js";
 import { registrarTela, pintar } from "./tela.js";
 export function registrarAcoesInit() {
+  registrarMenuDoChat();
   const r = (k, name, hint, padrao, scope = "world") => game.settings.register(MODULO, k, { name: `Contador de ações: ${name}`, hint, scope, config: true, type: Boolean, default: padrao, onChange: () => pintar() });
   r("acoesNoRastreador", "no rastreador de combate", "Mostra as ações embaixo do nome, na aba de combate.", true, "client"); r("acoesNoHud", "no PF2e HUD", "Mostra as ações na lista de combate do PF2e HUD.", true, "client");
   r("acoesDesfazer", "desfazer devolve tudo", "Tirar uma ação com o botão direito devolve o dano aplicado, espaço de magia, foco, usos, consumível, efeitos e ponto de herói, e apaga as mensagens dela.", true);

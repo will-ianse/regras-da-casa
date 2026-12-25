@@ -60,8 +60,11 @@ async function aoPedirem(d, uid) {
   try { const r = await foundry.applications.api.DialogV2.confirm({ window: { title: "Devolver a ação?", icon: "fa-solid fa-rotate-left" }, classes: ["rotr-dlg"], rejectClose: false, content: `<p><b>${esc(u.name)}</b> quer voltar atrás em <b>${esc(nome)}</b>${custoDe(x.e) ? ` e receber de volta ${custoDe(x.e)}` : ""}. A mensagem some do chat, e o que foi gasto volta.</p>`, yes: { label: "Devolver" }, no: { label: "Não" } }); if (r) await devolverMensagem(m, u); else game.socket.emit(SOCKET, { tipo: "acoes-devolver-nao", para: u.id, nome }); } finally { naTela.delete(m.id); }
 }
 const daLinha = (li) => game.messages.get((li instanceof HTMLElement ? li : li?.[0])?.dataset.messageId);
+/** No init: o Foundry monta o menu do chat antes do "ready". */
+export function registrarMenuDoChat() {
+  Hooks.on("getChatMessageContextOptions", (_a, l) => l.push({ label: game.user.isGM ? "Devolver as ações e apagar" : "Voltar atrás (devolver as ações)", icon: "fa-solid fa-rotate-left", visible: (li) => { if (!valendo()) return false; const m = daLinha(li); return !!m && donoDa(m, game.user) && (game.user.isGM || cfg("acoesDevolver") !== "nao") && !!doChat(m); }, onClick: (_e, li) => { const m = daLinha(li); if (m) pedirDevolucao(m).catch(e => { console.error("rotr | devolver", e); ui.notifications.error(e.message); }); } }));
+}
 export function registrarDesfazer() {
-  Hooks.on("getChatMessageContextOptions", (_a, l) => l.push({ label: game.user.isGM ? "Devolver as ações e apagar" : "Voltar atrás (devolver as ações)", icon: "fa-solid fa-rotate-left", visible: (li) => { const m = daLinha(li); return !!m && donoDa(m, game.user) && (game.user.isGM || cfg("acoesDevolver") !== "nao") && !!doChat(m); }, onClick: (_e, li) => { const m = daLinha(li); if (m) pedirDevolucao(m).catch(e => { console.error("rotr | devolver", e); ui.notifications.error(e.message); }); } }));
   game.socket.on(SOCKET, (d, uid) => aoPedirem(d, uid).catch?.(e => console.error("rotr | devolver", e)));
   registrarPedido("desfazer", desfazer); Hooks.on("preUpdateItem", aoMudarItem); Hooks.on("preUpdateActor", aoMudarAtor); Hooks.on("preDeleteItem", aoApagarItem); Hooks.on("createChatMessage", aoCriar);
 }

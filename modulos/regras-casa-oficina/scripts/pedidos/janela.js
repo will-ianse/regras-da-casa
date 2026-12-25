@@ -18,7 +18,7 @@ class Central extends ApplicationV2 {
 
   async _renderHTML() {
     const ab = [["acoes", "fa-person-running", "Ações"], ["testes", "fa-dice-d20", "Testes e salvamentos"], ["condicoes", "fa-skull-crossbones", "Condições"], ["placar", "fa-list-check", "Placar"]];
-    return `<div class="pd"><nav class="pd-abas">${ab.map(([id, i, n]) => `<a data-faz="aba" data-id="${id}" class="${this.aba === id ? "ativa" : ""}"><i class="fa-solid ${i}"></i> ${n}</a>`).join("")}<a data-faz="lingua" class="pd-lingua ${this.o.en ? "on" : ""}" data-tooltip="Mostrar os nomes das ações, perícias e condições ${this.o.en ? "em português" : "em inglês"}"><i class="fa-solid fa-language"></i> ${this.o.en ? "EN" : "PT"}</a></nav>${this.aba === "placar" ? "" : this.topo()}<div class="pd-corpo">${await this[`_${this.aba}`]()}</div></div>`;
+    return `<div class="pd ${this.o.en ? "rotr-original" : ""}"><nav class="pd-abas">${ab.map(([id, i, n]) => `<a data-faz="aba" data-id="${id}" class="${this.aba === id ? "ativa" : ""}"><i class="fa-solid ${i}"></i> ${n}</a>`).join("")}<a data-faz="lingua" class="pd-lingua ${this.o.en ? "on" : ""}" data-tooltip="Mostrar os nomes das ações, perícias e condições ${this.o.en ? "em português" : "em inglês"}"><i class="fa-solid fa-language"></i> ${this.o.en ? "EN" : "PT"}</a></nav>${this.aba === "placar" ? "" : this.topo()}<div class="pd-corpo">${await this[`_${this.aba}`]()}</div></div>`;
   }
   topo() {
     const l = this.todos(), cd = this.o.cd, pede = this.aba !== "condicoes", alvo = [...game.user.targets][0];

@@ -61,7 +61,7 @@ export const jaTem = (p) => p.tipo === "nome" ? mapa.n.has(p.texto) : mapa.t.has
 export function faltam(docs) { const vistos = new Set(), o = []; for (const d of docs) for (const p of partes(d)) { const k = `${p.tipo}|${p.tipo === "nome" ? p.texto : chave(p.texto)}`; if (vistos.has(k) || jaTem(p)) continue; vistos.add(k); o.push(p); } return o; }
 
 // ---- na tela -----------------------------------------------------------------------------------
-const PULA = "input, textarea, select, option, prose-mirror, [contenteditable=true], .editor-content, .rt-corrigir, script, style";
+const PULA = "input, textarea, select, option, prose-mirror, [contenteditable=true], .editor-content, .rt-corrigir, .rotr-original, script, style";
 /** Nomes de deuses não se traduzem ("Bane" também é uma magia): janelas dos Reinos e do Panteão, e o lugar da divindade na ficha. */
 const DEUSES = "[id^=reinos], [class*=reinos], [class*=panteao], [data-item-type=deity], .deity, .rl-deuses";
 /** Troca nomes inteiros (títulos, linhas da ficha). O original fica no title. */
