@@ -6,6 +6,7 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 import { FichaGrupo, redesenharFichasGrupo } from "./ficha.js";
 import { registrarSocketGrupo } from "./acoes.js";
+import { registrarXpInit, registrarXpReady } from "./xp.js";
 import { registrarPesoBolsas, sincronizarPesos } from "./peso-bolsa.js";
 
 export function registrarGrupoInit() {
@@ -19,6 +20,7 @@ export function registrarGrupoInit() {
     hint: "Mostra aos jogadores o botão de imprimir o inventário do grupo (sem preços).",
     scope: "world", config: true, type: Boolean, default: false
   });
+  registrarXpInit(() => redesenharFichasGrupo());
   if (!ligada("grupo")) return;
   const caminho = `modules/regras-casa-grupo/templates/grupo-item.hbs`;
   const carregar = foundry.applications.handlebars?.loadTemplates ?? globalThis.loadTemplates;
@@ -28,7 +30,7 @@ export function registrarGrupoInit() {
 }
 
 export function registrarGrupoReady() {
-  registrarSocketGrupo();
+  registrarSocketGrupo(); registrarXpReady();
   registrarPesoBolsas();
   const mudou = (doc) => redesenharFichasGrupo(doc?.actor ?? doc?.parent ?? doc);
   for (const h of ["updateActor", "createItem", "updateItem", "deleteItem", "createActiveEffect", "deleteActiveEffect"]) Hooks.on(h, mudou);

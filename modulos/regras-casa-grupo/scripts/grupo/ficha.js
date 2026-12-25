@@ -7,6 +7,7 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 import { personagensDe, companheirosDe, salvarCompanheiros, cartaoPersonagem, cartaoCompanheiro, donoProvavel, tipoDoCompanheiro, resumoDoGrupo } from "./dados.js";
 import { trocarOrdem } from "./calculos.js";
+import { xpDaFicha, historico, aMao, subir, voltar } from "./xp.js";
 import { compartimentos, itensAgrupados, textoMoedas, cartasDoGrupo, viagem, conquistasDe, conquistasSeparadas, migrarConquistas, aflicoes, imprimirInventario, moedasComImagem, calculadora, atividadesDeFolga, folgaDoGrupo } from "./abas.js";
 import { moverItem, passarHeroi, definirVigilia, definirFolga, fichasDoGrupo } from "./acoes.js";
 
@@ -48,7 +49,8 @@ export class FichaGrupo extends HandlebarsApplicationMixin(foundry.applications.
       atividade: FichaGrupo.#atividade, maisTurno: FichaGrupo.#maisTurno, menosTurno: FichaGrupo.#menosTurno,
       novaConquista: FichaGrupo.#novaConquista, editarConquista: FichaGrupo.#editarConquista, apagarConquista: FichaGrupo.#apagarConquista, moverConquista: FichaGrupo.#moverConquista,
       ampliar: FichaGrupo.#ampliar, rolar: FichaGrupo.#rolar, verPericias: FichaGrupo.#verPericias, grupoItens: FichaGrupo.#grupoItens,
-      moverMembro: FichaGrupo.#moverMembro, tirarMembro: FichaGrupo.#tirarMembro, folgaFazer: FichaGrupo.#folgaFazer, avancarRelogio: FichaGrupo.#avancarRelogio
+      moverMembro: FichaGrupo.#moverMembro, tirarMembro: FichaGrupo.#tirarMembro, folgaFazer: FichaGrupo.#folgaFazer, avancarRelogio: FichaGrupo.#avancarRelogio,
+      xpMais: function () { return aMao(this.actor); }, xpNivel: function () { return subir(this.actor); }, xpVoltar: function () { return voltar(this.actor); }
     }
   };
 
@@ -74,7 +76,7 @@ export class FichaGrupo extends HandlebarsApplicationMixin(foundry.applications.
       ["anotacoes", "fa-feather", "Anotações"], ["conhecidos", "fa-address-book", "Pessoas que conhecemos"], ["bestiario", "fa-dragon", "Bestiário"], ["harrow", "fa-diamond", "Baralho Harrow"]
     ].filter(([p]) => ligada(p) && (p !== "harrow" || membros.some(m => game.modules.get(MODULO).api?.harrow?.harrowerDe?.(m)?.dedicacao || game.modules.get(MODULO).api?.harrow?.harrowerDe?.(m)?.ritual))).map(([id, icone, nome]) => ({ id, icone, nome }));
     const ctx = {
-      gm, aba: this.aba, nome: party.name, img: party.img,
+      gm, xp: gm ? { ...xpDaFicha(party), dica: historico(party) || "Nada somado ainda" } : null, aba: this.aba, nome: party.name, img: party.img,
       nivelMedio: niveis.length ? Math.round(niveis.reduce((s, n) => s + n, 0) / niveis.length) : "—",
       nPersonagens: membros.length, nComp: companheirosDe(party).length, atalhos,
       moedasTopo: moedasComImagem(party), podeImprimir: gm || game.settings.get(MODULO, "imprimirJogadores"),

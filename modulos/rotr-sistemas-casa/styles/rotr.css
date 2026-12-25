@@ -918,7 +918,7 @@ ol.rotr-cats li.removida input { text-decoration: line-through; opacity: .5; }
 .rotr-lista-lojas .rotr-ll-loja span { flex: 1; display: flex; flex-direction: column; }
 .rotr-lista-lojas .rotr-ll-loja small { opacity: .7; }
 .rotr-lista-lojas .rotr-ll-loja em { font-size: 11.5px; opacity: .75; }
-.rotr-lista-lojas .rotr-ll-loja.fechada { opacity: .6; }
+.rotr-lista-lojas .rotr-ll-loja.fechada > :not(.rotr-ll-bt, .rotr-ll-fav) { opacity: .6; }
 .rotr-lista-lojas .rotr-ll-fav { width: 16px; text-align: center; opacity: .45; cursor: pointer; }
 .rotr-lista-lojas .rotr-ll-fav:hover { opacity: 1; }
 .rotr-lista-lojas .rotr-ll-fav.on { color: #c8941e; opacity: 1; }
@@ -2433,3 +2433,44 @@ body.rotr-hud-icones [id^="pf2e-hud"] :is(.disabled, .inactive, .greyed) i { opa
 .rotr-loja .lj-carrinho h3 { color: #2b1f14 !important; background: none; text-shadow: none; }
 .rotr-editor-loja .le-rodape .le-perigo { background: #f2ead4; color: #8a2a1d; border: 1px solid #8a2a1d; }
 .rotr-cozinha .window-content { background: #efe3c8 !important; color: #2c2016 !important; }
+
+/* ---- Lojas por cidade ---- */
+.rotr-lista-lojas .rotr-ll-cidade { display: flex; align-items: center; gap: 8px; margin: 10px 0 2px; padding: 4px 6px; border-radius: 4px; background: #3b2a1a; color: #f5ecd7; }
+.rotr-lista-lojas .rotr-ll-cidade a { color: inherit; font-size: 15px; }
+.rotr-lista-lojas .rotr-ll-cidade small { flex: 1; color: #d9c9a8; font-size: 11.5px; }
+.rotr-lista-lojas .rotr-ll-cidade button { width: auto; flex: none; height: 24px; padding: 0 8px; font-size: 12px; line-height: 1; background: #5b3f22; color: #f5ecd7; border: 1px solid #a88b5a; }
+.rotr-lista-lojas .rotr-ll-cidade button:disabled { opacity: .45; }
+.rotr-lista-lojas .rotr-ll-bt { width: 22px; text-align: center; opacity: .5; }
+.rotr-lista-lojas .rotr-ll-bt:hover { opacity: 1; }
+.rotr-lista-lojas .rotr-ll-bt.on { color: #2f7d3b; opacity: 1; }
+.theme-dark .rotr-lista-lojas .rotr-ll-bt.on, .rotr-lista-lojas.theme-dark .rotr-ll-bt.on { color: #86d99a; }
+
+/* ---- XP do grupo ---- */
+.rotr-grupo .rg-xp { display: flex; align-items: center; gap: 8px; padding: 4px 14px; background: #2b1f14; color: #f5ecd7; font-size: 13px; flex: none; }
+.rotr-grupo .rg-xp-barra { flex: 1; height: 9px; border-radius: 5px; overflow: hidden; background: #0f0b07; border: 1px solid #8b6a3a; }
+.rotr-grupo .rg-xp-barra span { display: block; height: 100%; background: linear-gradient(90deg, #a8792c, #f2cf63); transition: width .3s; }
+.rotr-grupo .rg-xp small { color: #d9c9a8; }
+.rotr-grupo .rg-xp button { width: auto; height: 22px; padding: 0 8px; font-size: 12px; line-height: 1; background: #5b3f22; color: #f5ecd7; border: 1px solid #a88b5a; }
+.rotr-grupo .rg-xp button:disabled { opacity: .4; }
+.rotr-grupo .rg-xp.pronto .rg-xp-barra span { background: #86d99a; }
+.rotr-grupo .rg-xp-so { opacity: .6; font-size: 11px; }
+.rotr-xp-atalhos { display: flex; gap: 6px; margin: 4px 0; }
+.rotr-xp-atalhos button { flex: 1; font-size: 12px; }
+body.rotr-sem-xp .actor.sheet .char-level .exp-data { display: none !important; }
+
+/* ---- Um ícone só na lateral ---- */
+#scene-controls .rotr-barra.ligado { color: #f2cf63; }
+#rotr-barra-painel { position: fixed; z-index: 9000; display: grid; grid-template-columns: repeat(2, minmax(165px, 1fr)); gap: 4px; padding: 8px; max-height: calc(100vh - 16px); overflow: auto; background: #1d1a16; border: 1px solid #7a5a22; border-radius: 8px; box-shadow: 0 4px 18px rgba(0, 0, 0, .6); }
+#rotr-barra-painel button { display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; height: 32px; padding: 0 10px; font-size: 13px; text-align: left; background: transparent; color: #ece6d8; border: 1px solid transparent; border-radius: 5px; }
+#rotr-barra-painel button i { width: 20px; text-align: center; color: #e9c987; }
+#rotr-barra-painel button:hover, #rotr-barra-painel button:focus-visible { background: #3b2f1d; border-color: #7a5a22; }
+#rotr-barra-painel button.on { background: #5b3f22; border-color: #e9c987; }
+
+/* ---- Selecionar mensagens do chat ---- */
+.rotr-sel-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px; flex: none; background: #1d1a16; color: #ece6d8; border: 1px solid #7a5a22; border-radius: 6px; font-size: 12px; pointer-events: all; }
+.rotr-sel-barra b { flex: 1 0 100%; }
+.rotr-sel-barra button { width: auto; flex: none; height: 24px; min-height: 0; margin: 0; padding: 0 7px; font-size: 11.5px; line-height: 1; background: #3b2f1d; color: #ece6d8; border: 1px solid #7a5a22; }
+.rotr-sel-barra button.perigo { background: #7a1f16; border-color: #d4473b; }
+.rotr-sel-barra button:disabled { opacity: .4; }
+body.rotr-selecionando .chat-scroll > ol.chat-log > li { cursor: pointer; user-select: none; }
+.chat-scroll > ol.chat-log > li.rotr-sel { outline: 2px solid #f2cf63; outline-offset: -2px; box-shadow: inset 0 0 0 100px rgba(242, 207, 99, .22); }

@@ -11,10 +11,12 @@ import { registrarNovidades, sincronizarNovidades } from "./casa/novidades.js";
 import { registrarMestresInit, registrarMestresReady } from "./casa/mestres.js";
 import { registrarRegistroInit, registrarRegistroReady } from "./registro/index.js";
 import { registrarVozInit, registrarVozReady } from "./voz/index.js";
+import { registrarBarraInit, registrarBarraReady } from "./barra/index.js";
+import { registrarSelecaoReady } from "./chat/selecionar.js";
 import { registrarDestaqueInit, registrarDestaqueReady } from "./destaque/index.js";
 
 Hooks.once("init", () => {
-  registrarPartes(); registrarZoom(); registrarNovidades(); registrarMestresInit();
+  registrarPartes(); registrarZoom(); registrarNovidades(); registrarMestresInit(); registrarBarraInit();
   if (ligada("registro")) registrarRegistroInit();
   if (ligada("destaque")) registrarDestaqueInit();
   if (ligada("voz")) registrarVozInit();
@@ -28,5 +30,6 @@ Hooks.once("ready", () => {
   if (ligada("registro")) api.registro = registrarRegistroReady();
   if (ligada("destaque")) api.destaque = registrarDestaqueReady();
   if (ligada("voz")) api.voz = registrarVozReady();
+  registrarSelecaoReady(api.registro); api.barra = registrarBarraReady();
   oferecerModulos().catch(e => console.warn("rotr | módulos", e));
 });

@@ -268,7 +268,8 @@ function alternarFerramenta(valor = !ferramentaAtiva) {
   ferramentaAtiva = valor;
   previa?.classList.toggle("ativo", ferramentaAtiva);
   const t = ui.controls?.controls?.tokens?.tools?.rotrDestaque;
-  if (t) { t.active = ferramentaAtiva; ui.controls.render(); }
+  if (t) t.active = ferramentaAtiva;
+  ui.controls?.render?.();
 }
 
 // ---- Registro --------------------------------------------------------------------------------------
@@ -283,7 +284,7 @@ export function registrarDestaqueInit() {
   game.keybindings.register(MODULO, "destaqueAgora", { name: "Destacar na tela: o que está sob o mouse", editable: [], onDown: () => { if (pode()) destacar(document.elementFromPoint(ultimoMouse.clientX, ultimoMouse.clientY), ultimoMouse); return true; } });
   Hooks.on("getSceneControlButtons", (controles) => {
     if (!controles.tokens?.tools || !pode()) return;
-    controles.tokens.tools.rotrDestaque = { name: "rotrDestaque", title: "Destacar na tela dos outros (ou Ctrl + clique do meio)", icon: "fa-solid fa-highlighter", toggle: true, active: ferramentaAtiva, order: 4, visible: true, button: false,
+    controles.tokens.tools.rotrDestaque = { name: "rotrDestaque", title: "Destacar na tela dos outros (ou Ctrl + clique do meio)", icon: "fa-solid fa-highlighter", toggle: true, get active() { return ferramentaAtiva; }, set active(_v) { /* quem manda é ferramentaAtiva */ }, order: 4, visible: true, button: false,
       onChange: (ev, ativo) => alternarFerramenta(!!ativo) };
   });
   Hooks.on("getUserContextOptions", (_app, opcoes) => {

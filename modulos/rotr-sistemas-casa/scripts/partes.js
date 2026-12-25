@@ -30,7 +30,7 @@ export const PARTES = [
     configs: [] },
   { id: "grupo", modulo: "regras-casa-grupo", nome: "Ficha do grupo", icone: "fa-people-group",
     dica: "Ficha própria para o ator de grupo (escolha em \"Folha\" no topo da ficha): personagens, montarias e companheiros, estoque, viagem, conquistas e aflições. A ficha do PF2e continua disponível.",
-    configs: ["heroiTroca", "imprimirJogadores"] },
+    configs: ["heroiTroca", "imprimirJogadores", "xpSugerir"] },
   { id: "cidades", modulo: "regras-casa-cidade", nome: "Caderno da Cidade", icone: "fa-map-location-dot",
     dica: "Mapa de cada cidade com pinos, lista dos locais, pessoas e lojas de cada um; o Mestre libera local por local (Shift+U).",
     configs: [] },
@@ -114,7 +114,7 @@ export function registrarPartes() {
   });
   // Botão na coluna de ícones da esquerda, por último (embaixo da lupa do Quick Insert)
   Hooks.on("renderSceneControls", (app) => { if (game.user.isGM) setTimeout(() => {
-    const m = (app.element ?? document).querySelector("#scene-controls-layers"); if (!m) return; m.querySelector(".rotr-recarregar")?.closest("li").remove();
+    const m = (app.element ?? document).querySelector("#scene-controls-layers"); if (!m || m.querySelector(".rotr-barra")) return; m.querySelector(".rotr-recarregar")?.closest("li").remove();
     const li = document.createElement("li"); li.innerHTML = `<button type="button" class="control ui-control layer icon fa-solid fa-rotate rotr-recarregar" data-tooltip="Recarregar a página dos jogadores" aria-label="Recarregar a página dos jogadores"></button>`;
     li.firstChild.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); confirmarRecarregar(); }); m.append(li);
   }, 0); });

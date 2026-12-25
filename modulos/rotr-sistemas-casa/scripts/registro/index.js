@@ -114,8 +114,17 @@ async function limparRegistro() {
   clearTimeout(relogio); primeiro = 0; pendentes.clear();
   await (fila = fila.catch(() => {}).then(async () => { const ids = paginas().map(p => p.id); if (ids.length) await diario().deleteEmbeddedDocuments("JournalEntryPage", ids); }).catch(e => console.error(`${MODULO} | registro`, e)));
 }
-function mensagemApagada(m, _op, uid) {
-  if (!souAtivo() || m.flags?.["niks-tiny-changelogs"]) return;
+/** Apaga só algumas linhas (escolhidas no chat pelo Mestre). */
+async function apagarLinhas(ids) {
+  const quais = new Set(ids);
+  await (fila = fila.catch(() => {}).then(async () => {
+    const ups = paginas().map(p => [p.id, Object.keys(linhasDa(p)).filter(id => quais.has(id))]).filter(([, l]) => l.length)
+      .map(([_id, l]) => ({ _id, ...Object.fromEntries(l.map(id => [`flags.${MODULO}.reg.${id}`, new foundry.data.operators.ForcedDeletion()])) }));
+    if (ups.length) await diario().updateEmbeddedDocuments("JournalEntryPage", ups, { render: false, rotrLinhas: true });
+  }).catch(e => console.error(`${MODULO} | registro`, e)));
+}
+function mensagemApagada(m, op, uid) {
+  if (!souAtivo() || (op?.rotrEscolhidas && game.messages.size) || m.flags?.["niks-tiny-changelogs"]) return;
   apagadas.push({ m, uid });
   clearTimeout(relogioMsg);
   relogioMsg = setTimeout(() => {
@@ -320,7 +329,7 @@ export function registrarRegistroInit() {
   Hooks.on("createItem", (i, _o, uid) => itemNovoOuFora(i, uid, 1));
   Hooks.on("deleteItem", (i, _o, uid) => itemNovoOuFora(i, uid, -1));
   Hooks.on("deleteChatMessage", mensagemApagada);
-  Hooks.on("updateJournalEntryPage", (p, mud) => { if (tem(mud, `flags.${MODULO}.reg`)) { cache = null; JSON.stringify(mud).includes('"z":1') ? redesenhar() : vigiar(); } });
+  Hooks.on("updateJournalEntryPage", (p, mud, op) => { if (op?.rotrLinhas && p.getFlag(MODULO, "dia")) { cache = null; const ha = new Set(todas().map(l => l.id)); document.querySelectorAll("li.rotr-reg").forEach(li => { if (!ha.has(li.dataset.reg)) li.remove(); }); return; } if (tem(mud, `flags.${MODULO}.reg`)) { cache = null; JSON.stringify(mud).includes('"z":1') ? redesenhar() : vigiar(); } });
   Hooks.on("deleteJournalEntryPage", (p) => { if (p.getFlag(MODULO, "dia")) redesenhar(); });
   Hooks.on("deleteJournalEntry", (j) => { if (j.getFlag(MODULO, "registro")) redesenhar(); });
   for (const h of ["renderChatLog", "renderChatInput", "collapseSidebar", "changeSidebarTab"]) Hooks.on(h, () => { if (game.ready) setTimeout(() => { vigiar(); garantirBotao(); }, 50); });
@@ -329,5 +338,5 @@ export function registrarRegistroInit() {
 export function registrarRegistroReady() {
   if (game.modules.get("niks-tiny-changelogs")?.active && souAtivo()) ui.notifications.info("O Registro de mudanças das Regras da Casa está ligado junto com o Nik's Tiny Change Logs: as mudanças aparecem duas vezes. Dá para desligar o Nik's.");
   setTimeout(redesenhar, 300);
-  return { redesenhar, escolherTipos, linhas: todas };
+  return { redesenhar, escolherTipos, linhas: todas, linhasNaTela: desdeALimpeza, apagarLinhas };
 }

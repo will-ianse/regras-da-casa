@@ -177,6 +177,7 @@ export async function concluirMissao(id) {
     catch (e) { console.error(`${MODULO} | missões`, e); ui.notifications.error("Não deu para pagar toda a recompensa (veja o console)."); }
   }
   await gravar((d) => { const x = d.missoes[id]; if (x) d.missoes[id] = { ...concluir(x, r.vezes), atualizado: Date.now(), concluidaEm: Date.now() }; });
+  Hooks.callAll("rotrMissaoConcluida", { id, titulo: m.titulo, vezes: r.vezes });
   const titulo = m.livre ? `Entrega registrada${r.vezes > 1 ? ` (${r.vezes}×)` : ""}` : "Missão concluída";
   ChatMessage.create({ speaker: { alias: "Quadro de missões" },
     whisper: m.oculta ? gms() : [],

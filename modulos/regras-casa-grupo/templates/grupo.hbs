@@ -3,13 +3,24 @@
     <img src="{{img}}" alt="">
     <div class="rg-titulo">
       <h1>{{nome}}</h1>
-      <span>Nível médio {{nivelMedio}} · {{nPersonagens}} personagens{{#if nComp}} · {{nComp}} companheiros{{/if}}</span>
+      <span>Nível médio {{nivelMedio}} · {{nPersonagens}} {{#if (eq nPersonagens 1)}}personagem{{else}}personagens{{/if}}{{#if nComp}} · {{nComp}} {{#if (eq nComp 1)}}companheiro{{else}}companheiros{{/if}}{{/if}}</span>
     </div>
     <div class="rg-atalhos">
       {{#each atalhos}}<button type="button" data-action="atalho" data-id="{{id}}" data-tooltip="{{nome}}"><i class="fa-solid {{icone}}"></i></button>{{/each}}
       {{#if gm}}<button type="button" data-action="fichaPF2e" data-tooltip="Abrir a ficha do PF2e deste grupo"><i class="fa-solid fa-table-list"></i></button>{{/if}}
     </div>
   </header>
+
+  {{#if xp}}
+  <div class="rg-xp {{#if xp.pronto}}pronto{{/if}}" data-tooltip="{{xp.dica}}">
+    <b><i class="fa-solid fa-star"></i> {{xp.xp}} / 1000 XP</b>
+    <span class="rg-xp-barra"><span style="width:{{xp.pct}}%"></span></span>
+    {{#if xp.pronto}}<button type="button" data-action="xpNivel"><i class="fa-solid fa-arrow-up"></i> Subiram de nível</button>{{else}}<small>faltam {{xp.falta}}</small>{{/if}}
+    <button type="button" data-action="xpMais" data-tooltip="Somar ou tirar XP"><i class="fa-solid fa-plus"></i></button>
+    <button type="button" data-action="xpVoltar" data-tooltip="Desfazer o último: {{xp.ultimo}}" {{#unless xp.hist}}disabled{{/unless}}><i class="fa-solid fa-rotate-left"></i></button>
+    <i class="fa-solid fa-eye-slash rg-xp-so" data-tooltip="Só o Mestre vê esta barra"></i>
+  </div>
+  {{/if}}
 
   <div class="rg-moedas-topo">
     {{#each moedasTopo.lista}}<span class="rg-moeda" data-tooltip="{{nome}}"><img src="{{img}}" alt=""> {{val}}</span>{{/each}}

@@ -16,6 +16,9 @@ export const esc = (s) => foundry.utils.escapeHTML?.(String(s ?? "")) ?? String(
 export function registrarDadosLojas(aoMudar) {
   game.settings.register(MODULO, "lojas", { scope: "world", config: false, type: Object, default: {}, onChange: aoMudar });
   game.settings.register(MODULO, "lojasAbertas", { scope: "world", config: false, type: Object, default: {}, onChange: aoMudar });
+  // cidade escolhida pelo Mestre para cada loja, e as que o grupo já conhece (null = ainda não anotado: vale a que está aberta)
+  game.settings.register(MODULO, "lojasCidade", { scope: "world", config: false, type: Object, default: {}, onChange: aoMudar });
+  game.settings.register(MODULO, "lojasConhecidas", { scope: "world", config: false, type: Object, default: {}, onChange: aoMudar });
   game.settings.register(MODULO, "lojasVersoes", { scope: "world", config: false, type: Object, default: {} });
   game.settings.register(MODULO, "encomendas", { scope: "world", config: false, type: Object, default: {}, onChange: aoMudar });
   game.settings.register(MODULO, "lojaAprovacao", {
@@ -178,9 +181,14 @@ export const lojaAberta = (id) => !!(game.settings.get(MODULO, "lojasAbertas") ?
 export async function abrirFecharLoja(id) {
   const a = foundry.utils.deepClone(game.settings.get(MODULO, "lojasAbertas") ?? {});
   a[id] = !a[id];
+  if (a[id]) await marcarConhecida(id, true);   // abriu para os jogadores: o grupo passa a conhecer
   await game.settings.set(MODULO, "lojasAbertas", a);
   return a[id];
 }
+export const abertasAgora = () => game.settings.get(MODULO, "lojasAbertas") ?? {};
+/** O grupo conhece a loja? Sem anotação, vale a que está aberta. */
+export const conhecidasAgora = () => { const c = game.settings.get(MODULO, "lojasConhecidas") ?? {}, a = abertasAgora(); return Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(c)])].map(id => [id, c[id] ?? !!a[id]])); };
+export async function marcarConhecida(id, sim) { const c = { ...conhecidasAgora() }; if (c[id] === sim && id in (game.settings.get(MODULO, "lojasConhecidas") ?? {})) return; c[id] = sim; await game.settings.set(MODULO, "lojasConhecidas", c); }
 
 // ---- Moedas (tudo em peças de cobre) ---------------------------------------
 export function paraPC(p) {

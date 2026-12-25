@@ -9,7 +9,7 @@ import { abrirCidades, redesenharCidades } from "./janela.js";
 import { conhece } from "./regras.js";
 
 export function registrarCidadesInit() {
-  registrarDadosCidades(() => { redesenharCidades(); ui.controls?.render?.(); });
+  registrarDadosCidades(() => { redesenharCidades(); if (game.ready) ui.controls?.render?.({ reset: true }); });
   // @Local[id]{texto} em diários e mensagens
   CONFIG.TextEditor.enrichers.push({
     pattern: /@Local\[([\w-]+)\](?:\{([^}]+)\})?/g,

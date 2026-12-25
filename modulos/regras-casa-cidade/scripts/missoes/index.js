@@ -11,7 +11,7 @@ import { registrarSocketMissoes, aoRenderizarMissoes } from "./fluxo.js";
 import { importarMissoes, abrirImportar } from "./importar.js";
 
 export function registrarMissoesInit() {
-  registrarDadosMissoes(() => { redesenharMissoes(); ui.controls?.render?.(); });
+  registrarDadosMissoes(() => { redesenharMissoes(); if (game.ready) ui.controls?.render?.({ reset: true }); });
   // @Missao[id]{texto} em diários e mensagens
   CONFIG.TextEditor.enrichers.push({
     pattern: /@Missao\[([\w-]+)\](?:\{([^}]+)\})?/g,
