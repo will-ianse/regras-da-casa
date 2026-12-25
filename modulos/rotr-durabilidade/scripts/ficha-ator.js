@@ -60,7 +60,7 @@ async function resumirFormulas(ator, aba) {
     li.querySelector("[data-action='craft-item']").dataset.tooltip = "Abrir na calculadora de forja (Shift: fabricação comum do PF2e)";
     const pintar = async () => {
       const item = await fromUuid(li.dataset.itemUuid).catch(() => null); if (!item || !li.isConnected && !aba.contains(li)) return; let r; try { r = resumoDeForja(ator, item, qtd()); } catch (e) { return console.warn("rotr-durabilidade | resumo da fórmula", e); }
-      const n = (v) => (Math.round(v * 100) / 100).toLocaleString("pt-BR"); let a = li.querySelector(".rdur-resumo"); if (!a) { a = document.createElement("a"); a.className = "rdur-resumo"; li.querySelector(".item-name h4, .item-name")?.after(a); }
+      const n = (v) => (Math.round(v * 100) / 100).toLocaleString("pt-BR"); let a = li.querySelector(".rdur-resumo"); if (!a) { a = document.createElement("a"); a.className = "rdur-resumo"; const fim = li.querySelector(".item-summary"); fim ? fim.before(a) : li.append(a); }
       a.classList.toggle("nao", !r.pode); a.dataset.tooltip = `${esc(r.pode ? "Clique para abrir na calculadora" : r.impedimentos.join("; "))}${r.lote > 1 ? ` · lote de ${r.lote}` : ""}`;
       a.innerHTML = `<span><i class="fa-solid fa-bullseye"></i> CD ${r.cd}</span><span><i class="fa-regular fa-clock"></i> ${r.dias} dia${r.dias > 1 ? "s" : ""}</span><span><i class="fa-solid fa-coins"></i> ${n(r.insumos)} + ${n(r.valor - r.insumos)} po</span>${r.lote > 1 ? `<span>×${r.lote}</span>` : ""}${r.pode ? "" : `<span><i class="fa-solid fa-ban"></i> ainda não</span>`}`;
     };
