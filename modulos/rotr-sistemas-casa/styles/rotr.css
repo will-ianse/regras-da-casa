@@ -2645,3 +2645,7 @@ body.rotr-selecionando .chat-scroll > ol.chat-log > li { cursor: pointer; user-s
 .rotr-calendario .cl-efeitos { margin: 4px 0; padding-left: 18px; font-size: 12px; list-style: disc; } .rotr-calendario .cl-efeitos li { padding: 0; border: none; background: none; } .rotr-calendario .cl-bt { display: flex; gap: 4px; margin: 4px 0 10px; } .rotr-calendario .cl-bt button { flex: 1; height: 26px; padding: 0 4px; }
 .rotr-calendario .cl-horas { display: flex; gap: 2px; } .rotr-calendario .cl-horas button { width: auto; padding: 0 7px; white-space: nowrap; } .rotr-calendario .cl-dia .cl-ceu { float: right; color: #6d8ba3; opacity: .85; } .rotr-calendario .cl-festa a { color: #7a2e1a; text-decoration: underline; } .rotr-calendario .cl-festa span { font-size: 12px; }
 .rotr-clima-chat h3 { margin: 0 0 4px; } .rotr-clima-chat ul { margin: 4px 0 0; }
+.rotr-tokens .rt-editor label.rt-caixa, .rotr-tokens .rt-bordas label.rt-caixa { display: flex; gap: 6px; align-items: center; }
+.rt-prontas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.rt-prontas label { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.rt-prontas img { width: 104px; height: 104px; border: none; }

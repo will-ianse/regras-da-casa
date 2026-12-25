@@ -100,7 +100,7 @@ export function acharImagens(pares, nomes, atuais = []) {
   return melhor ? { certeza: "talvez", pares: pegar(melhor.base) } : null;
 }
 
-export const AJUSTE_PADRAO = { zoom: 1, x: 0, y: 0, espelhar: false, brilho: 100, contraste: 100, fundo: "" };
+export const AJUSTE_PADRAO = { zoom: 1, x: 0, y: 0, espelhar: false, brilho: 100, contraste: 100, fundo: "", sai: false, saiDe: 0.55, tracos: [] }; // sai: figura por cima da borda; saiDe: a altura de onde ela começa a sair; tracos: pinceladas do Mestre
 
 /**
  * Onde desenhar a arte num token de lado 1. Automático: a arte cobre o círculo; em pé, começa

@@ -7,7 +7,8 @@
 import { campanha } from "../../../rotr-sistemas-casa/scripts/pontes.js";
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { parear, lerNome, nomeDoToken, nomeArquivo, semExtensao, pastaDe, acharImagens, palavras, nomeLivre, caber, AJUSTE_PADRAO } from "./regras.js";
-import { carregar, preparar, desenhar, paraArquivo } from "./desenho.js";
+import { carregar, preparar, desenhar, paraArquivo, naArte } from "./desenho.js";
+import { LARGO, EFEITOS, anotar, aparencia, noProto, guardar, devolver } from "./aparencia.js";
 
 const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api;
 const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
@@ -23,6 +24,8 @@ export const BORDAS_INICIAIS = [
   { id: "bronze", nome: "Corda de bronze", src: `${BORDAS}/bronze.webp`, zoom: 1, x: 0, y: 0, corte: 90 },
   { id: "ferro", nome: "Ferro trançado", src: `${BORDAS}/ferro.webp`, zoom: 1, x: 0, y: 0, corte: 90 }
 ];
+/** Bordas do módulo que o Mestre pode acrescentar quando quiser. */
+export const BORDAS_PRONTAS = [["ouro", "Ouro com rebites"], ["prata", "Prata martelada"], ["madeira", "Madeira com cravos"], ["pedra", "Pedra com runas"], ["corrente", "Corrente"], ["espinhos", "Espinhos"], ["folhas", "Coroa de folhas"], ["gelo", "Gelo"], ["brasa", "Brasa"], ["arcano", "Arcano"]].map(([id, nome]) => ({ id, nome, src: `${BORDAS}/${id}.webp`, zoom: 1, x: 0, y: 0, corte: 90 }));
 
 /** O que a ficha usa agora (o token do protótipo e o retrato). */
 const atuais = (a) => [a.img, a.prototypeToken?.texture?.src];
@@ -52,6 +55,10 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
       voltarCaca() { this.aba = "cacar"; this.atual = null; this.daCaca = null; this.busca = ""; return this.render(); },
       voltar(ev, el) { return this.voltar(el.dataset.id); },
       novaBorda() { return new (FP())({ type: "image", callback: (src) => this.novaBorda({ src, zoom: 1, x: 0, y: 0, corte: 96 }) }).render(true); },
+      prontas() { return this.prontas(); },
+      novoAnel() { return this.novaBorda({ nome: "Anel que brilha", anel: { efeitos: 0, fundo: "" }, cor: "#d4af37", largura: 40 }); },
+      pincel() { this.pincel = !this.pincel; return this.render(); },
+      desfazerPincel() { const l = this.ajuste(this.atual).tracos ?? []; this.mudar({ tracos: l.slice(0, -1) }); }, limparPincel() { this.mudar({ tracos: [] }); },
       novaCor() { return this.novaBorda({ cor: "#d4af37", largura: 24 }); },
       apagarBorda(ev, el) { return this.apagarBorda(el.dataset.id); }
     }
@@ -59,7 +66,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
   static PARTS = { main: { template: `modules/regras-casa-oficina/templates/tokens.hbs`, scrollable: [".rt-grade", ".rt-fichas", ".rt-bordas", ".rt-editor"] } };
 
   fonte = "mundo"; junto = "fantasy creature art"; alvoCaca = null;
-  aba = "criar"; busca = ""; filtro = "sem"; comSub = true; naCena = false;
+  aba = "criar"; busca = ""; filtro = "sem"; comSub = true; naCena = false; pincel = false; grossura = 0.05;
   pasta = ""; marcadas = new Set(); atual = null; fichas = new Map();
   daCaca = null; versao = 1; // daCaca: a ficha de onde veio a imagem que está sendo alinhada
   #arquivos = null; #subpastas = []; #artes = new Map(); #fila = []; #ativas = 0; #grande = null; #ocupada = false;
@@ -114,7 +121,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
   // ---- tela -------------------------------------------------------------------
   async _prepareContext() {
     const c = { v: this.versao, daCaca: this.daCaca && { nome: fromUuidSync(this.daCaca, { strict: false })?.name ?? "a lista" }, aba: this.aba, busca: this.busca, bordas: this.bordas, abas: [["cacar", "Achar imagens", "fa-magnifying-glass"], ["criar", "Criar tokens", "fa-crop-simple"], ["ligar", "Ligar às fichas", "fa-link"], ["bordas", "Bordas", "fa-ring"]].map(([id, nome, icone]) => ({ id, nome, icone, ativa: id === this.aba })) };
-    if (this.aba === "bordas") return { ...c, padrao: ler("tokensPadrao") };
+    if (this.aba === "bordas") return { ...c, padrao: ler("tokensPadrao"), bordas: this.bordas.map(b => b.anel ? { ...b, efeitos: Object.entries(EFEITOS).map(([id, [nome, n]]) => ({ id, nome, n, sim: !!(b.anel.efeitos & n) })), corFundo: b.anel.fundo || "#20242c" } : b), faltam: BORDAS_PRONTAS.some(p => !this.bordas.some(b => b.id === p.id)) };
     const urls = await this.lerPasta();
     Object.assign(c, { pastaCurta: this.pasta.split("/").slice(-2).join(" / ") || "Data", acima: this.pasta.includes("/") ? pastaDe(this.pasta) : "", subpastas: this.#subpastas });
     if (this.aba === "criar") {
@@ -128,7 +135,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
       Object.assign(c, {
         itens, filtro: this.filtro, filtros: { sem: "Sem token", com: "Já têm token", todas: "Todas", ignoradas: "Ignoradas" }, fora, marcadas: this.marcadas.size,
         vazio: urls.length ? "Nenhuma imagem neste filtro." : "Não há imagens nesta pasta. Escolha outra acima.",
-        atual: aj && { arquivo: nomeArquivo(this.atual), aj, borda: this.bordaDe(this.atual)?.id, token: this.tokens.get(this.atual), corFundo: aj.fundo || "#20242c" }
+        atual: aj && { arquivo: nomeArquivo(this.atual), aj, borda: this.bordaDe(this.atual)?.id, token: this.tokens.get(this.atual), corFundo: aj.fundo || "#20242c", vazada: this.#grande?.url === this.atual ? this.#grande.arte.vazada : (await this.#arteGrande().catch(() => null))?.vazada, anel: !!this.bordaDe(this.atual)?.anel }, pincel: this.pincel, grossura: this.grossura, naCena: this.naCena, temCena: !!canvas.scene
       });
     } else if (this.aba === "cacar") Object.assign(c, await this.#contextoCaca(urls));
     else Object.assign(c, await this.#contextoFichas());
@@ -164,8 +171,8 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
       for (const [n, k] of [["padraoNpc", "npc"], ["padraoPj", "pj"]]) q(`[name=${n}]`).addEventListener("change", async (ev) => { await game.settings.set(MODULO, "tokensPadrao", { ...ler("tokensPadrao"), [k]: ev.target.value }); });
       for (const f of el.querySelectorAll("[data-borda]")) {
         const b = this.bordas.find(x => x.id === f.dataset.borda), cv = f.querySelector("canvas");
-        const lerCampos = () => { for (const i of f.querySelectorAll("input")) b[i.name] = i.type === "number" ? Number(i.value) : i.value; };
-        const pintar = async () => desenhar(cv, null, b, await this.#imgBorda(b), { fundo: "#7d8794" });
+        const lerCampos = () => { for (const i of f.querySelectorAll("input[name]")) b[i.name] = i.type === "number" ? Number(i.value) : i.value; if (b.anel) b.anel = { fundo: f.querySelector("[data-anel=temFundo]").checked ? f.querySelector("[data-anel=fundo]").value : "", efeitos: [...f.querySelectorAll("[data-efeito]:checked")].reduce((s, x) => s | Number(x.dataset.efeito), 0) }; };
+        const pintar = async () => desenhar(cv, null, b, await this.#imgBorda(b), { fundo: b.anel?.fundo || "#7d8794" }, { previa: true });
         pintar();
         f.addEventListener("input", () => { lerCampos(); pintar(); });
         f.addEventListener("change", async () => { lerCampos(); await game.settings.set(MODULO, "tokensBordas", this.bordas.map(x => x.id === b.id ? b : x)); this.#artes.clear(); });
@@ -193,7 +200,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!this.#artes.has(url)) this.#artes.set(url, preparar(await carregar(url), 260));
     const b = this.bordaDe(url), cv = f.querySelector("canvas"), g = document.createElement("canvas");
     g.width = g.height = 224; // desenha maior e reduz: borda mais lisa
-    desenhar(g, this.#artes.get(url), b, await this.#imgBorda(b), this.ajuste(url));
+    desenhar(g, this.#artes.get(url), b, await this.#imgBorda(b), this.ajuste(url), { fator: fatorDe(this.ajuste(url)), previa: true });
     const x = cv.getContext("2d"); x.clearRect(0, 0, 112, 112); x.imageSmoothingQuality = "high"; x.drawImage(g, 0, 0, 112, 112);
   }
 
@@ -205,7 +212,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
   }
   async #pintarGrande() {
     const url = this.atual, cv = this.element?.querySelector(".rt-grande"); if (!url || !cv) return;
-    try { const arte = await this.#arteGrande(), b = this.bordaDe(url), ib = await this.#imgBorda(b); if (url === this.atual) desenhar(cv, arte, b, ib, this.ajuste(url)); }
+    try { const arte = await this.#arteGrande(), b = this.bordaDe(url), ib = await this.#imgBorda(b); if (url !== this.atual) return; const aj = this.ajuste(url), fator = fatorDe(aj); if (cv.width !== TAMANHO * fator) cv.width = cv.height = TAMANHO * fator; desenhar(cv, arte, b, ib, aj, { fator, previa: true }); }
     catch (e) { ui.notifications.error(e.message); }
   }
   mudar(d) {
@@ -217,14 +224,21 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
   #espera = 0;
   #ligarEditor(q) {
     this.#pintarGrande();
-    for (const n of ["zoom", "brilho", "contraste"]) q(`.rt-editor [name=${n}]`).addEventListener("input", (ev) => this.mudar({ [n]: Number(ev.target.value) }));
-    q(".rt-editor [name=borda]").addEventListener("change", (ev) => this.mudar({ borda: ev.target.value }));
+    for (const n of ["zoom", "brilho", "contraste", "saiDe"]) q(`.rt-editor [name=${n}]`)?.addEventListener("input", (ev) => this.mudar({ [n]: Number(ev.target.value) }));
+    q(".rt-editor [name=borda]").addEventListener("change", (ev) => { this.mudar({ borda: ev.target.value }); this.render(); });
+    q("[name=sai]").addEventListener("change", (ev) => { this.mudar({ sai: ev.target.checked }); this.pincel = ev.target.checked && !this.#grande?.arte.vazada; this.render(); });
+    q("[name=grossura]")?.addEventListener("input", (ev) => { this.grossura = Number(ev.target.value); }); q(".rt-editor [name=naCena]")?.addEventListener("change", (ev) => { this.naCena = ev.target.checked; });
     const fundo = () => this.mudar({ fundo: q("[name=temFundo]").checked ? q("[name=fundo]").value : "" });
     q("[name=temFundo]").addEventListener("change", fundo);
     q("[name=fundo]").addEventListener("input", () => { q("[name=temFundo]").checked = true; fundo(); });
     const cv = q(".rt-grande"); let de = null;
+    // com o pincel ligado, arrastar pinta o que passa por cima da borda (Alt apaga)
+    let traco = null; const ponto = (ev) => { const r = cv.getBoundingClientRect(), f = fatorDe(this.ajuste(this.atual)), n = (v, a, l) => ((v - a) / l - 0.5) * f + 0.5; return naArte(this.#grande.arte, this.ajuste(this.atual), n(ev.clientX, r.left, r.width), n(ev.clientY, r.top, r.height)); };
+    const pinta = (ev) => { const p = ponto(ev); traco.pts.push([p.u, p.v].map(v => Math.round(v * 1e4) / 1e4)); this.#pintarGrande(); };
+    cv.addEventListener("pointerdown", (ev) => { if (!this.pincel || !this.#grande) return; ev.stopImmediatePropagation(); try { cv.setPointerCapture(ev.pointerId); } catch {} traco = { r: Math.round(this.grossura / ponto(ev).w * 1e4) / 1e4, pts: [], ...(ev.altKey ? { menos: true } : {}) }; this.mudar({ tracos: [...(this.ajuste(this.atual).tracos ?? []), traco] }); pinta(ev); });
+    cv.addEventListener("pointermove", (ev) => { if (traco) { ev.stopImmediatePropagation(); pinta(ev); } }); cv.addEventListener("pointerup", () => { if (traco) { traco = null; this.mudar({}); } });
     cv.addEventListener("pointerdown", (ev) => { const a = this.ajuste(this.atual); de = { px: ev.clientX, py: ev.clientY, x: a.x, y: a.y }; try { cv.setPointerCapture(ev.pointerId); } catch {} });
-    cv.addEventListener("pointermove", (ev) => { if (!de) return; const l = cv.getBoundingClientRect().width; this.mudar({ x: de.x + (ev.clientX - de.px) / l, y: de.y + (ev.clientY - de.py) / l }); });
+    cv.addEventListener("pointermove", (ev) => { if (!de) return; const l = cv.getBoundingClientRect().width / fatorDe(this.ajuste(this.atual)); this.mudar({ x: de.x + (ev.clientX - de.px) / l, y: de.y + (ev.clientY - de.py) / l }); });
     for (const t of ["pointerup", "pointercancel"]) cv.addEventListener(t, () => { de = null; });
     cv.addEventListener("wheel", (ev) => {
       ev.preventDefault();
@@ -246,29 +260,42 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
       if (!ok) return;
     }
     this.#ocupada = true;
-    const falhas = []; let feitos = 0;
+    const falhas = [], notas = [], prontos = []; let feitos = 0;
     try {
       for (const url of urls) {
         this.avisar(`Salvando ${feitos + falhas.length + 1} de ${urls.length}: ${nomeArquivo(url)}`);
         try {
           const b = this.bordaDe(url), ib = await this.#imgBorda(b);
           if (b?.src && !ib) throw new Error("a imagem da borda não abriu");
-          const cv = Object.assign(document.createElement("canvas"), { width: TAMANHO, height: TAMANHO });
-          desenhar(cv, preparar(await carregar(url), 1600), b, ib, this.ajuste(url));
+          const aj = this.ajuste(url), fator = fatorDe(aj), cv = Object.assign(document.createElement("canvas"), { width: TAMANHO * fator, height: TAMANHO * fator });
+          desenhar(cv, preparar(await carregar(url), 1600), b, ib, aj, { fator });
           const velho = this.tokens.get(url), nome = velho ? nomeArquivo(velho) : nomeDoToken(url);
           const r = await FP().upload("data", pastaDe(url), await paraArquivo(cv, nome), {}, { notify: false });
           if (!r?.path) throw new Error("o Foundry não gravou");
-          feitos++; this.marcadas.delete(url);
+          feitos++; this.marcadas.delete(url); notas.push([r.path, { k: fator, ...(b?.anel ? { anel: { cor: b.cor, ...b.anel } } : {}) }]); prontos.push({ arte: url, token: r.path });
         } catch (e) { console.error("rotr | tokens", url, e); falhas.push(`${nomeArquivo(url)} (${e.message})`); }
       }
-      await game.settings.set(MODULO, "tokensAjustes", Object.fromEntries(this.ajustes));
+      await game.settings.set(MODULO, "tokensAjustes", Object.fromEntries(this.ajustes)); await anotar(notas);
     } finally { this.#ocupada = false; }
-    this.#arquivos = null; this.fichas.clear(); this.versao++; await refrescar(urls.map(u => this.tokens.get(u)).filter(Boolean));
+    this.#arquivos = null; this.fichas.clear(); this.versao++; await refrescar(urls.map(u => this.tokens.get(u)).filter(Boolean)); const naMesa = await this.#aplicar(prontos).catch(e => { console.error("rotr | tokens", e); return 0; });
     if (feitos && this.daCaca) { this.aba = "cacar"; this.atual = null; this.daCaca = null; }
     if (urls.includes(this.atual) && this.filtro === "sem") this.atual = null;
     await this.render();
     if (falhas.length) ui.notifications.error(`Não salvou: ${falhas.join("; ")}`, { permanent: true });
-    if (feitos) ui.notifications.info(`${feitos} token${feitos > 1 ? "s salvos" : " salvo"}. Na aba "Ligar às fichas" você põe nas fichas.`);
+    if (feitos) ui.notifications.info(`${feitos} token${feitos > 1 ? "s salvos" : " salvo"}. ${naMesa ? `${naMesa} token${naMesa > 1 ? "s trocados" : " trocado"} nesta cena.` : `Na aba "Ligar às fichas" você põe nas fichas.`}`);
+  }
+
+  /** Depois de salvar: acerta quem já usa estes arquivos e, se pedido, troca nos tokens da cena das mesmas criaturas. */
+  async #aplicar(prontos) {
+    const igual = (a, b) => decod((a ?? "").split("?")[0]) === decod((b ?? "").split("?")[0]), muda = (o, doc) => Object.entries(o).some(([k, v]) => foundry.utils.getProperty(doc._source ?? doc, k) !== v), fichas = [];
+    for (const a of game.actors) { const p = prontos.find(x => igual(a.prototypeToken.texture.src, x.token)); if (!p) continue; const o = aparencia(p.token, a.prototypeToken, a.size); if (Object.keys(o).length && muda(o, a.prototypeToken)) fichas.push({ _id: a.id, ...noProto(o) }); }
+    if (fichas.length) await Actor.implementation.updateDocuments(fichas); const s = canvas.scene; if (!s) return 0; const ts = [], pares = parear(prontos.flatMap(p => [p.arte, p.token])); let n = 0;
+    for (const t of s.tokens) {
+      let p = prontos.find(x => igual(t.texture.src, x.token)); const usa = !!p, a = t.baseActor ?? game.actors.get(t.actorId);
+      if (!p && this.naCena && a) { const org = a._stats?.compendiumSource ? fromUuidSync(a._stats.compendiumSource, { strict: false }) : null, r = acharImagens(pares, [a.name, org?.name, org?.flags?.babele?.originalName], [t.texture.src, t.actor?.img, ...atuais(a)]); if (r && r.certeza !== "talvez") p = prontos.find(x => igual(x.token, r.pares[0].token)); }
+      if (!p) continue; const o = { ...(usa ? {} : { "texture.src": p.token, ...(t.actorLink ? {} : { "delta.img": p.arte }) }), ...aparencia(p.token, t, a?.size) }; if (!usa) n++; if (usa && !muda(o, t)) { n++; continue; } if (usa) n++; ts.push({ _id: t.id, ...o });
+    }
+    if (ts.length) await s.updateEmbeddedDocuments("Token", ts); return n;
   }
 
   /** Da lista "Achar imagens" direto para o encaixe na borda. */
@@ -365,7 +392,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
           const n = trocas.get(t.actorId); if (!n) continue;
           const v = n.lista.length > 1 ? n.lista[usadas.filter(x => x === t.actorId).length % n.lista.length] : { token: n.src, arte: n.img };
           usadas.push(t.actorId);
-          ts.push({ _id: t.id, "texture.src": v.token, ...(t.actorLink ? {} : { "delta.img": v.arte ?? n.img }) });
+          ts.push({ _id: t.id, "texture.src": v.token, ...aparencia(v.token, t, game.actors.get(t.actorId)?.size), ...(t.actorLink ? {} : { "delta.img": v.arte ?? n.img }) });
         }
         if (ts.length) await canvas.scene.updateEmbeddedDocuments("Token", ts); cena = ts.length;
       }
@@ -377,13 +404,19 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async voltar(id) {
     const a = game.actors.get(id), v = a?.getFlag(MODULO, "tokens")?.antes; if (!v) return;
-    await a.update({ img: v.img, "prototypeToken.texture.src": v.src, "prototypeToken.randomImg": !!v.sorteio });
+    await a.update({ img: v.img, "prototypeToken.texture.src": v.src, "prototypeToken.randomImg": !!v.sorteio, ...devolver(v.ap) });
     await a.unsetFlag(MODULO, "tokens");
     ui.notifications.info(`${a.name} voltou às imagens de antes.`);
     this.fichas.clear(); return this.render();
   }
 
   // ---- bordas -------------------------------------------------------------------
+  /** Escolher, vendo, quais bordas do módulo entram na lista. */
+  async prontas() {
+    const ja = new Set(this.bordas.map(b => b.id)), l = BORDAS_PRONTAS.filter(b => !ja.has(b.id));
+    const r = await DialogV2.prompt({ window: { title: "Bordas do módulo", icon: "fa-solid fa-ring" }, position: { width: 560 }, rejectClose: false, content: `<div class="rt-prontas">${l.map(b => `<label><img src="${b.src}" alt=""><span><input type="checkbox" name="${b.id}"> ${b.nome}</span></label>`).join("")}</div>`, ok: { label: "Acrescentar", callback: (ev, b) => l.filter(x => b.form.elements[x.id].checked) } });
+    if (r?.length) { await game.settings.set(MODULO, "tokensBordas", [...this.bordas, ...r]); this.render(); }
+  }
   async novaBorda(d) {
     const nome = d.src ? semExtensao(nomeArquivo(d.src)) : "Cor lisa";
     await game.settings.set(MODULO, "tokensBordas", [...this.bordas, { id: foundry.utils.randomID(8), nome, ...d }]);
@@ -400,6 +433,8 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 }
 
+/** Figura que sai da borda pede uma imagem maior que o quadrado. */
+const fatorDe = (aj) => aj.sai ? LARGO : 1;
 /** O que a ficha passa a ter: retrato, token e a lista de variações (só criatura sem ficha única). */
 function alvoDa(a, pares) {
   if (!pares.length) return null;
@@ -412,8 +447,8 @@ function alvoDa(a, pares) {
   return { img, src, lista: lista.length > 1 ? lista : [] };
 }
 /** O que gravar na ficha para usar estas imagens (guarda as de antes, para voltar). */
-const mudancaDa = (a, n) => ({ img: n.img, "prototypeToken.texture.src": n.src, "prototypeToken.randomImg": false,
-  [`flags.${MODULO}.tokens`]: { lista: n.lista, antes: a.getFlag(MODULO, "tokens")?.antes ?? { img: a.img, src: a.prototypeToken.texture.src, sorteio: a.prototypeToken.randomImg } } });
+const mudancaDa = (a, n) => ({ img: n.img, "prototypeToken.texture.src": n.src, "prototypeToken.randomImg": false, ...noProto(aparencia(n.src, a.prototypeToken, a.size)),
+  [`flags.${MODULO}.tokens`]: { lista: n.lista, antes: a.getFlag(MODULO, "tokens")?.antes ?? { img: a.img, src: a.prototypeToken.texture.src, sorteio: a.prototypeToken.randomImg, ap: guardar(a.prototypeToken) } } });
 const iguais = (a, b) => JSON.stringify((a ?? []).map(v => v.token)) === JSON.stringify((b ?? []).map(v => v.token));
 
 /** O arquivo foi trocado no mesmo lugar: tira a imagem velha da memória e redesenha os tokens dela. */

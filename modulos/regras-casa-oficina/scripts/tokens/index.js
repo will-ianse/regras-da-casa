@@ -2,26 +2,27 @@
 import { campanha } from "../../../rotr-sistemas-casa/scripts/pontes.js";
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { sortear } from "./regras.js";
+import { aparencia } from "./aparencia.js";
 import { abrirOficina, abrirDaFicha, BORDAS_INICIAIS } from "./janela.js";
 
 const listaDe = (token) => {
   const l = (token.baseActor ?? game.actors.get(token.actorId))?.getFlag(MODULO, "tokens")?.lista;
   return Array.isArray(l) && l.length > 1 ? l : null;
 };
-const imagem = (token, v) => ({ "texture.src": v.token, ...(token.actorLink || !v.arte ? {} : { "delta.img": v.arte }) });
+const imagem = (token, v) => ({ "texture.src": v.token, ...aparencia(v.token, token, (token.baseActor ?? game.actors.get(token.actorId))?.size), ...(token.actorLink || !v.arte ? {} : { "delta.img": v.arte }) });
 /** Imagens já postas nesta leva (soltar vários de uma vez: a cena ainda não tem os outros). */
 let leva = [], limpar = 0;
 
 export function registrarTokensInit() {
   const g = (k, type, d) => game.settings.register(MODULO, k, { scope: "world", config: false, type, default: d });
-  g("tokensPasta", String, ""); g("tokensBordas", Array, campanha.bordas ?? BORDAS_INICIAIS); g("tokensPadrao", Object, campanha.bordas ? { npc: "padrao", pj: "preta" } : { npc: "ferro", pj: "bronze" }); g("tokensAjustes", Object, {}); g("tokensIgnoradas", Array, []);
+  g("tokensPasta", String, ""); g("tokensBordas", Array, campanha.bordas ?? BORDAS_INICIAIS); g("tokensPadrao", Object, campanha.bordas ? { npc: "padrao", pj: "preta" } : { npc: "ferro", pj: "bronze" }); g("tokensAjustes", Object, {}); g("tokensFeitos", Object, {}); g("tokensIgnoradas", Array, []);
 
   Hooks.on("preCreateToken", (token, dados, opcoes) => {
     if (opcoes.isUndo || token.getFlag(MODULO, "sorteado")) return; // copiado, recortado ou desfeito: fica como estava
     const l = listaDe(token); if (!l || !l.some(v => v.token === token.texture.src)) return;
     const v = sortear(l, [...(token.parent?.tokens ?? [])].filter(t => t.actorId === token.actorId).map(t => t.texture.src).concat(leva));
     leva.push(v.token); clearTimeout(limpar); limpar = setTimeout(() => { leva = []; }, 300);
-    token.updateSource({ "texture.src": v.token, [`flags.${MODULO}.sorteado`]: true });
+    token.updateSource({ "texture.src": v.token, ...aparencia(v.token, token, game.actors.get(token.actorId)?.size), [`flags.${MODULO}.sorteado`]: true });
   });
   // o retrato da ficha deste token acompanha a imagem sorteada (só dá depois de criado)
   Hooks.on("createToken", (token, opcoes, userId) => {

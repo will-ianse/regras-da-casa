@@ -53,10 +53,17 @@
       <b class="rt-nome">{{atual.arquivo}}</b>
       <label>Borda <select name="borda">{{selectOptions bordas selected=atual.borda labelAttr="nome" valueAttr="id"}}</select></label>
       <label>Aproximar <input type="range" name="zoom" min="0.3" max="4" step="0.01" value="{{atual.aj.zoom}}"></label>
+      <label class="rt-caixa" data-tooltip="A espada, o cabelo ou o escudo passam por cima da borda"><input type="checkbox" name="sai" {{#if atual.aj.sai}}checked{{/if}}> Figura por cima da borda</label>
+      {{#if atual.aj.sai}}
+      {{#if atual.vazada}}<label data-tooltip="Daqui para cima a figura passa da borda">Sai a partir <input type="range" name="saiDe" min="0" max="1" step="0.01" value="{{atual.aj.saiDe}}"></label>{{else}}<small class="rt-dica">Esta arte tem fundo: pinte com o pincel só o que deve sair da borda.</small>{{/if}}
+      <div class="rt-botoes"><button type="button" data-action="pincel" class="{{#if pincel}}rt-forte{{/if}}" data-tooltip="Arraste na imagem para pintar; com Alt, apaga"><i class="fa-solid fa-paintbrush"></i> Pincel</button><button type="button" data-action="desfazerPincel" data-tooltip="Tirar a última pincelada"><i class="fa-solid fa-rotate-left"></i></button><button type="button" data-action="limparPincel" data-tooltip="Tirar todas as pinceladas"><i class="fa-solid fa-trash"></i></button></div>
+      {{#if pincel}}<label>Grossura <input type="range" name="grossura" min="0.01" max="0.15" step="0.005" value="{{grossura}}"></label>{{/if}}
+      {{/if}}
       <label>Brilho <input type="range" name="brilho" min="50" max="160" step="1" value="{{atual.aj.brilho}}"></label>
       <label>Contraste <input type="range" name="contraste" min="50" max="160" step="1" value="{{atual.aj.contraste}}"></label>
       <label>Fundo <span><input type="checkbox" name="temFundo" {{#if atual.aj.fundo}}checked{{/if}}><input type="color" name="fundo" value="{{atual.corFundo}}"></span></label>
       <div class="rt-botoes"><button type="button" data-action="espelhar"><i class="fa-solid fa-left-right"></i> Espelhar</button><button type="button" data-action="automatico"><i class="fa-solid fa-wand-magic-sparkles"></i> Automático</button></div>
+      {{#if temCena}}<label class="rt-caixa" data-tooltip="Troca a imagem dos tokens desta criatura que já estão na cena aberta"><input type="checkbox" name="naCena" {{#if naCena}}checked{{/if}}> Trocar também os que já estão nesta cena</label>{{/if}}
       <button type="button" class="rt-forte" data-action="salvarUm"><i class="fa-solid fa-floppy-disk"></i> {{#if atual.token}}Substituir este token{{else}}Salvar este token{{/if}}</button>
       {{else}}<p class="rt-vazio">Clique numa imagem para ajustar. Para fazer várias de uma vez, marque as caixinhas e salve.</p>{{/if}}
     </aside>
@@ -90,6 +97,8 @@
   <div class="rt-padroes">
     <label>Monstros e NPCs <select name="padraoNpc">{{selectOptions bordas selected=padrao.npc labelAttr="nome" valueAttr="id"}}</select></label>
     <label>Jogadores <select name="padraoPj">{{selectOptions bordas selected=padrao.pj labelAttr="nome" valueAttr="id"}}</select></label>
+    {{#if faltam}}<button type="button" class="rt-forte" data-action="prontas"><i class="fa-solid fa-ring"></i> Bordas do módulo</button>{{/if}}
+    <button type="button" data-action="novoAnel" data-tooltip="O anel dinâmico do Foundry: pisca quando o token leva dano, é curado ou vira alvo"><i class="fa-solid fa-sun"></i> Anel que brilha</button>
     <button type="button" data-action="novaBorda"><i class="fa-solid fa-image"></i> Nova borda (imagem)</button>
     <button type="button" data-action="novaCor"><i class="fa-solid fa-palette"></i> Nova borda (cor lisa)</button>
   </div>
@@ -105,6 +114,9 @@
       {{else}}
       <label>Cor <input type="color" name="cor" value="{{cor}}"></label>
       <label>Largura <input type="number" name="largura" min="4" max="120" step="1" value="{{largura}}"></label>
+      {{#if anel}}<label>Fundo <span><input type="checkbox" data-anel="temFundo" {{#if anel.fundo}}checked{{/if}}><input type="color" data-anel="fundo" value="{{corFundo}}"></span></label>
+      {{#each efeitos}}<label class="rt-caixa"><input type="checkbox" data-efeito="{{n}}" {{#if sim}}checked{{/if}}> {{nome}}</label>{{/each}}
+      <small>É o anel do próprio Foundry: aqui é só uma prévia. Ele pisca sozinho no dano, na cura e ao virar alvo.</small>{{/if}}
       {{/if}}
       <button type="button" data-action="apagarBorda" data-id="{{id}}"><i class="fa-solid fa-trash"></i> Apagar</button>
     </div></fieldset>{{/each}}</div>
