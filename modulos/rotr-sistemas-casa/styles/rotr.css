@@ -2659,3 +2659,23 @@ body.rotr-selecionando .chat-scroll > ol.chat-log > li { cursor: pointer; user-s
 .rotr-viagem .rv-tabela :is(th, td):first-child { text-align: left; }
 .rotr-viagem .rv-tabela th { color: #b9b19f; font-weight: 400; }
 .rotr-viagem .rv-tabela td i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+/* ---- Oficina de tokens: janela grande de edição da imagem ------------------- */
+.rotr-recorte .rx { display: grid; grid-template-columns: 264px minmax(0, 1fr); height: 100%; min-height: 0; font-size: 13px; }
+.rotr-recorte .rx-lado { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: #20242d; overflow: hidden auto; min-height: 0; }
+.rotr-recorte .rx-centro { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.rotr-recorte .rx-area { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #0f1116; }
+.rotr-recorte .rx-tela { position: absolute; left: 0; top: 0; touch-action: none; cursor: crosshair; }
+.rotr-recorte button { width: auto; min-height: 30px; padding: 2px 8px; background: #2c313c; color: #ece6d8; border: 1px solid #5a6070; }
+.rotr-recorte button:hover { border-color: #f0c96a; box-shadow: none; }
+.rotr-recorte button.rt-forte { background: #b8862f; color: #14110a; font-weight: 700; border-color: #e0b75a; }
+.rotr-recorte :is(.rx-modos, .rx-dois, .rx-ferramentas) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.rotr-recorte .rx-modos button { height: auto; line-height: 1.2; padding: 6px; }
+.rotr-recorte .rx-lado label { display: grid; grid-template-columns: 70px minmax(0, 1fr) 28px; align-items: center; gap: 6px; }
+.rotr-recorte .rx-lado label.rt-caixa { display: flex; }
+.rotr-recorte output { text-align: right; color: #f0c96a; }
+.rotr-recorte .rx-nota { margin: 0; color: #cfc7b4; font-size: 12px; }
+.rotr-recorte .rx-tit { color: #f0c96a; border-top: 1px solid #3a404d; padding-top: 6px; }
+.rotr-recorte .rx-previa { width: 210px; height: 210px; align-self: center; flex: none; }
+.rotr-recorte .rx-barra { display: flex; gap: 6px; }
+.rotr-recorte .rt-pe small { color: #b9b19f; }
+.rotr-recorte .window-resize-handle { z-index: 2; }

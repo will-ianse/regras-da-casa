@@ -51,11 +51,13 @@
       {{#if daCaca}}<button type="button" data-action="voltarCaca"><i class="fa-solid fa-arrow-left"></i> Voltar para {{daCaca.nome}}</button>{{/if}}
       <canvas class="rt-grande" width="512" height="512"></canvas><small class="rt-dica">Arraste para mover; roda do mouse para aproximar</small>
       <b class="rt-nome">{{atual.arquivo}}</b>
+      <button type="button" class="rt-forte" data-action="editar" data-modo="fundo" data-tooltip="Abre a imagem grande, com zoom: tirar o fundo e escolher o que sai da borda"><i class="fa-solid fa-scissors"></i> {{#if atual.editada}}Editar de novo a imagem{{else}}Limpar o fundo{{/if}}</button>
       <label>Borda <select name="borda">{{selectOptions bordas selected=atual.borda labelAttr="nome" valueAttr="id"}}</select></label>
       <label>Aproximar <input type="range" name="zoom" min="0.3" max="4" step="0.01" value="{{atual.aj.zoom}}"></label>
       <label class="rt-caixa" data-tooltip="A espada, o cabelo ou o escudo passam por cima da borda"><input type="checkbox" name="sai" {{#if atual.aj.sai}}checked{{/if}}> Figura por cima da borda</label>
       {{#if atual.aj.sai}}
-      {{#if atual.vazada}}<label data-tooltip="Daqui para cima a figura passa da borda">Sai a partir <input type="range" name="saiDe" min="0" max="1" step="0.01" value="{{atual.aj.saiDe}}"></label>{{else}}<small class="rt-dica">Esta arte tem fundo: pinte com o pincel só o que deve sair da borda.</small>{{/if}}
+      <button type="button" data-action="editar" data-modo="sai"><i class="fa-solid fa-up-right-from-square"></i> Escolher em janela grande</button>
+      {{#if atual.saiFeito}}{{else if atual.vazada}}<label data-tooltip="Daqui para cima a figura passa da borda">Sai a partir <input type="range" name="saiDe" min="0" max="1" step="0.01" value="{{atual.aj.saiDe}}"></label>{{else}}<small class="rt-dica">Esta arte tem fundo: escolha na janela grande, ou pinte aqui com o pincel, só o que deve sair da borda.</small>{{/if}}
       <div class="rt-botoes"><button type="button" data-action="pincel" class="{{#if pincel}}rt-forte{{/if}}" data-tooltip="Arraste na imagem para pintar; com Alt, apaga"><i class="fa-solid fa-paintbrush"></i> Pincel</button><button type="button" data-action="desfazerPincel" data-tooltip="Tirar a última pincelada"><i class="fa-solid fa-rotate-left"></i></button><button type="button" data-action="limparPincel" data-tooltip="Tirar todas as pinceladas"><i class="fa-solid fa-trash"></i></button></div>
       {{#if pincel}}<label>Grossura <input type="range" name="grossura" min="0.01" max="0.15" step="0.005" value="{{grossura}}"></label>{{/if}}
       {{/if}}

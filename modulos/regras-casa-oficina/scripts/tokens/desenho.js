@@ -14,12 +14,25 @@ export function carregar(src, guardar = false) {
   return p;
 }
 
+/** A arte pronta para desenhar, já com a edição do Mestre (fundo limpo e o que sai da borda). */
+export async function arteDe(url, ajuste, maximo = 0) {
+  const m = ajuste?.mascara?.src; let mascara = null; if (m) mascara = await carregar(foundry.utils.getRoute(m)).catch(e => { console.warn("rotr | tokens: a edição desta arte sumiu", e); return null; });
+  return preparar(await carregar(url), maximo, mascara, ajuste?.mascara?.sai);
+}
+
 /** Prepara a arte: reduz (para a prévia) e mede a parte com conteúdo. */
-export function preparar(img, maximo = 0) {
+export function preparar(img, maximo = 0, mascara = null, comSai = true) {
   const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
   const r = maximo ? Math.min(1, maximo / Math.min(W, H)) : 1;
   const c = Object.assign(document.createElement("canvas"), { width: Math.max(1, Math.round(W * r)), height: Math.max(1, Math.round(H * r)) });
   const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, c.width, c.height);
+  let sai = null;
+  if (mascara) { // vermelho = quanto da arte fica; verde = o que passa por cima da borda
+    const t = Object.assign(document.createElement("canvas"), { width: c.width, height: c.height }), y = t.getContext("2d", { willReadFrequently: true }); y.imageSmoothingQuality = "high"; y.drawImage(mascara, 0, 0, t.width, t.height);
+    const v = y.getImageData(0, 0, t.width, t.height), o = x.getImageData(0, 0, c.width, c.height); let tem = false;
+    for (let i = 0; i < o.data.length; i += 4) { o.data[i + 3] = o.data[i + 3] * v.data[i] / 255; const s = v.data[i + 1]; if (s > 5) tem = true; v.data[i] = v.data[i + 1] = v.data[i + 2] = 0; v.data[i + 3] = s; }
+    x.putImageData(o, 0, 0); if (tem && comSai !== false) { y.putImageData(v, 0, 0); sai = t; }
+  }
   // mede numa cópia pequena
   const m = Math.min(1, 160 / Math.max(c.width, c.height));
   const p = Object.assign(document.createElement("canvas"), { width: Math.max(1, Math.round(c.width * m)), height: Math.max(1, Math.round(c.height * m)) });
@@ -32,7 +45,7 @@ export function preparar(img, maximo = 0) {
   }
   const kx = c.width / p.width, ky = c.height / p.height;
   const area = x1 < 0 ? { x: 0, y: 0, w: c.width, h: c.height } : { x: x0 * kx, y: y0 * ky, w: (x1 - x0 + 1) * kx, h: (y1 - y0 + 1) * ky };
-  return { img: c, w: c.width, h: c.height, area, vazada: claros / (p.width * p.height) > 0.08 };
+  return { img: c, sai, w: c.width, h: c.height, area, vazada: claros / (p.width * p.height) > 0.08 };
 }
 
 /**
@@ -61,10 +74,10 @@ export function desenhar(canvas, arte, borda, imgBorda, ajuste, { fator = 1, pre
     ctx.drawImage(imgBorda, c - l / 2 + (borda.x ?? 0) * 2 * k, c - l / 2 + (borda.y ?? 0) * 2 * k, l, l);
   }
   ctx.restore();
-  if (!arte || !aj.sai || !(arte.vazada || aj.tracos?.length)) return;
+  if (!arte || !aj.sai || !(arte.vazada || arte.sai || aj.tracos?.length)) return;
   // a parte da figura que passa por cima da borda: a de cima (recorte transparente) e o que o Mestre pintou
   const nova = () => { const o = Object.assign(document.createElement("canvas"), { width: total, height: total }), x = o.getContext("2d"); x.setTransform(1, 0, 0, 1, folga, folga); return x; };
-  const M = nova(), F = nova(); if (arte.vazada) { const y = aj.saiDe * S, d = 0.05 * S, g = M.createLinearGradient(0, y - d, 0, y + d); g.addColorStop(0, "#000"); g.addColorStop(1, "#0000"); M.fillStyle = g; M.fillRect(-folga, -folga, total, folga + y + d); }
+  const M = nova(), F = nova(); if (arte.sai) { M.save(); porArte(M); M.imageSmoothingQuality = "high"; M.drawImage(arte.sai, e.x * S, e.y * S, e.w * S, e.h * S); M.restore(); } else if (arte.vazada) { const y = aj.saiDe * S, d = 0.05 * S, g = M.createLinearGradient(0, y - d, 0, y + d); g.addColorStop(0, "#000"); g.addColorStop(1, "#0000"); M.fillStyle = g; M.fillRect(-folga, -folga, total, folga + y + d); }
   M.save(); porArte(M); M.lineCap = M.lineJoin = "round"; for (const t of aj.tracos ?? []) { M.globalCompositeOperation = t.menos ? "destination-out" : "source-over"; M.filter = `blur(${Math.max(0.4, t.r * e.w * S * 0.12)}px)`; M.lineWidth = t.r * 2 * e.w * S; M.strokeStyle = "#000"; M.beginPath(); t.pts.forEach(([u, v], n) => { const X = (e.x + u * e.w) * S, Y = (e.y + v * e.h) * S; n ? M.lineTo(X, Y) : M.moveTo(X, Y); }); if (t.pts.length === 1) { const [u, v] = t.pts[0]; M.lineTo((e.x + u * e.w) * S + 0.01, (e.y + v * e.h) * S); } M.stroke(); } M.restore();
   pintarArte(F); F.setTransform(1, 0, 0, 1, 0, 0); F.globalCompositeOperation = "destination-in"; F.drawImage(M.canvas, 0, 0);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(F.canvas, 0, 0);

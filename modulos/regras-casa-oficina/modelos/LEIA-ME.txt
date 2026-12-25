@@ -1,0 +1,4 @@
+u2netp.onnx: U²-Net (versão pequena), de Xuebin Qin e colegas, licença Apache 2.0 (https://github.com/xuebinqin/U-2-Net).
+Arquivo ONNX publicado pelo projeto rembg (https://github.com/danielgatis/rembg).
+Usado pela Oficina de tokens para achar a figura e tirar o fundo. Roda no próprio navegador; nenhuma imagem sai do computador.
+O motor (ONNX Runtime Web, licença MIT) é carregado de cdn.jsdelivr.net na primeira vez.

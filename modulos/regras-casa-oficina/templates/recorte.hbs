@@ -1,0 +1,33 @@
+<div class="rx">
+  <aside class="rx-lado">
+    <nav class="rx-modos"><button type="button" data-action="modo" data-modo="fundo" class="{{#if fundo}}rt-forte{{/if}}"><i class="fa-solid fa-eraser"></i> Limpar o fundo</button><button type="button" data-action="modo" data-modo="sai" class="{{#unless fundo}}rt-forte{{/unless}}"><i class="fa-solid fa-up-right-from-square"></i> O que sai da borda</button></nav>
+    {{#if fundo}}
+    <button type="button" data-action="figura" data-tooltip="Separa a figura sozinho. Se houver mais de uma, contorne antes com o laço a parte que interessa (clique a clique, sem fechar)"><i class="fa-solid fa-person-burst"></i> Achar a figura</button>
+    <button type="button" data-action="borda" data-tooltip="Bom para fundo liso ou branco: entra pelas beiradas e para onde a cor muda. Ajuste na Tolerância"><i class="fa-solid fa-fill-drip"></i> Tirar o fundo liso</button>
+    {{else}}
+    <p class="rx-nota">Em verde, o que passa por cima da borda. O círculo dourado é a borda do token.</p>
+    <div class="rx-dois"><button type="button" data-action="tudoSai" data-tooltip="A figura inteira passa por cima da borda. Fica bom com o fundo já limpo">Tudo</button><button type="button" data-action="cima" data-tooltip="Do meio do token para cima">Só a metade de cima</button></div>
+    {{/if}}
+    <div class="rx-ferramentas">{{#each ferramentas}}<button type="button" data-action="ferramenta" data-f="{{id}}" class="{{#if ativa}}rt-forte{{/if}}" data-tooltip="{{dica}}"><i class="fa-solid {{icone}}"></i> {{nome}}</button>{{/each}}</div>
+    {{#unless mao}}<div class="rx-dois"><button type="button" data-action="sentido" data-v="1" class="{{#if tirar}}rt-forte{{/if}}" data-tooltip="Com Alt, faz o contrário">{{sim}}</button><button type="button" data-action="sentido" data-v="0" class="{{#unless tirar}}rt-forte{{/unless}}" data-tooltip="Com Alt, faz o contrário">{{nao}}</button></div>{{/unless}}
+    {{#if pincel}}
+    <label>Grossura <input type="range" name="grossura" min="2" max="300" value="{{grossura}}"><output>{{grossura}}</output></label>
+    <label>Maciez <input type="range" name="fofo" min="2" max="100" value="{{fofo}}"><output>{{fofo}}</output></label>
+    <label class="rt-caixa" data-tooltip="O pincel só pega as cores parecidas com a do ponto onde você começou"><input type="checkbox" name="parecidas" {{#if parecidas}}checked{{/if}}> Só as cores parecidas</label>
+    {{/if}}
+    {{#if varinha}}<label class="rt-caixa" data-tooltip="Desligado, pega essa cor na imagem inteira"><input type="checkbox" name="ligados" {{#if ligados}}checked{{/if}}> Só a mancha onde cliquei</label>{{/if}}
+    {{#if laco}}<p class="rx-nota">Arraste em volta, ou clique ponto a ponto e feche com duplo clique.</p>{{/if}}
+    <label data-tooltip="Quanto a cor pode variar. Mexer aqui refaz a última varinha ou o fundo liso">Tolerância <input type="range" name="tolerancia" min="1" max="40" value="{{tolerancia}}"><output>{{tolerancia}}</output></label>
+    <b class="rx-tit">Acabamento</b>
+    <div class="rx-dois"><button type="button" data-action="encolher" data-tooltip="Come 1 ponto em volta: tira o contorno claro que sobra">Encolher</button><button type="button" data-action="crescer" data-tooltip="Devolve 1 ponto em volta">Crescer</button><button type="button" data-action="suavizar">Suavizar</button><button type="button" data-action="sobras" data-tooltip="Tira os pedacinhos soltos e tapa os furinhos">Tirar sobras</button><button type="button" data-action="inverter">Inverter</button><button type="button" data-action="recomecar">Recomeçar</button></div>
+    <canvas class="rx-previa" width="300" height="300"></canvas>
+  </aside>
+  <main class="rx-centro">
+    <div class="rx-area"><canvas class="rx-tela"></canvas></div>
+    <footer class="rt-pe">
+      <span class="rx-barra"><button type="button" data-action="desfazer" data-tooltip="Desfazer (Ctrl + Z)"><i class="fa-solid fa-rotate-left"></i></button><button type="button" data-action="refazer" data-tooltip="Refazer (Ctrl + Y)"><i class="fa-solid fa-rotate-right"></i></button><button type="button" data-action="menos" data-tooltip="Afastar"><i class="fa-solid fa-magnifying-glass-minus"></i></button><button type="button" data-action="mais" data-tooltip="Aproximar (roda do mouse)"><i class="fa-solid fa-magnifying-glass-plus"></i></button><button type="button" data-action="encaixar" data-tooltip="Ver a imagem inteira"><i class="fa-solid fa-expand"></i></button></span>
+      <small>Roda aproxima; botão direito ou espaço arrasta; [ e ] mudam a grossura; Alt faz o contrário.</small>
+      <span class="rx-barra"><button type="button" data-action="sair">Cancelar</button><button type="button" class="rt-forte" data-action="gravar"><i class="fa-solid fa-check"></i> Usar no token</button></span>
+    </footer>
+  </main>
+</div>

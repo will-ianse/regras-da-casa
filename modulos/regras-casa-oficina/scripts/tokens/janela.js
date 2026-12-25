@@ -7,7 +7,8 @@
 import { campanha } from "../../../rotr-sistemas-casa/scripts/pontes.js";
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { parear, lerNome, nomeDoToken, nomeArquivo, semExtensao, pastaDe, acharImagens, palavras, nomeLivre, caber, AJUSTE_PADRAO } from "./regras.js";
-import { carregar, preparar, desenhar, paraArquivo, naArte } from "./desenho.js";
+import { carregar, preparar, arteDe, desenhar, paraArquivo, naArte } from "./desenho.js";
+import { EditorDeArte } from "./editor.js";
 import { LARGO, EFEITOS, anotar, aparencia, noProto, guardar, devolver } from "./aparencia.js";
 
 const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api;
@@ -42,7 +43,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
       marcarTodas() { for (const f of this.element.querySelectorAll(".rt-grade figure:not([hidden]) [data-marca]")) { f.checked = true; this.marcadas.add(f.dataset.marca); } this.contar(); },
       desmarcar() { this.marcadas.clear(); this.element.querySelectorAll("[data-marca]").forEach(c => c.checked = false); this.contar(); },
       espelhar() { this.mudar({ espelhar: !this.ajuste(this.atual).espelhar }); },
-      automatico() { this.ajustes.set(this.atual, { ...AJUSTE_PADRAO, borda: this.ajuste(this.atual).borda }); return this.render(); },
+      automatico() { const { borda, mascara } = this.ajuste(this.atual); this.ajustes.set(this.atual, { ...AJUSTE_PADRAO, borda, ...(mascara ? { mascara } : {}) }); return this.render(); },
       ignorar(ev, el) { return this.ignorar([el.closest("figure").dataset.url], this.filtro !== "ignoradas"); },
       ignorarMarcadas() { return this.ignorar([...this.marcadas], this.filtro !== "ignoradas"); },
       salvarUm() { return this.salvar([this.atual]); },
@@ -57,6 +58,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
       novaBorda() { return new (FP())({ type: "image", callback: (src) => this.novaBorda({ src, zoom: 1, x: 0, y: 0, corte: 96 }) }).render(true); },
       prontas() { return this.prontas(); },
       novoAnel() { return this.novaBorda({ nome: "Anel que brilha", anel: { efeitos: 0, fundo: "" }, cor: "#d4af37", largura: 40 }); },
+      editar(ev, el) { return this.editar(el.dataset.modo); },
       pincel() { this.pincel = !this.pincel; return this.render(); },
       desfazerPincel() { const l = this.ajuste(this.atual).tracos ?? []; this.mudar({ tracos: l.slice(0, -1) }); }, limparPincel() { this.mudar({ tracos: [] }); },
       novaCor() { return this.novaBorda({ cor: "#d4af37", largura: 24 }); },
@@ -87,8 +89,8 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
   async #listar(pasta, fundo) {
     const r = await FP().browse("data", pasta);
     let f = r.files.filter(u => EXT.test(u));
-    if (fundo > 0) for (const d of r.dirs) f = f.concat(await this.#listar(decod(d), fundo - 1));
-    if (pasta === this.pasta) this.#subpastas = r.dirs.map(d => ({ url: decod(d), nome: decod(d).split("/").pop() }));
+    if (fundo > 0) for (const d of r.dirs) if (!/(^|\/)recortes$/.test(decod(d))) f = f.concat(await this.#listar(decod(d), fundo - 1));
+    if (pasta === this.pasta) this.#subpastas = r.dirs.filter(d => !/(^|\/)recortes$/.test(decod(d))).map(d => ({ url: decod(d), nome: decod(d).split("/").pop() }));
     return f;
   }
   async lerPasta() {
@@ -135,7 +137,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
       Object.assign(c, {
         itens, filtro: this.filtro, filtros: { sem: "Sem token", com: "Já têm token", todas: "Todas", ignoradas: "Ignoradas" }, fora, marcadas: this.marcadas.size,
         vazio: urls.length ? "Nenhuma imagem neste filtro." : "Não há imagens nesta pasta. Escolha outra acima.",
-        atual: aj && { arquivo: nomeArquivo(this.atual), aj, borda: this.bordaDe(this.atual)?.id, token: this.tokens.get(this.atual), corFundo: aj.fundo || "#20242c", vazada: this.#grande?.url === this.atual ? this.#grande.arte.vazada : (await this.#arteGrande().catch(() => null))?.vazada, anel: !!this.bordaDe(this.atual)?.anel }, pincel: this.pincel, grossura: this.grossura, naCena: this.naCena, temCena: !!canvas.scene
+        atual: aj && { arquivo: nomeArquivo(this.atual), aj, borda: this.bordaDe(this.atual)?.id, token: this.tokens.get(this.atual), corFundo: aj.fundo || "#20242c", vazada: this.#grande?.url === this.atual ? this.#grande.arte.vazada : (await this.#arteGrande().catch(() => null))?.vazada, anel: !!this.bordaDe(this.atual)?.anel, editada: !!aj.mascara, saiFeito: !!aj.mascara?.sai }, pincel: this.pincel, grossura: this.grossura, naCena: this.naCena, temCena: !!canvas.scene
       });
     } else if (this.aba === "cacar") Object.assign(c, await this.#contextoCaca(urls));
     else Object.assign(c, await this.#contextoFichas());
@@ -197,7 +199,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
   }
   async #miniatura(f) {
     const url = f.dataset.url;
-    if (!this.#artes.has(url)) this.#artes.set(url, preparar(await carregar(url), 260));
+    if (!this.#artes.has(url)) this.#artes.set(url, await arteDe(url, this.ajuste(url), 260));
     const b = this.bordaDe(url), cv = f.querySelector("canvas"), g = document.createElement("canvas");
     g.width = g.height = 224; // desenha maior e reduz: borda mais lisa
     desenhar(g, this.#artes.get(url), b, await this.#imgBorda(b), this.ajuste(url), { fator: fatorDe(this.ajuste(url)), previa: true });
@@ -207,13 +209,20 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
   // ---- editor -----------------------------------------------------------------
   async abrirArte(url) { this.atual = url; return this.render(); }
   async #arteGrande() {
-    if (this.#grande?.url !== this.atual) { const url = this.atual; const arte = preparar(await carregar(url), 1200); this.#grande = { url, arte }; }
+    if (this.#grande?.url !== this.atual) { const url = this.atual; const arte = await arteDe(url, this.ajuste(url), 1200); this.#grande = { url, arte }; }
     return this.#grande.arte;
   }
   async #pintarGrande() {
     const url = this.atual, cv = this.element?.querySelector(".rt-grande"); if (!url || !cv) return;
     try { const arte = await this.#arteGrande(), b = this.bordaDe(url), ib = await this.#imgBorda(b); if (url !== this.atual) return; const aj = this.ajuste(url), fator = fatorDe(aj); if (cv.width !== TAMANHO * fator) cv.width = cv.height = TAMANHO * fator; desenhar(cv, arte, b, ib, aj, { fator, previa: true }); }
     catch (e) { ui.notifications.error(e.message); }
+  }
+  /** A janela grande: limpar o fundo e escolher o que sai da borda. */
+  async editar(modo = "fundo") {
+    const url = this.atual; if (!url) return; if (this.editor?.rendered) return this.editor.bringToFront(); const borda = this.bordaDe(url);
+    this.editor = new EditorDeArte({ url, modo, ajuste: this.ajuste(url), borda, imgBorda: await this.#imgBorda(borda), fator: LARGO, pronto: async (mascara) => {
+      const { mascara: _m, tracos: _t, ...resto } = this.ajustes.get(url) ?? {}, aj = { ...resto, ...(mascara ? { mascara } : {}) }; if (mascara?.sai) { if (!aj.sai && (aj.zoom ?? 1) === 1) aj.zoom = 1.25; aj.sai = true; } this.ajustes.set(url, aj); await game.settings.set(MODULO, "tokensAjustes", Object.fromEntries(this.ajustes)); this.#artes.delete(url); if (this.#grande?.url === url) this.#grande = null; this.pincel = false; return this.render();
+    } }); return this.editor.abrir().catch(e => ui.notifications.error(e.message));
   }
   mudar(d) {
     this.ajustes.set(this.atual, { ...(this.ajustes.get(this.atual) ?? {}), ...d });
@@ -268,7 +277,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
           const b = this.bordaDe(url), ib = await this.#imgBorda(b);
           if (b?.src && !ib) throw new Error("a imagem da borda não abriu");
           const aj = this.ajuste(url), fator = fatorDe(aj), cv = Object.assign(document.createElement("canvas"), { width: TAMANHO * fator, height: TAMANHO * fator });
-          desenhar(cv, preparar(await carregar(url), 1600), b, ib, aj, { fator });
+          desenhar(cv, await arteDe(url, aj, 1600), b, ib, aj, { fator });
           const velho = this.tokens.get(url), nome = velho ? nomeArquivo(velho) : nomeDoToken(url);
           const r = await FP().upload("data", pastaDe(url), await paraArquivo(cv, nome), {}, { notify: false });
           if (!r?.path) throw new Error("o Foundry não gravou");
