@@ -5,12 +5,14 @@ import { ligada } from "../../rotr-sistemas-casa/scripts/partes.js";
 import { registrarEstoqueInit, registrarEstoqueReady } from "./casa/estoque.js";
 import { registrarGrupoInit, registrarGrupoReady } from "./grupo/index.js";
 import { registrarViagemInit, registrarViagemReady } from "./viagem/index.js";
+import { registrarSaqueInit, registrarSaqueReady } from "./saque/index.js";
 import { registrarCozinhaInit, registrarCozinhaReady } from "./cozinha/index.js";
 
 Hooks.once("init", () => {
   registrarEstoqueInit(); registrarGrupoInit();
   if (ligada("viagem")) registrarViagemInit();
   if (ligada("cozinha")) registrarCozinhaInit();
+  if (ligada("saque")) registrarSaqueInit();
 });
 Hooks.once("ready", () => {
   const api = game.modules.get(MODULO).api;
@@ -18,4 +20,5 @@ Hooks.once("ready", () => {
   if (ligada("grupo")) api.grupo = registrarGrupoReady();
   if (ligada("viagem")) api.viagem = registrarViagemReady();
   if (ligada("cozinha")) api.cozinha = registrarCozinhaReady();
+  if (ligada("saque")) api.saque = registrarSaqueReady();
 });

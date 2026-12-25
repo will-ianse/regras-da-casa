@@ -24,9 +24,9 @@ export function bichoDe(a) {
   const lista = (l) => (l ?? []).map(x => x.type); const sp = a.movement?.speeds ?? {}, voa = !!(sp.fly ?? s.attributes?.speed?.otherSpeeds?.some?.(x => x.type === "fly"));
   return { nome: a.name, tracos: s.traits?.value ?? [], nivel: Number(s.details?.level?.value ?? 0), int: s.abilities?.int?.mod, tamanho: s.traits?.size?.value ?? "med", imune: lista(s.attributes?.immunities), sopro: [...energia], voa, veneno };
 }
-const morto = (t) => { const hp = t.actor?.system?.attributes?.hp?.value; return t.actor?.type === "npc" && ((typeof hp === "number" && hp <= 0) || !!t.actor.statuses?.has?.("dead")); };
+export const morto = (t) => { const hp = t.actor?.system?.attributes?.hp?.value; return t.actor?.type === "npc" && ((typeof hp === "number" && hp <= 0) || !!t.actor.statuses?.has?.("dead")); };
 /** Gente da casa não vai para a panela: montarias, companheiros, familiares, fichas de jogador e aliados do grupo. */
-const daCasa = (a) => { const amigos = game.actors.filter(x => x.type === "party").flatMap(p => companheirosDe(p).map(c => c.actorId)); return a.hasPlayerOwner || a.system?.details?.alliance === "party" || amigos.includes(a.id) || amigos.includes(a.token?.actorId); };
+export const daCasa = (a) => { const amigos = game.actors.filter(x => x.type === "party").flatMap(p => companheirosDe(p).map(c => c.actorId)); return a.hasPlayerOwner || a.system?.details?.alliance === "party" || amigos.includes(a.id) || amigos.includes(a.token?.actorId); };
 /** Corpos da cena aberta, com o que dá para fazer com cada um. */
 export function corpos() {
   return (canvas.scene?.tokens ?? []).filter(t => morto(t) && !daCasa(t.actor) && (game.user.isGM || !t.hidden)).map(t => {
@@ -47,7 +47,7 @@ export function pericias(a, para) {
   const base = para === "corte" ? ["survival", "nature"] : ["crafting", "survival"], saber = para === "corte" ? /hunt|butcher|ca[cç]a|a[cç]oug/i : /cook|cozin|culin|baker|gastro|chef|taver/i;
   const l = Object.entries(a?.skills ?? {}).filter(([k, s]) => base.includes(k) || (s.lore && (saber.test(k) || saber.test(s.label ?? "")))).map(([id, s]) => ({ id, nome: s.label, mod: s.check?.mod ?? s.mod ?? 0 })).sort((x, y) => y.mod - x.mod); return l;
 }
-async function rolar(ator, pericia, cd, rotulo) {
+export async function rolar(ator, pericia, cd, rotulo) {
   const r = await ator.skills[pericia]?.roll({ dc: { value: cd }, label: rotulo, title: rotulo, extraRollOptions: ["rotr:cozinha"] }); return r ? { grau: r.degreeOfSuccess ?? (r.total >= cd + 10 ? 3 : r.total >= cd ? 2 : r.total <= cd - 10 ? 0 : 1), total: r.total } : null;
 }
 const mandar = (d) => { if (game.users.activeGM?.isSelf) return gravar({ ...d, uid: game.user.id }); if (!game.users.activeGM) return ui.notifications.warn("O Mestre precisa estar conectado."); game.socket.emit(SOCKET, { tipo: "cozinha", ...d, uid: game.user.id }); };

@@ -18,7 +18,7 @@ export function registrarTracos() {
   for (const [s, l] of grupos) {
     l.sort((a, b) => ORDEM_GRAU.indexOf(a.grau) - ORDEM_GRAU.indexOf(b.grau));
     const partes = l.map(m => { const t = defEfeito(m.id)?.texto ?? {}; const x = [t.arma && `Arma: ${t.arma}`, t.armadura && `Armadura: ${t.armadura}`].filter(Boolean).join(" "); return x && `${NOME_GRAU[m.grau] ?? m.grau}. ${x}`; }).filter(Boolean);
-    for (const k of ["weaponTraits", "armorTraits", "shieldTraits"]) if (C[k]) C[k][s] = nomeCurto(l[0]);
+    for (const k of ["weaponTraits", "armorTraits", "shieldTraits", "damageTraits", "npcAttackTraits", "actionTraits"]) if (C[k]) C[k][s] = nomeCurto(l[0]);
     C.traitsDescriptions[s] = `${l[0].base}. ${l.some(m => m.menosVolume) ? "Volume 1 a menos (1 vira L). " : ""}${partes.join(" ") || "Muda a Dureza e os PV do item."}`;
   }
 }
