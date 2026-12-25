@@ -226,7 +226,7 @@ class Oficina extends HandlebarsApplicationMixin(ApplicationV2) {
     this.#pintarGrande();
     for (const n of ["zoom", "brilho", "contraste", "saiDe"]) q(`.rt-editor [name=${n}]`)?.addEventListener("input", (ev) => this.mudar({ [n]: Number(ev.target.value) }));
     q(".rt-editor [name=borda]").addEventListener("change", (ev) => { this.mudar({ borda: ev.target.value }); this.render(); });
-    q("[name=sai]").addEventListener("change", (ev) => { this.mudar({ sai: ev.target.checked }); this.pincel = ev.target.checked && !this.#grande?.arte.vazada; this.render(); });
+    q("[name=sai]").addEventListener("change", (ev) => { const vaz = this.#grande?.arte.vazada; this.mudar({ sai: ev.target.checked, ...(ev.target.checked && vaz && this.ajuste(this.atual).zoom === 1 ? { zoom: 1.25 } : {}) }); this.pincel = ev.target.checked && !this.#grande?.arte.vazada; this.render(); });
     q("[name=grossura]")?.addEventListener("input", (ev) => { this.grossura = Number(ev.target.value); }); q(".rt-editor [name=naCena]")?.addEventListener("change", (ev) => { this.naCena = ev.target.checked; });
     const fundo = () => this.mudar({ fundo: q("[name=temFundo]").checked ? q("[name=fundo]").value : "" });
     q("[name=temFundo]").addEventListener("change", fundo);

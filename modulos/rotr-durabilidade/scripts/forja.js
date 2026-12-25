@@ -360,6 +360,21 @@ export function etapaMelhoria(item, novo, R = regras()) {
   };
 }
 
+/** O item de um arraste: item comum ou uma fórmula da aba Fabricação (o PF2e manda a fórmula de outro jeito). */
+export const uuidDoArraste = (d) => d?.uuid ?? d?.itemUuid ?? d?.pf2e?.itemUuid ?? (d?.type === "CraftingFormula" ? d.itemUuid : null) ?? null;
+/** O artesão tem a fórmula? Sem artesão, supõe que sim. Itens comuns de nível 0 vêm no livro de fórmulas básico. */
+export function temFormula(ator, item) {
+  if (ator?.type !== "character" || !item) return true; const s = item._source?.system ?? item.system ?? {}; if (Number(s.level?.value ?? 0) <= 0 && (s.traits?.rarity ?? "common") === "common") return true;
+  const l = new Set((ator._source?.system?.crafting?.formulas ?? []).map(f => f.uuid)), org = [item.uuid, item._stats?.compendiumSource, item.flags?.core?.sourceId].filter(Boolean); if (org.some(u => l.has(u))) return true;
+  const slug = item.slug ?? s.slug; return !!slug && [...l].some(u => fromUuidSync(u, { strict: false })?.system?.slug === slug);
+}
+const ehRuna = (item) => /^etched/.test(item?.system?.usage?.value ?? "");
+/** O que mostrar de um item sem abrir a calculadora: { cd, dias, insumos, valor, extras, pode, impedimentos }. */
+export function resumoDeForja(ator, item, lote = 1) {
+  const R = regras(), a = artesaoDe(ator, item), sabe = temFormula(ator, item), es = etapasDoItem(item).map((e, i) => ({ ...e, ...(i ? {} : { formula: sabe }), ...(e.consumivel ? { lote: Math.max(1, Math.min(4, lote)) } : {}) })), rs = es.map(e => calcularEtapa(e, a, R));
+  return { cd: Math.max(...rs.map(r => r.cd)), dias: totalDias(rs.map(r => r.bruto)), insumos: rs.reduce((s, r) => s + r.insumos, 0), valor: rs.reduce((s, r) => s + r.valor, 0), extras: rs.reduce((s, r) => s + r.janela, 0), pode: rs.every(r => r.pode), impedimentos: rs.flatMap(r => r.impedimentos), lote: es[0]?.consumivel ? es[0].lote * (es[0].porUnidades || 1) : 1, etapas: es.length, sabe };
+}
+const precisaPedir = () => !game.user.isGM && !!config("forjaPermissao", false);
 const etapaManual = () => ({ nome: "Etapa manual", nivel: 1, valor: 10, raridade: "common", volume: 1, magico: false, grau: null, precioso: false, formula: true, fabricar: true, manual: true });
 
 /** Bônus de Artesanato numa rolagem de forja: testa os modificadores condicionais (ferramentas, Specialty Crafting…) com as opções da forja e do item. */
@@ -471,6 +486,26 @@ export class CalculadoraForja extends ApplicationV2 {
     return c;
   }
 
+  /** Uma fórmula (ou item de compêndio) com quem vai fabricar já escolhido. */
+  static deFormula(ator, item, lote = null) {
+    const c = new CalculadoraForja({}, { artesao: artesaoDe(ator, item), etapas: [], titulo: item.name }); c.#montar(item, ator, lote); return c;
+  }
+  #montar(item, ator, lote = null) {
+    const es = etapasDoItem(item), sabe = temFormula(ator, item); if (es[0]) es[0].formula = sabe; if (lote && es[0]?.consumivel) es[0].lote = Math.max(1, Math.min(4, lote)); this.etapas = es; this.titulo = item.name; this.itemRef = item; this.extras = {}; this.resultados = {}; this.tentativas = {};
+  }
+  // ---- permissão do Mestre: o pedido leva tudo o que o jogador montou ----
+  estado() { return { etapas: foundry.utils.deepClone(this.etapas), artesao: foundry.utils.deepClone(this.artesao), titulo: this.titulo, item: this.itemRef?.uuid ?? null, modo: this.modo, ajudantes: [...this.ajudantesPC], extras: { ...this.extras } }; }
+  static async deEstado(s) { const c = new CalculadoraForja({}, { artesao: s.artesao, etapas: s.etapas, titulo: s.titulo }); c.itemRef = s.item ? await fromUuid(s.item) : null; c.modo = s.modo; c.ajudantesPC = s.ajudantes ?? []; c.extras = s.extras ?? {}; return c; }
+  enviarTeste() { return this.#enviarAoChat(); }
+  async #pedir() {
+    const z = this.resumoChat, ativos = this.etapas.filter(e => e.fabricar); if (!ativos.length) return ui.notifications.warn("Nenhuma etapa marcada."); if (!game.users.activeGM) return ui.notifications.warn("O Mestre precisa estar conectado.");
+    const impedido = (this.itensLista ?? []).flatMap(i => i.r.impedimentos ?? []); if (impedido.length) return ui.notifications.warn(`Ainda não dá para tentar: ${[...new Set(impedido)].join("; ")}.`);
+    await ChatMessage.create({ speaker: this.artesao.uuid ? ChatMessage.getSpeaker({ actor: fromUuidSync(this.artesao.uuid) }) : ChatMessage.getSpeaker(), whisper: ChatMessage.getWhisperRecipients("GM").map(u => u.id),
+      content: `<div class="rdur-chat rdur-chat-forja"><h3><i class="fa-solid fa-fire-burner"></i> Pedido de forja: ${esc(this.titulo || "projeto")}</h3><p><b>${esc(this.artesao.nome || game.user.name)}</b> quer fabricar. ${z ? `Trabalho: <b>${dias(totalDias([z.diasFinais]), z.diasExatos)}</b>. Insumos: <b>${po(z.insumos)}</b> agora. Valor: ${po(z.valor)}.` : ""}</p><ul>${(this.itensLista ?? []).map(i => `<li>${esc(i.nome)}: CD ${i.r.cd}</li>`).join("")}</ul><div class="rdur-chat-botoes" data-rdur-pedido></div></div>`,
+      flags: { [MOD]: { forjaPedido: { estado: this.estado(), uid: game.user.id } } } });
+    ui.notifications.info("Pedido enviado ao Mestre. Quando ele liberar, o teste aparece no chat.");
+  }
+
   static deAtor(ator) {
     return new CalculadoraForja({}, { artesao: artesaoDe(ator), etapas: [] });
   }
@@ -495,7 +530,7 @@ export class CalculadoraForja extends ApplicationV2 {
     const cards = resultados.map(({ e, i, r }) => this.#cartao(e, i, junto && e.fabricar ? calcularEtapa(e, a, R, 0, { semBase: true }) : r, junto && e.fabricar)).join("");
 
     // lista final: marcar etapas, rolar, resultado, dias extras; totais
-    let resumo = "";
+    let resumo = "", faixa = "";
     if (this.etapas.length) {
       const imp = !!a.impecavel;
       const base = junto ? [{ chave: "junto", nome: "Rolagem única", r: conj }] : ativos.map(o => ({ chave: o.i, nome: o.e.nome, r: o.r }));
@@ -555,7 +590,7 @@ export class CalculadoraForja extends ApplicationV2 {
             <div class="rdur-cf-res">${escolha ? `${RESULTADOS[escolha]}${imp && this.resultados[it.chave] === "sucesso" ? " (Impeccable)" : ""}` : "sem resultado"}</div>
             <div class="rdur-cf-det">${det.join("<br>")}</div></div>`);
         }
-        const podeRolar = it.r.pode && this.artesao.uuid;
+        const podeRolar = it.r.pode && this.artesao.uuid && !precisaPedir();
         linhasTab.push(`<tr>
           <td>${junto ? `<b>${esc(it.nome)}</b>` : `<label class="rdur-marca"><input type="checkbox" data-etapa="${it.chave}" data-campo="fabricar" checked> ${esc(it.nome)}</label>`}</td>
           <td class="c"><b>${it.r.cd}</b><br><span class="rdp-de">Aid ${it.r.cd + cdAidMod(R, a)}${this.aids[it.chave] != null ? ` → ${this.aids[it.chave] > 0 ? "+" : ""}${this.aids[it.chave]}` : ""}</span></td>
@@ -578,6 +613,8 @@ export class CalculadoraForja extends ApplicationV2 {
         valor: ativos.reduce((s, o) => s + o.r.valor, 0), insumos: ativos.reduce((s, o) => s + o.r.insumos, 0) };
       const perdaTxt = perdaMax ? (perdaMin === perdaMax ? po(perdaMin) : `${po(perdaMin)} a ${po(perdaMax)}`) : "";
       const valorTot = ativos.reduce((s, o) => s + o.r.valor, 0);
+      const cds = [...new Set(base.map(b => b.r.cd))];
+      if (ativos.length) faixa = `<div class="rdur-forja-faixa"><span><i class="fa-solid fa-bullseye"></i> CD <b>${cds.join(" / ")}</b></span><span><i class="fa-regular fa-clock"></i> <b>${dias(totalDias([diasFinais]), diasExatos)}</b></span><span><i class="fa-solid fa-coins"></i> <b>${po(ativos.reduce((s, o) => s + o.r.insumos, 0))}</b> para começar</span><span><i class="fa-solid fa-flag-checkered"></i> <b>${po(saldoTot || 0)}</b> no fim${janelaTot ? `, ou até ${dias(janelaTot)} a mais de trabalho` : ""}</span>${ativos.some(o => !o.e.formula) ? `<span class="rdp-aviso"><i class="fa-solid fa-scroll"></i> sem a fórmula: demora mais</span>` : ""}${base.some(b => !b.r.pode) ? `<span class="rdp-trava"><i class="fa-solid fa-ban"></i> ${esc([...new Set(base.flatMap(b => b.r.impedimentos ?? []))].join("; "))}</span>` : ""}</div>`;
       resumo = ativos.length || desmarcadas.length ? `<div class="rdur-forja-total">
         <strong><i class="fa-solid fa-list-check"></i> Etapas do projeto</strong>
         <table class="rdur-forja-lista"><thead><tr><th>Etapa</th><th>CD</th><th></th><th>Resultado</th><th>Trabalho</th><th>Abate por dia</th><th>Dias extras</th></tr></thead>
@@ -590,9 +627,9 @@ export class CalculadoraForja extends ApplicationV2 {
           ${extrasTot ? `<div><i class="fa-solid fa-scale-balanced"></i> Com os dias extras escolhidos: <b>${dias(totalDias([diasFinais + extrasTot]), diasExatos + extrasTot)}</b> · falta pagar <b>${po(saldoTot)}</b> em ouro ou Pedras.</div>` : ""}
 
         </div>` : ""}
-        <div class="rdur-forja-chat"><button type="button" data-acao="chat-resultado" data-tooltip="Manda ao chat o fechamento: resultado de cada etapa, dias, perdas, abatimento e saldo"><i class="fa-solid fa-flag-checkered"></i> Enviar o resultado ao chat</button>
+        ${precisaPedir() ? `<div class="rdur-forja-chat"><button type="button" data-acao="pedir"><i class="fa-solid fa-hand"></i> Pedir ao Mestre para fabricar</button> <span class="rdp-de">o Mestre confere tudo isto e libera o teste no chat</span></div>` : `<div class="rdur-forja-chat"><button type="button" data-acao="chat-resultado" data-tooltip="Manda ao chat o fechamento: resultado de cada etapa, dias, perdas, abatimento e saldo"><i class="fa-solid fa-flag-checkered"></i> Enviar o resultado ao chat</button>
           <button type="button" data-acao="chat"><i class="fa-solid fa-comment-dots"></i> Enviar o teste ao chat</button>
-          <span class="rdp-de">os jogadores clicam para rolar (artesão e ajudante); só o Mestre vê os resultados</span></div>
+          <span class="rdp-de">os jogadores clicam para rolar (artesão e ajudante); só o Mestre vê os resultados</span></div>`}
       </div>` : "";
     }
 
@@ -620,11 +657,12 @@ export class CalculadoraForja extends ApplicationV2 {
         <span class="rdp-de">pode tentar até ${R.ranksAcima} grau acima do seu e até o nível ${a.nivel + Number(R.alcanceNivel[String(a.rank)] ?? 0)}</span>
       </div>
       ${this.titulo ? `<h3>${esc(this.titulo)}</h3>` : ""}
+      ${faixa}
       ${this.itemRef && melhoriasDeRunas(this.itemRef).length ? `<div class="rdur-forja-melhorar"><i class="fa-solid fa-wand-magic-sparkles"></i> <label>Melhorar runa <select data-melhorar-runa>${melhoriasDeRunas(this.itemRef).map(o => `<option value="${o.id}">${esc(o.nome)} (nv ${o.nivel}, ${po(o.valor)})</option>`).join("")}</select></label>
         <button type="button" data-acao="melhorar-runa" data-tooltip="Paga a diferença de preço; ${pctN(R.melhorarRuna)} do tempo; nível e CD da runa nova.">Montar a melhoria</button></div>` : ""}
       ${this.itemRef && grausAcima(this.itemRef).length ? `<div class="rdur-forja-melhorar"><i class="fa-solid fa-arrow-up-right-dots"></i> O item já existe? <label>Melhorar o grau para <select data-melhorar>${grausAcima(this.itemRef).map(x => `<option value="${x.id}">${esc(x.base)} ${NOME_GRAU[x.grau]}</option>`).join("")}</select></label>
         <button type="button" data-acao="melhorar" data-tooltip="Paga a diferença de preço e a matéria-prima do grau novo; ${pctN(R.melhorarGrau)} do tempo. As runas ficam no item.">Montar a melhoria</button></div>` : ""}
-      <div class="rdur-forja-drop"><i class="fa-solid fa-hand-pointer"></i> Arraste um item para cá para montar as etapas: arma, armadura ou escudo (chassi + cada runa), ou qualquer outro item (consumíveis em lote de até 4).
+      <div class="rdur-forja-drop"><i class="fa-solid fa-hand-pointer"></i> Arraste um item ou uma <b>fórmula</b> da aba Fabricação para cá: arma, armadura ou escudo (chassi + cada runa), ou qualquer outro item (consumíveis em lote de até 4). Uma runa solta em cima de uma arma ou armadura entra como mais uma etapa.
         <button type="button" data-acao="manual"><i class="fa-solid fa-plus"></i> Etapa manual</button></div>
       ${ativos.length > 1 ? `<div class="rdur-forja-modo">
         <label><input type="radio" name="rdur-modo" value="separado" ${junto ? "" : "checked"}> Um teste por etapa (cada uma com a própria CD)</label>
@@ -682,7 +720,7 @@ export class CalculadoraForja extends ApplicationV2 {
   }
 
   #botaoRolar(chave, r, nome) {
-    const rolar = r.pode && this.artesao.uuid
+    const rolar = r.pode && this.artesao.uuid && !precisaPedir()
       ? `<button type="button" data-acao="rolar" data-chave="${chave}"><i class="fa-solid fa-eye-slash"></i> Rolar o teste (às cegas, CD ${r.cd})</button>` : "";
     return `<div class="rdur-etapa-botoes">${this.#seletorResultado(chave)}${rolar}</div>`;
   }
@@ -829,6 +867,7 @@ export class CalculadoraForja extends ApplicationV2 {
         }
         if (feito.length) ui.notifications.info(`${it.name}: ${feito.join(", ")}.`);
       }
+      else if (b.dataset.acao === "pedir") await this.#pedir();
       else if (b.dataset.acao === "chat") await this.#enviarAoChat();
       else if (b.dataset.acao === "chat-resultado") await this.#enviarResultado();
     }));
@@ -839,15 +878,15 @@ export class CalculadoraForja extends ApplicationV2 {
       ev.preventDefault();
       let dados;
       try { dados = JSON.parse(ev.dataTransfer.getData("text/plain")); } catch { return; }
-      if (dados?.type !== "Item") return;
-      const item = await fromUuid(dados.uuid);
+      const uuid = uuidDoArraste(dados); if (!uuid) return;
+      const item = await fromUuid(uuid);
       const fisico = item && (typeof item.isOfType === "function" ? item.isOfType("physical") : !!item.system?.price);
       if (!fisico) return ui.notifications.warn("Arraste um item físico (arma, armadura, escudo, consumível, equipamento…).");
-      this.etapas = etapasDoItem(item);
-      this.titulo = item.name;
-      this.itemRef = item;
-      this.extras = {}; this.resultados = {};
-      if (!this.artesao.uuid && item.actor?.type === "character") this.artesao = artesaoDe(item.actor, item);
+      const quem = this.artesao.uuid ? fromUuidSync(this.artesao.uuid) : dados.actorUUID ? fromUuidSync(dados.actorUUID) : dados.actorId ? game.actors.get(dados.actorId) : item.actor;
+      if (ehRuna(item) && this.etapas.some(e => e.chassi)) { const [e] = etapasDoItem(item); this.etapas.push({ ...e, nome: `Runa: ${item.name}`, volume: 0.1, magico: true, formula: temFormula(quem, item) }); return redesenhar(); }
+      this.#montar(item, quem);
+      if (!this.artesao.uuid && quem?.type === "character") this.artesao = artesaoDe(quem, item);
+      else if (!this.artesao.uuid && item.actor?.type === "character") this.artesao = artesaoDe(item.actor, item);
       else if (this.artesao.uuid) {
         const ator = fromUuidSync(this.artesao.uuid);
         const t = bonusDeForja(ator, item);
@@ -1121,7 +1160,19 @@ async function lerRolagemDaForja(msg) {
   }
 }
 
+/** O Mestre responde ao pedido: libera (o teste vai ao chat e a calculadora abre), confere antes ou recusa. */
+async function responderPedido(msg, acao) {
+  const p = msg.getFlag(MOD, "forjaPedido"); if (!p || p.feito || !game.user.isGM) return; const c = acao === "nao" ? null : await CalculadoraForja.deEstado(p.estado); if (acao === "abrir") return c.render(true);
+  await msg.setFlag(MOD, "forjaPedido.feito", acao); if (acao === "nao") return ChatMessage.create({ whisper: [p.uid], content: `<div class="rdur-chat"><i class="fa-solid fa-hand"></i> O Mestre disse que agora não dá para fabricar <b>${esc(p.estado.titulo || "isso")}</b>.</div>` });
+  await c.render({ force: true }); await c.enviarTeste();
+}
 export function registrarChatForja() {
+  Hooks.on("renderChatMessageHTML", (msg, html) => {
+    const cx = html.querySelector("[data-rdur-pedido]"), p = cx && msg.getFlag?.(MOD, "forjaPedido"); if (!p) return;
+    if (p.feito || !game.user.isGM) { cx.innerHTML = p.feito ? `<em>${p.feito === "nao" ? "Recusado" : "Liberado"}</em>` : "<em>Esperando o Mestre</em>"; return; }
+    cx.innerHTML = `<button type="button" data-r="sim"><i class="fa-solid fa-check"></i> Liberar o teste</button><button type="button" data-r="abrir"><i class="fa-solid fa-calculator"></i> Conferir na calculadora</button><button type="button" data-r="nao"><i class="fa-solid fa-xmark"></i> Agora não</button>`;
+    cx.addEventListener("click", (ev) => { const b = ev.target.closest("[data-r]"); if (!b) return; ev.preventDefault(); responderPedido(msg, b.dataset.r).catch(e => { console.error(`${MOD} | pedido de forja`, e); ui.notifications.error(e.message); }); });
+  });
   Hooks.on("createChatMessage", (msg) => { lerRolagemDaForja(msg).catch(e => console.error(`${MOD} | forja`, e)); });
   Hooks.on("renderChatMessageHTML", (msg, html) => {
     if (!msg.getFlag?.(MOD, "forja")) return;

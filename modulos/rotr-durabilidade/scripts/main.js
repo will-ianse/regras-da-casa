@@ -141,6 +141,16 @@ function registrarOpcoes() {
     hint: "Escudos quebram mais, então a taxa é menor.",
     scope: "world", config: true, type: Number, default: 25, range: { min: 0, max: 100, step: 5 }
   });
+  game.settings.register(MOD, "forjaPermissao", {
+    name: "Fabricar: jogadores pedem ao Mestre",
+    hint: "Ligado, o jogador monta tudo na calculadora, mas só rola depois que o Mestre liberar. O pedido chega ao Mestre com tempo, custo e CD.",
+    scope: "world", config: true, type: Boolean, default: false
+  });
+  game.settings.register(MOD, "forjaNaFicha", {
+    name: "Fabricar pela calculadora de forja",
+    hint: "Na aba Fabricação da ficha, cada fórmula mostra tempo, custo e CD, e o botão Fabricar abre a calculadora já preenchida. Shift + clique usa a fabricação comum do PF2e.",
+    scope: "world", config: true, type: Boolean, default: true
+  });
   game.settings.register(MOD, "frequencia", {
     name: "Frequência do desgaste",
     hint: "Quantas vezes o mesmo item pode se desgastar em combate. Fora de combate não há limite.",
