@@ -7,8 +7,10 @@ export const D = { linguas: { novas: {}, nomes: {} }, termos: { dominios: {}, pe
 const ler = async (nome) => (await fetch(`modules/${ID}/dados/${nome}.json?v=${game.modules?.get(ID)?.version ?? Date.now()}`)).json();
 /** Deuses que outro módulo acrescenta (flags["reinos-esquecidos"].mesa aponta para o JSON dele). */
 export const daMesa = async () => (await Promise.all((game.modules?.filter?.(m => m.active && m.flags?.[ID]?.mesa) ?? []).map(m => fetch(`modules/${m.id}/${m.flags[ID].mesa}?v=${m.version}`).then(r => r.json()).catch(() => ({})))));
+/** Quando este arquivo é lido, o Foundry ainda não montou a lista de módulos: espera o "init", senão os deuses de outros módulos se perdem. */
+const modulosProntos = new Promise(r => { if (globalThis.game?.modules?.size || !globalThis.Hooks) r(); else Hooks.once("init", () => r()); });
 /** Guarda a promessa: quem precisar dos dados espera por ela. */
-export const carregado = Promise.all([ler("linguas"), ler("termos"), ler("divindades"), ler("povos"), daMesa()]).then(([l, t, d, p, mesa]) => { D.povos = p.povos; D.versaoPovos = p.versao; D.linguas = l; D.termos = t; D.divindades = [...d.divindades, ...mesa.flatMap(m => m.divindades ?? [])]; D.versaoDivindades = d.versao; return D; });
+export const carregado = Promise.all([ler("linguas"), ler("termos"), ler("divindades"), ler("povos"), modulosProntos.then(daMesa)]).then(([l, t, d, p, mesa]) => { D.povos = p.povos; D.versaoPovos = p.versao; D.linguas = l; D.termos = t; D.divindades = [...d.divindades, ...mesa.flatMap(m => m.divindades ?? [])]; D.versaoDivindades = d.versao; return D; });
 
 export const ajuste = (k) => game.settings.get(ID, k);
 export const guardar = (k, v) => game.settings.set(ID, k, v);
