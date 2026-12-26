@@ -48,6 +48,7 @@ export class JanelaBestiario extends HandlebarsApplicationMixin(ApplicationV2) {
     window: { title: "Bestiário", icon: "fa-solid fa-dragon", resizable: true },
     position: { width: Math.min(window.innerWidth - 60, 1000), height: Math.min(window.innerHeight - 80, 780) },
     actions: {
+      sugerir() { if (game.user.isGM) return import("./escolher.js").then(m => m.escolherInfos(this.verId, { n: this.modoRevelar?.restam || 1, quem: this.modoRevelar?.quem ?? "" })); },
       abrir: JanelaBestiario.#abrir, voltar: JanelaBestiario.#voltar, tipo: JanelaBestiario.#tipo,
       forma: JanelaBestiario.#forma, filtros: JanelaBestiario.#alternarFiltros, limpar: JanelaBestiario.#limpar,
       olho: JanelaBestiario.#olho, olhoBloco: JanelaBestiario.#olhoBloco, comoJogador: JanelaBestiario.#comoJogador,

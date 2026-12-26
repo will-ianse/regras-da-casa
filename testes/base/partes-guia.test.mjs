@@ -1,0 +1,10 @@
+import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
+import { PARTES, FAMILIA, estadoPartes } from "../../modulos/rotr-sistemas-casa/scripts/partes.js";
+import { GUIAS, montar } from "../../modulos/rotr-sistemas-casa/scripts/guia-ia/textos.js";
+import { lerLista } from "../../modulos/regras-casa-grupo/scripts/saque/regras.js";
+test("cada parte tem módulo conhecido e id único", () => { assert.equal(new Set(PARTES.map(p => p.id)).size, PARTES.length); for (const p of PARTES) { assert.ok(p.modulo === "rotr-sistemas-casa" || p.modulo in FAMILIA, p.id); for (const k of [p.dentro, p.herda].filter(Boolean)) assert.ok(PARTES.some(x => x.id === k), p.id); } });
+test("quem tinha os deslocamentos desligados continua sem o movimento; depois são separados", () => { assert.equal(estadoPartes({ deslocamentos: false }).movimento, false); assert.equal(estadoPartes({ deslocamentos: false, movimento: true }).movimento, true); assert.equal(estadoPartes({}).movimento, true); });
+test("a de dentro sai com a de fora", () => { assert.equal(estadoPartes({ saque: false }).saqueSortear, false); assert.equal(estadoPartes({ saqueSortear: false }).saque, true); });
+test("os exemplos em JSON do guia abrem", () => { let n = 0; for (const g of GUIAS) { assert.ok(PARTES.some(p => p.id === g.parte), g.id); for (const m of g.texto.matchAll(/```json\n([\s\S]*?)```/g)) { JSON.parse(m[1]); n++; } } assert.equal(n, 5); });
+test("o exemplo de bugigangas é lido pelo saque", () => { const l = lerLista(GUIAS.find(g => g.id === "bugigangas").texto.match(/```text\n([\s\S]*?)```/)[1]); assert.deepEqual(Object.keys(l), ["todos", "gente", "morto"]); assert.equal(l.gente[0][3], 0.1); });
+test("o texto leva o pedido no fim", () => { assert.ok(montar(["npcs"], { pedido: "três guardas" }).endsWith("três guardas")); assert.match(montar(["npcs"]), /pronto/); });

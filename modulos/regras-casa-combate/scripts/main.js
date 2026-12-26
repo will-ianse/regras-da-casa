@@ -18,7 +18,7 @@ Hooks.once("init", () => {
   registrarParagonInit();
   if (ligada("harrow")) registrarHarrowInit();
   if (ligada("obstaculos")) { registrarObstaculosInit(); registrarAtravessar(); }
-  if (ligada("deslocamentos")) { registrarReguaInit(); registrarDividirInit(); registrarGuardarInit(); registrarAcoesTurnoInit(); registrarCaminhoInit(); }
+  if (ligada("movimento")) { registrarReguaInit(); registrarDividirInit(); registrarGuardarInit(); registrarAcoesTurnoInit(); registrarCaminhoInit(); }
   if (ligada("hud")) registrarHudInit(); if (ligada("acoes")) registrarAcoesInit();
 });
 Hooks.once("setup", () => { if (ligada("hud")) registrarIconesSetup(); });
@@ -29,5 +29,6 @@ Hooks.once("ready", () => {
   if (ligada("hud")) api.hud = registrarHudReady();
   if (ligada("harrow")) api.harrow = registrarHarrowReady();
   if (ligada("obstaculos")) api.mapas = { ...(api.mapas ?? {}), obstaculos: () => obstaculosDe(canvas.scene), custoExtra: extra };
-  if (ligada("deslocamentos")) { registrarDeslocamentos(); api.movimento = apiMovimento; registrarLembrete(); garantirAcoesTurno().catch(e => console.warn("rotr | ações da casa", e)); }
+  if (ligada("deslocamentos")) registrarDeslocamentos();
+  if (ligada("movimento")) { api.movimento = apiMovimento; registrarLembrete(); garantirAcoesTurno().catch(e => console.warn("rotr | ações da casa", e)); }
 });

@@ -46,7 +46,7 @@ export function registrarMissoesReady() {
     abrirMissoes(a.dataset.msAbrir);
   });
   if (game.user.isGM) publicar().catch(() => {});
-  return { abrir: abrirMissoes, importar: importarMissoes, janelaImportar: abrirImportar };
+  return { abrir: abrirMissoes, importar: importarMissoes, janelaImportar: abrirImportar, murais: () => Object.values(dados().murais).map(m => m.nome) };
 }
 
 Hooks.on("renderChatMessageHTML", (m, html) => { if (ligada("missoes")) aoRenderizarMissoes(m, html, abrirMissoes); });

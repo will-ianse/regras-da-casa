@@ -224,7 +224,7 @@ export async function importarColando() {
   const texto = await DialogV2.wait({
     window: { title: "Importar NPCs", icon: "fa-solid fa-file-import" },
     position: { width: 620 },
-    content: `<p>Cole aqui o JSON do lote (pode ser a resposta inteira do Claude com o bloco <code>\`\`\`json</code>) ou escolha o arquivo .json.</p>
+    content: `<p>Cole aqui o JSON do lote (pode ser a resposta inteira do Claude com o bloco <code>\`\`\`json</code>) ou escolha o arquivo .json.</p><p><a class="rotr-guia-link" data-guia-ia="npcs"><i class="fa-solid fa-robot"></i> Como pedir isto para uma IA</a></p>
       <textarea name="json" rows="16" style="width:100%;font-family:monospace;font-size:12px" placeholder='{ "pasta": "Conhecidos (importados)", "npcs": [ ... ] }'></textarea>
       <p><input type="file" name="arquivo" accept=".json,.txt,application/json"></p>`,
     buttons: [

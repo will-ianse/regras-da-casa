@@ -156,7 +156,7 @@ export async function abrirImportar(muralAtualId) {
     window: { title: "Importar missões", icon: "fa-solid fa-file-import" },
     classes: ["rotr-dlg", "rotr-ms-dlg"], position: { width: 620 },
     content: `<p>Cole o JSON das missões (por exemplo, o que o Claude da campanha gerou) ou carregue um arquivo <code>.json</code>.
-      Missões com o mesmo título no mesmo mural são atualizadas; as novas entram <b>escondidas</b> (a menos que venham com <code>"escondida": false</code>).</p>
+      Missões com o mesmo título no mesmo mural são atualizadas; as novas entram <b>escondidas</b> (a menos que venham com <code>"escondida": false</code>).</p><p><a class="rotr-guia-link" data-guia-ia="missoes"><i class="fa-solid fa-robot"></i> Como pedir isto para uma IA</a></p>
       <textarea name="json" rows="14" style="width:100%;font-family:monospace;font-size:12px" placeholder='{ "mural": "O Dragão Enferrujado", "missoes": [ { "titulo": "…" } ] }'></textarea>
       <p><button type="button" data-carregar><i class="fa-solid fa-folder-open"></i> Carregar arquivo…</button></p>`,
     render: (ev, dlg) => {

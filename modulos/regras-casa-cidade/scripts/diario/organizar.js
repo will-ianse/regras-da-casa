@@ -103,7 +103,7 @@ export async function importarDiarios(j) {
   return { novos: novos.length, paginas, avisos };
 }
 async function janelaTrazer() {
-  const t = await DialogV2.prompt({ window: { title: "Trazer diários", icon: "fa-solid fa-file-import" }, position: { width: 520 }, rejectClose: false, content: `<p>Cole o texto (JSON) feito pela IA. Os diários nascem visíveis só para o Mestre.</p><textarea name="t" rows="10" placeholder='{ "pasta": "Sessões", "diarios": [ … ] }'></textarea>`, ok: { label: "Criar", callback: (e, b) => b.form.elements.t.value.trim() } }); if (!t) return;
+  const t = await DialogV2.prompt({ window: { title: "Trazer diários", icon: "fa-solid fa-file-import" }, position: { width: 520 }, rejectClose: false, content: `<p>Cole o texto (JSON) feito pela IA. Os diários nascem visíveis só para o Mestre.</p><p><a class="rotr-guia-link" data-guia-ia="diarios"><i class="fa-solid fa-robot"></i> Como pedir isto para uma IA</a></p><textarea name="t" rows="10" placeholder='{ "pasta": "Sessões", "diarios": [ … ] }'></textarea>`, ok: { label: "Criar", callback: (e, b) => b.form.elements.t.value.trim() } }); if (!t) return;
   try { const r = await importarDiarios(JSON.parse(t.replace(/^\s*```(?:json)?|```\s*$/g, ""))); ui.notifications.info(`${r.novos} diários criados${r.paginas ? `, ${r.paginas} páginas acrescentadas` : ""}.`); for (const a of r.avisos.slice(0, 5)) ui.notifications.warn(a); } catch (e) { ui.notifications.error(`Não deu para trazer: ${e instanceof SyntaxError ? "o texto não é um JSON válido." : e.message}`); }
 }
 let janela = null;

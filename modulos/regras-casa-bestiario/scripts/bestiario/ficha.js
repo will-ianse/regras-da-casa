@@ -5,6 +5,7 @@
 
 import { DENSIDADES, AFINIDADES, QUALIDADES } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { lerEssencia } from "../pontes/essencia-dados.js";
+import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 
 const loc = (s) => (s ? game.i18n.localize(s) : "");
 const sinal = (n) => (Number(n) >= 0 ? `+${Number(n)}` : `${Number(n)}`);
@@ -113,7 +114,7 @@ export function fichaDoAtor(actor) {
   if (saber && String(saber).replace(/<[^>]+>/g, "").trim()) add({ k: "saber", bloco: "saber", html: saber, txt: String(saber).replace(/<[^>]+>/g, " "), ordem: 0 });
 
   // Pedra de essência (o Mestre pode revelar mesmo sem extração; a extração põe a qualidade)
-  try { const p = itemPedra(lerEssencia(actor)); if (p) add(p); } catch { /* Essência desligada ou ficha sem dados */ }
+  try { const p = ligada("essencia") ? itemPedra(lerEssencia(actor)) : null; if (p) add(p); } catch { /* Essência desligada ou ficha sem dados */ }
 
   return { itens, rk: recordarDoAtor(actor) };
 }

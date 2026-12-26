@@ -3,6 +3,7 @@
 // pegam pela janela, e o Mestre ativo confere e grava.
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
+import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 import { bichoDe, morto, daCasa, pericias, rolar } from "../cozinha/mesa.js";
 import { classificar, cdDoNivel, nomePt } from "../cozinha/regras.js";
 import { personagensDe } from "../grupo/dados.js";
@@ -47,6 +48,7 @@ export function acoesDe(x) {
   const melhor = (para = "corte") => pcs.map(a => ({ a, p: pericias(a, para)[0] })).filter(z => z.p).sort((m, n) => n.p.mod - m.p.mod)[0], quem = (z) => z ? `Melhor chance: ${z.a.name}, ${z.p.nome} ${z.p.mod >= 0 ? "+" : ""}${z.p.mod}` : "";
   if (api.essencia) r.push({ id: "essencia", icone: "fa-gem", nome: "Extrair pedra", feito: !!x.token.getFlag(MODULO, "extraido"), dica: "Pede o teste de Extrair Essência no chat" });
   if (api.cozinha && !c.nao) r.push({ id: "carne", icone: "fa-drumstick-bite", nome: "Destrinchar", feito: !!x.token.getFlag(MODULO, "destrinchado"), trava: !!c.pensa && !x.token.getFlag(MODULO, "cozinhaLiberado"), cd: cdDoNivel(b.nivel), dica: quem(melhor()) });
+  if (!ligada("saqueCouro")) return r;
   if (R.temPele(b, c.classe) && !(c.pensa && !b.tracos.includes("dragon"))) r.push({ id: "couro", icone: "fa-scroll", nome: "Esfolar", feito: !!x.token.getFlag(MODULO, "esfolado"), cd: cdDoNivel(b.nivel), dica: quem(melhor()) });
   if (!c.nao) for (const t of glandulasDe(b)) r.push({ id: `glandula:${t}`, icone: t === "poison" ? "fa-skull-crossbones" : "fa-vial", nome: R.GLANDULAS[t].curto, feito: !!x.token.getFlag(MODULO, "glandulas")?.[t], cd: cdDoNivel(b.nivel), dica: quem(melhor("glandula")) });
   return r;
@@ -60,9 +62,12 @@ export const quanto = () => R.QUANTO[cfg("saqueQuanto")] ?? R.QUANTO.pouco;
 export const somaDoDia = () => { const s = cfg("saqueDia"); return s?.dia === hoje() ? { po: s.po ?? 0, pedras: s.pedras ?? 0 } : { po: 0, pedras: 0 }; };
 /** Valor da Pedra de Essência que o corpo ainda pode dar. */
 const pedraDe = (x) => { try { return x.token.getFlag(MODULO, "extraido") ? 0 : Number(game.modules.get(MODULO).api.essencia?.ler(x.token)?.pedra?.valor) || 0; } catch { return 0; } };
-/** Sorteia moedas e bugigangas do corpo. O que estava preparado e não foi pego é trocado. */
-export async function preparar(x) {
-  if (!game.user.isGM || x.tipo !== "corpo") return; const b = bichoDe(x.a), tipo = R.tipoDe(b, classificar(b).classe), ja = new Set(alvos().filter(y => y.uuid !== x.uuid).flatMap(y => (y.f?.itens ?? []).map(i => i.nome)));
+/** Sorteia moedas e bugigangas do corpo. O que estava preparado e não foi pego é trocado. pedido: o Mestre clicou em Sortear. */
+export async function preparar(x, pedido = false) {
+  if (!game.user.isGM || x.tipo !== "corpo") return;
+  if (!pedido && !ligada("saqueSortear")) return x.doc.setFlag(MODULO, "saque", { aberto: x.f?.aberto ?? false, fora: x.f?.fora ?? [], itens: [], moedas: R.trocar(0) });
+  const quanto = () => { const q = R.QUANTO[cfg("saqueQuanto")]; return pedido && !(q?.max > 0) ? R.QUANTO.pouco : q ?? R.QUANTO.pouco; }; // em "só o que está na ficha", o clique vale como "pouco"
+  const b = bichoDe(x.a), tipo = R.tipoDe(b, classificar(b).classe), ja = new Set(alvos().filter(y => y.uuid !== x.uuid).flatMap(y => (y.f?.itens ?? []).map(i => i.nome)));
   const notavel = quanto().max > 0 && (tipo === "dragao" || b.nivel >= nivelDoGrupo() + 2), vagas = Math.max(quanto().max - ja.size, notavel ? 1 : 0);   // conta as que já estão nos outros corpos da cena
   const itens = R.bugigangasDe(tipo, b.nivel, cfg("saqueLugar"), R.lerLista(cfg("saqueMinhas")), Math.random, ja, vagas > 0 ? quanto().chance : 0, notavel).slice(0, Math.max(0, vagas)).map(i => ({ id: foundry.utils.randomID(8), qtd: 1, ...i, img: i.img || "icons/commodities/treasure/brooch-shield-grey.webp" }));
   await x.doc.setFlag(MODULO, "saque", { aberto: x.f?.aberto ?? false, fora: x.f?.fora ?? [], itens, moedas: R.trocar(R.moedasDe(tipo, b.nivel, nivelDoGrupo(), quanto().moedas, Math.random())) });

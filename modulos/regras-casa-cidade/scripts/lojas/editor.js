@@ -646,7 +646,7 @@ export class EditorLoja extends HandlebarsApplicationMixin(ApplicationV2) {
       window: { title: `JSON: ${this.r.nome}`, resizable: true },
       classes: ["rotr-dlg"],
       position: { width: 760 },
-      content: `<p class="hint">Modo avançado: efeitos com "regras" do PF2e, ações especiais etc. "Aplicar" troca o rascunho; depois salve.</p>
+      content: `<p class="hint">Modo avançado: efeitos com "regras" do PF2e, ações especiais etc. "Aplicar" troca o rascunho; depois salve.</p><p><a class="rotr-guia-link" data-guia-ia="loja"><i class="fa-solid fa-robot"></i> Como pedir isto para uma IA</a></p>
         <textarea name="json" style="width:100%;height:55vh;font-family:monospace;font-size:12px">${foundry.utils.escapeHTML(JSON.stringify(this.r, null, 2))}</textarea>`,
       buttons: [{ action: "ok", label: "Aplicar", icon: "fa-solid fa-check", default: true, callback: (e, btn) => btn.form.elements.json.value },
         { action: "cancelar", label: "Cancelar" }],

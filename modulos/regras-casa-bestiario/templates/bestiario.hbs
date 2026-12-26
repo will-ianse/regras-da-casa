@@ -49,6 +49,7 @@
     {{#if @root.gm}}
     <button type="button" data-action="comoJogador" class="{{#if @root.comoJogador}}on{{/if}}"><i class="fa-solid fa-user-secret"></i> Ver como jogador</button>
     {{#if temFicha}}<button type="button" data-action="ficha" data-tooltip="Abrir a ficha"><i class="fa-solid fa-user"></i></button>{{/if}}
+    <button type="button" data-action="sugerir" data-tooltip="Sorteia o que o grupo pode descobrir, ou mostra tudo por assunto para você escolher"><i class="fa-solid fa-dice"></i> Revelar</button>
     <button type="button" data-action="encontro" data-tooltip="Registrar outro encontro (avistada, rastros…)"><i class="fa-solid fa-plus"></i> Encontro</button>
     <button type="button" data-action="estimar" class="{{#if porAlto}}on{{/if}}" data-tooltip="{{#if porAlto}}O grupo sabe por alto (faixas, sem números). Clique para tirar{{else}}Deixar o grupo saber por alto: defesa, PV, fraquezas… em faixas, sem os números{{/if}}"><i class="fa-solid fa-book-open-reader"></i> Por alto</button>
     <button type="button" data-action="remover" data-tooltip="Tirar do bestiário"><i class="fa-solid fa-trash"></i></button>

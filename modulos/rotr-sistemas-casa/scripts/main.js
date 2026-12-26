@@ -12,13 +12,14 @@ import { registrarMestresInit, registrarMestresReady } from "./casa/mestres.js";
 import { registrarRegistroInit, registrarRegistroReady } from "./registro/index.js";
 import { registrarVozInit, registrarVozReady } from "./voz/index.js";
 import { registrarBarraInit, registrarBarraReady } from "./barra/index.js";
+import { registrarGuiaIA, abrirGuiaIA } from "./guia-ia/janela.js";
 import { registrarOlharInit } from "./olhar/index.js";
 import { registrarSelecaoReady } from "./chat/selecionar.js";
 import { registrarCalendarioInit, registrarCalendarioReady } from "./calendario/index.js";
 import { registrarDestaqueInit, registrarDestaqueReady } from "./destaque/index.js";
 
 Hooks.once("init", () => {
-  registrarPartes(); registrarZoom(); registrarNovidades(); registrarMestresInit(); registrarBarraInit();
+  registrarPartes(); registrarZoom(); registrarNovidades(); registrarMestresInit(); registrarBarraInit(); registrarGuiaIA();
   if (ligada("registro")) registrarRegistroInit();
   if (ligada("destaque")) registrarDestaqueInit();
   if (ligada("voz")) registrarVozInit();
@@ -28,7 +29,7 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", () => {
-  const api = game.modules.get(MODULO).api = { partes: { escolher: escolherPartes, ligada }, recarregarTodos, zoom: { abrir: abrirImagem } };
+  const api = game.modules.get(MODULO).api = { partes: { escolher: escolherPartes, ligada }, recarregarTodos, zoom: { abrir: abrirImagem }, guiaIA: { abrir: abrirGuiaIA } };
   registrarSocketZoom(); registrarMestresReady();
   sincronizarNovidades().catch(e => console.warn("rotr | novidades", e));
   if (ligada("registro")) api.registro = registrarRegistroReady();

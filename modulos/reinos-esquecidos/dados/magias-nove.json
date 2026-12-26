@@ -1,13 +1,181 @@
 {
- "versao": 1,
+ "versao": 2,
  "deuses": {
-  "mystra": {
+  "akadi": {
+   "2": "Compendium.pf2e.spells-srd.Item.jlOAXuIOM3YxZKmn",
+   "4": "Compendium.pf2e.spells-srd.Item.NzXpEzcZAjuDTZjK",
+   "5": "Compendium.pf2e.spells-srd.Item.nsWSe5ssxAPn0j8t",
+   "6": "Compendium.pf2e.spells-srd.Item.Cpj05laa7ogqGwS3",
+   "7": "Compendium.pf2e.spells-srd.Item.kk7JKox6MdGAWmCH",
+   "9": "Compendium.pf2e.spells-srd.Item.yLJROsQtyrPIKcDx"
+  },
+  "auril": {
+   "2": "Compendium.pf2e.spells-srd.Item.Ee4f4JGCjp2tFmeB",
+   "3": "Compendium.pf2e.spells-srd.Item.it4ZsAi6XgvGcodc",
+   "6": "Compendium.pf2e.spells-srd.Item.R5r4vtmlvOA8hDiF",
+   "7": "Compendium.pf2e.spells-srd.Item.vFkz0gVBUT2gGnm1",
+   "8": "Compendium.pf2e.spells-srd.Item.C2GYCH3TtUFqPfdX",
+   "9": "Compendium.pf2e.spells-srd.Item.r4HLQcYwB62bTayl"
+  },
+  "azuth": {
    "2": "Compendium.pf2e.spells-srd.Item.j8vIoIEWElvpwkcI",
-   "4": "Compendium.pf2e.spells-srd.Item.zvKWclOZ7A53DObE",
+   "4": "Compendium.pf2e.spells-srd.Item.NBSBFHxBm88qxQUy",
    "5": "Compendium.pf2e.spells-srd.Item.tcwT97RWKxsJiefG",
-   "6": "Compendium.pf2e.spells-srd.Item.WPXzPl7YbMEIGWfi",
+   "7": "Compendium.pf2e.spells-srd.Item.WG91Z5TiR6oO5FOw",
    "8": "Compendium.pf2e.spells-srd.Item.Oj1PJBMQD9vuwCv7",
    "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "bane": {
+   "2": "Compendium.pf2e.spells-srd.Item.CQb8HtQ1BPeZmu9h",
+   "4": "Compendium.pf2e.spells-srd.Item.tlcrVRqW1MSKJ5IC",
+   "6": "Compendium.pf2e.spells-srd.Item.znv4ECL7ZtuiagtA",
+   "7": "Compendium.pf2e.spells-srd.Item.mBYqtWpvOT4oBm4Q",
+   "8": "Compendium.pf2e.spells-srd.Item.y2cQYLr5mljDSu1G",
+   "9": "Compendium.pf2e.spells-srd.Item.qDjeG6dxT4aEEC6J"
+  },
+  "beshaba": {
+   "2": "Compendium.pf2e.spells-srd.Item.93SjFTGJUTTmAt6j",
+   "3": "Compendium.pf2e.spells-srd.Item.xHnmBMTfEdpytezY",
+   "5": "Compendium.pf2e.spells-srd.Item.z2mfh3oPnfYqXflY",
+   "7": "Compendium.pf2e.spells-srd.Item.qO4xOJ0kAvhVGDpX",
+   "8": "Compendium.pf2e.spells-srd.Item.uEyfLoFQsRKBRIcB",
+   "9": "Compendium.pf2e.spells-srd.Item.qDjeG6dxT4aEEC6J"
+  },
+  "chauntea": {
+   "3": "Compendium.pf2e.spells-srd.Item.mwPfoYfVGSMAaUec",
+   "4": "Compendium.pf2e.spells-srd.Item.ygZHabZRS1ypucaw",
+   "6": "Compendium.pf2e.spells-srd.Item.u5FAOOXuqK7fLqKW",
+   "7": "Compendium.pf2e.spells-srd.Item.HES5jvGiNZZnJycK",
+   "8": "Compendium.pf2e.spells-srd.Item.kWDt0JcKPgX6MvdD",
+   "9": "Compendium.pf2e.spells-srd.Item.Tc5NLaMu71vrGTJQ"
+  },
+  "cyric": {
+   "2": "Compendium.pf2e.spells-srd.Item.XXqE1eY3w3z6xJCB",
+   "3": "Compendium.pf2e.spells-srd.Item.lONs4r14LEBZRLLw",
+   "5": "Compendium.pf2e.spells-srd.Item.Ucf8eynbZMfUucjE",
+   "6": "Compendium.pf2e.spells-srd.Item.WPXzPl7YbMEIGWfi",
+   "8": "Compendium.pf2e.spells-srd.Item.wfleiawxsfhpRRwf",
+   "9": "Compendium.pf2e.spells-srd.Item.MJx7DmjsWYzDZ3a4"
+  },
+  "deneir": {
+   "3": "Compendium.pf2e.spells-srd.Item.VVAZPCvd4d90qVA1",
+   "5": "Compendium.pf2e.spells-srd.Item.m4Mc5XbdML92BKOE",
+   "6": "Compendium.pf2e.spells-srd.Item.FgRpddPORsRFwNoX",
+   "7": "Compendium.pf2e.spells-srd.Item.WG91Z5TiR6oO5FOw",
+   "8": "Compendium.pf2e.spells-srd.Item.Oj1PJBMQD9vuwCv7",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "eldath": {
+   "2": "Compendium.pf2e.spells-srd.Item.02J0rDTk37KN2sjt",
+   "3": "Compendium.pf2e.spells-srd.Item.mwPfoYfVGSMAaUec",
+   "6": "Compendium.pf2e.spells-srd.Item.K2bTUhucPyhXlzjw",
+   "7": "Compendium.pf2e.spells-srd.Item.smiVuoFMSgY2FTOO",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "finder": {
+   "2": "Compendium.pf2e.spells-srd.Item.wp09USMB3GIW1qbp",
+   "5": "Compendium.pf2e.spells-srd.Item.CuRat8IXBUu9C3Yw",
+   "6": "Compendium.pf2e.spells-srd.Item.7idCEYHnPpVNL9vX",
+   "7": "Compendium.pf2e.spells-srd.Item.smiVuoFMSgY2FTOO",
+   "8": "Compendium.pf2e.spells-srd.Item.8AMvNVOUEtxBCDvJ",
+   "9": "Compendium.pf2e.spells-srd.Item.pswdik31kuHEvdno"
+  },
+  "garagos": {
+   "2": "Compendium.pf2e.spells-srd.Item.1xbFBQDRs0hT5xZ9",
+   "3": "Compendium.pf2e.spells-srd.Item.NyxQAazFBdBAqZGX",
+   "5": "Compendium.pf2e.spells-srd.Item.gasOL6a0WhOhUsgL",
+   "7": "Compendium.pf2e.spells-srd.Item.uc4I1diSSX6XYzb3",
+   "8": "Compendium.pf2e.spells-srd.Item.vm9O7ne48NM72yrJ",
+   "9": "Compendium.pf2e.spells-srd.Item.4WS7HrFjwNvTn8T2"
+  },
+  "gargauth": {
+   "2": "Compendium.pf2e.spells-srd.Item.mMgLHTLHjjGa206q",
+   "3": "Compendium.pf2e.spells-srd.Item.IihxWhRfpsBgQ5jS",
+   "5": "Compendium.pf2e.spells-srd.Item.GP3wewkQXEPrLxYj",
+   "6": "Compendium.pf2e.spells-srd.Item.WPXzPl7YbMEIGWfi",
+   "7": "Compendium.pf2e.spells-srd.Item.mBYqtWpvOT4oBm4Q",
+   "9": "Compendium.pf2e.spells-srd.Item.qDjeG6dxT4aEEC6J"
+  },
+  "gond": {
+   "3": "Compendium.pf2e.spells-srd.Item.kWh8sJH7yawidMyW",
+   "5": "Compendium.pf2e.spells-srd.Item.92JNBuY5pfFmywOd",
+   "6": "Compendium.pf2e.spells-srd.Item.CB5TlGv5ZghtMifi",
+   "7": "Compendium.pf2e.spells-srd.Item.dKWc83KKiXoIJkhp",
+   "8": "Compendium.pf2e.spells-srd.Item.89Hj5QuqvcwVXcqj",
+   "9": "Compendium.pf2e.spells-srd.Item.AsRd1gNRSkHDq2Jx"
+  },
+  "grumbar": {
+   "2": "Compendium.pf2e.spells-srd.Item.EAYViUegegttJF1u",
+   "3": "Compendium.pf2e.spells-srd.Item.vh1RpbWfqdNC4L3P",
+   "6": "Compendium.pf2e.spells-srd.Item.znv4ECL7ZtuiagtA",
+   "7": "Compendium.pf2e.spells-srd.Item.yWySiasyPZcRoe4d",
+   "8": "Compendium.pf2e.spells-srd.Item.x7SPrsRxGb2Vy2nu",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "gwaeron": {
+   "2": "Compendium.pf2e.spells-srd.Item.BBvV7qoXGdw09q1C",
+   "4": "Compendium.pf2e.spells-srd.Item.ygZHabZRS1ypucaw",
+   "6": "Compendium.pf2e.spells-srd.Item.m34WOIGZCEg1h76G",
+   "7": "Compendium.pf2e.spells-srd.Item.bVtkBJvGLP69qVGI",
+   "8": "Compendium.pf2e.spells-srd.Item.U0hL0LLaprcnAyzC",
+   "9": "Compendium.pf2e.spells-srd.Item.Tc5NLaMu71vrGTJQ"
+  },
+  "helm": {
+   "2": "Compendium.pf2e.spells-srd.Item.j8vIoIEWElvpwkcI",
+   "4": "Compendium.pf2e.spells-srd.Item.NBSBFHxBm88qxQUy",
+   "5": "Compendium.pf2e.spells-srd.Item.forsqeofEszBNtLq",
+   "7": "Compendium.pf2e.spells-srd.Item.4nEY2BcV85wavKLO",
+   "8": "Compendium.pf2e.spells-srd.Item.iL6TujgTCtRRa0Y0",
+   "9": "Compendium.pf2e.spells-srd.Item.KPDHmmjJiw7PhTYF"
+  },
+  "hoar": {
+   "2": "Compendium.pf2e.spells-srd.Item.mLAYvbafVKfBgEhz",
+   "3": "Compendium.pf2e.spells-srd.Item.DCQHaLrYXMI37dvW",
+   "5": "Compendium.pf2e.spells-srd.Item.lETZeqBPoj2htGVk",
+   "7": "Compendium.pf2e.spells-srd.Item.AlbpWWN87yGegoAF",
+   "8": "Compendium.pf2e.spells-srd.Item.y2cQYLr5mljDSu1G",
+   "9": "Compendium.pf2e.spells-srd.Item.qDjeG6dxT4aEEC6J"
+  },
+  "ilmater": {
+   "2": "Compendium.pf2e.spells-srd.Item.8ViwItUgwT4lOvvb",
+   "5": "Compendium.pf2e.spells-srd.Item.3526YUgCvB5ZsKuX",
+   "6": "Compendium.pf2e.spells-srd.Item.7Iela4GgVeO3LfAo",
+   "7": "Compendium.pf2e.spells-srd.Item.ggtZTxeyEnDYbt6f",
+   "8": "Compendium.pf2e.spells-srd.Item.iL6TujgTCtRRa0Y0",
+   "9": "Compendium.pf2e.spells-srd.Item.m815cJACTzePdZAG"
+  },
+  "istishia": {
+   "2": "Compendium.pf2e.spells-srd.Item.RS1nrqEjEi1ZlC53",
+   "3": "Compendium.pf2e.spells-srd.Item.oUDNCArkQTdhllxD",
+   "6": "Compendium.pf2e.spells-srd.Item.K2bTUhucPyhXlzjw",
+   "7": "Compendium.pf2e.spells-srd.Item.0EzLXIpPPH0LOKqt",
+   "8": "Compendium.pf2e.spells-srd.Item.0fjz8qc9NfkmWmJZ",
+   "9": "Compendium.pf2e.spells-srd.Item.r4HLQcYwB62bTayl"
+  },
+  "jergal": {
+   "2": "Compendium.pf2e.spells-srd.Item.8ViwItUgwT4lOvvb",
+   "5": "Compendium.pf2e.spells-srd.Item.lETZeqBPoj2htGVk",
+   "6": "Compendium.pf2e.spells-srd.Item.OdqM06M0wDUqZWiR",
+   "7": "Compendium.pf2e.spells-srd.Item.rsZ5c0AUyywe5yoK",
+   "8": "Compendium.pf2e.spells-srd.Item.M0jQlpQYUr0pp2Sv",
+   "9": "Compendium.pf2e.spells-srd.Item.qDjeG6dxT4aEEC6J"
+  },
+  "kelemvor": {
+   "2": "Compendium.pf2e.spells-srd.Item.rthC6dGm3nNrt1xN",
+   "5": "Compendium.pf2e.spells-srd.Item.y0Vy7iNL3ET8K00C",
+   "6": "Compendium.pf2e.spells-srd.Item.uhEjKSFdEhXzszh6",
+   "7": "Compendium.pf2e.spells-srd.Item.rsZ5c0AUyywe5yoK",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "kossuth": {
+   "2": "Compendium.pf2e.spells-srd.Item.ZxHC7V7HtjUsB8zH",
+   "4": "Compendium.pf2e.spells-srd.Item.YrzBLPLd3r9m6t1p",
+   "5": "Compendium.pf2e.spells-srd.Item.p6ebe2PliRkGbmiV",
+   "7": "Compendium.pf2e.spells-srd.Item.XS7Wyh5YC0NWeWyB",
+   "8": "Compendium.pf2e.spells-srd.Item.0AZOIMRvZtePuGOw",
+   "9": "Compendium.pf2e.spells-srd.Item.jrBa9deU2ULFWvSl"
   },
   "lathander": {
    "2": "Compendium.pf2e.spells-srd.Item.v4KzRPol5XQOOmk0",
@@ -17,6 +185,182 @@
    "8": "Compendium.pf2e.spells-srd.Item.kWDt0JcKPgX6MvdD",
    "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
   },
+  "lliira": {
+   "3": "Compendium.pf2e.spells-srd.Item.IihxWhRfpsBgQ5jS",
+   "4": "Compendium.pf2e.spells-srd.Item.mUz3wqbMQ5JQ06M5",
+   "5": "Compendium.pf2e.spells-srd.Item.ftZ750SD2iIJKIy3",
+   "6": "Compendium.pf2e.spells-srd.Item.7idCEYHnPpVNL9vX",
+   "7": "Compendium.pf2e.spells-srd.Item.smiVuoFMSgY2FTOO",
+   "9": "Compendium.pf2e.spells-srd.Item.FmNDwqMEjeTEGPrY"
+  },
+  "loviatar": {
+   "2": "Compendium.pf2e.spells-srd.Item.NVeN6RrFu12HnTne",
+   "4": "Compendium.pf2e.spells-srd.Item.tlcrVRqW1MSKJ5IC",
+   "6": "Compendium.pf2e.spells-srd.Item.0XP2XOxT9VSiXFDr",
+   "7": "Compendium.pf2e.spells-srd.Item.O6VQC1Bs4aSYDa6R",
+   "8": "Compendium.pf2e.spells-srd.Item.fBoiPXmcIO50OFFR",
+   "9": "Compendium.pf2e.spells-srd.Item.qDjeG6dxT4aEEC6J"
+  },
+  "lurue": {
+   "3": "Compendium.pf2e.spells-srd.Item.1HfusQ8NDWutGvMx",
+   "4": "Compendium.pf2e.spells-srd.Item.HqTI6wRrck1YXp3F",
+   "6": "Compendium.pf2e.spells-srd.Item.YtBZq49N4Um1cwm7",
+   "7": "Compendium.pf2e.spells-srd.Item.XWqxMJpCT95A0dZs",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.Tc5NLaMu71vrGTJQ"
+  },
+  "malar": {
+   "3": "Compendium.pf2e.spells-srd.Item.1HfusQ8NDWutGvMx",
+   "4": "Compendium.pf2e.spells-srd.Item.KhM8MhoUgoUjBMIz",
+   "6": "Compendium.pf2e.spells-srd.Item.YtBZq49N4Um1cwm7",
+   "7": "Compendium.pf2e.spells-srd.Item.XWqxMJpCT95A0dZs",
+   "8": "Compendium.pf2e.spells-srd.Item.U0hL0LLaprcnAyzC",
+   "9": "Compendium.pf2e.spells-srd.Item.Tc5NLaMu71vrGTJQ"
+  },
+  "mask": {
+   "3": "Compendium.pf2e.spells-srd.Item.VVAZPCvd4d90qVA1",
+   "4": "Compendium.pf2e.spells-srd.Item.a8xXWCQhIR7o6IvP",
+   "5": "Compendium.pf2e.spells-srd.Item.BoA00y45uDlmou07",
+   "7": "Compendium.pf2e.spells-srd.Item.4MoAAkdH7RV8BDy9",
+   "8": "Compendium.pf2e.spells-srd.Item.wfleiawxsfhpRRwf",
+   "9": "Compendium.pf2e.spells-srd.Item.hq57j7Nif1zuQ2Ab"
+  },
+  "mielikki": {
+   "3": "Compendium.pf2e.spells-srd.Item.XI6Lzd2B5pernkPd",
+   "4": "Compendium.pf2e.spells-srd.Item.KhM8MhoUgoUjBMIz",
+   "6": "Compendium.pf2e.spells-srd.Item.u5FAOOXuqK7fLqKW",
+   "7": "Compendium.pf2e.spells-srd.Item.bVtkBJvGLP69qVGI",
+   "8": "Compendium.pf2e.spells-srd.Item.U0hL0LLaprcnAyzC",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "milil": {
+   "2": "Compendium.pf2e.spells-srd.Item.tlSE7Ly8vi1Dgddv",
+   "5": "Compendium.pf2e.spells-srd.Item.ftZ750SD2iIJKIy3",
+   "6": "Compendium.pf2e.spells-srd.Item.7idCEYHnPpVNL9vX",
+   "7": "Compendium.pf2e.spells-srd.Item.smiVuoFMSgY2FTOO",
+   "8": "Compendium.pf2e.spells-srd.Item.Jvyy6oVIQsD34MHB",
+   "9": "Compendium.pf2e.spells-srd.Item.FmNDwqMEjeTEGPrY"
+  },
+  "mystra": {
+   "2": "Compendium.pf2e.spells-srd.Item.j8vIoIEWElvpwkcI",
+   "4": "Compendium.pf2e.spells-srd.Item.zvKWclOZ7A53DObE",
+   "5": "Compendium.pf2e.spells-srd.Item.tcwT97RWKxsJiefG",
+   "6": "Compendium.pf2e.spells-srd.Item.WPXzPl7YbMEIGWfi",
+   "8": "Compendium.pf2e.spells-srd.Item.Oj1PJBMQD9vuwCv7",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "nobanion": {
+   "3": "Compendium.pf2e.spells-srd.Item.1HfusQ8NDWutGvMx",
+   "5": "Compendium.pf2e.spells-srd.Item.3526YUgCvB5ZsKuX",
+   "6": "Compendium.pf2e.spells-srd.Item.IN46qySRdMdpcd0y",
+   "7": "Compendium.pf2e.spells-srd.Item.XWqxMJpCT95A0dZs",
+   "8": "Compendium.pf2e.spells-srd.Item.tI7wp8qybqI9eFCl",
+   "9": "Compendium.pf2e.spells-srd.Item.pswdik31kuHEvdno"
+  },
+  "oghma": {
+   "2": "Compendium.pf2e.spells-srd.Item.OhgfPzB5gymZ0IZM",
+   "4": "Compendium.pf2e.spells-srd.Item.zvKWclOZ7A53DObE",
+   "5": "Compendium.pf2e.spells-srd.Item.y0Vy7iNL3ET8K00C",
+   "7": "Compendium.pf2e.spells-srd.Item.rsZ5c0AUyywe5yoK",
+   "8": "Compendium.pf2e.spells-srd.Item.y2cQYLr5mljDSu1G",
+   "9": "Compendium.pf2e.spells-srd.Item.HHCgEEkeeShVQf8d"
+  },
+  "cavaleira-vermelha": {
+   "2": "Compendium.pf2e.spells-srd.Item.wQDrc0LDWaBA5Xa8",
+   "4": "Compendium.pf2e.spells-srd.Item.qJQADktwD0x8kLAy",
+   "5": "Compendium.pf2e.spells-srd.Item.3526YUgCvB5ZsKuX",
+   "7": "Compendium.pf2e.spells-srd.Item.AlbpWWN87yGegoAF",
+   "8": "Compendium.pf2e.spells-srd.Item.89Hj5QuqvcwVXcqj",
+   "9": "Compendium.pf2e.spells-srd.Item.AsRd1gNRSkHDq2Jx"
+  },
+  "savras": {
+   "2": "Compendium.pf2e.spells-srd.Item.mLAYvbafVKfBgEhz",
+   "4": "Compendium.pf2e.spells-srd.Item.zvKWclOZ7A53DObE",
+   "5": "Compendium.pf2e.spells-srd.Item.lETZeqBPoj2htGVk",
+   "7": "Compendium.pf2e.spells-srd.Item.qO4xOJ0kAvhVGDpX",
+   "8": "Compendium.pf2e.spells-srd.Item.y2cQYLr5mljDSu1G",
+   "9": "Compendium.pf2e.spells-srd.Item.HHCgEEkeeShVQf8d"
+  },
+  "selune": {
+   "3": "Compendium.pf2e.spells-srd.Item.fI20AVwOzJMHXRdo",
+   "5": "Compendium.pf2e.spells-srd.Item.YtesyvfAIwXOqISq",
+   "6": "Compendium.pf2e.spells-srd.Item.m34WOIGZCEg1h76G",
+   "7": "Compendium.pf2e.spells-srd.Item.d6o52BnjViNz7Gub",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.jrBa9deU2ULFWvSl"
+  },
+  "shar": {
+   "3": "Compendium.pf2e.spells-srd.Item.aq76wpgsVEENDyau",
+   "4": "Compendium.pf2e.spells-srd.Item.Uqj344bezBq3ESdq",
+   "6": "Compendium.pf2e.spells-srd.Item.5BbU1V6wGSGbrmRD",
+   "7": "Compendium.pf2e.spells-srd.Item.VTb0yI6P1bLkzuRr",
+   "8": "Compendium.pf2e.spells-srd.Item.wfleiawxsfhpRRwf",
+   "9": "Compendium.pf2e.spells-srd.Item.hq57j7Nif1zuQ2Ab"
+  },
+  "sharess": {
+   "3": "Compendium.pf2e.spells-srd.Item.mwPfoYfVGSMAaUec",
+   "5": "Compendium.pf2e.spells-srd.Item.U58aQWJ47VrI36yP",
+   "6": "Compendium.pf2e.spells-srd.Item.7idCEYHnPpVNL9vX",
+   "7": "Compendium.pf2e.spells-srd.Item.smiVuoFMSgY2FTOO",
+   "8": "Compendium.pf2e.spells-srd.Item.Jvyy6oVIQsD34MHB",
+   "9": "Compendium.pf2e.spells-srd.Item.KPDHmmjJiw7PhTYF"
+  },
+  "shaundakul": {
+   "2": "Compendium.pf2e.spells-srd.Item.fTK6ysisGhy3hRvz",
+   "4": "Compendium.pf2e.spells-srd.Item.VlNcjmYyu95vOUe8",
+   "5": "Compendium.pf2e.spells-srd.Item.1K6AYGisvo9gqdhs",
+   "7": "Compendium.pf2e.spells-srd.Item.bVtkBJvGLP69qVGI",
+   "8": "Compendium.pf2e.spells-srd.Item.8hKW4mWQyLnkHVta",
+   "9": "Compendium.pf2e.spells-srd.Item.HHCgEEkeeShVQf8d"
+  },
+  "shiallia": {
+   "3": "Compendium.pf2e.spells-srd.Item.aUMmmtPmBdCdVDed",
+   "4": "Compendium.pf2e.spells-srd.Item.D31YX7zvRBvenTAz",
+   "6": "Compendium.pf2e.spells-srd.Item.u5FAOOXuqK7fLqKW",
+   "7": "Compendium.pf2e.spells-srd.Item.HES5jvGiNZZnJycK",
+   "8": "Compendium.pf2e.spells-srd.Item.kWDt0JcKPgX6MvdD",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "siamorphe": {
+   "2": "Compendium.pf2e.spells-srd.Item.q5qmNn144ZJGxnvJ",
+   "5": "Compendium.pf2e.spells-srd.Item.3526YUgCvB5ZsKuX",
+   "6": "Compendium.pf2e.spells-srd.Item.IN46qySRdMdpcd0y",
+   "7": "Compendium.pf2e.spells-srd.Item.0873MWM0qKDDv81O",
+   "8": "Compendium.pf2e.spells-srd.Item.y2cQYLr5mljDSu1G",
+   "9": "Compendium.pf2e.spells-srd.Item.KPDHmmjJiw7PhTYF"
+  },
+  "silvanus": {
+   "2": "Compendium.pf2e.spells-srd.Item.BBvV7qoXGdw09q1C",
+   "4": "Compendium.pf2e.spells-srd.Item.ygZHabZRS1ypucaw",
+   "6": "Compendium.pf2e.spells-srd.Item.JbAcSLu62TU1OgNF",
+   "7": "Compendium.pf2e.spells-srd.Item.XWqxMJpCT95A0dZs",
+   "8": "Compendium.pf2e.spells-srd.Item.8AMvNVOUEtxBCDvJ",
+   "9": "Compendium.pf2e.spells-srd.Item.Tc5NLaMu71vrGTJQ"
+  },
+  "sune": {
+   "2": "Compendium.pf2e.spells-srd.Item.tlSE7Ly8vi1Dgddv",
+   "5": "Compendium.pf2e.spells-srd.Item.TCk2MDwf5L5OYjFC",
+   "6": "Compendium.pf2e.spells-srd.Item.RQjSQVZRG497cJhX",
+   "7": "Compendium.pf2e.spells-srd.Item.0873MWM0qKDDv81O",
+   "8": "Compendium.pf2e.spells-srd.Item.kWDt0JcKPgX6MvdD",
+   "9": "Compendium.pf2e.spells-srd.Item.FmNDwqMEjeTEGPrY"
+  },
+  "talona": {
+   "2": "Compendium.pf2e.spells-srd.Item.3VxVbZqIRvpKkg3O",
+   "4": "Compendium.pf2e.spells-srd.Item.9mm8RvPlD0wyb4S5",
+   "6": "Compendium.pf2e.spells-srd.Item.ayRXv0wQH00TTNZe",
+   "7": "Compendium.pf2e.spells-srd.Item.9aFg4EuOBVz0i3Lb",
+   "8": "Compendium.pf2e.spells-srd.Item.M0jQlpQYUr0pp2Sv",
+   "9": "Compendium.pf2e.spells-srd.Item.m815cJACTzePdZAG"
+  },
+  "talos": {
+   "2": "Compendium.pf2e.spells-srd.Item.Jq9mbSwJHMbNv7Pu",
+   "4": "Compendium.pf2e.spells-srd.Item.n7OgbKme4hNwxVwQ",
+   "5": "Compendium.pf2e.spells-srd.Item.JyT346VmGtRLsDnV",
+   "7": "Compendium.pf2e.spells-srd.Item.LmGCKwk2yYhrDVjE",
+   "8": "Compendium.pf2e.spells-srd.Item.wi405lBjPcbF1DeR",
+   "9": "Compendium.pf2e.spells-srd.Item.yLJROsQtyrPIKcDx"
+  },
   "tempus": {
    "2": "Compendium.pf2e.spells-srd.Item.wzctak6BxOW8xvFV",
    "5": "Compendium.pf2e.spells-srd.Item.i5h9VQ1T6MLInINM",
@@ -24,6 +368,86 @@
    "7": "Compendium.pf2e.spells-srd.Item.AlbpWWN87yGegoAF",
    "8": "Compendium.pf2e.spells-srd.Item.89Hj5QuqvcwVXcqj",
    "9": "Compendium.pf2e.spells-srd.Item.jrBa9deU2ULFWvSl"
+  },
+  "torm": {
+   "2": "Compendium.pf2e.spells-srd.Item.wQDrc0LDWaBA5Xa8",
+   "4": "Compendium.pf2e.spells-srd.Item.qJQADktwD0x8kLAy",
+   "5": "Compendium.pf2e.spells-srd.Item.kOa055FIrO9Smnya",
+   "7": "Compendium.pf2e.spells-srd.Item.AlbpWWN87yGegoAF",
+   "8": "Compendium.pf2e.spells-srd.Item.89Hj5QuqvcwVXcqj",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "tymora": {
+   "2": "Compendium.pf2e.spells-srd.Item.mLAYvbafVKfBgEhz",
+   "5": "Compendium.pf2e.spells-srd.Item.Ys7BLyp2uECDpSwA",
+   "6": "Compendium.pf2e.spells-srd.Item.KESXD0D8XNDGzHBM",
+   "7": "Compendium.pf2e.spells-srd.Item.qO4xOJ0kAvhVGDpX",
+   "8": "Compendium.pf2e.spells-srd.Item.Oj1PJBMQD9vuwCv7",
+   "9": "Compendium.pf2e.spells-srd.Item.HHCgEEkeeShVQf8d"
+  },
+  "tyr": {
+   "2": "Compendium.pf2e.spells-srd.Item.LFcGNGLMkGlsnEKQ",
+   "4": "Compendium.pf2e.spells-srd.Item.qJQADktwD0x8kLAy",
+   "5": "Compendium.pf2e.spells-srd.Item.3526YUgCvB5ZsKuX",
+   "7": "Compendium.pf2e.spells-srd.Item.AlbpWWN87yGegoAF",
+   "8": "Compendium.pf2e.spells-srd.Item.y2cQYLr5mljDSu1G",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "ubtao": {
+   "2": "Compendium.pf2e.spells-srd.Item.wp09USMB3GIW1qbp",
+   "3": "Compendium.pf2e.spells-srd.Item.XI6Lzd2B5pernkPd",
+   "5": "Compendium.pf2e.spells-srd.Item.zCcfPS4y5SrZzU2x",
+   "7": "Compendium.pf2e.spells-srd.Item.XWqxMJpCT95A0dZs",
+   "8": "Compendium.pf2e.spells-srd.Item.8AMvNVOUEtxBCDvJ",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "ulutiu": {
+   "2": "Compendium.pf2e.spells-srd.Item.Ee4f4JGCjp2tFmeB",
+   "3": "Compendium.pf2e.spells-srd.Item.it4ZsAi6XgvGcodc",
+   "6": "Compendium.pf2e.spells-srd.Item.R5r4vtmlvOA8hDiF",
+   "7": "Compendium.pf2e.spells-srd.Item.vFkz0gVBUT2gGnm1",
+   "8": "Compendium.pf2e.spells-srd.Item.C2GYCH3TtUFqPfdX",
+   "9": "Compendium.pf2e.spells-srd.Item.r4HLQcYwB62bTayl"
+  },
+  "umberlee": {
+   "2": "Compendium.pf2e.spells-srd.Item.RS1nrqEjEi1ZlC53",
+   "3": "Compendium.pf2e.spells-srd.Item.oUDNCArkQTdhllxD",
+   "5": "Compendium.pf2e.spells-srd.Item.zfn5RqAdF63neqpP",
+   "6": "Compendium.pf2e.spells-srd.Item.K2bTUhucPyhXlzjw",
+   "7": "Compendium.pf2e.spells-srd.Item.0EzLXIpPPH0LOKqt",
+   "9": "Compendium.pf2e.spells-srd.Item.r4HLQcYwB62bTayl"
+  },
+  "uthgar": {
+   "3": "Compendium.pf2e.spells-srd.Item.1HfusQ8NDWutGvMx",
+   "5": "Compendium.pf2e.spells-srd.Item.1K6AYGisvo9gqdhs",
+   "6": "Compendium.pf2e.spells-srd.Item.IN46qySRdMdpcd0y",
+   "7": "Compendium.pf2e.spells-srd.Item.XWqxMJpCT95A0dZs",
+   "8": "Compendium.pf2e.spells-srd.Item.8AMvNVOUEtxBCDvJ",
+   "9": "Compendium.pf2e.spells-srd.Item.jrBa9deU2ULFWvSl"
+  },
+  "valkur": {
+   "2": "Compendium.pf2e.spells-srd.Item.9XHmC2JgTUIQ1CCm",
+   "3": "Compendium.pf2e.spells-srd.Item.T4QKmtYPeCgYxVGe",
+   "6": "Compendium.pf2e.spells-srd.Item.K2bTUhucPyhXlzjw",
+   "7": "Compendium.pf2e.spells-srd.Item.bVtkBJvGLP69qVGI",
+   "8": "Compendium.pf2e.spells-srd.Item.0fjz8qc9NfkmWmJZ",
+   "9": "Compendium.pf2e.spells-srd.Item.yLJROsQtyrPIKcDx"
+  },
+  "velsharoon": {
+   "3": "Compendium.pf2e.spells-srd.Item.MavAJJo6jhQfdBXW",
+   "5": "Compendium.pf2e.spells-srd.Item.i1TvBID5QLyXrUCa",
+   "6": "Compendium.pf2e.spells-srd.Item.dN8QBNuTiaBHCKUe",
+   "7": "Compendium.pf2e.spells-srd.Item.4MoAAkdH7RV8BDy9",
+   "8": "Compendium.pf2e.spells-srd.Item.M0jQlpQYUr0pp2Sv",
+   "9": "Compendium.pf2e.spells-srd.Item.hq57j7Nif1zuQ2Ab"
+  },
+  "waukeen": {
+   "2": "Compendium.pf2e.spells-srd.Item.L0GoJpHxSD0wRY5k",
+   "4": "Compendium.pf2e.spells-srd.Item.XYp8htNTPkw8LLUn",
+   "6": "Compendium.pf2e.spells-srd.Item.CB5TlGv5ZghtMifi",
+   "7": "Compendium.pf2e.spells-srd.Item.WG91Z5TiR6oO5FOw",
+   "8": "Compendium.pf2e.spells-srd.Item.Oj1PJBMQD9vuwCv7",
+   "9": "Compendium.pf2e.spells-srd.Item.KPDHmmjJiw7PhTYF"
   },
   "moradin": {
    "3": "Compendium.pf2e.spells-srd.Item.vh1RpbWfqdNC4L3P",
@@ -33,13 +457,677 @@
    "8": "Compendium.pf2e.spells-srd.Item.x7SPrsRxGb2Vy2nu",
    "9": "Compendium.pf2e.spells-srd.Item.AsRd1gNRSkHDq2Jx"
   },
-  "shar": {
-   "3": "Compendium.pf2e.spells-srd.Item.aq76wpgsVEENDyau",
-   "4": "Compendium.pf2e.spells-srd.Item.Uqj344bezBq3ESdq",
+  "abbathor": {
+   "3": "Compendium.pf2e.spells-srd.Item.kWh8sJH7yawidMyW",
+   "4": "Compendium.pf2e.spells-srd.Item.a8xXWCQhIR7o6IvP",
+   "6": "Compendium.pf2e.spells-srd.Item.WPXzPl7YbMEIGWfi",
+   "7": "Compendium.pf2e.spells-srd.Item.WG91Z5TiR6oO5FOw",
+   "8": "Compendium.pf2e.spells-srd.Item.wfleiawxsfhpRRwf",
+   "9": "Compendium.pf2e.spells-srd.Item.KPDHmmjJiw7PhTYF"
+  },
+  "berronar": {
+   "2": "Compendium.pf2e.spells-srd.Item.qCmihBL0G0G5ExPF",
+   "4": "Compendium.pf2e.spells-srd.Item.HqTI6wRrck1YXp3F",
+   "5": "Compendium.pf2e.spells-srd.Item.y0Vy7iNL3ET8K00C",
+   "7": "Compendium.pf2e.spells-srd.Item.bVtkBJvGLP69qVGI",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.KPDHmmjJiw7PhTYF"
+  },
+  "clangeddin": {
+   "2": "Compendium.pf2e.spells-srd.Item.wzctak6BxOW8xvFV",
+   "5": "Compendium.pf2e.spells-srd.Item.zCLyETFoPqCQXLVy",
+   "6": "Compendium.pf2e.spells-srd.Item.IN46qySRdMdpcd0y",
+   "7": "Compendium.pf2e.spells-srd.Item.AlbpWWN87yGegoAF",
+   "8": "Compendium.pf2e.spells-srd.Item.x7SPrsRxGb2Vy2nu",
+   "9": "Compendium.pf2e.spells-srd.Item.jrBa9deU2ULFWvSl"
+  },
+  "deep-duerra": {
+   "2": "Compendium.pf2e.spells-srd.Item.CQb8HtQ1BPeZmu9h",
+   "4": "Compendium.pf2e.spells-srd.Item.qwlh6aDgi86U3Q7H",
+   "6": "Compendium.pf2e.spells-srd.Item.znv4ECL7ZtuiagtA",
+   "7": "Compendium.pf2e.spells-srd.Item.mBYqtWpvOT4oBm4Q",
+   "8": "Compendium.pf2e.spells-srd.Item.y2cQYLr5mljDSu1G",
+   "9": "Compendium.pf2e.spells-srd.Item.4WS7HrFjwNvTn8T2"
+  },
+  "dugmaren": {
+   "2": "Compendium.pf2e.spells-srd.Item.OhgfPzB5gymZ0IZM",
+   "5": "Compendium.pf2e.spells-srd.Item.y0Vy7iNL3ET8K00C",
+   "6": "Compendium.pf2e.spells-srd.Item.FgRpddPORsRFwNoX",
+   "7": "Compendium.pf2e.spells-srd.Item.rsZ5c0AUyywe5yoK",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.HHCgEEkeeShVQf8d"
+  },
+  "dumathoin": {
+   "2": "Compendium.pf2e.spells-srd.Item.EAYViUegegttJF1u",
+   "3": "Compendium.pf2e.spells-srd.Item.vh1RpbWfqdNC4L3P",
+   "5": "Compendium.pf2e.spells-srd.Item.kOa055FIrO9Smnya",
+   "7": "Compendium.pf2e.spells-srd.Item.yWySiasyPZcRoe4d",
+   "8": "Compendium.pf2e.spells-srd.Item.x7SPrsRxGb2Vy2nu",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "gorm": {
+   "2": "Compendium.pf2e.spells-srd.Item.3JG1t3T4mWn6vTke",
+   "3": "Compendium.pf2e.spells-srd.Item.aUMmmtPmBdCdVDed",
+   "5": "Compendium.pf2e.spells-srd.Item.forsqeofEszBNtLq",
+   "7": "Compendium.pf2e.spells-srd.Item.4nEY2BcV85wavKLO",
+   "8": "Compendium.pf2e.spells-srd.Item.iL6TujgTCtRRa0Y0",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "haela": {
+   "2": "Compendium.pf2e.spells-srd.Item.mLAYvbafVKfBgEhz",
+   "5": "Compendium.pf2e.spells-srd.Item.zCLyETFoPqCQXLVy",
+   "6": "Compendium.pf2e.spells-srd.Item.KESXD0D8XNDGzHBM",
+   "7": "Compendium.pf2e.spells-srd.Item.AlbpWWN87yGegoAF",
+   "8": "Compendium.pf2e.spells-srd.Item.tI7wp8qybqI9eFCl",
+   "9": "Compendium.pf2e.spells-srd.Item.jrBa9deU2ULFWvSl"
+  },
+  "laduguer": {
+   "3": "Compendium.pf2e.spells-srd.Item.kWh8sJH7yawidMyW",
+   "5": "Compendium.pf2e.spells-srd.Item.92JNBuY5pfFmywOd",
+   "6": "Compendium.pf2e.spells-srd.Item.CB5TlGv5ZghtMifi",
+   "7": "Compendium.pf2e.spells-srd.Item.WG91Z5TiR6oO5FOw",
+   "8": "Compendium.pf2e.spells-srd.Item.89Hj5QuqvcwVXcqj",
+   "9": "Compendium.pf2e.spells-srd.Item.AsRd1gNRSkHDq2Jx"
+  },
+  "marthammor": {
+   "2": "Compendium.pf2e.spells-srd.Item.fTK6ysisGhy3hRvz",
+   "4": "Compendium.pf2e.spells-srd.Item.VlNcjmYyu95vOUe8",
+   "6": "Compendium.pf2e.spells-srd.Item.c3XygMbzrZMgV1y3",
+   "7": "Compendium.pf2e.spells-srd.Item.bVtkBJvGLP69qVGI",
+   "8": "Compendium.pf2e.spells-srd.Item.U0hL0LLaprcnAyzC",
+   "9": "Compendium.pf2e.spells-srd.Item.HHCgEEkeeShVQf8d"
+  },
+  "sharindlar": {
+   "3": "Compendium.pf2e.spells-srd.Item.mwPfoYfVGSMAaUec",
+   "4": "Compendium.pf2e.spells-srd.Item.mUz3wqbMQ5JQ06M5",
+   "5": "Compendium.pf2e.spells-srd.Item.3526YUgCvB5ZsKuX",
+   "6": "Compendium.pf2e.spells-srd.Item.u5FAOOXuqK7fLqKW",
+   "7": "Compendium.pf2e.spells-srd.Item.ggtZTxeyEnDYbt6f",
+   "9": "Compendium.pf2e.spells-srd.Item.m815cJACTzePdZAG"
+  },
+  "thard-harr": {
+   "3": "Compendium.pf2e.spells-srd.Item.1HfusQ8NDWutGvMx",
+   "4": "Compendium.pf2e.spells-srd.Item.KhM8MhoUgoUjBMIz",
+   "6": "Compendium.pf2e.spells-srd.Item.YtBZq49N4Um1cwm7",
+   "7": "Compendium.pf2e.spells-srd.Item.XWqxMJpCT95A0dZs",
+   "8": "Compendium.pf2e.spells-srd.Item.U0hL0LLaprcnAyzC",
+   "9": "Compendium.pf2e.spells-srd.Item.Tc5NLaMu71vrGTJQ"
+  },
+  "vergadain": {
+   "2": "Compendium.pf2e.spells-srd.Item.L0GoJpHxSD0wRY5k",
+   "4": "Compendium.pf2e.spells-srd.Item.XYp8htNTPkw8LLUn",
+   "6": "Compendium.pf2e.spells-srd.Item.WPXzPl7YbMEIGWfi",
+   "7": "Compendium.pf2e.spells-srd.Item.qO4xOJ0kAvhVGDpX",
+   "8": "Compendium.pf2e.spells-srd.Item.Oj1PJBMQD9vuwCv7",
+   "9": "Compendium.pf2e.spells-srd.Item.KPDHmmjJiw7PhTYF"
+  },
+  "corellon": {
+   "2": "Compendium.pf2e.spells-srd.Item.j8vIoIEWElvpwkcI",
+   "5": "Compendium.pf2e.spells-srd.Item.tcwT97RWKxsJiefG",
+   "6": "Compendium.pf2e.spells-srd.Item.7Iela4GgVeO3LfAo",
+   "7": "Compendium.pf2e.spells-srd.Item.d6o52BnjViNz7Gub",
+   "8": "Compendium.pf2e.spells-srd.Item.JAaETUBg0xlttpCH",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "aerdrie": {
+   "2": "Compendium.pf2e.spells-srd.Item.jlOAXuIOM3YxZKmn",
+   "4": "Compendium.pf2e.spells-srd.Item.NzXpEzcZAjuDTZjK",
+   "6": "Compendium.pf2e.spells-srd.Item.Cpj05laa7ogqGwS3",
+   "7": "Compendium.pf2e.spells-srd.Item.kk7JKox6MdGAWmCH",
+   "8": "Compendium.pf2e.spells-srd.Item.wi405lBjPcbF1DeR",
+   "9": "Compendium.pf2e.spells-srd.Item.yLJROsQtyrPIKcDx"
+  },
+  "angharradh": {
+   "2": "Compendium.pf2e.spells-srd.Item.YWrfKetOqDwVFut7",
+   "3": "Compendium.pf2e.spells-srd.Item.MNiT0dHol5fEcKlz",
+   "6": "Compendium.pf2e.spells-srd.Item.u5FAOOXuqK7fLqKW",
+   "7": "Compendium.pf2e.spells-srd.Item.4nEY2BcV85wavKLO",
+   "8": "Compendium.pf2e.spells-srd.Item.iL6TujgTCtRRa0Y0",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "deep-sashelas": {
+   "2": "Compendium.pf2e.spells-srd.Item.RS1nrqEjEi1ZlC53",
+   "4": "Compendium.pf2e.spells-srd.Item.Y3G6Y6EDgCY0s3fq",
+   "6": "Compendium.pf2e.spells-srd.Item.K2bTUhucPyhXlzjw",
+   "7": "Compendium.pf2e.spells-srd.Item.smiVuoFMSgY2FTOO",
+   "8": "Compendium.pf2e.spells-srd.Item.5uWwusDkfmOOlZjK",
+   "9": "Compendium.pf2e.spells-srd.Item.r4HLQcYwB62bTayl"
+  },
+  "erevan": {
+   "3": "Compendium.pf2e.spells-srd.Item.lONs4r14LEBZRLLw",
+   "4": "Compendium.pf2e.spells-srd.Item.zR67Rt3UMHKC5evy",
+   "5": "Compendium.pf2e.spells-srd.Item.Ucf8eynbZMfUucjE",
+   "7": "Compendium.pf2e.spells-srd.Item.0873MWM0qKDDv81O",
+   "8": "Compendium.pf2e.spells-srd.Item.uEyfLoFQsRKBRIcB",
+   "9": "Compendium.pf2e.spells-srd.Item.MJx7DmjsWYzDZ3a4"
+  },
+  "fenmarel": {
+   "3": "Compendium.pf2e.spells-srd.Item.I0j56TNRmGcTyoqJ",
+   "5": "Compendium.pf2e.spells-srd.Item.BoA00y45uDlmou07",
+   "6": "Compendium.pf2e.spells-srd.Item.5BbU1V6wGSGbrmRD",
+   "7": "Compendium.pf2e.spells-srd.Item.4MoAAkdH7RV8BDy9",
+   "8": "Compendium.pf2e.spells-srd.Item.wfleiawxsfhpRRwf",
+   "9": "Compendium.pf2e.spells-srd.Item.hq57j7Nif1zuQ2Ab"
+  },
+  "hanali": {
+   "2": "Compendium.pf2e.spells-srd.Item.q5qmNn144ZJGxnvJ",
+   "5": "Compendium.pf2e.spells-srd.Item.ftZ750SD2iIJKIy3",
+   "6": "Compendium.pf2e.spells-srd.Item.RQjSQVZRG497cJhX",
+   "7": "Compendium.pf2e.spells-srd.Item.smiVuoFMSgY2FTOO",
+   "8": "Compendium.pf2e.spells-srd.Item.Jvyy6oVIQsD34MHB",
+   "9": "Compendium.pf2e.spells-srd.Item.FmNDwqMEjeTEGPrY"
+  },
+  "labelas": {
+   "2": "Compendium.pf2e.spells-srd.Item.mLAYvbafVKfBgEhz",
+   "4": "Compendium.pf2e.spells-srd.Item.D6BcAoWFxHYTKwVZ",
+   "6": "Compendium.pf2e.spells-srd.Item.OdqM06M0wDUqZWiR",
+   "7": "Compendium.pf2e.spells-srd.Item.G56DJkxlUjFv0C4Z",
+   "8": "Compendium.pf2e.spells-srd.Item.Oj1PJBMQD9vuwCv7",
+   "9": "Compendium.pf2e.spells-srd.Item.HHCgEEkeeShVQf8d"
+  },
+  "rillifane": {
+   "3": "Compendium.pf2e.spells-srd.Item.aUMmmtPmBdCdVDed",
+   "4": "Compendium.pf2e.spells-srd.Item.D31YX7zvRBvenTAz",
+   "6": "Compendium.pf2e.spells-srd.Item.u5FAOOXuqK7fLqKW",
+   "7": "Compendium.pf2e.spells-srd.Item.HES5jvGiNZZnJycK",
+   "8": "Compendium.pf2e.spells-srd.Item.kWDt0JcKPgX6MvdD",
+   "9": "Compendium.pf2e.spells-srd.Item.Tc5NLaMu71vrGTJQ"
+  },
+  "sehanine": {
+   "2": "Compendium.pf2e.spells-srd.Item.wp09USMB3GIW1qbp",
+   "3": "Compendium.pf2e.spells-srd.Item.HXhWYJviWalN5tQ2",
+   "6": "Compendium.pf2e.spells-srd.Item.m34WOIGZCEg1h76G",
+   "7": "Compendium.pf2e.spells-srd.Item.d6o52BnjViNz7Gub",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.pswdik31kuHEvdno"
+  },
+  "shevarash": {
+   "2": "Compendium.pf2e.spells-srd.Item.LFcGNGLMkGlsnEKQ",
+   "4": "Compendium.pf2e.spells-srd.Item.Jmxru8zMdYMRuO5n",
+   "5": "Compendium.pf2e.spells-srd.Item.OAt2ZEns1gIOCgrn",
+   "7": "Compendium.pf2e.spells-srd.Item.O6VQC1Bs4aSYDa6R",
+   "8": "Compendium.pf2e.spells-srd.Item.y2cQYLr5mljDSu1G",
+   "9": "Compendium.pf2e.spells-srd.Item.qDjeG6dxT4aEEC6J"
+  },
+  "solonor": {
+   "2": "Compendium.pf2e.spells-srd.Item.yhz9fF69uwRhnHix",
+   "4": "Compendium.pf2e.spells-srd.Item.3zw2UJPEdRSLzigN",
+   "5": "Compendium.pf2e.spells-srd.Item.zCLyETFoPqCQXLVy",
+   "7": "Compendium.pf2e.spells-srd.Item.AlbpWWN87yGegoAF",
+   "8": "Compendium.pf2e.spells-srd.Item.y2cQYLr5mljDSu1G",
+   "9": "Compendium.pf2e.spells-srd.Item.jrBa9deU2ULFWvSl"
+  },
+  "eilistraee": {
+   "2": "Compendium.pf2e.spells-srd.Item.j8vIoIEWElvpwkcI",
+   "5": "Compendium.pf2e.spells-srd.Item.y0Vy7iNL3ET8K00C",
+   "6": "Compendium.pf2e.spells-srd.Item.m34WOIGZCEg1h76G",
+   "7": "Compendium.pf2e.spells-srd.Item.smiVuoFMSgY2FTOO",
+   "8": "Compendium.pf2e.spells-srd.Item.Jvyy6oVIQsD34MHB",
+   "9": "Compendium.pf2e.spells-srd.Item.jrBa9deU2ULFWvSl"
+  },
+  "ghaunadaur": {
+   "2": "Compendium.pf2e.spells-srd.Item.9h9YCncqah6VNsKf",
+   "4": "Compendium.pf2e.spells-srd.Item.LiGbewa9pO0yjbsY",
+   "6": "Compendium.pf2e.spells-srd.Item.dN8QBNuTiaBHCKUe",
+   "7": "Compendium.pf2e.spells-srd.Item.9aFg4EuOBVz0i3Lb",
+   "8": "Compendium.pf2e.spells-srd.Item.8AMvNVOUEtxBCDvJ",
+   "9": "Compendium.pf2e.spells-srd.Item.pswdik31kuHEvdno"
+  },
+  "kiaransalee": {
+   "2": "Compendium.pf2e.spells-srd.Item.8ViwItUgwT4lOvvb",
+   "3": "Compendium.pf2e.spells-srd.Item.MavAJJo6jhQfdBXW",
+   "6": "Compendium.pf2e.spells-srd.Item.dN8QBNuTiaBHCKUe",
+   "7": "Compendium.pf2e.spells-srd.Item.4MoAAkdH7RV8BDy9",
+   "8": "Compendium.pf2e.spells-srd.Item.M0jQlpQYUr0pp2Sv",
+   "9": "Compendium.pf2e.spells-srd.Item.hq57j7Nif1zuQ2Ab"
+  },
+  "lolth": {
+   "3": "Compendium.pf2e.spells-srd.Item.XI6Lzd2B5pernkPd",
+   "5": "Compendium.pf2e.spells-srd.Item.2w4OpAGihn1JSHFD",
+   "6": "Compendium.pf2e.spells-srd.Item.WPXzPl7YbMEIGWfi",
+   "7": "Compendium.pf2e.spells-srd.Item.VTb0yI6P1bLkzuRr",
+   "8": "Compendium.pf2e.spells-srd.Item.wfleiawxsfhpRRwf",
+   "9": "Compendium.pf2e.spells-srd.Item.MJx7DmjsWYzDZ3a4"
+  },
+  "selvetarm": {
+   "3": "Compendium.pf2e.spells-srd.Item.XI6Lzd2B5pernkPd",
+   "5": "Compendium.pf2e.spells-srd.Item.nDgrpbKICpjUz372",
+   "6": "Compendium.pf2e.spells-srd.Item.ayRXv0wQH00TTNZe",
+   "7": "Compendium.pf2e.spells-srd.Item.uc4I1diSSX6XYzb3",
+   "8": "Compendium.pf2e.spells-srd.Item.8AMvNVOUEtxBCDvJ",
+   "9": "Compendium.pf2e.spells-srd.Item.4WS7HrFjwNvTn8T2"
+  },
+  "vhaeraun": {
+   "3": "Compendium.pf2e.spells-srd.Item.K2WpC3FFoHrqX9Q5",
+   "5": "Compendium.pf2e.spells-srd.Item.Ucf8eynbZMfUucjE",
+   "6": "Compendium.pf2e.spells-srd.Item.FgRpddPORsRFwNoX",
+   "7": "Compendium.pf2e.spells-srd.Item.jBGAYmR0BkkbpJvG",
+   "8": "Compendium.pf2e.spells-srd.Item.uEyfLoFQsRKBRIcB",
+   "9": "Compendium.pf2e.spells-srd.Item.MJx7DmjsWYzDZ3a4"
+  },
+  "tharmekhul": {
+   "3": "Compendium.pf2e.spells-srd.Item.sxQZ6yqTn0czJxVd",
+   "5": "Compendium.pf2e.spells-srd.Item.p6ebe2PliRkGbmiV",
+   "6": "Compendium.pf2e.spells-srd.Item.Gn5deIoobHpd3SiR",
+   "7": "Compendium.pf2e.spells-srd.Item.XS7Wyh5YC0NWeWyB",
+   "8": "Compendium.pf2e.spells-srd.Item.0AZOIMRvZtePuGOw",
+   "9": "Compendium.pf2e.spells-srd.Item.jrBa9deU2ULFWvSl"
+  },
+  "garl": {
+   "2": "Compendium.pf2e.spells-srd.Item.XXqE1eY3w3z6xJCB",
+   "5": "Compendium.pf2e.spells-srd.Item.TCk2MDwf5L5OYjFC",
+   "6": "Compendium.pf2e.spells-srd.Item.WPXzPl7YbMEIGWfi",
+   "7": "Compendium.pf2e.spells-srd.Item.0873MWM0qKDDv81O",
+   "8": "Compendium.pf2e.spells-srd.Item.wfleiawxsfhpRRwf",
+   "9": "Compendium.pf2e.spells-srd.Item.MJx7DmjsWYzDZ3a4"
+  },
+  "baervan": {
+   "3": "Compendium.pf2e.spells-srd.Item.XI6Lzd2B5pernkPd",
+   "4": "Compendium.pf2e.spells-srd.Item.KhM8MhoUgoUjBMIz",
+   "6": "Compendium.pf2e.spells-srd.Item.JbAcSLu62TU1OgNF",
+   "7": "Compendium.pf2e.spells-srd.Item.XWqxMJpCT95A0dZs",
+   "8": "Compendium.pf2e.spells-srd.Item.U0hL0LLaprcnAyzC",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "baravar": {
+   "3": "Compendium.pf2e.spells-srd.Item.lONs4r14LEBZRLLw",
+   "4": "Compendium.pf2e.spells-srd.Item.zR67Rt3UMHKC5evy",
+   "6": "Compendium.pf2e.spells-srd.Item.FgRpddPORsRFwNoX",
+   "7": "Compendium.pf2e.spells-srd.Item.jBGAYmR0BkkbpJvG",
+   "8": "Compendium.pf2e.spells-srd.Item.uEyfLoFQsRKBRIcB",
+   "9": "Compendium.pf2e.spells-srd.Item.MJx7DmjsWYzDZ3a4"
+  },
+  "callarduran": {
+   "2": "Compendium.pf2e.spells-srd.Item.aXoh6OQAL57lgh0a",
+   "4": "Compendium.pf2e.spells-srd.Item.McnPlLFvKtQVXNcG",
+   "6": "Compendium.pf2e.spells-srd.Item.g2V4ID0pl1ZGAxZj",
+   "7": "Compendium.pf2e.spells-srd.Item.O7ZEqWjwdKyo2CUv",
+   "8": "Compendium.pf2e.spells-srd.Item.x7SPrsRxGb2Vy2nu",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "flandal": {
+   "4": "Compendium.pf2e.spells-srd.Item.5SDKyUShSMbv0Vh1",
+   "5": "Compendium.pf2e.spells-srd.Item.i5h9VQ1T6MLInINM",
+   "6": "Compendium.pf2e.spells-srd.Item.MLYTWHfewOpI3Cz7",
+   "7": "Compendium.pf2e.spells-srd.Item.dKWc83KKiXoIJkhp",
+   "8": "Compendium.pf2e.spells-srd.Item.89Hj5QuqvcwVXcqj",
+   "9": "Compendium.pf2e.spells-srd.Item.AsRd1gNRSkHDq2Jx"
+  },
+  "gaerdal": {
+   "2": "Compendium.pf2e.spells-srd.Item.3JG1t3T4mWn6vTke",
+   "4": "Compendium.pf2e.spells-srd.Item.NBSBFHxBm88qxQUy",
+   "6": "Compendium.pf2e.spells-srd.Item.7Iela4GgVeO3LfAo",
+   "7": "Compendium.pf2e.spells-srd.Item.4nEY2BcV85wavKLO",
+   "8": "Compendium.pf2e.spells-srd.Item.iL6TujgTCtRRa0Y0",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "segojan": {
+   "3": "Compendium.pf2e.spells-srd.Item.gPvtmKMRpg9I9D7H",
+   "5": "Compendium.pf2e.spells-srd.Item.LzfrBDxxPTiuN7uL",
+   "6": "Compendium.pf2e.spells-srd.Item.g2V4ID0pl1ZGAxZj",
+   "7": "Compendium.pf2e.spells-srd.Item.yWySiasyPZcRoe4d",
+   "8": "Compendium.pf2e.spells-srd.Item.x7SPrsRxGb2Vy2nu",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "urdlen": {
+   "3": "Compendium.pf2e.spells-srd.Item.KEagmnwgsSbGmkme",
+   "4": "Compendium.pf2e.spells-srd.Item.LiGbewa9pO0yjbsY",
+   "6": "Compendium.pf2e.spells-srd.Item.znv4ECL7ZtuiagtA",
+   "7": "Compendium.pf2e.spells-srd.Item.O7ZEqWjwdKyo2CUv",
+   "8": "Compendium.pf2e.spells-srd.Item.x7SPrsRxGb2Vy2nu",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "yondalla": {
+   "2": "Compendium.pf2e.spells-srd.Item.qCmihBL0G0G5ExPF",
+   "4": "Compendium.pf2e.spells-srd.Item.HqTI6wRrck1YXp3F",
+   "6": "Compendium.pf2e.spells-srd.Item.c3XygMbzrZMgV1y3",
+   "7": "Compendium.pf2e.spells-srd.Item.bVtkBJvGLP69qVGI",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.KPDHmmjJiw7PhTYF"
+  },
+  "arvoreen": {
+   "2": "Compendium.pf2e.spells-srd.Item.YWrfKetOqDwVFut7",
+   "5": "Compendium.pf2e.spells-srd.Item.forsqeofEszBNtLq",
+   "6": "Compendium.pf2e.spells-srd.Item.7Iela4GgVeO3LfAo",
+   "7": "Compendium.pf2e.spells-srd.Item.4nEY2BcV85wavKLO",
+   "8": "Compendium.pf2e.spells-srd.Item.iL6TujgTCtRRa0Y0",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "brandobaris": {
+   "3": "Compendium.pf2e.spells-srd.Item.K2WpC3FFoHrqX9Q5",
+   "5": "Compendium.pf2e.spells-srd.Item.Ucf8eynbZMfUucjE",
+   "6": "Compendium.pf2e.spells-srd.Item.WPXzPl7YbMEIGWfi",
+   "7": "Compendium.pf2e.spells-srd.Item.73rToy0v5Ra9NvL6",
+   "8": "Compendium.pf2e.spells-srd.Item.wfleiawxsfhpRRwf",
+   "9": "Compendium.pf2e.spells-srd.Item.MJx7DmjsWYzDZ3a4"
+  },
+  "cyrrollalee": {
+   "2": "Compendium.pf2e.spells-srd.Item.kcYCWMd1NVCJ5Zbu",
+   "4": "Compendium.pf2e.spells-srd.Item.HqTI6wRrck1YXp3F",
+   "6": "Compendium.pf2e.spells-srd.Item.c3XygMbzrZMgV1y3",
+   "7": "Compendium.pf2e.spells-srd.Item.bVtkBJvGLP69qVGI",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.KPDHmmjJiw7PhTYF"
+  },
+  "sheela": {
+   "3": "Compendium.pf2e.spells-srd.Item.MNiT0dHol5fEcKlz",
+   "5": "Compendium.pf2e.spells-srd.Item.VDK5cQ94BszDrMiJ",
+   "6": "Compendium.pf2e.spells-srd.Item.u5FAOOXuqK7fLqKW",
+   "7": "Compendium.pf2e.spells-srd.Item.smiVuoFMSgY2FTOO",
+   "8": "Compendium.pf2e.spells-srd.Item.kWDt0JcKPgX6MvdD",
+   "9": "Compendium.pf2e.spells-srd.Item.Tc5NLaMu71vrGTJQ"
+  },
+  "urogalan": {
+   "2": "Compendium.pf2e.spells-srd.Item.rthC6dGm3nNrt1xN",
+   "5": "Compendium.pf2e.spells-srd.Item.kOa055FIrO9Smnya",
+   "6": "Compendium.pf2e.spells-srd.Item.znv4ECL7ZtuiagtA",
+   "7": "Compendium.pf2e.spells-srd.Item.yWySiasyPZcRoe4d",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "gruumsh": {
+   "3": "Compendium.pf2e.spells-srd.Item.gPvtmKMRpg9I9D7H",
+   "5": "Compendium.pf2e.spells-srd.Item.e9UJoVYUd5kJWUpi",
+   "6": "Compendium.pf2e.spells-srd.Item.ayRXv0wQH00TTNZe",
+   "7": "Compendium.pf2e.spells-srd.Item.uc4I1diSSX6XYzb3",
+   "8": "Compendium.pf2e.spells-srd.Item.8AMvNVOUEtxBCDvJ",
+   "9": "Compendium.pf2e.spells-srd.Item.4WS7HrFjwNvTn8T2"
+  },
+  "bahgtru": {
+   "3": "Compendium.pf2e.spells-srd.Item.o6YCGx4lycsYpww4",
+   "5": "Compendium.pf2e.spells-srd.Item.e9UJoVYUd5kJWUpi",
+   "6": "Compendium.pf2e.spells-srd.Item.IN46qySRdMdpcd0y",
+   "7": "Compendium.pf2e.spells-srd.Item.uc4I1diSSX6XYzb3",
+   "8": "Compendium.pf2e.spells-srd.Item.8AMvNVOUEtxBCDvJ",
+   "9": "Compendium.pf2e.spells-srd.Item.jrBa9deU2ULFWvSl"
+  },
+  "ilneval": {
+   "2": "Compendium.pf2e.spells-srd.Item.mMgLHTLHjjGa206q",
+   "4": "Compendium.pf2e.spells-srd.Item.8M03UxGXjYyDFAoy",
+   "5": "Compendium.pf2e.spells-srd.Item.i5h9VQ1T6MLInINM",
+   "7": "Compendium.pf2e.spells-srd.Item.AlbpWWN87yGegoAF",
+   "8": "Compendium.pf2e.spells-srd.Item.89Hj5QuqvcwVXcqj",
+   "9": "Compendium.pf2e.spells-srd.Item.qDjeG6dxT4aEEC6J"
+  },
+  "luthic": {
+   "2": "Compendium.pf2e.spells-srd.Item.qCmihBL0G0G5ExPF",
+   "4": "Compendium.pf2e.spells-srd.Item.McnPlLFvKtQVXNcG",
+   "6": "Compendium.pf2e.spells-srd.Item.c3XygMbzrZMgV1y3",
+   "7": "Compendium.pf2e.spells-srd.Item.yWySiasyPZcRoe4d",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "shargaas": {
+   "3": "Compendium.pf2e.spells-srd.Item.DeF63UTmr7rchF60",
+   "5": "Compendium.pf2e.spells-srd.Item.2w4OpAGihn1JSHFD",
    "6": "Compendium.pf2e.spells-srd.Item.5BbU1V6wGSGbrmRD",
    "7": "Compendium.pf2e.spells-srd.Item.VTb0yI6P1bLkzuRr",
    "8": "Compendium.pf2e.spells-srd.Item.wfleiawxsfhpRRwf",
    "9": "Compendium.pf2e.spells-srd.Item.hq57j7Nif1zuQ2Ab"
+  },
+  "yurtrus": {
+   "2": "Compendium.pf2e.spells-srd.Item.8ViwItUgwT4lOvvb",
+   "4": "Compendium.pf2e.spells-srd.Item.0fYE64odlKqISzft",
+   "6": "Compendium.pf2e.spells-srd.Item.ayRXv0wQH00TTNZe",
+   "7": "Compendium.pf2e.spells-srd.Item.9aFg4EuOBVz0i3Lb",
+   "8": "Compendium.pf2e.spells-srd.Item.M0jQlpQYUr0pp2Sv",
+   "9": "Compendium.pf2e.spells-srd.Item.m815cJACTzePdZAG"
+  },
+  "horus-re": {
+   "2": "Compendium.pf2e.spells-srd.Item.2ZdHjnpEQJuqOYSG",
+   "5": "Compendium.pf2e.spells-srd.Item.forsqeofEszBNtLq",
+   "6": "Compendium.pf2e.spells-srd.Item.RQjSQVZRG497cJhX",
+   "7": "Compendium.pf2e.spells-srd.Item.d6o52BnjViNz7Gub",
+   "8": "Compendium.pf2e.spells-srd.Item.iL6TujgTCtRRa0Y0",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "anhur": {
+   "2": "Compendium.pf2e.spells-srd.Item.wzctak6BxOW8xvFV",
+   "3": "Compendium.pf2e.spells-srd.Item.gPvtmKMRpg9I9D7H",
+   "6": "Compendium.pf2e.spells-srd.Item.IN46qySRdMdpcd0y",
+   "7": "Compendium.pf2e.spells-srd.Item.uc4I1diSSX6XYzb3",
+   "8": "Compendium.pf2e.spells-srd.Item.89Hj5QuqvcwVXcqj",
+   "9": "Compendium.pf2e.spells-srd.Item.jrBa9deU2ULFWvSl"
+  },
+  "geb": {
+   "2": "Compendium.pf2e.spells-srd.Item.EAYViUegegttJF1u",
+   "3": "Compendium.pf2e.spells-srd.Item.vh1RpbWfqdNC4L3P",
+   "6": "Compendium.pf2e.spells-srd.Item.g2V4ID0pl1ZGAxZj",
+   "7": "Compendium.pf2e.spells-srd.Item.yWySiasyPZcRoe4d",
+   "8": "Compendium.pf2e.spells-srd.Item.x7SPrsRxGb2Vy2nu",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "hathor": {
+   "2": "Compendium.pf2e.spells-srd.Item.Yv3AFIO55FONQYMH",
+   "5": "Compendium.pf2e.spells-srd.Item.y0Vy7iNL3ET8K00C",
+   "6": "Compendium.pf2e.spells-srd.Item.m34WOIGZCEg1h76G",
+   "7": "Compendium.pf2e.spells-srd.Item.smiVuoFMSgY2FTOO",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.KPDHmmjJiw7PhTYF"
+  },
+  "isis": {
+   "2": "Compendium.pf2e.spells-srd.Item.mrDi3v933gsmnw25",
+   "3": "Compendium.pf2e.spells-srd.Item.oUDNCArkQTdhllxD",
+   "6": "Compendium.pf2e.spells-srd.Item.7Iela4GgVeO3LfAo",
+   "7": "Compendium.pf2e.spells-srd.Item.WG91Z5TiR6oO5FOw",
+   "8": "Compendium.pf2e.spells-srd.Item.JAaETUBg0xlttpCH",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "nephthys": {
+   "2": "Compendium.pf2e.spells-srd.Item.qFO9HgplrShoaAPY",
+   "4": "Compendium.pf2e.spells-srd.Item.JyxTmqjYYn63V5LY",
+   "6": "Compendium.pf2e.spells-srd.Item.7Iela4GgVeO3LfAo",
+   "7": "Compendium.pf2e.spells-srd.Item.rsZ5c0AUyywe5yoK",
+   "8": "Compendium.pf2e.spells-srd.Item.iL6TujgTCtRRa0Y0",
+   "9": "Compendium.pf2e.spells-srd.Item.KPDHmmjJiw7PhTYF"
+  },
+  "osiris": {
+   "2": "Compendium.pf2e.spells-srd.Item.rthC6dGm3nNrt1xN",
+   "3": "Compendium.pf2e.spells-srd.Item.AMEu5zzLN7uCX645",
+   "6": "Compendium.pf2e.spells-srd.Item.u5FAOOXuqK7fLqKW",
+   "7": "Compendium.pf2e.spells-srd.Item.rsZ5c0AUyywe5yoK",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "sebek": {
+   "3": "Compendium.pf2e.spells-srd.Item.oUDNCArkQTdhllxD",
+   "5": "Compendium.pf2e.spells-srd.Item.zfn5RqAdF63neqpP",
+   "6": "Compendium.pf2e.spells-srd.Item.ayRXv0wQH00TTNZe",
+   "7": "Compendium.pf2e.spells-srd.Item.0EzLXIpPPH0LOKqt",
+   "8": "Compendium.pf2e.spells-srd.Item.0fjz8qc9NfkmWmJZ",
+   "9": "Compendium.pf2e.spells-srd.Item.r4HLQcYwB62bTayl"
+  },
+  "set": {
+   "2": "Compendium.pf2e.spells-srd.Item.X3dYByf3YmkcdwG0",
+   "3": "Compendium.pf2e.spells-srd.Item.DeF63UTmr7rchF60",
+   "6": "Compendium.pf2e.spells-srd.Item.0XP2XOxT9VSiXFDr",
+   "7": "Compendium.pf2e.spells-srd.Item.VTb0yI6P1bLkzuRr",
+   "8": "Compendium.pf2e.spells-srd.Item.wfleiawxsfhpRRwf",
+   "9": "Compendium.pf2e.spells-srd.Item.hq57j7Nif1zuQ2Ab"
+  },
+  "thoth": {
+   "3": "Compendium.pf2e.spells-srd.Item.ZYoC630tNGutgbE0",
+   "4": "Compendium.pf2e.spells-srd.Item.zvKWclOZ7A53DObE",
+   "5": "Compendium.pf2e.spells-srd.Item.m4Mc5XbdML92BKOE",
+   "7": "Compendium.pf2e.spells-srd.Item.rsZ5c0AUyywe5yoK",
+   "8": "Compendium.pf2e.spells-srd.Item.y2cQYLr5mljDSu1G",
+   "9": "Compendium.pf2e.spells-srd.Item.HHCgEEkeeShVQf8d"
+  },
+  "tiamat": {
+   "2": "Compendium.pf2e.spells-srd.Item.X3dYByf3YmkcdwG0",
+   "3": "Compendium.pf2e.spells-srd.Item.D5ZAWGqxml5xOiZb",
+   "5": "Compendium.pf2e.spells-srd.Item.fg5ZlSVXzGHNJfbO",
+   "7": "Compendium.pf2e.spells-srd.Item.O7ZEqWjwdKyo2CUv",
+   "8": "Compendium.pf2e.spells-srd.Item.8AMvNVOUEtxBCDvJ",
+   "9": "Compendium.pf2e.spells-srd.Item.2EIUqc8TCTQimggQ"
+  },
+  "bahamut": {
+   "2": "Compendium.pf2e.spells-srd.Item.jlOAXuIOM3YxZKmn",
+   "3": "Compendium.pf2e.spells-srd.Item.D5ZAWGqxml5xOiZb",
+   "4": "Compendium.pf2e.spells-srd.Item.Mv5L4201uk8hnAtD",
+   "7": "Compendium.pf2e.spells-srd.Item.4nEY2BcV85wavKLO",
+   "8": "Compendium.pf2e.spells-srd.Item.C2GYCH3TtUFqPfdX",
+   "9": "Compendium.pf2e.spells-srd.Item.2EIUqc8TCTQimggQ"
+  },
+  "kurtulmak": {
+   "3": "Compendium.pf2e.spells-srd.Item.KEagmnwgsSbGmkme",
+   "5": "Compendium.pf2e.spells-srd.Item.vuehhQN8gPSpqcEK",
+   "6": "Compendium.pf2e.spells-srd.Item.MLYTWHfewOpI3Cz7",
+   "7": "Compendium.pf2e.spells-srd.Item.yWySiasyPZcRoe4d",
+   "8": "Compendium.pf2e.spells-srd.Item.Oj1PJBMQD9vuwCv7",
+   "9": "Compendium.pf2e.spells-srd.Item.MJx7DmjsWYzDZ3a4"
+  },
+  "maglubiyet": {
+   "2": "Compendium.pf2e.spells-srd.Item.Oj36W4SwlVBMMdiX",
+   "4": "Compendium.pf2e.spells-srd.Item.tlcrVRqW1MSKJ5IC",
+   "5": "Compendium.pf2e.spells-srd.Item.GP3wewkQXEPrLxYj",
+   "7": "Compendium.pf2e.spells-srd.Item.8kJbiBEjMWG4VUjs",
+   "8": "Compendium.pf2e.spells-srd.Item.fBoiPXmcIO50OFFR",
+   "9": "Compendium.pf2e.spells-srd.Item.qDjeG6dxT4aEEC6J"
+  },
+  "hruggek": {
+   "3": "Compendium.pf2e.spells-srd.Item.lONs4r14LEBZRLLw",
+   "4": "Compendium.pf2e.spells-srd.Item.FArzEHTSaeZsuOaH",
+   "5": "Compendium.pf2e.spells-srd.Item.TCk2MDwf5L5OYjFC",
+   "7": "Compendium.pf2e.spells-srd.Item.0873MWM0qKDDv81O",
+   "8": "Compendium.pf2e.spells-srd.Item.uEyfLoFQsRKBRIcB",
+   "9": "Compendium.pf2e.spells-srd.Item.MJx7DmjsWYzDZ3a4"
+  },
+  "vaprak": {
+   "3": "Compendium.pf2e.spells-srd.Item.F9mA2Bg27QKniIdv",
+   "4": "Compendium.pf2e.spells-srd.Item.8M03UxGXjYyDFAoy",
+   "6": "Compendium.pf2e.spells-srd.Item.r7ihOgKv19eJQnik",
+   "7": "Compendium.pf2e.spells-srd.Item.O7ZEqWjwdKyo2CUv",
+   "8": "Compendium.pf2e.spells-srd.Item.8AMvNVOUEtxBCDvJ",
+   "9": "Compendium.pf2e.spells-srd.Item.4WS7HrFjwNvTn8T2"
+  },
+  "yeenoghu": {
+   "3": "Compendium.pf2e.spells-srd.Item.F9mA2Bg27QKniIdv",
+   "4": "Compendium.pf2e.spells-srd.Item.tlcrVRqW1MSKJ5IC",
+   "5": "Compendium.pf2e.spells-srd.Item.59NR1hA2jPSgg2sW",
+   "7": "Compendium.pf2e.spells-srd.Item.uc4I1diSSX6XYzb3",
+   "8": "Compendium.pf2e.spells-srd.Item.fBoiPXmcIO50OFFR",
+   "9": "Compendium.pf2e.spells-srd.Item.4WS7HrFjwNvTn8T2"
+  },
+  "sseth": {
+   "3": "Compendium.pf2e.spells-srd.Item.DCQHaLrYXMI37dvW",
+   "4": "Compendium.pf2e.spells-srd.Item.wLWMswY7aBHEFTRb",
+   "6": "Compendium.pf2e.spells-srd.Item.ayRXv0wQH00TTNZe",
+   "7": "Compendium.pf2e.spells-srd.Item.jBGAYmR0BkkbpJvG",
+   "8": "Compendium.pf2e.spells-srd.Item.8AMvNVOUEtxBCDvJ",
+   "9": "Compendium.pf2e.spells-srd.Item.pswdik31kuHEvdno"
+  },
+  "semuanya": {
+   "3": "Compendium.pf2e.spells-srd.Item.MNiT0dHol5fEcKlz",
+   "4": "Compendium.pf2e.spells-srd.Item.KhM8MhoUgoUjBMIz",
+   "6": "Compendium.pf2e.spells-srd.Item.YtBZq49N4Um1cwm7",
+   "7": "Compendium.pf2e.spells-srd.Item.XWqxMJpCT95A0dZs",
+   "8": "Compendium.pf2e.spells-srd.Item.U0hL0LLaprcnAyzC",
+   "9": "Compendium.pf2e.spells-srd.Item.Tc5NLaMu71vrGTJQ"
+  },
+  "sekolah": {
+   "3": "Compendium.pf2e.spells-srd.Item.T4QKmtYPeCgYxVGe",
+   "4": "Compendium.pf2e.spells-srd.Item.Y3G6Y6EDgCY0s3fq",
+   "6": "Compendium.pf2e.spells-srd.Item.K2bTUhucPyhXlzjw",
+   "7": "Compendium.pf2e.spells-srd.Item.0EzLXIpPPH0LOKqt",
+   "8": "Compendium.pf2e.spells-srd.Item.5uWwusDkfmOOlZjK",
+   "9": "Compendium.pf2e.spells-srd.Item.yLJROsQtyrPIKcDx"
+  },
+  "skerrit": {
+   "3": "Compendium.pf2e.spells-srd.Item.1HfusQ8NDWutGvMx",
+   "4": "Compendium.pf2e.spells-srd.Item.ygZHabZRS1ypucaw",
+   "6": "Compendium.pf2e.spells-srd.Item.JbAcSLu62TU1OgNF",
+   "7": "Compendium.pf2e.spells-srd.Item.XWqxMJpCT95A0dZs",
+   "8": "Compendium.pf2e.spells-srd.Item.U0hL0LLaprcnAyzC",
+   "9": "Compendium.pf2e.spells-srd.Item.pswdik31kuHEvdno"
+  },
+  "annam": {
+   "2": "Compendium.pf2e.spells-srd.Item.wzctak6BxOW8xvFV",
+   "3": "Compendium.pf2e.spells-srd.Item.ZYoC630tNGutgbE0",
+   "6": "Compendium.pf2e.spells-srd.Item.g2V4ID0pl1ZGAxZj",
+   "7": "Compendium.pf2e.spells-srd.Item.yWySiasyPZcRoe4d",
+   "8": "Compendium.pf2e.spells-srd.Item.Oj1PJBMQD9vuwCv7",
+   "9": "Compendium.pf2e.spells-srd.Item.KPDHmmjJiw7PhTYF"
+  },
+  "stronmaus": {
+   "2": "Compendium.pf2e.spells-srd.Item.jlOAXuIOM3YxZKmn",
+   "4": "Compendium.pf2e.spells-srd.Item.V8wXOsoejQhe6CyG",
+   "6": "Compendium.pf2e.spells-srd.Item.Cpj05laa7ogqGwS3",
+   "7": "Compendium.pf2e.spells-srd.Item.kk7JKox6MdGAWmCH",
+   "8": "Compendium.pf2e.spells-srd.Item.8hKW4mWQyLnkHVta",
+   "9": "Compendium.pf2e.spells-srd.Item.yLJROsQtyrPIKcDx"
+  },
+  "surtur": {
+   "2": "Compendium.pf2e.spells-srd.Item.ZxHC7V7HtjUsB8zH",
+   "4": "Compendium.pf2e.spells-srd.Item.YrzBLPLd3r9m6t1p",
+   "5": "Compendium.pf2e.spells-srd.Item.OYOCWWefZPEfp8Nl",
+   "7": "Compendium.pf2e.spells-srd.Item.XS7Wyh5YC0NWeWyB",
+   "8": "Compendium.pf2e.spells-srd.Item.0AZOIMRvZtePuGOw",
+   "9": "Compendium.pf2e.spells-srd.Item.jrBa9deU2ULFWvSl"
+  },
+  "thrym": {
+   "2": "Compendium.pf2e.spells-srd.Item.g90j3T60ScfWQZaf",
+   "3": "Compendium.pf2e.spells-srd.Item.it4ZsAi6XgvGcodc",
+   "6": "Compendium.pf2e.spells-srd.Item.nOVSmPZsCm1C1sI3",
+   "7": "Compendium.pf2e.spells-srd.Item.vFkz0gVBUT2gGnm1",
+   "8": "Compendium.pf2e.spells-srd.Item.BKIet436snMNcnez",
+   "9": "Compendium.pf2e.spells-srd.Item.r4HLQcYwB62bTayl"
+  },
+  "grolantor": {
+   "3": "Compendium.pf2e.spells-srd.Item.F9mA2Bg27QKniIdv",
+   "5": "Compendium.pf2e.spells-srd.Item.nDgrpbKICpjUz372",
+   "6": "Compendium.pf2e.spells-srd.Item.ayRXv0wQH00TTNZe",
+   "7": "Compendium.pf2e.spells-srd.Item.uc4I1diSSX6XYzb3",
+   "8": "Compendium.pf2e.spells-srd.Item.8AMvNVOUEtxBCDvJ",
+   "9": "Compendium.pf2e.spells-srd.Item.4WS7HrFjwNvTn8T2"
+  },
+  "hiatea": {
+   "2": "Compendium.pf2e.spells-srd.Item.BBvV7qoXGdw09q1C",
+   "4": "Compendium.pf2e.spells-srd.Item.KhM8MhoUgoUjBMIz",
+   "6": "Compendium.pf2e.spells-srd.Item.YtBZq49N4Um1cwm7",
+   "7": "Compendium.pf2e.spells-srd.Item.XWqxMJpCT95A0dZs",
+   "8": "Compendium.pf2e.spells-srd.Item.U0hL0LLaprcnAyzC",
+   "9": "Compendium.pf2e.spells-srd.Item.Tc5NLaMu71vrGTJQ"
+  },
+  "iallanis": {
+   "2": "Compendium.pf2e.spells-srd.Item.CLThxp8Qf43IQ3Sb",
+   "5": "Compendium.pf2e.spells-srd.Item.3526YUgCvB5ZsKuX",
+   "6": "Compendium.pf2e.spells-srd.Item.u5FAOOXuqK7fLqKW",
+   "7": "Compendium.pf2e.spells-srd.Item.ggtZTxeyEnDYbt6f",
+   "8": "Compendium.pf2e.spells-srd.Item.kWDt0JcKPgX6MvdD",
+   "9": "Compendium.pf2e.spells-srd.Item.m815cJACTzePdZAG"
+  },
+  "skoraeus": {
+   "2": "Compendium.pf2e.spells-srd.Item.aXoh6OQAL57lgh0a",
+   "3": "Compendium.pf2e.spells-srd.Item.YZiPAxdZFYXu6BvA",
+   "5": "Compendium.pf2e.spells-srd.Item.kOa055FIrO9Smnya",
+   "7": "Compendium.pf2e.spells-srd.Item.yWySiasyPZcRoe4d",
+   "8": "Compendium.pf2e.spells-srd.Item.x7SPrsRxGb2Vy2nu",
+   "9": "Compendium.pf2e.spells-srd.Item.TbYqDhlNRiWHe146"
+  },
+  "eadro": {
+   "2": "Compendium.pf2e.spells-srd.Item.9XHmC2JgTUIQ1CCm",
+   "3": "Compendium.pf2e.spells-srd.Item.LNOwaJAkCfsgTKgV",
+   "6": "Compendium.pf2e.spells-srd.Item.K2bTUhucPyhXlzjw",
+   "7": "Compendium.pf2e.spells-srd.Item.0EzLXIpPPH0LOKqt",
+   "8": "Compendium.pf2e.spells-srd.Item.0fjz8qc9NfkmWmJZ",
+   "9": "Compendium.pf2e.spells-srd.Item.r4HLQcYwB62bTayl"
+  },
+  "nymiel": {
+   "1": "Compendium.pf2e.spells-srd.Item.5LYi9Efs6cko4GGL",
+   "4": "Compendium.pf2e.spells-srd.Item.XYp8htNTPkw8LLUn",
+   "5": "Compendium.pf2e.spells-srd.Item.3E1p58MNQMO4GAxt",
+   "7": "Compendium.pf2e.spells-srd.Item.rsZ5c0AUyywe5yoK",
+   "8": "Compendium.pf2e.spells-srd.Item.rwCh2qTYPA44KEoK",
+   "9": "Compendium.pf2e.spells-srd.Item.HHCgEEkeeShVQf8d"
+  },
+  "rougar": {
+   "2": "Compendium.pf2e.spells-srd.Item.mLAYvbafVKfBgEhz",
+   "4": "Compendium.pf2e.spells-srd.Item.D6BcAoWFxHYTKwVZ",
+   "6": "Compendium.pf2e.spells-srd.Item.OdqM06M0wDUqZWiR",
+   "7": "Compendium.pf2e.spells-srd.Item.G56DJkxlUjFv0C4Z",
+   "8": "Compendium.pf2e.spells-srd.Item.y2cQYLr5mljDSu1G",
+   "9": "Compendium.pf2e.spells-srd.Item.HHCgEEkeeShVQf8d"
   }
  }
 }

@@ -28,6 +28,7 @@
     </div>
   </div>
   {{#if copia}}<p class="tm-aviso">Você abriu um exemplar já entregue. Salvar muda o livro do compêndio; para a mudança chegar a este exemplar, entregue outro.</p>{{/if}}
+  <a class="rotr-guia-link" data-guia-ia="livro"><i class="fa-solid fa-robot"></i> Como pedir isto para uma IA</a>
   <details class="tm-escrita" {{#if l.pre}}open{{/if}}><summary>Prefácio</summary><textarea data-c="pre" rows="6">{{l.pre}}</textarea>
     <small>Cada linha é um parágrafo. Comece com <b>&gt;</b> para um relato ("&gt; texto — quem contou"), <b>!</b> para um acontecimento ("! 4707 AR | o que houve") e <b>?</b> para uma nota ao jogador, fora do personagem.</small></details>
   <datalist id="tm-tracos">{{#each tracos}}<option value="{{id}}">{{nome}}</option>{{/each}}</datalist>

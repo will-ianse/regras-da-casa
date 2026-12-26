@@ -7,6 +7,7 @@ import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 import { registrarDadosBestiario, registrarSocketBestiario, registrarEncontro, opcoes, souGMAtivo, acharPorChave } from "./dados.js";
 import { abrirBestiario, redesenharBestiario, escolherFormas, registrarFormas, editarOpcoes } from "./janela.js";
 import { pedirTeste, aoRenderizarRK, aoCriarRolagem, testeFimDeCombate } from "./recordar.js";
+import { escolherInfos } from "./escolher.js";
 import { chaveDoAtor } from "./ficha.js";
 import { itemCabecalho } from "../../../rotr-sistemas-casa/scripts/cabecalho.js";
 
@@ -76,10 +77,10 @@ export function registrarBestiarioReady() {
     ev.preventDefault();
     abrirBestiario(a.dataset.btAbrir);
   });
-  return { abrir: abrirBestiario, registrar: registrarEncontro, opcoes: editarOpcoes, pedirTeste };
+  return { abrir: abrirBestiario, registrar: registrarEncontro, opcoes: editarOpcoes, pedirTeste, escolher: escolherInfos };
 }
 
-Hooks.on("renderChatMessageHTML", (m, html) => { if (ligada("bestiario")) aoRenderizarRK(m, html, abrirBestiario); });
+Hooks.on("renderChatMessageHTML", (m, html) => { if (ligada("bestiario")) aoRenderizarRK(m, html, (id, o) => escolherInfos(id, { n: o.revelar, quem: o.quem })); });
 
 /** Mestre: adiciona ao bestiário pelo token ou pela ficha. */
 async function adicionarDoAtor(actor, tokenDoc = null) {

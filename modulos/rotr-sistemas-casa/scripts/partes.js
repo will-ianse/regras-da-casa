@@ -9,28 +9,34 @@ import { MODULO } from "./essencia/config.js";
 export const PARTES = [
   { id: "essencia", modulo: "rotr-durabilidade", nome: "Pedras de Essência", icone: "fa-gem",
     dica: "Janela Essência nos NPCs, extração pelo chat, ação Extrair Essência nas fichas.",
-    configs: ["acaoJogadores", "imagensMenu", "usarCatalogo", "pedraOculta"] },
+    configs: ["acaoJogadores", "imagensMenu", "usarCatalogo", "pedraOculta"],
+    sai: "o botão Extrair pedra (Saque e clique direito no token), a ação nas fichas e a pedra no Bestiário. Ficam: materiais, desgaste e forja." },
   { id: "lojas", modulo: "regras-casa-cidade", nome: "Lojas", icone: "fa-store",
     dica: "Lojas, encomendas, caixa, cartas de crédito, compra dos jogadores (Shift+J). Sem ela, os cartões perdem o botão Pedir.",
-    configs: ["lojasAbas", "espacosaConserva"] },
+    configs: ["lojasAbas", "espacosaConserva"],
+    sai: "as lojas do grupo, os pedidos e o botão Pedir nos cartões. As pessoas e as cidades continuam." },
   { id: "casa", modulo: "regras-casa-companhia", nome: "Casas de companhia (estadias)", icone: "fa-heart",
     dica: "Livro da casa (coração na barra, Shift+L), pedidos de estadia, bênçãos e Editor da Casa.",
     configs: ["editorMenu", "casaAberta", "tetoPV", "debitarMoedas"] },
   { id: "conhecidos", modulo: "regras-casa-cidade", nome: "Pessoas que conhecemos", icone: "fa-address-book",
     dica: "Cartões de NPC, apresentar aos jogadores, duplo clique no token, cartões do grupo (Shift+K, Shift+C).",
-    configs: ["conhecidosGrupo", "conhecidosPastaImagens"] },
+    configs: ["conhecidosGrupo", "conhecidosPastaImagens"],
+    sai: "os cartões de NPC e os nomes ligados a eles nas missões e nas cidades." },
   { id: "bestiario", modulo: "regras-casa-bestiario", nome: "Bestiário", icone: "fa-dragon",
     dica: "Criaturas que o grupo encontrou, com o que já sabem; Recordar Conhecimento pelo chat (Shift+B).",
-    configs: [] },
+    configs: [],
+    sai: "a janela e o Recordar Conhecimento pelo chat. Os livros de bestiário ficam sem onde anotar o que ensinam." },
   { id: "livros", modulo: "regras-casa-bestiario", nome: "Livros (receitas e bestiários)", icone: "fa-book-open",
     dica: "Compêndio \"Livros da casa\": livros de receitas ensinam fórmulas (1 dia de folga por capítulo) e livros de bestiário contam das criaturas por alto, com teste de estudo para ter certeza. O Mestre cria outros na aba Itens.",
-    configs: ["livrosCenario"] },
+    configs: ["livrosCenario"],
+    sai: "ler, estudar e copiar receitas de livros. Os livros que já estão nas fichas viram itens comuns." },
   { id: "missoes", modulo: "regras-casa-cidade", nome: "Quadro de missões", icone: "fa-scroll",
     dica: "Murais (um por taverna) com missões em pergaminhos; jogador pede, Mestre aprova e paga a recompensa (Shift+M).",
     configs: [] },
   { id: "grupo", modulo: "regras-casa-grupo", nome: "Ficha do grupo", icone: "fa-people-group",
     dica: "Ficha própria para o ator de grupo (escolha em \"Folha\" no topo da ficha): personagens, montarias e companheiros, estoque, viagem, conquistas e aflições. A ficha do PF2e continua disponível.",
-    configs: ["heroiTroca", "imprimirJogadores", "xpSugerir"] },
+    configs: ["heroiTroca", "imprimirJogadores", "xpSugerir", "xpEsconder"],
+    sai: "a nossa ficha de grupo, com a barra de XP. A do PF2e volta. O estoque é o mesmo e não se perde." },
   { id: "cidades", modulo: "regras-casa-cidade", nome: "Caderno da Cidade", icone: "fa-map-location-dot",
     dica: "Mapa de cada cidade com pinos, lista dos locais, pessoas e lojas de cada um; o Mestre libera local por local (Shift+U).",
     configs: [] },
@@ -49,12 +55,17 @@ export const PARTES = [
   { id: "voz", modulo: "rotr-sistemas-casa", nome: "Quem fala no chat", icone: "fa-comment-dots",
     dica: "Uma barra em cima da caixa do chat mostra e escolhe quem fala no que você digita. O Mestre começa sempre como ele mesmo, mesmo com um token selecionado, e a barra muda de cor quando fala como outro. Ações e rolagens das fichas não são mexidas. Substitui o Speak As; fica parada enquanto ele estiver ligado. No Cautious Gamemaster's Pack, deixe o \"GM Speaker mode\" em Default: o modo \"Always out-of-character\" apaga de quem foi cada ação.",
     configs: ["vozVolta"] },
-  { id: "deslocamentos", modulo: "regras-casa-combate", nome: "Deslocamentos na ficha", icone: "fa-person-running",
-    dica: "Deslocamentos (terrestre, voo, natação, escalada, escavação, viagem) na lateral da ficha do personagem, em pés e metros, com a montaria de quem está montado. Substitui o PF2e Speeds in Sidebar. Também a régua do movimento colorida pelas ações (verde, amarela, vermelha, roxa) e o movimento dividido (entrar, atacar e sair) e guardado, e o token que desvia sozinho dos obstáculos.",
-    configs: ["reguaCores", "reguaCoresLista", "dividirMovimento", "guardarMovimento", "guardarPct", "guardarReacao", "foraDoTurno", "mestreForaDoTurno", "presoAoAndar", "acoesTurno", "desviar"] },
+  { id: "deslocamentos", modulo: "regras-casa-combate", nome: "Deslocamentos na ficha", icone: "fa-shoe-prints",
+    dica: "Deslocamentos (terrestre, voo, natação, escalada, escavação, viagem) na lateral da ficha do personagem, em pés e metros, com a montaria de quem está montado. Substitui o PF2e Speeds in Sidebar.",
+    configs: [] },
+  { id: "movimento", herda: "deslocamentos", modulo: "regras-casa-combate", nome: "Movimento no mapa", icone: "fa-person-running",
+    dica: "Régua colorida pelas ações (verde, amarela, vermelha, roxa), token que desvia sozinho dos obstáculos, entrar, atacar e sair, movimento guardado e o que fazer com quem anda fora do turno.",
+    configs: ["reguaCores", "reguaCoresLista", "dividirMovimento", "guardarMovimento", "guardarPct", "guardarReacao", "foraDoTurno", "mestreForaDoTurno", "presoAoAndar", "acoesTurno", "desviar"],
+    sai: "tudo isso de uma vez. Para tirar só uma coisa, abra os ajustes." },
   { id: "acoes", modulo: "regras-casa-combate", nome: "Contador de ações", icone: "fa-stopwatch",
     dica: "Conta sozinho as ações, a reação e a penalidade por ataque múltiplo de cada um, pelo chat e pelo movimento, no rastreador de combate e no PF2e HUD. Botão direito desfaz e devolve o que foi gasto. Fica parado enquanto o PF2e Automated Action Tracker estiver ligado.",
-    configs: ["acoesNoRastreador", "acoesNoHud", "acoesDesfazer", "acoesDevolver", "acoesCondicoes", "acoesSustentar", "acoesAvisaPassou", "acoesAvisaSobrou"] },
+    configs: ["acoesNoRastreador", "acoesNoHud", "acoesDesfazer", "acoesDevolver", "acoesCondicoes", "acoesSustentar", "acoesAvisaPassou", "acoesAvisaSobrou"],
+    sai: "a contagem no rastreador e no HUD, e o desfazer pelo contador." },
   { id: "hud", modulo: "regras-casa-combate", nome: "Cores do HUD e ícones de ação", icone: "fa-palette",
     dica: "Temas de cor para o PF2e HUD, ícones e botões coloridos (cada um escolhe nas configurações) e o símbolo do custo nas ações sem arte própria. Substitui o PF2e HUD Colors e o PF2E Smart Action Icons.",
     configs: ["iconesAcao", "hudTema", "hudIcones", "hudBotoes"] },
@@ -63,7 +74,8 @@ export const PARTES = [
     configs: ["registroMostrar", "registroJogadores", "registroNpcs", "registroDias"] },
   { id: "pedidos", modulo: "regras-casa-oficina", nome: "Central de pedidos", icone: "fa-hand-point-up",
     dica: "O Mestre pede ações, testes e salvamentos ao grupo ou aos tokens selecionados, em público, privado ou cego, com a regra junto; põe e tira condições e vê num placar quem já rolou. Os jogadores também podem pedir uma ação, e o Mestre aceita ou recusa.",
-    configs: ["pedidosJogador"] },
+    configs: ["pedidosJogador", "pedidosNaFicha"],
+    sai: "a janela de pedidos, o atalho na ficha e os pedidos dos jogadores." },
   { id: "encontros", modulo: "regras-casa-oficina", nome: "Construtor de encontros (Mestre)", icone: "fa-chess-knight",
     dica: "Monta o encontro, dá um papel a cada criatura (linha de frente, flanqueador, atirador, conjurador, chefe, lacaio), sugere onde cada uma começa conforme as paredes e a entrada do grupo, e abre o combate.",
     configs: [] },
@@ -75,19 +87,30 @@ export const PARTES = [
     configs: [] },
   { id: "obstaculos", modulo: "regras-casa-combate", nome: "Obstáculos, vãos e queda", icone: "fa-person-falling",
     dica: "Muretas, cercas e buracos marcados na Oficina de mapas param o token e perguntam como passar; queda com o que a ficha amortece; aviso de Tumble Through.",
-    configs: ["obstaculos", "obstaculosCD", "criaturasDificeis", "quedaAcrobacia", "avisoTumble", "travaTumble"] },
+    configs: ["obstaculos", "obstaculosCD", "criaturasDificeis", "quedaAcrobacia", "avisoTumble", "travaTumble"],
+    sai: "parar em mureta e buraco, a queda e o aviso de Tumble Through. O que foi marcado no mapa continua guardado." },
   { id: "traducao", modulo: "regras-casa-traducao", nome: "Tradução para o português", icone: "fa-language",
     dica: "Traduz com o Gemini as fichas de monstros, magias, itens e diários que estão em inglês. O texto traduzido aparece por cima do original, que não muda, e cada um alterna com Alt + T.",
-    configs: ["traducaoVer"] },
+    configs: ["traducaoVer"],
+    sai: "o texto em português por cima dos originais. As traduções feitas continuam guardadas." },
   { id: "cozinha", modulo: "regras-casa-grupo", precisa: "regras-casa-cidade", nome: "Cozinha de monstros", icone: "fa-utensils",
     dica: "Destrinchar os inimigos caídos, cozinhar no acampamento e guardar as receitas descobertas num caderno. O que cada prato faz depende da criatura e do modo de preparo. Usa o estoque da ficha do grupo.",
-    configs: ["cozinhaJogadores"] },
+    configs: ["cozinhaJogadores"],
+    sai: "Destrinchar (aqui e na janela do Saque), cozinhar no acampamento e copiar receitas dos livros de cozinha. Ficam: Saque, Esfolar e glândulas." },
   { id: "saque", modulo: "regras-casa-grupo", nome: "Saque de corpos e baús", icone: "fa-sack",
     dica: "O Mestre prepara e libera os corpos caídos; os jogadores pegam moedas, itens e bugigangas numa janela só, com Extrair pedra, Destrinchar e Esfolar. Os baús do PF2e abrem na mesma janela.",
-    configs: ["saqueQuanto", "saqueAvisar", "saqueClique", "saqueFicha"] },
+    configs: ["saqueQuanto", "saqueAvisar", "saqueClique", "saqueFicha"],
+    sai: "revistar corpos, Esfolar e recolher glândulas. Os baús voltam para a ficha do PF2e. Destrinchar continua na Cozinha." },
+  { id: "saqueSortear", dentro: "saque", modulo: "regras-casa-grupo", nome: "Sortear moedas e bugigangas sozinho", icone: "fa-dice",
+    dica: "Ao abrir ou liberar um corpo, o módulo já sorteia. Desligado, o corpo traz só o que está na ficha da criatura, e o botão Sortear continua na janela para quando você quiser.",
+    configs: [] },
+  { id: "saqueCouro", dentro: "saque", modulo: "regras-casa-grupo", nome: "Esfolar e recolher glândulas", icone: "fa-scroll",
+    dica: "Tirar couro, veneno e glândulas dos corpos, com teste de perícia.",
+    configs: [] },
   { id: "viagem", modulo: "regras-casa-grupo", nome: "Mapa de viagem", icone: "fa-route",
     dica: "Num mapa de região, o Mestre marca escala, cidades, estradas, rios e terrenos, à mão ou deixando o módulo reconhecer o desenho do mapa. Todos traçam rotas e veem distância, dias de viagem, onde acampam e se a comida dá. O token do grupo anda pela rota.",
-    configs: [] },
+    configs: [],
+    sai: "as rotas, os pinos e o andar do grupo no mapa. O que foi marcado continua guardado." },
   { id: "diario", modulo: "regras-casa-cidade", nome: "Diário com abas", icone: "fa-book",
     dica: "Os diários abrem numa janela só, com abas (J). Desligado, voltam ao padrão do Foundry.",
     configs: ["diarioAbas", "diarioAbasJogador", "diarioFonteMax"] },
@@ -105,7 +128,9 @@ export const PARTES = [
 /** Estado de cada parte: ligada, a não ser que tenha sido salva como false. */
 export function estadoPartes(salvo) {
   const s = salvo && typeof salvo === "object" ? salvo : {};
-  return Object.fromEntries(PARTES.map(p => [p.id, s[p.id] !== false]));
+  const r = Object.fromEntries(PARTES.map(p => [p.id, (s[p.id] ?? (p.herda ? s[p.herda] : undefined)) !== false]));
+  for (const p of PARTES) if (p.dentro && !r[p.dentro]) r[p.id] = false; // a de dentro não vive sem a de fora
+  return r;
 }
 
 /** Chaves das configurações que somem da tela de Configurações (partes desligadas). */
@@ -149,14 +174,14 @@ export function registrarPartes() {
   });
 }
 
-const lerSalvo = () => { try { return game.settings.get(MODULO, "partes"); } catch { return {}; } };
+export const lerSalvo = () => { try { return game.settings.get(MODULO, "partes"); } catch { return {}; } };
 
 /** A parte está ligada? (lida a cada chamada; mudar pede recarregar a página) */
 export const ligada = (id) => { const p = PARTES.find(x => x.id === id); return !!p && instalada(p) && estadoPartes(lerSalvo())[id] !== false; };
 
-const ativo = (id) => !id || !!game.modules.get(id)?.active;
+export const ativo = (id) => !id || !!game.modules.get(id)?.active;
 /** O módulo da parte (e o de que ela depende) está ligado neste mundo? */
-const instalada = (p) => ativo(p.modulo) && ativo(p.precisa);
+export const instalada = (p) => ativo(p.modulo) && ativo(p.precisa);
 
 /** Os módulos da família, para oferecer os que estão instalados e desligados. */
 export const FAMILIA = { "regras-casa-cidade": "Cidade e Diário", "regras-casa-grupo": "Grupo e Viagem", "regras-casa-bestiario": "Bestiário e Livros", "regras-casa-combate": "Combate e Fichas", "regras-casa-oficina": "Oficina do Mestre", "regras-casa-traducao": "Tradução", "regras-casa-companhia": "Casas de Companhia", "rotr-durabilidade": "Materiais e Forja", "rotr-campanha": "Campanha (só do Mestre)" };
@@ -206,29 +231,5 @@ export async function confirmarRecarregar() {
   if (r === "todos") recarregarTodos(); else if (Array.isArray(r) && r.length) recarregarAlguns(r);
 }
 
-export async function escolherPartes() {
-  const estado = estadoPartes(lerSalvo());
-  const h = foundry.utils.escapeHTML;
-  const aqui = PARTES.filter(instalada), linhas = aqui.map(p => `<label class="rotr-parte">
-      <input type="checkbox" name="${p.id}" ${estado[p.id] ? "checked" : ""}>
-      <i class="fa-solid ${p.icone}"></i>
-      <span><b>${h(p.nome)}</b><small>${h(p.dica)}</small></span></label>`).join("");
-  const r = await foundry.applications.api.DialogV2.wait({
-    window: { title: "Partes do módulo", icon: "fa-solid fa-toggle-on" },
-    classes: ["rotr-dlg", "rotr-partes"], position: { width: 520 },
-    content: `<p class="rotr-partes-aviso">Desligar só esconde a parte: cartões, lojas, encomendas e pedras guardados continuam no mundo. Mudar recarrega a página de todos.</p>${linhas}`,
-    buttons: [
-      { action: "salvar", label: "Salvar e recarregar", icon: "fa-solid fa-floppy-disk", default: true,
-        callback: (ev, b, dlg) => ({ ...estado, ...Object.fromEntries(aqui.map(p => [p.id, !!dlg.element.querySelector(`[name="${p.id}"]`)?.checked])) }) },
-      { action: "recarregar", label: "Recarregar a página de todos", icon: "fa-solid fa-arrows-rotate" },
-      { action: "fechar", label: "Cancelar" }
-    ],
-    rejectClose: false
-  });
-  if (r === "recarregar") return recarregarTodos();
-  if (!r || typeof r !== "object") return;
-  if (aqui.every(p => r[p.id] === estado[p.id])) return;
-  await game.settings.set(MODULO, "partes", r);
-  game.socket.emit(`module.${MODULO}`, { tipo: "partes-recarregar" });
-  foundry.utils.debouncedReload();
-}
+/** Janela de ligar e desligar (Mestre). modulo: já abre naquele módulo. */
+export const escolherPartes = async (modulo = "") => { if (!game.user.isGM) return ui.notifications.warn("Só o Mestre liga e desliga partes."); return (await import("./partes-janela.js")).abrirPartes(modulo); };

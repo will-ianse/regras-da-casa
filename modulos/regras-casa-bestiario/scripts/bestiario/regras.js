@@ -140,3 +140,35 @@ export function escolherQuemRola(pcs, slugs, modo, aleatorio = Math.random) {
   }
   return escolha;
 }
+
+// ---- O que o Mestre pode contar -------------------------------------------------
+/** Assuntos do Recordar Conhecimento, na ordem em que costumam interessar. `util`: entra no sorteio. */
+export const TEMAS = [
+  { id: "fraco", nome: "Pontos fracos", icone: "fa-heart-crack", ok: (i) => i.bloco === "fraq" },
+  { id: "defesa", nome: "Resistências e imunidades", icone: "fa-shield-halved", ok: (i) => ["res", "imu"].includes(i.bloco) },
+  { id: "habilidade", nome: "Habilidades e magias", icone: "fa-wand-sparkles", ok: (i) => ["acao", "pass", "mag"].includes(i.bloco) },
+  { id: "ataque", nome: "Ataques", icone: "fa-khanda", ok: (i) => ["atq", "atqd"].includes(i.bloco) },
+  { id: "numero", nome: "CA, PV e salvamentos", icone: "fa-hashtag", ok: (i) => i.bloco === "lado" },
+  { id: "sentido", nome: "Sentidos, deslocamento e perícias", icone: "fa-eye", ok: (i) => ["sent", "desl", "per", "atr"].includes(i.bloco) },
+  { id: "quem", nome: "O que ela é", icone: "fa-dragon", ok: (i) => ["nome", "img", "nivel", "cab", "traco", "saber", "familia", "pedra"].includes(i.bloco) }
+];
+export const temaDe = (i) => TEMAS.find(t => t.ok(i))?.id ?? "quem";
+/** Vale sortear? "Nenhuma", atributos, traços e a imagem ficam só para a escolha à mão. */
+const sorteavel = (i) => !i.k.endsWith("_nenhuma") && !["atr", "traco", "img", "cab", "atqd", "familia"].includes(i.bloco);
+/** Itens ainda escondidos, por assunto: [{ tema, itens }]. */
+export function porTema(itens, revelado = {}) {
+  const livres = itens.filter(i => !(i.k in revelado));
+  return TEMAS.map(t => ({ ...t, itens: livres.filter(i => temaDe(i) === t.id) })).filter(t => t.itens.length);
+}
+/** Sorteia `n` opções, cada uma de um assunto diferente enquanto der. `fora`: chaves que não devem voltar se houver outras. */
+export function sortearOpcoes(itens, revelado = {}, n = 3, { fora = [], aleatorio = Math.random } = {}) {
+  const tirar = (l) => l.splice(Math.floor(aleatorio() * l.length), 1)[0], out = [];
+  for (const livres of [itens.filter(i => !(i.k in revelado) && sorteavel(i) && !fora.includes(i.k)), itens.filter(i => !(i.k in revelado) && sorteavel(i))]) {
+    let montes = [];
+    while (out.length < n) {
+      if (!montes.length) { montes = TEMAS.map(t => livres.filter(i => temaDe(i) === t.id && !out.includes(i))).filter(l => l.length); if (!montes.length) break; }
+      const monte = tirar(montes); out.push(tirar(monte));
+    }
+  }
+  return out.map(i => i.k);
+}
