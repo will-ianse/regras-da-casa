@@ -2,6 +2,25 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.3.0",
+      "data": "25/12/2026",
+      "itens": [
+        "**Calendário da mesa**: clique no relógio para ver o mês, as festas, os eventos e o clima do dia.",
+        "**Caderno dos personagens**: cartas, bilhetes, mapas e objetos que o grupo recebeu, num lugar só, com os lugares, as pessoas e as missões que vocês já conhecem.",
+        "**Saque**: corpos e baús liberados pelo Mestre abrem numa janela só. Dá para pegar, dividir as moedas, mandar ao estoque, esfolar e tirar glândulas.",
+        "**Pedir uma ação**: na Central de pedidos, escolha a ação, leia a regra e peça ao Mestre.",
+        "**Mapa de viagem**: distâncias em quilômetros, velocidades diferentes no mar, rio abaixo e rio acima, e uma tabela com o que cada terreno faz no tempo da viagem.",
+        "**Forja**: arraste uma fórmula da ficha para a calculadora; cada fórmula mostra CD, tempo e custo.",
+        "**Livros e cozinha**: livros novos de receitas de itens e de comida; as receitas do seu caderno podem ser editadas.",
+        "**Traços dos materiais**: o item mostra o que o material faz. Adamante ignora parte da Dureza e mitril pesa menos.",
+        "**Lojas por cidade**: a lista mostra em que cidade fica cada loja.",
+        "**Mesa**: deixe o mouse parado num token para ver a imagem de perto; aviso ao andar fora do turno ou agarrado; botão direito no chat para pedir as ações de volta.",
+        "**Ícones**: os botões da casa ficam num painel só, na ordem que você quiser.",
+        "**Anotações do grupo**: o texto que você está escrevendo não se perde mais ao recarregar a página.",
+        "**Tradução**: o tamanho Medium aparece como Médio."
+      ]
+    },
+    {
       "versao": "1.0.0",
       "data": "23/12/2026",
       "itens": [

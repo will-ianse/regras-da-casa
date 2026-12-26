@@ -2,7 +2,7 @@
   "id": "rotr-durabilidade",
   "title": "Regras da Casa — Materiais e Forja",
   "description": "Durabilidade, materiais por grau, forja e runas; Pedras de Essência extraídas das criaturas. Para PF2e.",
-  "version": "1.9.1",
+  "version": "1.10.0",
   "authors": [
     {
       "name": "Ianse"
@@ -27,7 +27,7 @@
         "id": "rotr-sistemas-casa",
         "type": "module",
         "compatibility": {
-          "minimum": "1.0.0"
+          "minimum": "1.3.0"
         }
       }
     ]

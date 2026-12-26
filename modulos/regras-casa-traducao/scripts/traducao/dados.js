@@ -65,7 +65,7 @@ const PULA = "input, textarea, select, option, prose-mirror, [contenteditable=tr
 /** Nomes de deuses não se traduzem ("Bane" também é uma magia): janelas dos Reinos e do Panteão, e o lugar da divindade na ficha. */
 const DEUSES = "[id^=reinos], [class*=reinos], [class*=panteao], [data-item-type=deity], .deity, .rl-deuses";
 /** Onde aparece o nome de um item e onde aparece um tamanho. */
-const TITULO = "[data-item-id], [data-entry-id], [data-uuid], .directory-item, .compendium, .item-name, .window-title, .item-sheet header, .chat-message header, .chat-message h3, .chat-message h4", TAMANHO = ".traits, .tags, .tag, tagify-tags, [class*=size], [data-trait], [data-tooltip*=ActorSize]";
+const TITULO = "h1, h2, h3, h4, .window-title, .name, .item-name, .entry-name, .content-link, .directory-item a, [data-item-id] a", TAMANHO = ".traits, .tags, .tag, tagify-tags, [class*=size], [data-trait], [data-tooltip*=ActorSize]";
 /** Troca nomes inteiros (títulos, linhas da ficha). O original fica no title. */
 export function trocarNomes(raiz) {
   if (!mapa.n.size || !mostrando() || !raiz?.querySelectorAll) return; const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), l = []; let n;

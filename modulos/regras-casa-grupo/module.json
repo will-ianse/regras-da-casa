@@ -1,8 +1,8 @@
 {
   "id": "regras-casa-grupo",
   "title": "Regras da Casa — Grupo e Viagem",
-  "description": "Ficha do grupo com estoque, montarias, vigília e folga; mapa de viagem com rotas e dias; cozinha de monstros. Para PF2e.",
-  "version": "1.0.1",
+  "description": "Ficha do grupo com estoque, montarias, vigília e folga; mapa de viagem com rotas, rios e dias; saque de corpos e baús; barra de XP do grupo; cozinha de monstros. Para PF2e.",
+  "version": "1.1.0",
   "authors": [
     {
       "name": "Ianse"
@@ -27,7 +27,7 @@
         "id": "rotr-sistemas-casa",
         "type": "module",
         "compatibility": {
-          "minimum": "1.0.0"
+          "minimum": "1.3.0"
         }
       }
     ],

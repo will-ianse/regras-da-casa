@@ -2,7 +2,7 @@
   "id": "regras-casa-bestiario",
   "title": "Regras da Casa — Bestiário e Livros",
   "description": "Bestiário preenchido pelo grupo, Recordar Conhecimento pelo chat e livros de receitas, de criaturas e de histórias. Para PF2e.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "authors": [
     {
       "name": "Ianse"
@@ -27,7 +27,7 @@
         "id": "rotr-sistemas-casa",
         "type": "module",
         "compatibility": {
-          "minimum": "1.0.0"
+          "minimum": "1.3.0"
         }
       }
     ]

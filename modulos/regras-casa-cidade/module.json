@@ -1,8 +1,8 @@
 {
   "id": "regras-casa-cidade",
   "title": "Regras da Casa — Cidade e Diário",
-  "description": "Lojas com encomenda, caixa e negociação; Pessoas que conhecemos; Caderno da Cidade; Quadro de missões; Diário com abas; anotações do grupo. Para PF2e.",
-  "version": "1.0.1",
+  "description": "Lojas com encomenda, caixa e negociação; Pessoas que conhecemos; Caderno da Cidade; Quadro de missões; Diário com abas; Caderno dos personagens; anotações do grupo. Para PF2e.",
+  "version": "1.1.0",
   "authors": [
     {
       "name": "Ianse"
@@ -27,7 +27,7 @@
         "id": "rotr-sistemas-casa",
         "type": "module",
         "compatibility": {
-          "minimum": "1.0.0"
+          "minimum": "1.3.0"
         }
       }
     ]

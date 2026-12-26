@@ -10,6 +10,11 @@ Reinos Esquecidos by Ianse is unofficial Fan Content permitted under the Fan Con
 
 Os créditos dos emblemas estão em `modulos/reinos-esquecidos/CREDITOS.txt`.
 
+## Achar a figura (Oficina de tokens)
+
+- U²-Net, versão pequena (`modelos/u2netp.onnx`), de Xuebin Qin e colegas: licença Apache 2.0, https://github.com/xuebinqin/U-2-Net. Arquivo publicado pelo projeto rembg.
+- ONNX Runtime Web, da Microsoft: licença MIT. É carregado de cdn.jsdelivr.net, não vem junto.
+
 ## Foundry
 
 Foundry Virtual Tabletop e o sistema PF2e pertencem aos seus autores; estes módulos não têm ligação oficial com eles.
