@@ -1,6 +1,6 @@
 // Tradução — o arquivo de traduções do mundo, o que há para traduzir em cada documento e a troca na tela.
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { chave, ehIngles } from "./regras.js";
+import { chave, ehIngles, naTela, TAMANHOS } from "./regras.js";
 const FP = () => foundry.applications.apps.FilePicker.implementation, PASTA = () => `worlds/${game.world.id}/traducoes`, ARQ = "pt-br.json";
 let mapa = { t: new Map(), n: new Map() };
 export const quantas = () => ({ textos: mapa.t.size, nomes: mapa.n.size });
@@ -64,11 +64,16 @@ export function faltam(docs) { const vistos = new Set(), o = []; for (const d of
 const PULA = "input, textarea, select, option, prose-mirror, [contenteditable=true], .editor-content, .rt-corrigir, .rotr-original, script, style";
 /** Nomes de deuses não se traduzem ("Bane" também é uma magia): janelas dos Reinos e do Panteão, e o lugar da divindade na ficha. */
 const DEUSES = "[id^=reinos], [class*=reinos], [class*=panteao], [data-item-type=deity], .deity, .rl-deuses";
+/** Onde aparece o nome de um item e onde aparece um tamanho. */
+const TITULO = "[data-item-id], [data-entry-id], [data-uuid], .directory-item, .compendium, .item-name, .window-title, .item-sheet header, .chat-message header, .chat-message h3, .chat-message h4", TAMANHO = ".traits, .tags, .tag, tagify-tags, [class*=size], [data-trait], [data-tooltip*=ActorSize]";
 /** Troca nomes inteiros (títulos, linhas da ficha). O original fica no title. */
 export function trocarNomes(raiz) {
   if (!mapa.n.size || !mostrando() || !raiz?.querySelectorAll) return; const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), l = []; let n;
-  while ((n = w.nextNode())) { const t = n.nodeValue.trim(); if (t.length > 1 && t.length < 90 && mapa.n.has(t) && !n.parentElement?.closest(PULA) && !n.parentElement?.closest(DEUSES)) l.push([n, t]); }
-  for (const [no, t] of l) { no.nodeValue = no.nodeValue.replace(t, () => mapa.n.get(t)); if (!no.parentElement.title && !no.parentElement.dataset.tooltip) no.parentElement.title = t; }
+  while ((n = w.nextNode())) {
+    const t = n.nodeValue.trim(), p = n.parentElement; if (t.length < 2 || t.length > 89 || !(mapa.n.has(t) || Object.hasOwn(TAMANHOS, t)) || p?.closest(PULA) || p?.closest(DEUSES)) continue;
+    const x = Object.hasOwn(TAMANHOS, t) ? naTela(t, mapa.n, { tamanho: !!p?.closest(TAMANHO), titulo: !p?.closest(TAMANHO) && !!p?.closest(TITULO) }) : mapa.n.get(t); if (x) l.push([n, t, x]);
+  }
+  for (const [no, t, x] of l) { no.nodeValue = no.nodeValue.replace(t, () => x); if (!no.parentElement.title && !no.parentElement.dataset.tooltip) no.parentElement.title = t; }
 }
 export function ligarTela() {
   const T = foundry.applications.ux.TextEditor.implementation, antes = T.enrichHTML; if (T._rotrTraducao) return; T._rotrTraducao = true;

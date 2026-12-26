@@ -26,3 +26,9 @@ test("marca inventada pelo Gemini some e a palavra fica", () => { assert.equal(R
 test("reservas: melhores primeiro, nunca os pagos", () => { assert.deepEqual(R.reservas(["gemini-3.5-flash-lite", "gemini-4-carbon", "gemini-3.6-flash", "gemini-helium", "gemini-3.1-pro-preview", "gemini-4-hydrogen", "gemini-4-argon"], ""), ["gemini-4-hydrogen", "gemini-3.6-flash", "gemini-helium", "gemini-3.5-flash-lite"]); });
 test("nomes já traduzidos entram no pedido", () => { const n = R.termosDoLote([{ tipo: "texto", texto: "<p>Cast <x0>Fireball</x0> or <x1>Nada</x1>.</p>" }], (x) => ({ Fireball: "Bola de Fogo" })[x]); assert.equal(n, "Fireball = Bola de Fogo"); assert.match(R.pedido([{ id: "0", tipo: "texto", texto: "a" }], { nomes: n }).system_instruction.parts[0].text, /Fireball = Bola de Fogo/); });
 test("hora de renovar a cota", () => { assert.equal(R.ateRenovar(new Date("2026-12-23T20:00:00Z")), 12 * 3600 + 180); });
+import { naTela } from "../../modulos/regras-casa-traducao/scripts/traducao/regras.js";
+test("Medium: tamanho é Médio, arquétipo é Médium", () => {
+  const n = new Map([["Medium", "Médium"], ["Fire", "Fogo"]]);
+  assert.equal(naTela("Medium", n), "Médio"); assert.equal(naTela("Medium", n, { titulo: true }), "Médium"); assert.equal(naTela("Medium", n, { tamanho: true }), "Médio");
+  assert.equal(naTela("Large", n), null); assert.equal(naTela("Large", n, { tamanho: true }), "Grande"); assert.equal(naTela("Fire", n), "Fogo");
+});

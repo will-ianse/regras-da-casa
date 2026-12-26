@@ -46,7 +46,13 @@ export function ehIngles(t) {
 /** Junta itens [{ id, tipo, texto }] em lotes de até `limite` letras. */
 export function lotes(itens, limite = 9000, maximo = 60) { const o = []; let a = [], n = 0; for (const i of itens) { if (a.length && (n + i.texto.length > limite || a.length >= maximo)) { o.push(a); a = []; n = 0; } a.push(i); n += i.texto.length; } if (a.length) o.push(a); return o; }
 
-export const GLOSSARIO = `off-guard = desprevenido
+/** Tamanhos de criatura. "Medium" também é o nome de um arquétipo (Médium): só nos títulos de itens vale a tradução do nome. */
+export const TAMANHOS = { Tiny: "Miúdo", Small: "Pequeno", Medium: "Médio", Large: "Grande", Huge: "Enorme", Gargantuan: "Imenso" };
+/** O que pôr na tela no lugar de t. titulo: está no nome de um item; tamanho: está num lugar de tamanho ou de traços. null = não mexe. */
+export function naTela(t, nomes, { titulo = false, tamanho = false } = {}) { if (!titulo && Object.hasOwn(TAMANHOS, t) && (tamanho || t === "Medium")) return TAMANHOS[t]; return nomes.get(t) ?? null; }
+
+export const GLOSSARIO = `Medium (size) = Médio
+off-guard = desprevenido
 flat-footed = desprevenido
 frightened = assustado
 sickened = enjoado
