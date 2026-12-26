@@ -76,6 +76,8 @@
     <section><h3><i class="fa-solid fa-sun"></i> Divindades</h3>
       <p>{{nDeuses}} de {{total}} no compêndio "Divindades de Faerûn". O que você mudar à mão numa delas não é trocado pelas atualizações.</p>
       <p>As de Golarion estão {{#if esconder}}escondidas{{else}}à mostra{{/if}}. {{#if pasta}}Símbolos seus: {{pasta}}.{{else}}Os emblemas são os do módulo; dá para apontar uma pasta com imagens suas nos ajustes.{{/if}}</p>
+      <p><b>Magias que cada divindade dá ao clérigo</b></p>
+      <p><label><input type="radio" name="magias" value="pf2e" {{#unless nove}}checked{{/unless}}> Três, como no Pathfinder 2e</label><br><label><input type="radio" name="magias" value="nove" {{#if nove}}checked{{/if}}> Uma por círculo, do 1º ao 9º, como no D&amp;D 3.5</label></p>
       <button type="button" data-action="deuses">Refazer o compêndio</button> <button type="button" data-action="ajustes">Abrir os ajustes do jogo</button>
     </section>
     <section><h3><i class="fa-solid fa-people-group"></i> Povos</h3>

@@ -1,0 +1,45 @@
+{
+ "versao": 1,
+ "deuses": {
+  "mystra": {
+   "2": "Compendium.pf2e.spells-srd.Item.j8vIoIEWElvpwkcI",
+   "4": "Compendium.pf2e.spells-srd.Item.zvKWclOZ7A53DObE",
+   "5": "Compendium.pf2e.spells-srd.Item.tcwT97RWKxsJiefG",
+   "6": "Compendium.pf2e.spells-srd.Item.WPXzPl7YbMEIGWfi",
+   "8": "Compendium.pf2e.spells-srd.Item.Oj1PJBMQD9vuwCv7",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "lathander": {
+   "2": "Compendium.pf2e.spells-srd.Item.v4KzRPol5XQOOmk0",
+   "5": "Compendium.pf2e.spells-srd.Item.p6ebe2PliRkGbmiV",
+   "6": "Compendium.pf2e.spells-srd.Item.kuoYff1csM5eAcAP",
+   "7": "Compendium.pf2e.spells-srd.Item.XS7Wyh5YC0NWeWyB",
+   "8": "Compendium.pf2e.spells-srd.Item.kWDt0JcKPgX6MvdD",
+   "9": "Compendium.pf2e.spells-srd.Item.PngDCmU0MXZkbu0v"
+  },
+  "tempus": {
+   "2": "Compendium.pf2e.spells-srd.Item.wzctak6BxOW8xvFV",
+   "5": "Compendium.pf2e.spells-srd.Item.i5h9VQ1T6MLInINM",
+   "6": "Compendium.pf2e.spells-srd.Item.IN46qySRdMdpcd0y",
+   "7": "Compendium.pf2e.spells-srd.Item.AlbpWWN87yGegoAF",
+   "8": "Compendium.pf2e.spells-srd.Item.89Hj5QuqvcwVXcqj",
+   "9": "Compendium.pf2e.spells-srd.Item.jrBa9deU2ULFWvSl"
+  },
+  "moradin": {
+   "3": "Compendium.pf2e.spells-srd.Item.vh1RpbWfqdNC4L3P",
+   "5": "Compendium.pf2e.spells-srd.Item.kOa055FIrO9Smnya",
+   "6": "Compendium.pf2e.spells-srd.Item.CB5TlGv5ZghtMifi",
+   "7": "Compendium.pf2e.spells-srd.Item.O7ZEqWjwdKyo2CUv",
+   "8": "Compendium.pf2e.spells-srd.Item.x7SPrsRxGb2Vy2nu",
+   "9": "Compendium.pf2e.spells-srd.Item.AsRd1gNRSkHDq2Jx"
+  },
+  "shar": {
+   "3": "Compendium.pf2e.spells-srd.Item.aq76wpgsVEENDyau",
+   "4": "Compendium.pf2e.spells-srd.Item.Uqj344bezBq3ESdq",
+   "6": "Compendium.pf2e.spells-srd.Item.5BbU1V6wGSGbrmRD",
+   "7": "Compendium.pf2e.spells-srd.Item.VTb0yI6P1bLkzuRr",
+   "8": "Compendium.pf2e.spells-srd.Item.wfleiawxsfhpRRwf",
+   "9": "Compendium.pf2e.spells-srd.Item.hq57j7Nif1zuQ2Ab"
+  }
+ }
+}

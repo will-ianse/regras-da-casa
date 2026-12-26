@@ -49,15 +49,17 @@ export function descricaoDivindade(d) {
   return `<p>${esc(d.texto)}</p>${linha("Título", d.titulo)}${linha("Áreas de interesse", d.areas)}${linha("Éditos", d.editos)}${linha("Anátemas", d.anatemas)}${linha("Símbolo religioso", d.simbolo)}${linha("Animal sagrado", d.animal)}${linha("Cores sagradas", d.cores)}`
     + `<hr>${linha("Panteão", PANTEOES[d.panteao])}${linha("Poder", d.grau)}${linha("Tendência (D&D 3.5)", TENDENCIAS[d.tend])}${d.nota ? `<p><em><strong>Para o jogador.</strong> ${esc(d.nota)}</em></p>` : ""}`;
 }
+/** As magias que o deus dá: as três do PF2e ou, no jeito do 3.5, uma por círculo (as do PF2e continuam no lugar delas). */
+export const magiasDe = (d, nove = null) => ({ ...(nove?.[d.id] ?? {}), ...d.magias });
 /** Item "deity" do PF2e. */
-export function dadosDivindade(d, { img, versao = 1 } = {}) {
+export function dadosDivindade(d, { img, versao = 1, nove = null } = {}) {
   return {
     name: d.nome, type: "deity", img: img || d.img || `modules/${ID}/emblemas/${d.id}.svg`,
     system: {
       slug: `faerun-${d.id}`, category: "deity", description: { value: descricaoDivindade(d), gm: "" }, rules: [], traits: { otherTags: [`faerun-${d.panteao}`] },
       publication: { title: PANTEOES[d.panteao], authors: "", license: "OGL", remaster: false },
       sanctification: d.san ? { modal: d.san[0], what: [...d.san[1]] } : null, domains: { primary: [...d.dominios], alternate: [...d.alternativos] },
-      font: [...d.fonte], attribute: [...d.atributos], skill: [d.pericia], weapons: [d.arma], spells: { ...d.magias }
+      font: [...d.fonte], attribute: [...d.atributos], skill: [d.pericia], weapons: [d.arma], spells: magiasDe(d, nove)
     },
     flags: { [ID]: { deus: d.id, versao } }
   };

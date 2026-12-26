@@ -2681,3 +2681,6 @@ body.rotr-selecionando .chat-scroll > ol.chat-log > li { cursor: pointer; user-s
 .rotr-recorte .rt-pe small { color: #b9b19f; flex: 1; min-width: 0; line-height: 1.25; }
 .rotr-recorte .rt-pe button { padding: 0 11px; white-space: nowrap; }
 .rotr-recorte .window-resize-handle { z-index: 2; }
+/* ---- Central de pedidos: atalho na ficha ------------------------------------ */
+.rotr-pedir-ficha { display: block; width: auto; height: auto; margin: 6px 8px; padding: 5px 12px; line-height: 1.3; background: #2c313c; color: #f3e7c8; border: 1px solid #b8862f; border-radius: 4px; cursor: pointer; }
+.rotr-pedir-ficha:hover { background: #3a404d; color: #fff; box-shadow: 0 0 4px #b8862f; }

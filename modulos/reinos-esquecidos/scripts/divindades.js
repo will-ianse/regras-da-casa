@@ -2,8 +2,8 @@
 // Reinos Esquecidos — o compêndio "Divindades de Faerûn" (itens "deity" do PF2e),
 // esconder as de Golarion (só na memória: desligou o módulo, volta tudo) e escolher
 // =============================================================================
-import { ID, PANTEOES, dadosDivindade, simbolosDaPasta } from "./regras.js";
-import { D, ajuste, guardar, carregado } from "./dados.js";
+import { ID, PANTEOES, dadosDivindade, magiasDe, simbolosDaPasta } from "./regras.js";
+import { D, ajuste, guardar, carregado, nove } from "./dados.js";
 
 const NOME = "divindades-de-faerun", raiz = (h) => (h instanceof HTMLElement ? h : h?.[0]);
 export const pack = () => game.packs.get(`world.${NOME}`) ?? null;
@@ -27,7 +27,7 @@ export async function sincronizarDivindades({ forcar = false } = {}) {
   const pastas = Object.fromEntries(Object.entries(PANTEOES).map(([k, n]) => [k, p.folders.find(f => f.name === n)?.id ?? null]));
   const existe = new Map((await p.getDocuments()).map(d => [deus(d), d])), imgs = await simbolos(), criar = [], mudar = [];
   for (const d of D.divindades) {
-    const dados = dadosDivindade(d, { img: imgs[d.id], versao: D.versaoDivindades }), ja = existe.get(d.id);
+    const dados = dadosDivindade(d, { img: imgs[d.id], versao: D.versaoDivindades, nove: nove() }), ja = existe.get(d.id);
     if (!ja) criar.push({ ...dados, folder: pastas[d.panteao] });
     else if (ja.getFlag(ID, "mexido")) { if (imgs[d.id] && ja.img !== imgs[d.id]) mudar.push({ _id: ja.id, img: imgs[d.id] }); }
     else mudar.push({ _id: ja.id, ...dados, system: { ...dados.system, spells: foundry.data.operators.ForcedReplacement.create(dados.system.spells) } });
@@ -37,6 +37,17 @@ export async function sincronizarDivindades({ forcar = false } = {}) {
   await guardar("versaoDivindades", D.versaoDivindades);
   ui.notifications.info(`Reinos Esquecidos: ${criar.length + mudar.length} divindades no compêndio "Divindades de Faerûn".`);
   return criar.length + mudar.length;
+}
+const igual = (a, b) => { const k = Object.keys(a ?? {}).filter(x => a[x]), z = Object.keys(b); return k.length === z.length && z.every(x => a[x] === b[x]); };
+/** Trocou entre três e nove magias: refaz o compêndio e as divindades que já estão nas fichas. O que foi mudado à mão fica. */
+export async function trocarMagias() {
+  await carregado; if (!game.users.activeGM?.isSelf) return; await sincronizarDivindades({ forcar: true }); let n = 0;
+  for (const a of game.actors) for (const i of a.itemTypes?.deity ?? []) {
+    const d = D.divindades.find(x => x.id === deus(i)); if (!d) continue; const quer = magiasDe(d, nove()), tem = i._source.system.spells;
+    if (igual(tem, quer) || !(igual(tem, magiasDe(d)) || igual(tem, magiasDe(d, D.nove)))) continue;
+    await i.update({ "system.spells": foundry.data.operators.ForcedReplacement.create(quer) }); n++;
+  }
+  if (n) ui.notifications.info(`Reinos Esquecidos: ${n} ${n === 1 ? "ficha atualizada" : "fichas atualizadas"} com as magias da divindade.`);
 }
 export function marcarMexidas() {
   Hooks.on("preUpdateItem", (item, mud, op) => { if ([`world.${NOME}`, "world.povos-de-faerun"].includes(item.pack) && !op.reinos && ["name", "img", "system"].some(k => k in mud)) foundry.utils.setProperty(mud, `flags.${ID}.mexido`, true); });

@@ -96,7 +96,7 @@ async function recusar(m) {
 }
 
 let janela = null; const redesenhar = foundry.utils.debounce(() => { if (janela?.rendered && !janela.ocupado) janela.render(); }, 120);
-export function abrirPedir() { if (game.user.isGM) return; if (!cfg("pedidosJogador")) return ui.notifications.info("O Mestre desligou os pedidos dos jogadores."); if (janela?.rendered) { janela.close(); return null; } janela = new MinhasAcoes(); janela.render({ force: true }); return janela; }
+export function abrirPedir(ator = null) { if (game.user.isGM) return; if (!cfg("pedidosJogador")) return ui.notifications.info("O Mestre desligou os pedidos dos jogadores."); if (janela?.rendered && !ator) { janela.close(); return null; } if (!janela?.rendered) janela = new MinhasAcoes(); if (ator) { if (janela.quem !== ator.id) janela.escolha = null; janela.quem = ator.id; janela.aba = "acoes"; } janela.render({ force: true }); return janela; }
 export function ouvirJogador() {
   Hooks.on("renderChatMessageHTML", (m, el) => pintar(m, el)); for (const k of ["createChatMessage", "updateChatMessage", "deleteChatMessage"]) Hooks.on(k, (m) => { if (doJogador(m) || pedidoDe(m) || m.flags?.pf2e?.context?.options?.some?.(o => String(o).startsWith("rotr-pedido:"))) redesenhar(); if (k === "deleteChatMessage") campo.delete(m.id); });
   Hooks.on("createChatMessage", (m) => { const p = game.user.isGM && doJogador(m) ? ler(m) : null; if (p) ui.notifications.info(`${p.ator.name} pede: ${p.nome}. Responda no chat.`); });

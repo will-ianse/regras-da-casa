@@ -5,7 +5,7 @@ import { ID } from "./regras.js";
 import { registrarAjustes, carregado, ajuste, guardar, D } from "./dados.js";
 import { porNomesDasLinguas } from "./linguas.js";
 import { sincronizarExtras } from "./extras.js";
-import { sincronizarDivindades, esconderGolarion, limparAba, marcarMexidas } from "./divindades.js";
+import { trocarMagias, sincronizarDivindades, esconderGolarion, limparAba, marcarMexidas } from "./divindades.js";
 import { sincronizarPovos } from "./povos.js";
 import { sincronizarDiarios } from "./livros.js";
 import { abrirGuia, AbreAjustes } from "./guia.js";
@@ -14,7 +14,7 @@ const raiz = (h) => (h instanceof HTMLElement ? h : h?.[0]);
 const botao = (texto, icone, fazer) => { const b = document.createElement("button"); b.type = "button"; b.className = "reinos-botao"; b.innerHTML = `<i class="fa-solid ${icone}"></i> ${texto}`; b.addEventListener("click", (ev) => { ev.preventDefault(); fazer(); }); return b; };
 
 Hooks.once("init", () => {
-  registrarAjustes({ aoEsconder: () => esconderGolarion(), aoTrocarPasta: () => sincronizarDivindades({ forcar: true }) });
+  registrarAjustes({ aoEsconder: () => esconderGolarion(), aoTrocarPasta: () => sincronizarDivindades({ forcar: true }), aoTrocarMagias: () => trocarMagias().catch(e => console.error("reinos | magias", e)) });
   game.settings.registerMenu(ID, "guia", { name: "Guia dos Reinos", label: "Abrir o guia", hint: "Divindades, povos, línguas e o que ligar ou desligar nesta mesa.", icon: "fa-solid fa-compass", type: AbreAjustes, restricted: true });
   game.modules.get(ID).api = { guia: abrirGuia, divindades: () => D.divindades, refazer: () => sincronizarDivindades({ forcar: true }) };
   marcarMexidas();

@@ -1,8 +1,8 @@
 // =============================================================================
 // Reinos Esquecidos — a janela do guia: divindades, línguas e (Mestre) ajustes
 // =============================================================================
-import { ID, CASA, PANTEOES, TENDENCIAS, santificacao, fonteDivina, combina, guiaDasLinguas, GRUPOS_POVOS, combinaPovo } from "./regras.js";
-import { D, ajuste, carregado, casa, emPortugues, nomeDominio, nomePericia, nomeAtributo, nomeArma } from "./dados.js";
+import { ID, CASA, PANTEOES, TENDENCIAS, santificacao, fonteDivina, combina, guiaDasLinguas, GRUPOS_POVOS, combinaPovo, magiasDe } from "./regras.js";
+import { D, ajuste, guardar, nove, carregado, casa, emPortugues, nomeDominio, nomePericia, nomeAtributo, nomeArma } from "./dados.js";
 import { pack, docDa, darDivindade, sincronizarDivindades } from "./divindades.js";
 import { aplicarLinguas, desfazerLinguas, linguasAplicadas } from "./linguas.js";
 import { sincronizarDiarios, packLivros } from "./livros.js";
@@ -34,7 +34,7 @@ export class Guia extends HandlebarsApplicationMixin(ApplicationV2) {
       ctx.lados = [["", "Sagrado e profano"], ["sagrado", "Aceita sagrado"], ["profano", "Aceita profano"]].map(([id, nome]) => ({ id, nome, sel: id === this.filtro.lado }));
       const d = D.divindades.find(x => x.id === this.sel);
       if (d) {
-        const magias = await Promise.all(Object.entries(d.magias).map(async ([grau, uuid]) => ({ grau, uuid, nome: (await fromUuid(uuid))?.name ?? "?" })));
+        const magias = await Promise.all(Object.entries(magiasDe(d, nove())).map(async ([grau, uuid]) => ({ grau, uuid, nome: (await fromUuid(uuid))?.name ?? "?" })));
         const gente = this.personagens(), quem = this.ator && gente.includes(this.ator) ? this.ator : gente.find(a => a === game.user.character) ?? gente[0];
         ctx.d = { ...d, img: img(d), panteaoNome: PANTEOES[d.panteao], tendencia: TENDENCIAS[d.tend], santificacao: santificacao(d.san), fonteTxt: fonteDivina(d.fonte), atributosTxt: d.atributos.map(nomeAtributo).join(" ou "), periciaTxt: nomePericia(d.pericia), armaTxt: nomeArma(d.arma), magiasL: magias, extras: await extrasDa(d.id),
           dominiosL: d.dominios.map(k => ({ nome: nomeDominio(k), dica: game.i18n.localize(CONFIG.PF2E.deityDomains?.[k]?.description ?? "") })), alternativosL: d.alternativos.map(k => ({ nome: nomeDominio(k), dica: game.i18n.localize(CONFIG.PF2E.deityDomains?.[k]?.description ?? "") })) };
@@ -50,7 +50,7 @@ export class Guia extends HandlebarsApplicationMixin(ApplicationV2) {
         ctx.gente = gente.map(a => ({ id: a.id, nome: a.name, sel: a === quem })); ctx.umSo = gente.length === 1; ctx.quem = quem?.name;
       }
     } else if (this.aba === "linguas") { ctx.linguas = guiaDasLinguas(D.linguas, emPortugues() ? "pt" : "en"); ctx.aplicadas = linguasAplicadas(); }
-    else Object.assign(ctx, { aplicadas: linguasAplicadas(), registradas: "chondathan" in CONFIG.PF2E.languages, nDeuses: pack()?.index.size ?? 0, nPovos: packPovos()?.index.size ?? 0, total: D.divindades.length, esconder: ajuste("esconder"), pasta: ajuste("pasta"), casa: !!casa(), nLivros: packLivros()?.index.size ?? 0 });
+    else Object.assign(ctx, { aplicadas: linguasAplicadas(), registradas: "chondathan" in CONFIG.PF2E.languages, nDeuses: pack()?.index.size ?? 0, nPovos: packPovos()?.index.size ?? 0, total: D.divindades.length, esconder: ajuste("esconder"), pasta: ajuste("pasta"), nove: ajuste("magias") === "nove", casa: !!casa(), nLivros: packLivros()?.index.size ?? 0 });
     return ctx;
   }
   _onRender(c, o) {
@@ -58,6 +58,7 @@ export class Guia extends HandlebarsApplicationMixin(ApplicationV2) {
     el.querySelectorAll("[data-filtro]").forEach(i => i.addEventListener(i.tagName === "INPUT" ? "input" : "change", () => { this.filtro[i.dataset.filtro] = i.value; this.#filtrar(); }));
     el.querySelector("[name=quem]")?.addEventListener("change", (ev) => { this.ator = game.actors.get(ev.target.value); this.render(); });
     if (this.aba === "divindades") this.#filtrar();
+    el.querySelectorAll("[name=magias]").forEach(i => i.addEventListener("change", async () => { await guardar("magias", i.value); this.render(); }));
     const busca = el.querySelector("[data-busca-povo]"); if (busca) { busca.addEventListener("input", () => { this.textoPovo = busca.value; this.#filtrarPovos(); }); this.#filtrarPovos(); }
   }
   #filtrar() {

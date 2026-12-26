@@ -13,7 +13,7 @@ class Central extends ApplicationV2 {
   /** Nome da perícia, defesa ou condição, na língua escolhida. */
   n(slug, pt) { return this.o.en ? emIngles(slug) : pt; }
   guardar() { try { localStorage.setItem("rotr.pedidos", JSON.stringify(this.o)); } catch { /* sem armazenamento, vale só agora */ } }
-  todos() { return this.fonte === "grupo" ? doGrupo() : selecionados(); }
+  todos() { return this.fonte === "ficha" && this.ficha ? [this.ficha] : this.fonte === "grupo" ? doGrupo() : selecionados(); }
   quem() { return this.todos().filter(a => !this.fora.has(a.uuid)); }
 
   async _renderHTML() {
@@ -22,7 +22,7 @@ class Central extends ApplicationV2 {
   }
   topo() {
     const l = this.todos(), cd = this.o.cd, pede = this.aba !== "condicoes", alvo = [...game.user.targets][0];
-    return `<header class="pd-topo"><div class="pd-linha"><b>Para</b><button type="button" data-faz="fonte" data-id="grupo" class="${this.fonte === "grupo" ? "on" : ""}">Grupo</button><button type="button" data-faz="fonte" data-id="tokens" class="${this.fonte === "tokens" ? "on" : ""}" data-tooltip="Os tokens que você selecionou no mapa, inclusive NPCs">Selecionados (${selecionados().length})</button>
+    return `<header class="pd-topo"><div class="pd-linha"><b>Para</b><button type="button" data-faz="fonte" data-id="grupo" class="${this.fonte === "grupo" ? "on" : ""}">Grupo</button><button type="button" data-faz="fonte" data-id="tokens" class="${this.fonte === "tokens" ? "on" : ""}" data-tooltip="Os tokens que você selecionou no mapa, inclusive NPCs">Selecionados (${selecionados().length})</button>${this.ficha ? `<button type="button" data-faz="fonte" data-id="ficha" class="${this.fonte === "ficha" ? "on" : ""}">Só ${h(this.ficha.name)}</button>` : ""}
       ${l.map(a => `<a class="pd-quem ${this.fora.has(a.uuid) ? "" : "on"}" data-faz="quem" data-id="${h(a.uuid)}"><img src="${h(a.token?.texture?.src ?? a.img)}" alt=""> ${h(a.token?.name ?? a.name)}</a>`).join("") || `<em>${this.fonte === "grupo" ? "A ficha do grupo está sem personagens." : "Selecione tokens no mapa."}</em>`}</div>
       ${pede ? `<div class="pd-linha"><b>Resultado</b>${Object.entries(MODOS).map(([k, [n, i, d]]) => `<button type="button" data-faz="modo" data-id="${k}" class="${this.o.modo === k ? "on" : ""}" data-tooltip="${d}"><i class="fa-solid ${i}"></i> ${n}</button>`).join("")}</div>
       <div class="pd-linha"><b>CD</b><select name="cdModo">${[["nada", "Sem CD"], ["numero", "Digitar"], ["nivel", "Por nível"], ["alvo", "Defesa do alvo marcado"]].map(([k, n]) => `<option value="${k}" ${cd.modo === k ? "selected" : ""}>${n}</option>`).join("")}</select>
@@ -103,5 +103,6 @@ class Central extends ApplicationV2 {
   }
 }
 let janela = null;
-export function abrirPedidos(aba = null) { if (!game.user.isGM) return; if (janela?.rendered && !aba) { janela.close(); return null; } if (!janela?.rendered) janela = new Central(); if (aba) janela.aba = aba; janela.render({ force: true }); return janela; }
+/** ator: abre já pedindo só para ele (atalho da ficha). */
+export function abrirPedidos(aba = null, ator = null) { if (!game.user.isGM) return; if (janela?.rendered && !aba) { janela.close(); return null; } if (!janela?.rendered) janela = new Central(); if (aba) janela.aba = aba; if (ator) { janela.ficha = ator; janela.fonte = "ficha"; janela.fora.clear(); } janela.render({ force: true }); return janela; }
 export const redesenhar = foundry.utils.debounce(() => { if (janela?.rendered && janela.aba === "placar" && !janela.ocupado && !/INPUT|SELECT/.test(document.activeElement?.tagName)) janela.render(); }, 150);
