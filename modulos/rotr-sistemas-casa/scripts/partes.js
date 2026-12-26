@@ -13,7 +13,7 @@ export const PARTES = [
     sai: "o botão Extrair pedra (Saque e clique direito no token), a ação nas fichas e a pedra no Bestiário. Ficam: materiais, desgaste e forja." },
   { id: "lojas", modulo: "regras-casa-cidade", nome: "Lojas", icone: "fa-store",
     dica: "Lojas, encomendas, caixa, cartas de crédito, compra dos jogadores (Shift+J). Sem ela, os cartões perdem o botão Pedir.",
-    configs: ["lojasAbas", "espacosaConserva"],
+    configs: ["lojaAprovacao", "lojasAbas", "espacosaConserva"],
     sai: "as lojas do grupo, os pedidos e o botão Pedir nos cartões. As pessoas e as cidades continuam." },
   { id: "casa", modulo: "regras-casa-companhia", nome: "Casas de companhia (estadias)", icone: "fa-heart",
     dica: "Livro da casa (coração na barra, Shift+L), pedidos de estadia, bênçãos e Editor da Casa.",
@@ -35,7 +35,7 @@ export const PARTES = [
     configs: [] },
   { id: "grupo", modulo: "regras-casa-grupo", nome: "Ficha do grupo", icone: "fa-people-group",
     dica: "Ficha própria para o ator de grupo (escolha em \"Folha\" no topo da ficha): personagens, montarias e companheiros, estoque, viagem, conquistas e aflições. A ficha do PF2e continua disponível.",
-    configs: ["heroiTroca", "imprimirJogadores", "xpSugerir", "xpEsconder"],
+    configs: ["heroiTroca", "imprimirJogadores", "xpSugerir", "xpEsconder", "estoqueBase"],
     sai: "a nossa ficha de grupo, com a barra de XP. A do PF2e volta. O estoque é o mesmo e não se perde." },
   { id: "cidades", modulo: "regras-casa-cidade", nome: "Caderno da Cidade", icone: "fa-map-location-dot",
     dica: "Mapa de cada cidade com pinos, lista dos locais, pessoas e lojas de cada um; o Mestre libera local por local (Shift+U).",
@@ -91,7 +91,7 @@ export const PARTES = [
     sai: "parar em mureta e buraco, a queda e o aviso de Tumble Through. O que foi marcado no mapa continua guardado." },
   { id: "traducao", modulo: "regras-casa-traducao", nome: "Tradução para o português", icone: "fa-language",
     dica: "Traduz com o Gemini as fichas de monstros, magias, itens e diários que estão em inglês. O texto traduzido aparece por cima do original, que não muda, e cada um alterna com Alt + T.",
-    configs: ["traducaoVer"],
+    configs: ["traducaoVer", "traducaoMelhores"],
     sai: "o texto em português por cima dos originais. As traduções feitas continuam guardadas." },
   { id: "cozinha", modulo: "regras-casa-grupo", precisa: "regras-casa-cidade", nome: "Cozinha de monstros", icone: "fa-utensils",
     dica: "Destrinchar os inimigos caídos, cozinhar no acampamento e guardar as receitas descobertas num caderno. O que cada prato faz depende da criatura e do modo de preparo. Usa o estoque da ficha do grupo.",
@@ -113,7 +113,7 @@ export const PARTES = [
     sai: "as rotas, os pinos e o andar do grupo no mapa. O que foi marcado continua guardado." },
   { id: "diario", modulo: "regras-casa-cidade", nome: "Diário com abas", icone: "fa-book",
     dica: "Os diários abrem numa janela só, com abas (J). Desligado, voltam ao padrão do Foundry.",
-    configs: ["diarioAbas", "diarioAbasJogador", "diarioFonteMax"] },
+    configs: ["diarioAbas", "diarioAbasJogador", "diarioFonteMax", "diarioPorTipo"] },
   { id: "calendario", modulo: "rotr-sistemas-casa", nome: "Calendário", icone: "fa-calendar-days",
     dica: "Mês inteiro com os nomes do mundo e os nossos, estações, clima, festas, eventos e prazos (públicos ou só do Mestre) e botões para passar os dias. Usa o relógio do PF2e, o mesmo das lojas, da comida e da viagem.",
     configs: ["calendarioMundo", "calendarioJogadores", "calendarioFestas", "calendarioRelogio", "calendarioClima"] },
@@ -187,7 +187,7 @@ export const instalada = (p) => ativo(p.modulo) && ativo(p.precisa);
 export const FAMILIA = { "regras-casa-cidade": "Cidade e Diário", "regras-casa-grupo": "Grupo e Viagem", "regras-casa-bestiario": "Bestiário e Livros", "regras-casa-combate": "Combate e Fichas", "regras-casa-oficina": "Oficina do Mestre", "regras-casa-traducao": "Tradução", "regras-casa-companhia": "Casas de Companhia", "rotr-durabilidade": "Materiais e Forja", "rotr-campanha": "Campanha (só do Mestre)" };
 
 /** Um módulo de campanha diz de que mundos ele é (flags.mundos); nos outros, nem é oferecido. */
-const desteMundo = (id) => { const m = game.modules.get(id)?.flags?.[MODULO]?.mundos; return !m || m.includes(game.world.id); };
+export const desteMundo = (id) => { const m = game.modules.get(id)?.flags?.[MODULO]?.mundos; return !m || m.includes(game.world.id); };
 
 /** Ao abrir o mundo: há módulos da família instalados e desligados? Pergunta uma vez por módulo. */
 export async function oferecerModulos() {

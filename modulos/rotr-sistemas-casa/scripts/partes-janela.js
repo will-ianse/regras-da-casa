@@ -3,7 +3,7 @@
 // ajustes de cada uma ali mesmo e o que sai junto quando ela é desligada.
 // =============================================================================
 import { MODULO } from "./essencia/config.js";
-import { PARTES, FAMILIA, estadoPartes, lerSalvo, ativo, recarregarTodos } from "./partes.js";
+import { PARTES, FAMILIA, estadoPartes, lerSalvo, ativo, desteMundo, recarregarTodos } from "./partes.js";
 
 const { ApplicationV2 } = foundry.applications.api, h = (t) => foundry.utils.escapeHTML(String(t ?? ""));
 const REINOS = "reinos-esquecidos";
@@ -24,12 +24,15 @@ const NOMES = { [MODULO]: "Base", ...FAMILIA, [REINOS]: "Reinos Esquecidos" };
 /** Módulos com ajustes no próprio nome (os outros guardam tudo na Base). */
 const PROPRIOS = new Set(["rotr-durabilidade", REINOS]);
 
+/** Ajustes que não são de nenhuma parte e pertencem a outro módulo que não a Base. */
+const SOLTOS = { ancestralidadeParagon: "regras-casa-combate", mouseLateral: "regras-casa-cidade" };
+
 const tipoDe = (s) => { const t = s.type, F = foundry.data.fields; if (s.choices) return "lista"; if (t === Boolean || t instanceof F.BooleanField) return "sim"; if (t === Number || t instanceof F.NumberField) return "numero"; if (t === String || t instanceof F.StringField) return s.filePicker ? null : "texto"; return null; };
 const ajuste = (ns, k) => { const s = game.settings.settings.get(`${ns}.${k}`); return s?.config && tipoDe(s) ? s : null; };
 const daParte = (p) => p.configs.map(k => ajuste(MODULO, k)).filter(Boolean);
 function doModulo(id) {
   if (PROPRIOS.has(id)) return [...game.settings.settings.values()].filter(s => s.namespace === id && s.config && tipoDe(s));
-  if (id !== MODULO) return []; const donos = new Set(PARTES.flatMap(p => p.configs)); return [...game.settings.settings.values()].filter(s => s.namespace === MODULO && s.config && tipoDe(s) && !donos.has(s.key));
+  const donos = new Set(PARTES.flatMap(p => p.configs)); return [...game.settings.settings.values()].filter(s => s.namespace === MODULO && s.config && tipoDe(s) && !donos.has(s.key) && (SOLTOS[s.key] ?? MODULO) === id);
 }
 
 export class JanelaPartes extends ApplicationV2 {
@@ -37,7 +40,7 @@ export class JanelaPartes extends ApplicationV2 {
   mod = ""; busca = ""; abertos = new Set(); partes = {}; modulos = {}; ajustes = {};
   get mudancas() { return [this.partes, this.modulos, this.ajustes].reduce((n, o) => n + Object.keys(o).length, 0); }
   estado() { return estadoPartes({ ...lerSalvo(), ...this.partes }); }
-  lista() { return Object.keys(NOMES).filter(id => game.modules.has(id)); }
+  lista() { return Object.keys(NOMES).filter(id => game.modules.has(id) && desteMundo(id)); }
   moduloLigado(id) { return this.modulos[id] ?? ativo(id); }
   valor(s) { const id = `${s.namespace}.${s.key}`; return id in this.ajustes ? this.ajustes[id] : game.settings.get(s.namespace, s.key); }
 
