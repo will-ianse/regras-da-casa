@@ -92,7 +92,7 @@
    "dados": {
     "Governo": "um prefeito escolhido pelos moradores",
     "População": "cerca de 3 mil",
-    "Raças": "83% humanos, 15% halflings, 1% meio-orcs, 1% outras (média da região)",
+    "Raças": "98% humanos, 2% halflings",
     "Conhecida por": "as minas de ferro e o posto do exército amniano"
    },
    "texto": [
@@ -215,7 +215,7 @@
    "resumo": "A Cidade das Caravanas: doze mil pessoas no inverno, seis vezes isso no verão.",
    "dados": {
     "Governo": "os Altos Senhores da cidade e os Mantos Vermelhos",
-    "População": "cerca de 12 mil no inverno, até 80 mil no verão",
+    "População": "cerca de 15 mil, e muito mais na época das caravanas",
     "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
     "Conhecida por": "caravanas, balsas e mercadoria sem nome"
    },
@@ -241,7 +241,7 @@
    "resumo": "Cidade no alto de um penhasco, limpa, séria e guardada pela melhor cavalaria da região.",
    "dados": {
     "Governo": "Alto Cavaleiro Lorde Dhelt, paladino de Helm",
-    "População": "cerca de 22 mil",
+    "População": "cerca de 23 mil",
     "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
     "Conhecida por": "os Cavaleiros do Inferno e as fazendas em volta"
    },
@@ -315,7 +315,7 @@
    "resumo": "Vila de fazendeiros com cavaleiros de manto vermelho e túneis que ninguém abre.",
    "dados": {
     "Governo": "conselho dos fazendeiros",
-    "População": "cerca de 5 mil",
+    "População": "cerca de 6 mil",
     "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
     "Conhecida por": "a feira, os Cavaleiros de Manto Vermelho e o que há embaixo"
    },
@@ -338,7 +338,7 @@
    "resumo": "Uma vila de muros altos que olha todos os dias para a fortaleza dos inimigos.",
    "dados": {
     "Governo": "o conselho da vila e o alto sacerdote de Helm",
-    "População": "cerca de 2 mil",
+    "População": "cerca de 6 mil",
     "Raças": "90% humanos, 3% meio-elfos, 3% halflings, 2% anões, 1% gnomos, 1% outras (estimativa)",
     "Conhecida por": "o templo de Helm e a teimosia diante de Forte Negro"
    },
@@ -362,7 +362,7 @@
    "resumo": "Quinze casas humanas, um morro cheio de tocas e muito mais facas do que parece.",
    "dados": {
     "Governo": "Lorde Dundast Hultel, um humano",
-    "População": "cerca de 1.200, contando as colinas",
+    "População": "cerca de 800",
     "Raças": "85% halflings, 13% humanos, 1% gnomos, 1% outras (estimativa)",
     "Conhecida por": "cerâmica de barro vermelho e o encontro de Shieldmeet"
    },
@@ -559,7 +559,7 @@
    "dados": {
     "Governo": "o Conselho dos Seis, de identidade secreta",
     "População": "cerca de 118 mil",
-    "Raças": "83% humanos, 15% halflings, 1% meio-orcs, 1% outras (média da região)",
+    "Raças": "90% humanos, 10% outras",
     "Conhecida por": "o Passeio de Waukeen, os Magos Encapuzados e os Ladrões das Sombras"
    },
    "texto": [
@@ -583,9 +583,9 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Crimmor",
    "resumo": "Cidade murada das caravanas, onde toda carga de Amn é contada pelo menos duas vezes.",
    "dados": {
-    "Governo": "representantes do Conselho dos Seis",
+    "Governo": "Prefeito Corl Braen, abaixo do Conselho dos Seis",
     "População": "cerca de 35 mil",
-    "Raças": "83% humanos, 15% halflings, 1% meio-orcs, 1% outras (média da região)",
+    "Raças": "85% humanos, 12% halflings, 3% outras",
     "Conhecida por": "currais, armazéns e os Ladrões das Sombras"
    },
    "texto": [
@@ -596,7 +596,8 @@
    "mestre": [
     "**Ideias para o Mestre**",
     "- Uma carga registrada na entrada e na saída nunca existiu. Alguém está pagando imposto sobre nada, e com gosto.",
-    "- A taxa dos Ladrões das Sombras dobrou, e quem cobra não é ladrão."
+    "- A taxa dos Ladrões das Sombras dobrou, e quem cobra não é ladrão.",
+    "- Uma nobre de Athkatla, Zharnn Ophal, tenta há anos trocar o prefeito por alguém dela."
    ]
   },
   {
@@ -658,8 +659,8 @@
    "resumo": "Vila de estrada, saqueada na guerra e reerguida em volta de um templo da lua.",
    "dados": {
     "Governo": "um prefeito e os sacerdotes de Selûne",
-    "População": "cerca de 3 mil",
-    "Raças": "83% humanos, 15% halflings, 1% meio-orcs, 1% outras (média da região)",
+    "População": "cerca de 6 mil",
+    "Raças": "87% humanos, 8% halflings, 3% meio-elfos, 2% elfos",
     "Conhecida por": "a velha vitória contra os ogros e a nova derrota"
    },
    "texto": [
@@ -681,9 +682,9 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Esmeltaran",
    "resumo": "Cidade de descanso à beira do Lago Esmel, com termas, varandas e cicatrizes de guerra.",
    "dados": {
-    "Governo": "famílias nobres, sob o Conselho dos Seis",
+    "Governo": "o Paxá Iitriv Gaall, de enfeite, com três grupos ricos mandando de fato",
     "População": "cerca de 35 mil",
-    "Raças": "68% humanos, 29% halflings, 1% meio-elfos, 1% meio-orcs, 1% outras (estimativa)",
+    "Raças": "99% humanos, 1% outras",
     "Conhecida por": "o lago, as termas e as casas de verão"
    },
    "texto": [
@@ -705,9 +706,9 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Keczulla",
    "resumo": "Cidade de mineiros que já ficou pobre uma vez e enriqueceu de novo com pedras preciosas.",
    "dados": {
-    "Governo": "famílias de mineradores, sob o Conselho dos Seis",
+    "Governo": "Tarkas Thallavv, o Prefeito das Gemas",
     "População": "cerca de 47 mil",
-    "Raças": "78% humanos, 12% halflings, 5% anões, 4% gnomos, 1% outras (estimativa)",
+    "Raças": "99% humanos, 1% outras",
     "Conhecida por": "gemas, joalheiros e fortunas repentinas"
    },
    "texto": [
@@ -729,9 +730,9 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Eshpurta",
    "resumo": "A Cidade Escudo: a maior guarnição de Amn, com trolls de um lado e prejuízo do outro.",
    "dados": {
-    "Governo": "os generais, em nome do Conselho dos Seis",
+    "Governo": "o Conselho do Escudo, com o general Labak Craumerdaun",
     "População": "cerca de 24 mil",
-    "Raças": "83% humanos, 15% halflings, 1% meio-orcs, 1% outras (média da região)",
+    "Raças": "95% humanos, 5% outras",
     "Conhecida por": "o exército, armas e as Montanhas dos Trolls"
    },
    "texto": [
@@ -755,7 +756,7 @@
    "dados": {
     "Governo": "os ogros magos Sothillis e Cyrvisnea",
     "População": "cerca de 44 mil, antes da conquista",
-    "Raças": "45% humanos, 20% goblins, 15% kobolds, 10% ogros, 8% halflings, 1% gigantes, 1% outras (estimativa)",
+    "Raças": "80% humanos, 10% meio-elfos, 10% outras",
     "Perigo": "ser humano"
    },
    "texto": [
@@ -773,23 +774,24 @@
    "nome": "Brost",
    "outros": [],
    "tipo": "cidade",
-   "regiao": "Amn",
+   "regiao": "Tethyr",
    "link": "https://forgottenrealms.fandom.com/wiki/Brost",
-   "resumo": "Cidadezinha entre as colinas e a floresta, acostumada a apagar as luzes cedo.",
+   "resumo": "A Vila dos Cogumelos: caravanas na rua, floresta nas costas e pouca pressa.",
    "dados": {
-    "Governo": "uma prefeita e três velhos que discordam dela",
-    "População": "cerca de 7 mil",
-    "Raças": "83% humanos, 15% halflings, 1% meio-orcs, 1% outras (média da região)",
-    "Conhecida por": "madeira, couro e silêncio"
+    "Governo": "Prefeito Ieval Boralail, meio-elfo e patrulheiro",
+    "População": "cerca de 3 mil na vila, até 7 mil na época das caravanas",
+    "Raças": "85% humanos, 10% halflings, 5% meio-elfos",
+    "Conhecida por": "cogumelos, pêssegos, carroças e cerveja"
    },
    "texto": [
-    "Brost fica no sul de Amn, na estrada que beira a grande floresta de Tethir. A vila corta só as árvores que caem sozinhas, por um acordo com os elfos mais velho que qualquer parede daqui.",
-    "Na guerra, os batalhões dos ogros passaram a um dia de distância. A vila apagou os fogos, amordaçou os cães e esperou. Funcionou, e virou costume: até hoje ninguém acende lareira na lua nova."
+    "Brost fica na estrada que beira a grande floresta de Tethir e se dá bem com os elfos de lá. Druidas, patrulheiros, carpinteiros e cervejeiros têm aqui o mesmo peso, e os dois prédios maiores são templos.",
+    "O de **Silvanus** foi um carvalho vivo, escavado para virar templo e transformado em pedra há séculos. Os galhos ainda dão sombra na praça. O de **Mielikki** tem três andares e também serve de prefeitura, porque a antiga pegou fogo.",
+    "Os mais velhos adoram o sossego. Os jovens vão embora para as cidades do sul assim que podem, e quase toda família tem uma cama sobrando."
    ],
    "mestre": [
     "**Ideias para o Mestre**",
-    "- Um mercador comprou uma carga grande de madeira verde de Brost. Alguém quebrou o acordo.",
-    "- Quase tudo sobre esta vila foi inventado para a mesa; pouco se publicou sobre ela."
+    "- Ninguém em Brost fala mal do prefeito, a não ser o próprio filho dele. E o filho começou a dizer por quê.",
+    "- Uma safra de cogumelos nasceu dentro do templo de pedra, num galho que não vive há séculos."
    ]
   },
   {
@@ -800,9 +802,9 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Riatavin",
    "resumo": "Cidade rica que trocou de país sem sair do lugar.",
    "dados": {
-    "Governo": "conselho de mercadores, agora fiel a Tethyr",
+    "Governo": "os Escolhidos dos Mercadores, cinco pessoas, agora fiéis a Tethyr",
     "População": "cerca de 86 mil",
-    "Raças": "76% humanos, 20% halflings, 3% elfos, 1% outras (média da região)",
+    "Raças": "89% humanos, 6% halflings, 3% meio-elfos, 2% outras",
     "Conhecida por": "a separação de 1370, cavalos e o escritório dos Arautos"
    },
    "texto": [

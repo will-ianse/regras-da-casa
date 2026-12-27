@@ -12,7 +12,7 @@
    "resumo": "A capital do Reino da Floresta: jardins do palácio em cima, porto cheirando a alcatrão embaixo.",
    "dados": {
     "Governo": "Rei Azoun V, ainda criança, com a princesa Alusair como regente",
-    "População": "cerca de 47 mil",
+    "População": "cerca de 45 mil",
     "Raças": "85% humanos, 10% meio-elfos, 4% elfos, 1% outras (média da região)",
     "Conhecida por": "o Palácio Real, os Dragões Púrpura e os Magos de Guerra"
    },
@@ -140,8 +140,8 @@
    "resumo": "Uma vila de fazendeiros que derrotou exércitos e continua discutindo o preço do queijo.",
    "dados": {
     "Governo": "Lorde Mourngrym Amcathra",
-    "População": "cerca de 700 na vila",
-    "Raças": "84% humanos, 6% meio-elfos, 3% elfos, 3% halflings, 2% gnomos, 1% anões, 1% outras (estimativa)",
+    "População": "cerca de 1.400 na vila",
+    "Raças": "78% humanos, 8% meio-elfos, 6% elfos, 4% gnomos, 3% halflings, 1% outras (média do vale)",
     "Conhecida por": "Elminster, a Torre Retorcida e a estalagem O Velho Crânio"
    },
    "texto": [
@@ -168,7 +168,7 @@
    "resumo": "A vila principal do Vale da Névoa: campos largos, uma ponte sobre o vau e cavaleiros de capa branca.",
    "dados": {
     "Governo": "conselho de seis moradores",
-    "População": "cerca de 1.200 na vila",
+    "População": "cerca de 1.900 na vila",
     "Raças": "87% humanos, 5% anões, 3% gnomos, 2% halflings, 2% meio-elfos, 1% outras (média do vale)",
     "Conhecida por": "os Cavaleiros do Vale da Névoa e as neblinas da manhã"
    },
@@ -192,7 +192,7 @@
    "resumo": "Capital do Vale da Batalha, onde o arado sempre acha uma ponta de lança.",
    "dados": {
     "Governo": "o Chanceler da Guerra, Lorde Ilmeth",
-    "População": "cerca de mil na vila",
+    "População": "cerca de 2.800 na vila",
     "Raças": "87% humanos, 5% meio-elfos, 4% halflings, 2% gnomos, 1% anões, 1% outras (média do vale)",
     "Conhecida por": "a estrada para o Mar da Lua e campos de batalha antigos"
    },
@@ -218,7 +218,7 @@
    "resumo": "Vila de lenhadores e meio-elfos na entrada do Vale Profundo.",
    "dados": {
     "Governo": "Lorde Theremen Ulath, meio-elfo",
-    "População": "cerca de 8 mil",
+    "População": "cerca de 3.500",
     "Raças": "70% humanos, 20% meio-elfos, 9% elfos, 1% outras (média do vale)",
     "Conhecida por": "madeira, arcos e hospitalidade"
    },
@@ -270,7 +270,7 @@
    "resumo": "Vila de muro de pedra ao lado de uma queda d'água, livre há pouco tempo e ainda com medo.",
    "dados": {
     "Governo": "Randal Morn, senhor do Vale da Adaga",
-    "População": "cerca de 900 na vila",
+    "População": "cerca de 2.800",
     "Raças": "88% humanos, 5% anões, 3% meio-orcs, 2% gnomos, 1% halflings, 1% outras (média do vale)",
     "Conhecida por": "a resistência contra os Zhentarim"
    },
@@ -322,7 +322,7 @@
    "resumo": "O vale mais velho de todos, com um porto pequeno, uma cervejaria famosa e contas em dia.",
    "dados": {
     "Governo": "os Sete Burgueses",
-    "População": "cerca de 1.100 na vila",
+    "População": "cerca de 4 mil",
     "Raças": "90% humanos, 5% meio-elfos, 4% elfos, 1% outras (média do vale)",
     "Conhecida por": "comércio, a cerveja Old Smoke e ser o primeiro dos Vales"
    },
@@ -396,7 +396,7 @@
    "resumo": "O porto mais rico de Sembia, onde o dinheiro velho finge que nunca foi novo.",
    "dados": {
     "Governo": "o Hulorn, Thamalon Uskevren II",
-    "População": "cerca de 77 mil",
+    "População": "cerca de 57 mil",
     "Raças": "96% humanos, 3% halflings, 1% outras (média da região)",
     "Conhecida por": "famílias mercadoras, moda, teatro e jardins particulares"
    },
@@ -421,7 +421,7 @@
    "resumo": "A segunda cidade de Sembia, que acha uma injustiça ser a segunda.",
    "dados": {
     "Governo": "conselho de mercadores, sob olhos de fora",
-    "População": "cerca de 74 mil",
+    "População": "cerca de 54 mil",
     "Raças": "96% humanos, 3% halflings, 1% outras (média da região)",
     "Conhecida por": "arquitetura carregada, estaleiros e a guerra que perdeu"
    },
@@ -633,7 +633,7 @@
    "resumo": "Cidade de comércio governada por duas aventureiras que resolveram limpar a casa.",
    "dados": {
     "Governo": "a Senhora Lorde Yanseldara e a condestável Vaerana Hawklyn",
-    "População": "cerca de 9 mil",
+    "População": "cerca de 10 mil",
     "Raças": "92% humanos, 3% halflings, 2% meio-elfos, 2% gnomos, 1% outras (média da região)",
     "Conhecida por": "armazéns, estradas e uma lei que funciona"
    },
@@ -805,7 +805,7 @@
    "resumo": "Vila de estrada que não é dos Vales nem do Mar da Lua, e apanha dos dois.",
    "dados": {
     "Governo": "um lorde que recebe ordens de Forte Zhentil",
-    "População": "cerca de 1.800",
+    "População": "cerca de 1.600",
     "Raças": "90% humanos, 4% meio-orcs, 3% halflings, 2% anões, 1% outras (estimativa)",
     "Conhecida por": "o templo de Bane e os vizinhos teimosos"
    },

@@ -13,7 +13,7 @@
    "dados": {
     "Governo": "Rainha Zaranda Star Rhindaun, com o rei consorte Haedrak",
     "População": "cerca de 69 mil",
-    "Raças": "76% humanos, 20% halflings, 3% elfos, 1% outras (média da região)",
+    "Raças": "85% humanos, 6% meio-elfos, 5% halflings, 4% outras",
     "Conhecida por": "o palácio novo, as pontes e a paz"
    },
    "texto": [
@@ -37,7 +37,7 @@
    "dados": {
     "Governo": "um conselho de lordes, abaixo da coroa",
     "População": "cerca de 116 mil",
-    "Raças": "76% humanos, 20% halflings, 3% elfos, 1% outras (média da região)",
+    "Raças": "70% humanos, 12% halflings, 6% gnomos, 4% meio-elfos, 8% outras",
     "Conhecida por": "o porto, os palácios velhos e as conspirações"
    },
    "texto": [
@@ -59,10 +59,10 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Myratma",
    "resumo": "Cidade murada entre o rio e o mar, por onde sai a comida e o vinho do reino.",
    "dados": {
-    "Governo": "uma duquesa, em nome da rainha",
+    "Governo": "um conselho de sete, presidido por Jamil al-Ferasi",
     "População": "cerca de 51 mil",
-    "Raças": "76% humanos, 20% halflings, 3% elfos, 1% outras (média da região)",
-    "Conhecida por": "vinho, azeite e a Guarda Jaguar"
+    "Raças": "96% humanos, 3% halflings, 1% outras",
+    "Conhecida por": "tecidos, vinho e a Guarda Jaguar"
    },
    "texto": [
     "As Colinas Púrpuras, logo ao lado, são terra de halflings, e o que eles plantam desce em barcaças até Myratma. Nos dias de colheita a cidade inteira cheira a uva pisada.",
@@ -72,6 +72,7 @@
    "mestre": [
     "**Ideias para o Mestre**",
     "- Um guerreiro jaguar recebeu um recado de casa, numa língua que só ele lê, e pediu demissão no mesmo dia.",
+    "- Segredo: um lich da Runa Retorcida, Rhanghaun, controla o presidente do conselho, como controlou os antepassados dele.",
     "- Um carregamento de vinho halfling foi trocado por outro melhor. Os halflings estão ofendidos e curiosos."
    ]
   },
@@ -83,9 +84,9 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Velen",
    "resumo": "Porto fortificado na ponta da península, com piratas na frente e fantasmas dentro.",
    "dados": {
-    "Governo": "um conde, em nome da rainha",
+    "Governo": "Prefeito Whettimn, abaixo do duque Llachior Blackthorn",
     "População": "cerca de 14 mil",
-    "Raças": "76% humanos, 20% halflings, 3% elfos, 1% outras (média da região)",
+    "Raças": "80% humanos, 10% halflings, 7% meio-elfos, 3% outras",
     "Conhecida por": "a marinha, os pescadores e as casas assombradas"
    },
    "texto": [
@@ -106,13 +107,13 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Saradush",
    "resumo": "Cidade do leste, cercada de montanhas e de histórias de um cerco recente.",
    "dados": {
-    "Governo": "um conde, em nome da rainha",
+    "Governo": "Prefeito Tanithe Beyross, abaixo do conde Oon Santele",
     "População": "cerca de 39 mil",
-    "Raças": "76% humanos, 20% halflings, 3% elfos, 1% outras (média da região)",
-    "Conhecida por": "minas, pedreiras e muralhas refeitas"
+    "Raças": "79% humanos, 9% halflings, 7% meio-elfos, 5% outras",
+    "Conhecida por": "gado, queijo de pimenta e muralhas refeitas"
    },
    "texto": [
-    "Saradush vive do que sai das montanhas: pedra, gemas e minério. A cidade é compacta, de casas encostadas, e os muros são mais novos que quase tudo o que protegem.",
+    "Saradush vive do campo: gado, cevada, algodão e um queijo de pimenta que viaja longe. Já foi a cidade dos escrivães da antiga família real. A cidade é compacta, de casas encostadas, e os muros são mais novos que quase tudo o que protegem.",
     "Em 1369 um exército de gigantes de fogo e mercenários quase a apagou do mapa. O chefe deles, dizem, não podia ser morto enquanto o próprio coração ardesse em outro lugar. Alguém achou o lugar.",
     "As crianças brincam de cerco. Ninguém quer ser o gigante."
    ],

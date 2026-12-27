@@ -144,7 +144,7 @@
    "dados": {
     "Governo": "Rei Bruenor Martelo de Batalha",
     "População": "cerca de 5 mil",
-    "Raças": "89% anões, 7% gnomos das profundezas, 4% outras",
+    "Raças": "81% anões do escudo, 7% gnomos das profundezas, 5% anões dourados, 4% humanos, 3% anões urdunnir",
     "Conhecida por": "mitral, a Garganta de Garumn e seus heróis"
    },
    "texto": [
@@ -171,8 +171,8 @@
    "resumo": "Cidade de fronteira à beira do pântano dos trolls, acostumada a dormir de armadura.",
    "dados": {
     "Governo": "conselho e os Cavaleiros de Nesmê",
-    "População": "cerca de 6 mil, antes da destruição",
-    "Raças": "88% humanos, 4% meio-elfos, 4% halflings, 2% anões, 1% meio-orcs, 1% outras (estimativa)",
+    "População": "cerca de 2 mil, antes da destruição",
+    "Raças": "67% humanos, 10% halflings, 8% meio-elfos, 6% anões, 5% elfos, 3% gnomos, 1% outras",
     "Perigo": "trolls e gigantes do pântano"
    },
    "texto": [
@@ -293,8 +293,8 @@
    "resumo": "A Cidade dos Esplendores: porto, dinheiro, intriga e uma masmorra debaixo de tudo.",
    "dados": {
     "Governo": "Piergeiron, o Lorde Aberto, e os Lordes Mascarados",
-    "População": "cerca de 132 mil na cidade",
-    "Raças": "64% humanos, 10% anões, 10% elfos, 5% halflings, 5% meio-elfos, 3% gnomos, 2% meio-orcs, 1% outras (média da região)",
+    "População": "cerca de 133 mil na cidade, cinco vezes mais no verão",
+    "Raças": "64% humanos, 10% anões, 10% elfos, 5% halflings, 5% meio-elfos, 3% gnomos, 2% meio-orcs, 1% outras",
     "Conhecida por": "guildas, o Portal Bocejante e a Montanha Subterrânea"
    },
    "texto": [
@@ -584,7 +584,7 @@
    "resumo": "O último refúgio élfico escondido do Oeste: quase ninguém entra, e o caminho não se ensina.",
    "dados": {
     "Governo": "os Anciãos da Colina",
-    "População": "cerca de 20 mil",
+    "População": "cerca de 21 mil",
     "Raças": "97% elfos, 2% meio-elfos, 1% outras (estimativa)",
     "Proteção": "um mythal, magia antiga que guarda o vale"
    },
@@ -634,7 +634,7 @@
    "resumo": "Fortaleza de madeira dos bárbaros uthgardt que resolveram parar de andar.",
    "dados": {
     "Costume": "hospitalidade armada",
-    "População": "algumas centenas",
+    "População": "cerca de 7 mil",
     "Raças": "99% humanos, 1% outras (estimativa)"
    },
    "texto": [
