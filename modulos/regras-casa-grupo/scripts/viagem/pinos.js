@@ -42,7 +42,7 @@ function textura(tipo, cheio, oculto, nota) {
   g.beginPath(); g.moveTo(28, 68); g.bezierCurveTo(22, 54, 5, 44, 5, 27); g.arc(28, 27, 23, Math.PI, 0); g.bezierCurveTo(51, 44, 34, 54, 28, 68); g.closePath();
   g.fillStyle = oculto ? "#6d717b" : p.cor; g.fill(); g.lineWidth = 3.5; g.strokeStyle = "#17130d"; g.stroke(); g.beginPath(); g.arc(28, 27, 17.5, 0, 7); g.fillStyle = cheio ? "#fff8e6" : "rgba(23,19,13,.32)"; g.fill();
   const q = glifo(p.icone); g.font = q.f.replace("25px", "20px"); g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = cheio ? (oculto ? "#50545e" : p.cor) : "#fff8e6"; g.fillText(q.t, 28, 28);
-  if (nota) { g.beginPath(); g.arc(46, 10, 8.5, 0, 7); g.fillStyle = "#ffd257"; g.fill(); g.lineWidth = 2.5; g.stroke(); const n = glifo("fa-feather-pointed"); g.font = n.f.replace("25px", "10px"); g.fillStyle = "#17130d"; g.fillText(n.t, 46, 10.5); }
+  if (nota) { g.beginPath(); g.arc(44.5, 11.5, 10, 0, 7); g.fillStyle = "#35d0ba"; g.fill(); g.lineWidth = 2.5; g.stroke(); const n = glifo("fa-feather-pointed"); g.font = n.f.replace("25px", "12px"); g.fillStyle = "#17130d"; g.fillText(n.t, 44.5, 12); }
   const t = PIXI.Texture.from(cv); texturas.set(k, t); return t;
 }
 /** A seta de uma passagem: disco com a flecha virada para onde se vai. */

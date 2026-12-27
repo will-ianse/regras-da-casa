@@ -1,7 +1,7 @@
 // Cópia de segurança — contas puras.
 export const FORMATO = "regras-da-casa-copia", VERSAO = 1, DIA = 86400000;
-/** Nunca entram: segredos e o que é só andamento desta tela. */
-const FORA = /(key|token|secret|senha|password)s?$/i, EXATO = new Set(["configsMestres", "modulosVistos", "copiaQuando", "copiaAvisado", "copiaLembrar", "copiaUma"]);
+/** Nunca entram: segredos, marcas de versão e o que depende de um compêndio que não vai junto. */
+const FORA = /((key|token|secret|senha|password)s?|Versao)$/i, EXATO = new Set(["configsMestres", "traducaoProntos", "modulosVistos", "copiaQuando", "copiaAvisado", "copiaLembrar", "copiaUma"]);
 export const entra = (s) => s?.scope === "world" && !FORA.test(s.key) && !EXATO.has(s.key);
 export const LEMBRAR = { nunca: ["Não lembrar", 0], semana: ["Toda semana", 7], quinzena: ["A cada 15 dias", 15], mes: ["Todo mês", 30] };
 /** Hora de lembrar? quando: última cópia (ou o começo da conta); avisado: último lembrete. De novo só 3 dias depois. */

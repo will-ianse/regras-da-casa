@@ -5,8 +5,8 @@
 import { MODULO } from "../essencia/config.js";
 import { FORMATO, VERSAO, LEMBRAR, entra, hora, conferir, juntarNotas, achar, nossas, contar } from "./regras.js";
 const { DialogV2 } = foundry.applications.api, h = (t) => foundry.utils.escapeHTML(String(t ?? "")), cfg = (k) => game.settings.get(MODULO, k), troca = (v) => foundry.data.operators.ForcedReplacement.create(foundry.utils.deepClone(v));
-/** A família: a Base e quem precisa dela. */
-const familia = () => [MODULO, ...game.modules.filter(m => m.active && m.id !== MODULO && [...(m.relationships?.requires ?? [])].some(r => r.id === MODULO)).map(m => m.id)];
+/** A família: a Base, quem precisa dela e quem conversa com ela (os Reinos). */
+const familia = () => [MODULO, ...game.modules.filter(m => m.active && m.id !== MODULO && [...(m.relationships?.requires ?? [])].some(r => r.id === MODULO) || m.active && m.id !== MODULO && m.flags?.[MODULO]).map(m => m.id)];
 const DIARIO_FORA = ["registro", "novidades"], CENA = ["viagem", "rota"];
 /** Tudo o que os módulos guardam neste mundo. */
 export function juntar() {
