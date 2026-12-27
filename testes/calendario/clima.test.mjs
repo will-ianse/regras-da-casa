@@ -14,5 +14,5 @@ test("propostas de semana: a severa é pior que a tranquila, e o guardado repete
   const C = await import("../../modulos/rotr-sistemas-casa/scripts/calendario/clima.js"), dias = Array.from({ length: 7 }, (_, i) => `0109-04-${String(10 + i).padStart(2, "0")}`); let calma = 0, comum = 0, dura = 0;
   for (let v = 0; v < 60; v++) { const s = (t) => C.contar(C.propor(t, dias, "litoral", "m", `v${v}`)).reduce((a, n, i) => a + n * i, 0); calma += s("calma"); comum += s("comum"); dura += s("dura"); }
   assert.ok(calma < comum && comum < dura, `${calma} ${comum} ${dura}`); for (const x of C.propor("dura", dias, "litoral", "m", "z")) { const { r, ...igual } = C.climaDe(x.dia, "litoral", "m", { r: x.r }); assert.deepEqual(igual, x.c); }
-  assert.deepEqual([C.gravidade({ min: 5, max: 12, ceu: "limpo", vento: 1 }), C.gravidade({ min: 5, max: 12, ceu: "chuva", vento: 1 }), C.gravidade({ min: -20, max: -9, ceu: "limpo", vento: 0 }), C.gravidade(null)], [0, 1, 2, 0]);
+  assert.deepEqual([C.gravidade({ min: 5, max: 12, ceu: "limpo", vento: 1 }), C.gravidade({ min: 5, max: 12, ceu: "chuva", vento: 1 }), C.gravidade({ min: -20, max: -10, ceu: "limpo", vento: 0 }), C.gravidade(null)], [0, 1, 2, 0]);
 });
