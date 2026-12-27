@@ -2,6 +2,19 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.6.0",
+      "data": "27/12/2026",
+      "itens": [
+        "**Clima na viagem**: o Mestre escolhe se o grupo para quando cansa ou segue e fica cansado. A conta aparece dia a dia. Dia sem clima não muda nada.",
+        "**Regras de viagem e clima**: um compêndio em português, com links no calendário e no mapa de viagem.",
+        "**Terrenos ajustáveis**: o Mestre troca cada terreno entre normal, difícil e muito difícil.",
+        "**Imprevistos de estrada**: quatro opções para o Mestre escolher, com frequência e perigo da região ajustáveis. Vem desligado.",
+        "**Luz da cena**: ao ar livre a cena segue a hora; construções e subterrâneos têm a sua luz. Dá para marcar casas dentro de um mapa aberto.",
+        "**Sortear a semana**: o calendário propõe três semanas de clima, que o Mestre ajusta antes de confirmar.",
+        "**Limpar**: tira da cena o efeito de chuva ou neve."
+      ]
+    },
+    {
       "versao": "1.5.0",
       "data": "27/12/2026",
       "itens": [
