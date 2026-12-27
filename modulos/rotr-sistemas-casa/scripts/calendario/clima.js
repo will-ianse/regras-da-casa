@@ -48,3 +48,19 @@ export function efeitosDe(c) {
 }
 /** Efeito de clima da cena do Foundry que combina. */
 export const naCena = (c) => ({ garoa: "rain", chuva: "rain", temporal: "rainStorm", neve: "snow", nevasca: "blizzard", neblina: "fog" })[c?.ceu] ?? "";
+
+/** Quanto o tempo atrapalha: 0 normal, 1 ruim (cansa mais cedo ou atrapalha), 2 severo (machuca ou é perigoso). */
+export function gravidade(c) {
+  if (!c || c.subterraneo) return 0; const danos = [faixa(c.min), faixa(c.max)].some(x => /dano/.test(x?.[3] ?? "")); if (danos || ["temporal", "nevasca", "areia"].includes(c.ceu) || c.vento === 3) return 2;
+  return ["chuva", "neve", "neblina"].includes(c.ceu) || c.max > 34 || c.min <= -4 || c.vento === 2 ? 1 : 0;
+}
+/** As três propostas de semana. Cada dia escolhe entre algumas rolagens: a melhor, a primeira ou a pior. */
+export const PROPOSTAS = { calma: ["Tranquila", (k) => k ? "melhor" : "primeira", 4], comum: ["Comum", () => "primeira", 1], dura: ["Severa", (k) => k < .28 ? "primeira" : "pior", 5] };
+/** dias: [iso]. vez: muda a cada "rolar de novo". Devolve [{ dia, r, c }]; r é o que se guarda para repetir o mesmo tempo. */
+export function propor(tipo, dias, clima, semente, vez) {
+  const [, jeito, n] = PROPOSTAS[tipo]; return dias.map((dia) => {
+    const l = Array.from({ length: n }, (_, i) => { const r = 1 + Math.floor(acaso(`${semente}|${tipo}|${vez}|${dia}|${i}`) * 1e6), c = climaDe(dia, clima, semente, r); return { dia, r, c, g: gravidade(c) }; }), como = jeito(acaso(`${semente}|jeito|${tipo}|${vez}|${dia}`));
+    const x = como === "primeira" ? l[0] : l.reduce((a, b) => como === "melhor" ? (b.g < a.g ? b : a) : (b.g > a.g ? b : a)); return { dia, r: x.r, c: x.c };
+  });
+}
+export const contar = (l) => { const n = [0, 0, 0]; for (const x of l) n[gravidade(x.c)]++; return n; };

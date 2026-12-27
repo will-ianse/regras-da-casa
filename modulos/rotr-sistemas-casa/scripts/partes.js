@@ -122,7 +122,7 @@ export const PARTES = [
     configs: ["diarioAbas", "diarioAbasJogador", "diarioFonteMax", "diarioPorTipo"] },
   { id: "calendario", modulo: "rotr-sistemas-casa", nome: "Calendário", icone: "fa-calendar-days",
     dica: "Mês inteiro com os nomes do mundo e os nossos, estações, clima, festas, eventos e prazos (públicos ou só do Mestre) e botões para passar os dias. Usa o relógio do PF2e, o mesmo das lojas, da comida e da viagem.",
-    configs: ["calendarioMundo", "calendarioJogadores", "calendarioFestas", "calendarioRelogio", "calendarioClima", "calendarioTopo", "calendarioTopoMeu"] },
+    configs: ["calendarioMundo", "calendarioJogadores", "calendarioFestas", "calendarioRelogio", "calendarioClima", "calendarioClimaVazio", "calendarioTopo", "calendarioTopoMeu"] },
   { id: "olhar", modulo: "rotr-sistemas-casa", nome: "Olhar de perto", icone: "fa-magnifying-glass-plus",
     dica: "Parar o mouse num token que não é seu mostra a imagem dele grande.",
     configs: ["olharQuem", "olharLigado"] },

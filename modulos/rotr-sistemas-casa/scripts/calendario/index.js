@@ -19,10 +19,12 @@ export function registrarCalendarioInit() {
   r("calendarioJogadores", { name: "Calendário: jogadores abrem", hint: "Eles veem a data, as festas e o que você marcou como público.", config: true, type: Boolean, default: true });
   r("calendarioFestas", { name: "Calendário: festas", hint: "Marca com uma estrela as festas de Golarion ou de Faerûn, com uma explicação curta e o link da wiki.", config: true, type: Boolean, default: true });
   r("calendarioClima", { name: "Calendário: clima", hint: "Estação, temperatura, céu e vento de cada dia, pela região onde o grupo está. Também se muda dentro do calendário.", config: true, type: String, default: "litoral", choices: { nao: "Não usar", ...Object.fromEntries(Object.entries(CLIMAS).map(([k, c]) => [k, c.nome])) } }); r("calendarioClimaDias", { config: false, type: Object, default: {} });
+  r("calendarioClimaVazio", { name: "Calendário: dias que não foram sorteados", hint: "Todo dia pode ter um tempo automático, ou só valem os dias que o Mestre sorteou ou escreveu; os outros ficam sem clima e sem efeito.", config: true, type: String, default: "auto", choices: { auto: "Tempo automático", nada: "Sem clima" } });
   r("calendarioRelogio", { name: "Calendário: abrir pelo relógio", hint: "O botão World Clock dos tokens e a data em cima do chat (PF2e HUD) abrem o nosso calendário. Com Shift, abrem o do sistema.", config: true, type: Boolean, default: true });
   ligarRelogio();
   r("calendarioAnoFR", { config: false, type: Number, default: -535 }); r("calendarioEventos", { config: false, type: Array, default: [] });
   game.keybindings.register(MODULO, "calendarioAbrir", { name: "Calendário: abrir", editable: [], onDown: () => { abrirCalendario(); return true; } });
+  Hooks.on("updateScene", (s, m) => { if ("weather" in m) redesenhar(); }); Hooks.on("canvasReady", () => redesenhar());
   Hooks.on("getSceneControlButtons", (c) => { const g = c.tokens; if (g?.tools && (game.user.isGM || game.settings.get(MODULO, "calendarioJogadores"))) g.tools.rotrCalendario = { name: "rotrCalendario", title: "Calendário", icon: "fa-solid fa-calendar-days", button: true, visible: true, order: Object.keys(g.tools).length + 1, onChange: () => abrirCalendario() }; });
 }
 export function registrarCalendarioReady() { ouvir(() => { redesenhar(); tudo(); }); tudo(); return { abrir: abrirCalendario, eventos, gravarEvento, hoje: diaDe, ler: (iso) => lerDia(iso).texto, fonte: (fn) => { fonte(fn); redesenhar(); }, redesenhar, campos: camposDe, lerCampos }; }

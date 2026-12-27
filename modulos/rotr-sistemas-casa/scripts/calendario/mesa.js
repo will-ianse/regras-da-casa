@@ -37,9 +37,12 @@ export const lerCampos = (f, pre = "") => escrever(mundo(), Number(f[`${pre}ano`
 
 // ---- clima ---------------------------------------------------------------------------------------
 export const climaLigado = () => cfg("calendarioClima") !== "nao";
-export const climaDoDia = (iso) => climaLigado() ? climaDe(iso, cfg("calendarioClima"), game.world.id, (cfg("calendarioClimaDias") ?? {})[iso] ?? 0) : null;
+/** null: clima desligado, ou dia que não foi sorteado quando a mesa só usa os sorteados. */
+export const climaDoDia = (iso) => { if (!climaLigado()) return null; const d = (cfg("calendarioClimaDias") ?? {})[iso]; return d === undefined && cfg("calendarioClimaVazio") === "nada" ? null : climaDe(iso, cfg("calendarioClima"), game.world.id, d ?? 0); };
+/** Vários dias de uma vez. l: { [dia]: dados | null } */
+export async function mudarClimas(l) { const d = { ...(cfg("calendarioClimaDias") ?? {}) }; for (const [k, v] of Object.entries(l)) if (v == null) delete d[k]; else d[k] = v; for (const k of Object.keys(d).sort().slice(0, -200)) delete d[k]; await game.settings.set(MODULO, "calendarioClimaDias", d); }
 /** dados: null volta ao sorteio; { r } rola de novo; ou o que o Mestre fixou. */
-export async function mudarClima(iso, dados) { const d = { ...(cfg("calendarioClimaDias") ?? {}) }; if (dados == null) delete d[iso]; else d[iso] = dados; for (const k of Object.keys(d).sort().slice(0, -200)) delete d[k]; await game.settings.set(MODULO, "calendarioClimaDias", d); }
+export const mudarClima = (iso, dados) => mudarClimas({ [iso]: dados });
 /** Leva o relógio até a próxima vez que for "hora" (0 a 24), ou soma minutos. */
 export async function irParaHora(hora) { const t = relogio(), agora = t.hour * 3600 + t.minute * 60 + t.second, alvo = hora * 3600; await game.time.advance(((alvo - agora) % 86400 + 86400) % 86400 || 86400); }
 export const horaTexto = () => { const t = relogio(); return t ? `${String(t.hour).padStart(2, "0")}:${String(t.minute).padStart(2, "0")}` : ""; };
