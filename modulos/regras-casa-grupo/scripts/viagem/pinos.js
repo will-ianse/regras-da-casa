@@ -52,7 +52,8 @@ function texturaSeta(dir, oculto) {
   g.beginPath(); g.moveTo(0, -22); g.lineTo(17, -2); g.lineTo(7, -2); g.lineTo(7, 19); g.lineTo(-7, 19); g.lineTo(-7, -2); g.lineTo(-17, -2); g.closePath(); g.fillStyle = "#fff8e6"; g.fill(); g.lineWidth = 2; g.stroke();
   const t = PIXI.Texture.from(cv); texturas.set(k, t); return t;
 }
-const podeIr = (s) => !!s && (game.user.isGM || s.testUserPermission(game.user, "LIMITED"));
+/** A cena ativa e a que já está aberta valem mesmo sem permissão marcada nela. */
+const podeIr = (s) => !!s && (game.user.isGM || s.active || s.id === canvas.scene?.id || s.testUserPermission(game.user, "LIMITED"));
 /** Atravessa a passagem: abre o outro mapa na passagem de volta (ou no começo dele). todos: o Mestre leva a mesa inteira. */
 export async function atravessar(l, todos = false) {
   const de = canvas.scene, s = game.scenes.get(l.cena); if (!s) return ui.notifications.warn(game.user.isGM ? "A cena desta passagem foi apagada. Mude o destino dela no Mapa de viagem." : "Esta passagem não leva a lugar nenhum agora."); if (!podeIr(s)) return ui.notifications.info("O Mestre ainda não abriu esse mapa para você.");
@@ -131,7 +132,7 @@ export async function abrirLugar(s, id) {
 /** Da página para o mapa: abre a cena e centraliza no pino. */
 export const verNoMapa = (p) => irAte(p?.getFlag(MODULO, "lugar")?.cena, p?.getFlag(MODULO, "lugar")?.id);
 export async function irAte(cena, id) {
-  const f = { cena, id }, s = game.scenes.get(cena); if (!s?.testUserPermission(game.user, "LIMITED") && !s?.isOwner) return ui.notifications.warn("O mapa deste lugar não está aberto para você."); if (canvas.scene?.id !== s.id) await s.view();
+  const f = { cena, id }, s = game.scenes.get(cena); if (!podeIr(s)) return ui.notifications.warn("O mapa deste lugar não está aberto para você."); if (canvas.scene?.id !== s.id) await s.view();
   const l = dadosDe(s).lugares.find(x => x.id === f.id); if (!l) return ui.notifications.warn("Este lugar não está mais no mapa."); await canvas.animatePan({ x: l.x, y: l.y, scale: Math.max(canvas.stage.scale.x, 0.5), duration: 500 }); return canvas.interface.createScrollingText?.({ x: l.x, y: l.y }, l.nome, { anchor: CONST.TEXT_ANCHOR_POINTS.TOP, fontSize: 60 });
 }
 
