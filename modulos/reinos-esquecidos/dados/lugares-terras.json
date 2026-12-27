@@ -1,0 +1,2711 @@
+{
+ "tipo": "rotr-lugares",
+ "versao": 1,
+ "mapa": "Faerûn, matas, serras e águas do oeste e do centro",
+ "lugares": [
+  {
+   "nome": "Floresta Oculta",
+   "outros": [
+    "Lurkwood"
+   ],
+   "tipo": "area",
+   "regiao": "O Norte",
+   "link": "https://forgottenrealms.fandom.com/wiki/Lurkwood",
+   "pos": [
+    0.153,
+    0.0407
+   ],
+   "resumo": "Mata escura ao pé da Espinha do Mundo, onde os orcs se escondem e uma tribo faz comércio.",
+   "dados": {
+    "Moradores": "orcs, ursos e a tribo uthgardt do Pônei Celeste",
+    "Viagem": "lenta, por trilhas de caçador"
+   },
+   "texto": [
+    "O nome é justo: dá para passar um dia inteiro nela com a certeza de estar sendo olhado. Os orcs descem das montanhas e usam a mata como sala de espera antes de um ataque.",
+    "No meio dela fica **Grunwald**, a vila de uma tribo que recebe forasteiros melhor do que quase todas as outras do Norte. Quem traz pano bom ou lâmina de aço é bem-vindo, e acampa na clareira da pedra grande."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A tribo parou de acender a fogueira da pedra. Ela só faz isso em tempo de perigo, ou por vergonha.",
+    "- Um bando de orcs quer vender um prisioneiro em vez de comê-lo. Ele diz que não é prisioneiro."
+   ]
+  },
+  {
+   "nome": "Os Rochedos",
+   "outros": [
+    "The Crags"
+   ],
+   "tipo": "area",
+   "regiao": "O Norte",
+   "link": "https://forgottenrealms.fandom.com/wiki/The_Crags",
+   "pos": [
+    0.116,
+    0.0659
+   ],
+   "resumo": "Morros quebrados e cheios de minas velhas, entre [[Mirabar]] e a costa.",
+   "dados": {
+    "Moradores": "orcs, anões da superfície, lobos",
+    "Conhecida por": "minas abandonadas e uma cidade anã perdida"
+   },
+   "texto": [
+    "São morros baixos para quem vem da Espinha do Mundo e altos demais para quem puxa carroça. Quase todos têm um buraco de mina, e quase todo buraco tem um dono novo.",
+    "Os anões contam que a cidade de **Gauntlgrym** está em algum lugar aqui embaixo, com ruas, fontes e portões inteiros. Muita gente já a encontrou, a julgar pelas histórias. Ninguém soube voltar."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um poço de ar aberto no alto de um morro solta vento quente e cheiro de forja.",
+    "- Um mapa de mina à venda em Mirabar está certo em tudo, menos no andar que falta."
+   ]
+  },
+  {
+   "nome": "Floresta do Inverno Remoto",
+   "outros": [
+    "Neverwinter Wood",
+    "Floresta de Inverno Remoto"
+   ],
+   "tipo": "area",
+   "regiao": "A Costa da Espada Norte",
+   "link": "https://forgottenrealms.fandom.com/wiki/Neverwinter_Wood",
+   "pos": [
+    0.112,
+    0.1065
+   ],
+   "resumo": "Mata sempre morna, que orcs e homens evitam sem saber bem por quê.",
+   "dados": {
+    "Clima": "quente o ano inteiro, por causa do rio",
+    "Perigo": "a própria mata",
+    "Moradores": "quase ninguém que fale"
+   },
+   "texto": [
+    "O rio nasce debaixo de um vulcão adormecido, o **Monte Hotenow**, e corre morno por dentro das árvores. A neve não pega, e as folhas não caem na época certa.",
+    "Outras florestas de má fama cospem monstros. Esta não. O que assusta é a sensação de que ela poderia fazer alguma coisa e está decidindo. Até os orcs dão a volta.",
+    "A leste dela [[Inverno Remoto]] corta lenha só na beirada, e agradece antes de ir embora."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O rio amanheceu frio. Na cidade ninguém fala de outra coisa, e fala baixo.",
+    "- Um lenhador entrou fundo, por aposta, e voltou com um machado de madeira viva, sem saber quem trocou."
+   ]
+  },
+  {
+   "nome": "Montanhas da Espada",
+   "outros": [
+    "Sword Mountains"
+   ],
+   "tipo": "area",
+   "regiao": "A Costa da Espada Norte",
+   "link": "https://forgottenrealms.fandom.com/wiki/Sword_Mountains",
+   "pos": [
+    0.124,
+    0.1542
+   ],
+   "resumo": "Serra ao norte de [[Águas Profundas]], perto demais da cidade para ser esquecida e perigosa demais para ser usada.",
+   "dados": {
+    "Moradores": "orcs, goblins, gigantes e um ou outro dragão",
+    "Viagem": "só pelas bordas"
+   },
+   "texto": [
+    "Dos muros de Águas Profundas dá para vê-las nos dias claros, e os jovens nobres vão até lá provar coragem. Metade volta com história, a outra metade com um primo a menos.",
+    "Houve minas de prata e fortalezas de anões, hoje vazias ou mal ocupadas. O **Alto Caminho** contorna a serra pelo lado do mar."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma mina de prata reabriu sem dono, sem barulho e com pagamento em dia.",
+    "- Goblins montaram um pedágio com placa, recibo e troco. Funciona melhor que o da cidade."
+   ]
+  },
+  {
+   "nome": "Floresta Jardim da Cripta",
+   "outros": [
+    "Kryptgarden Forest",
+    "Floresta Kryptgarden"
+   ],
+   "tipo": "area",
+   "regiao": "A Costa da Espada Norte",
+   "link": "https://forgottenrealms.fandom.com/wiki/Kryptgarden_Forest",
+   "pos": [
+    0.143,
+    0.1472
+   ],
+   "resumo": "Mata fechada nascida de uma horta de anões que ninguém mais podou.",
+   "dados": {
+    "Moradores": "um dragão verde muito velho e quem trabalha para ele",
+    "Perigo": "alto",
+    "Conhecida por": "Cripta Sul, a mina abandonada"
+   },
+   "texto": [
+    "Os anões de **Cripta Sul** plantaram em volta da mina uma horta tão boa que ela não parou mais. Eles foram embora e o jardim ficou, cresceu e virou floresta, com frutas grandes e um emaranhado de corredores embaixo.",
+    "Quem mora por perto não caça ali. A mata tem dono, ele tem escamas e uma memória ótima para rostos."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O dragão verde **Claugiyliamatar**, a Velha Mordida, compra notícias. Paga bem e confere.",
+    "- Uma família de Lariço Vermelho vende frutas gigantes na feira e não diz de onde vêm."
+   ]
+  },
+  {
+   "nome": "Floresta Ardeep",
+   "outros": [
+    "Ardeep Forest",
+    "Ardeep"
+   ],
+   "tipo": "area",
+   "regiao": "A Costa da Espada Norte",
+   "link": "https://forgottenrealms.fandom.com/wiki/Ardeep_Forest",
+   "pos": [
+    0.163,
+    0.1948
+   ],
+   "resumo": "O que restou de uma mata élfica, a um dia curto de Águas Profundas.",
+   "dados": {
+    "Moradores": "poucos elfos, fadas e um eco",
+    "Viagem": "fácil, se você não for mau"
+   },
+   "texto": [
+    "Os elfos da lua que viveram aqui lembravam do tempo em que dava para ir de Ardeep até a [[Floresta Alta]] sem sair da sombra. Quase todos partiram para o oeste.",
+    "Alguma coisa do poder deles ficou entre as árvores azuis. Gente ruim não dorme bem em Ardeep, e criatura má nem tenta. Por isso muito viajante prefere acampar aqui a pagar estalagem."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um homem muito gentil não conseguiu entrar na mata com o resto do grupo.",
+    "- Uma luz passeia à noite por um trajeto que, visto de cima, desenha um pedido de socorro em élfico."
+   ]
+  },
+  {
+   "nome": "Lagoa dos Cadáveres",
+   "outros": [
+    "Mere of Dead Men",
+    "Charco dos Mortos"
+   ],
+   "tipo": "area",
+   "regiao": "A Costa da Espada Norte",
+   "link": "https://forgottenrealms.fandom.com/wiki/Mere_of_Dead_Men",
+   "pos": [
+    0.107,
+    0.157
+   ],
+   "resumo": "Pântano salgado onde um exército inteiro afundou, com castelos pela metade saindo da água.",
+   "dados": {
+    "Moradores": "povo-lagarto, bullywugs, mortos-vivos e dois dragões negros",
+    "Perigo": "muito alto",
+    "Viagem": "a estrada passa ao lado, e já é perto demais"
+   },
+   "texto": [
+    "Há séculos, milhares de humanos, anões e elfos morreram aqui diante de uma horda de orcs. A água salgada subiu depois e guardou tudo: armas, bandeiras e gente.",
+    "Os castelos afundados têm tesouro de verdade, e é por isso que os grupos continuam chegando. Costumam sair menores do que entraram.",
+    "O **Alto Caminho** acompanha a margem por dois dias. As caravanas não param nem para trocar roda."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os dragões negros são gêmeos, Voaraghamanthar e Waervaerendor, e fazem o mundo pensar que são um só.",
+    "- Uma lanterna acesa na janela de um castelo afundado pisca o código da guarda de Águas Profundas."
+   ]
+  },
+  {
+   "nome": "Ponte de Pedra",
+   "outros": [
+    "Stone Bridge"
+   ],
+   "tipo": "local",
+   "regiao": "Vale do Dessarin",
+   "link": "https://forgottenrealms.fandom.com/wiki/Stone_Bridge",
+   "pos": [
+    0.167,
+    0.15
+   ],
+   "resumo": "Uma ponte de anões com mais de um quilômetro e meio, tão bem-feita que o rio não ousa sair de baixo.",
+   "dados": {
+    "Construída por": "anões, há cinco mil anos",
+    "Tamanho": "1,6 km de comprimento e 45 m de altura",
+    "Vigias": "quatro estátuas de anões, de 15 m cada"
+   },
+   "texto": [
+    "Os anões queriam atravessar o Dessarin em qualquer cheia e fizeram a ponte alta o bastante para nunca mais pensar nisso. Ela é larga como uma praça e não tem parapeito.",
+    "O rio já mudou de leito muitas vezes, acima e abaixo. Debaixo da ponte, nunca. Passa sempre no mesmo ponto, como se alguém o segurasse pela gola."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma das quatro estátuas está olhando para o outro lado.",
+    "- Um engenheiro quer provar que a magia da ponte também segura quem está em cima dela na lua certa."
+   ]
+  },
+  {
+   "nome": "Pântano dos Lagartos",
+   "outros": [
+    "Lizard Marsh"
+   ],
+   "tipo": "area",
+   "regiao": "Foz do Delimbiyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Lizard_Marsh",
+   "pos": [
+    0.166,
+    0.2285
+   ],
+   "resumo": "O rio Delimbiyr se desmancha aqui em mil canais, debaixo de ciprestes cobertos de musgo.",
+   "dados": {
+    "Moradores": "povo-lagarto, dinossauros pequenos, dragões negros",
+    "Tamanho": "cerca de 1.300 km²",
+    "Vizinho": "[[Vau da Adaga]]"
+   },
+   "texto": [
+    "Em vez de chegar ao mar, o rio se perde. A água é rasa, os ciprestes aguentam frio e quase nada anda em linha reta.",
+    "Os dinossauros não crescem muito, porque o povo-lagarto os caça antes. Os humanos não vêm, a não ser atrás de briga, couro ou alguém que sumiu."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um chefe jovem do povo-lagarto, Olho Vermelho, manda embaixadores a Vau da Adaga. Eles levaram presentes, e um dos presentes mordeu.",
+    "- Um barco de Águas Profundas entrou nos canais com a tripulação escolhida pelo tamanho dos bolsos."
+   ]
+  },
+  {
+   "nome": "Vento Gélido",
+   "outros": [
+    "Icewind Dale",
+    "Vale do Vento Gélido"
+   ],
+   "tipo": "area",
+   "regiao": "O Norte Gelado",
+   "link": "https://forgottenrealms.fandom.com/wiki/Icewind_Dale",
+   "pos": [
+    0.063,
+    0.0238
+   ],
+   "resumo": "Dez vilas teimosas em volta de três lagos, depois de onde o mundo devia acabar.",
+   "dados": {
+    "Governo": "conselho das Dez-Cidades",
+    "População": "cerca de 10 mil, somadas as vilas",
+    "Moradores": "pescadores, anões, bárbaros da tundra e muito yeti"
+   },
+   "texto": [
+    "A tempestade daqui arranca arbusto da pedra. O que fica em pé quebra, e o que deita é enterrado. Mesmo assim há gente, por causa das trutas de osso branco, que os artesãos esculpem e o sul inteiro compra.",
+    "As vilas se juntam em torno dos lagos **Maer Dualdon**, **Lac Dinneshere** e **Águas Rubras**. Os anões vivem debaixo do monte, e os bárbaros seguem as renas na tundra. As três vizinhanças já lutaram muito e hoje mais negociam do que brigam."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um buraco de pesca não congela há duas semanas. O peixe que sai dele já vem frio por dentro.",
+    "- Um urso branco segue o grupo há dias, sempre à mesma distância, com uma coleira de prata."
+   ]
+  },
+  {
+   "nome": "Geleira Reghed",
+   "outros": [
+    "Reghed Glacier"
+   ],
+   "tipo": "area",
+   "regiao": "O Norte Gelado",
+   "link": "https://forgottenrealms.fandom.com/wiki/Reghed_Glacier",
+   "pos": [
+    0.095,
+    0.0056
+   ],
+   "resumo": "Uma parede de gelo que anda devagar e não devolve o que engole.",
+   "dados": {
+    "Moradores": "dragões brancos, vermes do gelo, ursos",
+    "Viagem": "só com guia bárbaro"
+   },
+   "texto": [
+    "Vista de baixo, parece uma muralha azul com o céu apoiado em cima. Range à noite, e as tribos dizem que está contando.",
+    "As tribos bárbaras tiram dela o próprio nome. Conhecem as fendas seguras e as que só parecem."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um bloco caiu da frente da geleira com um navio inteiro dentro, de velas abertas.",
+    "- Os bárbaros querem ajuda para devolver uma coisa ao gelo, e não dizem quem a tirou."
+   ]
+  },
+  {
+   "nome": "Os Picos Perdidos",
+   "outros": [
+    "Lost Peaks"
+   ],
+   "tipo": "area",
+   "regiao": "Floresta Alta",
+   "link": "https://forgottenrealms.fandom.com/wiki/Lost_Peaks",
+   "pos": [
+    0.214,
+    0.122
+   ],
+   "resumo": "Duas montanhas pequenas no meio das árvores, com fontes que mostram o passado.",
+   "dados": {
+    "Moradores": "centauros, sátiros e outras fadas",
+    "Conhecida por": "as Fontes da Memória"
+   },
+   "texto": [
+    "Ficam no canto noroeste da [[Floresta Alta]], baixas e cobertas de verde, e quem não procura passa sem ver. Os sátiros acham isso ótimo.",
+    "Nos planaltos estão as **Fontes da Memória**. A água não reflete quem se debruça, e sim o que aconteceu ali em outro tempo. Muita gente tentou mergulhar para voltar. Saiu do outro lado, em algum lugar qualquer, molhada e no mesmo dia."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma das fontes mostra uma cena que ainda não aconteceu, com o grupo nela.",
+    "- Um viúvo acampa à beira da água há um ano e não deixa mais ninguém chegar perto."
+   ]
+  },
+  {
+   "nome": "Montes Estelares",
+   "outros": [
+    "Star Mounts"
+   ],
+   "tipo": "area",
+   "regiao": "Floresta Alta",
+   "link": "https://forgottenrealms.fandom.com/wiki/Star_Mounts",
+   "pos": [
+    0.212,
+    0.1542
+   ],
+   "resumo": "Picos no coração da Floresta Alta, sempre cobertos de nuvem e de histórias.",
+   "dados": {
+    "Nome": "dado pelos elfos de Eaerlann, por causa das estrelas",
+    "Viagem": "ventos que derrubam quem voa",
+    "Moradores": "ninguém sabe ao certo"
+   },
+   "texto": [
+    "Os elfos batizaram cada pico com o nome de uma estrela. O mais alto, **Y'tellarien**, os humanos chamam de Pico Distante, porque ele nunca parece mais perto.",
+    "Todo mundo já viu as montanhas e quase ninguém subiu. As nuvens não saem de cima, e o vento joga grifo e cavaleiro contra a pedra. A [[Corredeira do Unicórnio]] nasce aqui."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Cristais do tamanho de um homem desceram no rio, com marcas de ferramenta.",
+    "- Um dragão vermelho muito antigo mora num desses picos e odeia quem conta isso por aí."
+   ]
+  },
+  {
+   "nome": "Corredeira do Unicórnio",
+   "outros": [
+    "Unicorn Run"
+   ],
+   "tipo": "area",
+   "regiao": "Floresta Alta",
+   "link": "https://forgottenrealms.fandom.com/wiki/Unicorn_Run",
+   "pos": [
+    0.216,
+    0.1724
+   ],
+   "resumo": "O rio mais limpo do Norte. Nem os maus cospem nele.",
+   "dados": {
+    "Nasce em": "[[Montes Estelares]]",
+    "Termina em": "o Delimbiyr, perto de [[Secomber]]",
+    "Sagrado para": "Mielikki, Eldath, Lurue e muitos outros"
+   },
+   "texto": [
+    "Desce das montanhas entre as árvores e não fica barrento nem na cheia. Dizem que todas as espécies do mundo saíram, um dia, da nascente dele, e que quem subir até o fim impede uma delas de nascer.",
+    "Por causa disso existe um acordo que ninguém assinou: rio acima, só até certo ponto. Unicórnios bebem na margem e olham bem quem passa."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Alguém subiu além do ponto. Os peixes deste ano são todos iguais.",
+    "- Um unicórnio ferido desce a corredeira até Secomber e se deita na porta da casa errada."
+   ]
+  },
+  {
+   "nome": "Montanhas do Pico Cinzento",
+   "outros": [
+    "Greypeak Mountains",
+    "Graypeak Mountains"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Greypeak_Mountains",
+   "pos": [
+    0.277,
+    0.1514
+   ],
+   "resumo": "Serra de gigantes entre o vale do Delimbiyr e a beira do deserto.",
+   "dados": {
+    "Moradores": "gigantes de pedra, orcs, minas dos Zhentarim",
+    "Cidade perto": "[[Llorkh]]"
+   },
+   "texto": [
+    "O nome vem dos gigantes, que são cinza como a pedra e ficam parados até serem confundidos com ela. As tribos daqui se dão mal entre si e pior com os vizinhos.",
+    "No sul ficam as ruínas de **Dekanter**, minas de anões que os magos de Netheril usaram para outra coisa. A caravana da Estrada Negra passa ao lado sem perguntar."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um gigante de pedra contrata o grupo para achar uma palavra que o povo dele esqueceu.",
+    "- Das minas de Dekanter saem goblins grandes demais e bem alimentados."
+   ]
+  },
+  {
+   "nome": "Terras Arruinadas",
+   "outros": [
+    "Fallen Lands"
+   ],
+   "tipo": "area",
+   "regiao": "Beira de Anauroch",
+   "link": "https://forgottenrealms.fandom.com/wiki/Fallen_Lands",
+   "pos": [
+    0.287,
+    0.1332
+   ],
+   "resumo": "Faixa de terra quebrada onde a magia de Netheril ainda escorre do chão.",
+   "dados": {
+    "Perigo": "fogo de bruxa, monstros que querem sossego",
+    "Moradores": "beholders, phaerimm perdidos, tribos bárbaras"
+   },
+   "texto": [
+    "Fica entre as montanhas e o deserto, e um dia o deserto vai levá-la também. Por enquanto é refúgio de tudo o que não quer visita.",
+    "De vez em quando uma bola de luz do tamanho de uma roda de carroça rola pelo chão, chiando. É o **fogo de bruxa**: magia solta. Queima gente, acorda varinha gasta e às vezes põe de pé o que estava morto."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um beholder enorme cria outros beholders, cada ninhada mais obediente. Um filhote fugiu.",
+    "- Um mercador compra varinhas vazias e volta com elas cheias. Perdeu dois dedos e meio ajudante."
+   ]
+  },
+  {
+   "nome": "Charneca Solitária",
+   "outros": [
+    "Lonely Moor"
+   ],
+   "tipo": "area",
+   "regiao": "Beira de Anauroch",
+   "link": "https://forgottenrealms.fandom.com/wiki/Lonely_Moor",
+   "pos": [
+    0.303,
+    0.1696
+   ],
+   "resumo": "Planalto de pó, pedra e árvore torta, com caça que também caça.",
+   "dados": {
+    "Moradores": "gnolls, orcs, leucrottas, peritons, bulettes",
+    "Rota": "caravanas Zhentarim"
+   },
+   "texto": [
+    "Nada cresce direito, e quase tudo o que se mexe tem dentes. Os orcs daqui levam vida ruim até para orcs.",
+    "Os gnolls melhoraram de situação: os **Zhentarim** pagam para que ataquem as caravanas de todo mundo, menos as deles. O passo entre a charneca e a [[Floresta Esquecida]] vale muito para a Rede Negra desde que a [[Cidade Obscura]] apareceu no meio da rota antiga."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os gnolls erraram de caravana e estão apavorados com o que levaram.",
+    "- Uma leucrotta imita a voz de uma criança que sumiu há três anos. Sabe o apelido dela."
+   ]
+  },
+  {
+   "nome": "Floresta Esquecida",
+   "outros": [
+    "Forgotten Forest"
+   ],
+   "tipo": "area",
+   "regiao": "Beira de Anauroch",
+   "link": "https://forgottenrealms.fandom.com/wiki/Forgotten_Forest",
+   "pos": [
+    0.306,
+    0.2004
+   ],
+   "resumo": "Um pedaço da mata que já cobriu o continente, guardado por árvores que andam.",
+   "dados": {
+    "Moradores": "entes, druidas, patrulheiros",
+    "Líder": "o grão-druida Pheszeltan, que mora sozinho"
+   },
+   "texto": [
+    "Carvalho, nogueira e copa-de-sombra, altos como torre de templo. Os entes que vivem aqui lembram da floresta inteira e fazem luto por cada légua que [[Anauroch]] comeu.",
+    "A água do [[Pântano de Chelimber]] entra pelo sul, a areia vem do leste. Eles defendem o que sobrou sem pressa e sem perdão. Fogo, nem para o chá."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um ente pede que o grupo leve uma semente até o outro lado do deserto. Ela pesa como um cavalo.",
+    "- Um lenhador foi perdoado, e ninguém entende por quê. Nem ele."
+   ]
+  },
+  {
+   "nome": "Pântano de Chelimber",
+   "outros": [
+    "Marsh of Chelimber"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Marsh_of_Chelimber",
+   "pos": [
+    0.29,
+    0.2243
+   ],
+   "resumo": "Terra afogada por uma briga entre um príncipe orgulhoso e um mago sem paciência.",
+   "dados": {
+    "Moradores": "bullywugs, povo-lagarto",
+    "Ruínas": "Castelo Dunkapple e outras, meio submersas"
+   },
+   "texto": [
+    "O príncipe **Chelimber** mandou assassinos contra o Mago do Rochedo. O mago respondeu, a magia fugiu do controle e o reino acabou debaixo de água e névoa, com o príncipe dentro.",
+    "Alguns prédios continuam de pé, e nem os bullywugs entram neles. Isso diz bastante, porque bullywug entra em qualquer lugar."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O Mago do Rochedo ainda recebe visitas, uma por geração. A vaga desta está aberta.",
+    "- No fundo de um salão alagado há uma mesa posta e seca."
+   ]
+  },
+  {
+   "nome": "Floresta Fria",
+   "outros": [
+    "Cold Wood"
+   ],
+   "tipo": "area",
+   "regiao": "Fronteiras Prateadas",
+   "link": "https://forgottenrealms.fandom.com/wiki/Cold_Wood",
+   "pos": [
+    0.246,
+    0.0042
+   ],
+   "resumo": "Pinheiro, bétula e neve, sem vila nem lenhador.",
+   "dados": {
+    "Moradores": "tribos uthgardt, tigres-da-neve, ettins, orcs",
+    "Regra": "não se corta árvore viva"
+   },
+   "texto": [
+    "É o fim da mata antes do gelo. As tribos que vivem aqui queimam só o que já caiu, e explicam isso ao forasteiro uma vez.",
+    "Os tigres-da-neve são quase invisíveis de novembro a abril. No verão são só muito difíceis de ver."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma clareira nova apareceu, de árvores vivas, cortadas rente. As duas tribos acusam uma à outra.",
+    "- Um tigre-da-neve deixa caça na porta de uma cabana vazia."
+   ]
+  },
+  {
+   "nome": "Floresta Longínqua",
+   "outros": [
+    "Far Forest"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Far_Forest",
+   "pos": [
+    0.284,
+    0.0869
+   ],
+   "resumo": "Mata pequena entre o rio e o deserto, de onde saem dragões verdes jovens.",
+   "dados": {
+    "Moradores": "dragões verdes, elfos de passagem",
+    "Vizinhos": "[[Forte Portão do Inferno]] e [[Anauroch]]"
+   },
+   "texto": [
+    "Fica longe de tudo o que os mapas acham importante. Do lado oeste, os druidas vigiam a ruína; do lado leste, a areia avança alguns passos por ano.",
+    "Quem corta caminho por ela economiza um dia. Os dragões da mata sabem disso e deixam alguns passarem, para a fama não ficar ruim demais."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dragão verde jovem procura quem o ensine a negociar.",
+    "- As árvores da beira leste estão virando pedra, da raiz para cima."
+   ]
+  },
+  {
+   "nome": "Colinas do Manto Cinzento",
+   "outros": [
+    "Greycloak Hills"
+   ],
+   "tipo": "area",
+   "regiao": "Perto de [[Evereska]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Greycloak_Hills",
+   "pos": [
+    0.315,
+    0.1738
+   ],
+   "resumo": "Colinas de névoa, com túmulos antigos e elfos que preferem não ser notados.",
+   "dados": {
+    "Moradores": "elfos da lua e do sol, em vigia",
+    "Nome antigo": "as Colinas do Túmulo"
+   },
+   "texto": [
+    "A névoa cinza que dá nome ao lugar também dá trabalho a quem tenta mapeá-lo. Antes de os elfos chegarem, os pastores diziam que as colinas eram assombradas, e tinham razão.",
+    "Hoje há sentinelas onde ninguém vê sentinela. Elas estão aqui por causa da cidade ao sul, que muita gente jura não existir."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um túmulo aberto pelos elfos tem o nome de um deles, morto há mil anos. Ele está de pé, lendo.",
+    "- Pastores humanos pedem licença para voltar. A avó deles era quem guardava o segredo."
+   ]
+  },
+  {
+   "nome": "Lago Alta Estrela",
+   "outros": [
+    "Highstar Lake"
+   ],
+   "tipo": "area",
+   "regiao": "[[Charcos Elevados]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Highstar_Lake",
+   "pos": [
+    0.245,
+    0.1962
+   ],
+   "resumo": "Um lago tão limpo e parado que as pessoas inventam segredos para ele.",
+   "dados": {
+    "Visitantes": "peregrinos anões, elfos e humanos",
+    "Conhecida por": "a água perfeita"
+   },
+   "texto": [
+    "Fica no alto da charneca, onde tudo é quebrado e feio, e talvez por isso pareça um engano. A água é clara até onde o olho vai.",
+    "Aventureiros não aceitam que uma coisa bonita seja só bonita. Falam em templo afundado, navio voador de Netheril, cidade no fundo. Até hoje voltaram molhados."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Numa noite sem vento o lago refletiu um céu com uma estrela a mais.",
+    "- Um anão peregrino encontrou, na areia da margem, a própria aliança perdida em casa."
+   ]
+  },
+  {
+   "nome": "Floresta das Brumas",
+   "outros": [
+    "Misty Forest"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Misty_Forest",
+   "pos": [
+    0.198,
+    0.2285
+   ],
+   "resumo": "Pinheiros na encosta, neblina o ano inteiro e a impressão de estar sobrando.",
+   "dados": {
+    "Moradores": "elfos da floresta, hybsils, druidas",
+    "Vizinhança": "[[Charcos Elevados]] e o Caminho do Comércio"
+   },
+   "texto": [
+    "Elfos e druidas andam na névoa como em casa. Os outros não. Nem os orcs que descem da charneca gostam de cortar por aqui, embora cortem, para cair sobre as caravanas.",
+    "Os elfos não cobram pedágio nem dão boas-vindas. Às vezes uma flecha cai na frente da carroça, e é assim que se fica sabendo que o caminho era outro."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Dizem que um dragão de latão, Eldenser, esconde o próprio corpo e vive dentro de uma espada. Um duelista da região não perde há um ano.",
+    "- A névoa saiu da floresta e foi até a estrada. Está esperando alguém."
+   ]
+  },
+  {
+   "nome": "Floresta Casca de Troll",
+   "outros": [
+    "Trollbark Forest"
+   ],
+   "tipo": "area",
+   "regiao": "A Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Trollbark_Forest",
+   "pos": [
+    0.214,
+    0.2747
+   ],
+   "resumo": "Freixo torto, espinho e brejo: perfeita para quem não liga de se machucar.",
+   "dados": {
+    "Moradores": "trolls, cobras",
+    "Perigo": "muito alto",
+    "Vizinhas": "[[Colinas dos Trolls]]"
+   },
+   "texto": [
+    "Toda região de Faerûn tem um lugar batizado em homenagem aos trolls. Este merece. A mata é tão fechada que um homem não passa sem facão, e um troll passa sem perceber.",
+    "Os espinhos fecham atrás. Quem corre abre caminho para o que vem correndo junto."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Alguém está comprando casca de árvore daqui por peso de prata.",
+    "- Um troll queimado de um lado só saiu da mata pedindo asilo."
+   ]
+  },
+  {
+   "nome": "Colinas dos Trolls",
+   "outros": [
+    "Troll Hills"
+   ],
+   "tipo": "area",
+   "regiao": "A Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Troll_Hills",
+   "pos": [
+    0.21,
+    0.2944
+   ],
+   "resumo": "Cavernas cheias de trolls que se odeiam e nunca conseguem se acabar.",
+   "dados": {
+    "Moradores": "vários reinos de trolls",
+    "Perigo": "muito alto"
+   },
+   "texto": [
+    "Fala-se de um grande reino troll debaixo das colinas. São vários, todos pequenos, todos em guerra. Só não se destruíram porque troll cicatriza.",
+    "Os povoados de perto torcem para a briga continuar."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os reinos assinaram uma paz de um mês. Já se passaram três semanas.",
+    "- Um rei troll quer uma coroa feita por ferreiro bom, e tem com que pagar."
+   ]
+  },
+  {
+   "nome": "Garras dos Trolls",
+   "outros": [
+    "Trollclaws"
+   ],
+   "tipo": "area",
+   "regiao": "A Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Trollclaws",
+   "pos": [
+    0.249,
+    0.3028
+   ],
+   "resumo": "Morros quebrados com a única água limpa da região, e quem mora perto da água sabe disso.",
+   "dados": {
+    "Perigo": "trolls e bocarras altas nas nascentes",
+    "Rota": "o Caminho da Costa passa perto"
+   },
+   "texto": [
+    "O Rio Sinuoso corre preto e doente daqui para baixo, desde que um deus morreu na ponte de [[Boareskyr]]. Caravana que errou a conta dos barris manda gente aos morros atrás das nascentes.",
+    "As nascentes são boas. O problema é a fila."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma nascente nova apareceu bem na estrada, com um cercadinho e uma placa: \"de graça\".",
+    "- Um guia conhece três nascentes seguras e esqueceu qual é a quarta."
+   ]
+  },
+  {
+   "nome": "Campo dos Mortos",
+   "outros": [
+    "Fields of the Dead"
+   ],
+   "tipo": "area",
+   "regiao": "A Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Fields_of_the_Dead",
+   "pos": [
+    0.246,
+    0.321
+   ],
+   "resumo": "Lavoura boa em cima de cinco séculos de guerra.",
+   "dados": {
+    "Moradores": "fazendeiros, espantalhos e alguns fantasmas",
+    "Conhecida por": "o que o arado encontra"
+   },
+   "texto": [
+    "[[Portal de Baldur]], Amn e meia dúzia de reinos que já não existem lutaram por esta terra, porque ela dá trigo como poucas. A última grande guerra acabou há uns quinhentos anos, e as fazendas voltaram.",
+    "Todo arado acha osso, elmo ou pergaminho. A maioria vai para o monte da cerca. O resto vira conversa, ou susto."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um espantalho veste uma armadura antiga e não apodrece. Os corvos fazem fila para olhar.",
+    "- Um menino achou uma trombeta e soprou. Faltam dois dias para saber quem ouviu."
+   ]
+  },
+  {
+   "nome": "Colinas das Serpentes",
+   "outros": [
+    "Serpent Hills"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Serpent_Hills",
+   "pos": [
+    0.263,
+    0.2369
+   ],
+   "resumo": "Morros de pedra e mato baixo, cheios de cobra e de gente que venera cobra.",
+   "dados": {
+    "Moradores": "yuan-ti, cobras, dragões de cobre, prata e vermelhos",
+    "Perigo": "emboscadas"
+   },
+   "texto": [
+    "Chove mais aqui que na charneca ao lado, e o mato serve para esconder muita coisa. As cobras são incontáveis, e os **yuan-ti** andam entre elas sem ser notados.",
+    "As cristas melhores são de dragões de prata, que chegaram primeiro. Os de cobre e os vermelhos brigam pelas outras, quase sempre em cima de alguma caravana."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dragão de cobre aposta com viajantes. A aposta desta semana é com os yuan-ti, e o prêmio é a estrada.",
+    "- As cobras foram todas embora num só dia, para o sul."
+   ]
+  },
+  {
+   "nome": "Floresta dos Dragões",
+   "outros": [
+    "Forest of Wyrms"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Forest_of_Wyrms",
+   "pos": [
+    0.279,
+    0.2789
+   ],
+   "resumo": "Sequoias enormes, pinheiros e uma quantidade absurda de dragões verdes.",
+   "dados": {
+    "Moradores": "dragões verdes",
+    "Ruína": "Forte de Lyran, antiga casa de um lich",
+    "Perigo": "muito alto"
+   },
+   "texto": [
+    "Os dragões se acham donos da mata, e a conta fecha. Caçador de dragão vem para cá virar lenda, de um jeito ou de outro.",
+    "No meio fica o **Forte de Lyran**. Dois aventureiros mataram o lich que morava ali e ficaram com o castelo. Depois disso as notícias ficaram estranhas."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os dois heróis mudaram: a biblioteca do lich ainda ensina. Um deles manda convites.",
+    "- Lenhadores de Soubar cortam na beirada, com um acordo escrito em dracônico que nenhum deles sabe ler."
+   ]
+  },
+  {
+   "nome": "Colinas Trielta",
+   "outros": [
+    "Trielta Hills"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Trielta_Hills",
+   "pos": [
+    0.288,
+    0.2958
+   ],
+   "resumo": "Colinas mansas cheias de tocas de gnomo, halfling e cerveja boa.",
+   "dados": {
+    "Moradores": "gnomos e halflings",
+    "Vizinhas": "[[Triel]] e [[Colina do Limite]]"
+   },
+   "texto": [
+    "Quem passa pela estrada vê morro verde e fumaça de chaminé, e às vezes nem a chaminé. As famílias daqui vivem dentro da terra, com portas redondas bem disfarçadas.",
+    "Houve uma corrida do ouro. Durou um ano e meio e deixou buracos ótimos para adega."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma adega cavada fundo demais encontrou outra adega, com gente dentro.",
+    "- Os gnomos trocaram todas as placas da estrada. Estão escondendo uma festa ou um enterro."
+   ]
+  },
+  {
+   "nome": "Floresta do Limite",
+   "outros": [
+    "Reaching Woods"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Reaching_Woods",
+   "pos": [
+    0.306,
+    0.3028
+   ],
+   "resumo": "Mata de sátiros e centauros no meio das estradas do comércio.",
+   "dados": {
+    "Moradores": "centauros, hybsils, druidas sátiros",
+    "Viagem": "segura para quem pede"
+   },
+   "texto": [
+    "O rio Reaching corre por dentro dela até [[Scornubel]]. As caravanas passam por fora, mas toda carroça daqui já foi consertada com madeira desta mata.",
+    "Os druidas da floresta são sátiros. A reunião deles é séria, dura três dias e deixa dor de cabeça."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os centauros cobram uma dívida de corrida de um conde que já morreu.",
+    "- Um carvalho druídico foi leiloado em Scornubel por engano, já cortado em tábuas."
+   ]
+  },
+  {
+   "nome": "Batalha dos Ossos",
+   "outros": [
+    "Battle of Bones"
+   ],
+   "tipo": "area",
+   "regiao": "Beira de Anauroch",
+   "link": "https://forgottenrealms.fandom.com/wiki/Battle_of_Bones",
+   "pos": [
+    0.33,
+    0.2355
+   ],
+   "resumo": "Um campo branco onde o chão é feito de gente e de orc.",
+   "dados": {
+    "Data da batalha": "1090",
+    "Moradores": "mortos-vivos",
+    "Perigo": "muito alto depois do escurecer"
+   },
+   "texto": [
+    "Uma horda saída das [[Terras Rochosas]] encontrou aqui um exército de humanos, elfos e anões. Foram seis dias. Os orcs perderam, e não sobrou braço para enterrar ninguém.",
+    "Quase três séculos depois, a grama ainda não voltou. O chão é de giz e osso, e estala. Sacerdotes de todas as fés dos vencedores vêm em peregrinação e em grupo."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um colecionador paga por crânios de elfo. Alguém começou a fazer crânios de elfo.",
+    "- Todo ano, no sexto dia, os mortos dos dois lados param de lutar e ouvem alguma coisa."
+   ]
+  },
+  {
+   "nome": "Colinas das Almas Perdidas",
+   "outros": [
+    "Hills of Lost Souls"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Hills_of_Lost_Souls",
+   "pos": [
+    0.31,
+    0.2481
+   ],
+   "resumo": "Pastos altos com um vulcão apagado no meio e fantasmas educados.",
+   "dados": {
+    "Moradores": "pastores, ventos e fantasmas",
+    "Conhecida por": "o Poço do Vulcão"
+   },
+   "texto": [
+    "A fuga da grande batalha de 1090 passou por aqui, e muita gente chegou só até as colinas. Os pastores dizem que os fantasmas não fazem mal: perguntam o caminho.",
+    "É de bom tom responder. Todo mundo aponta para o norte e continua contando ovelha."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um fantasma perguntou o caminho para uma cidade que ainda não foi fundada.",
+    "- O rebanho de um pastor aumenta toda noite. As ovelhas novas não fazem sombra."
+   ]
+  },
+  {
+   "nome": "Garganta da Caveira",
+   "outros": [
+    "Skull Gorge"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Skull_Gorge",
+   "pos": [
+    0.327,
+    0.2551
+   ],
+   "resumo": "Um corte fundo no alto do rio Reaching, com o tesouro de uma horda e quem ficou tomando conta.",
+   "dados": {
+    "Moradores": "demônios que perderam o dono",
+    "Perigo": "mortal"
+   },
+   "texto": [
+    "Os xamãs orcs que sobraram da [[Batalha dos Ossos]] correram para cá e chamaram demônios. Os humanos vieram atrás e mataram os xamãs. Com os demônios não deu.",
+    "O vencedor costuma ficar com o saque. Desta vez ninguém quis demorar, e dizem que está tudo lá."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um demônio está preso à garganta até alguém dispensá-lo, e ele oferece muito por essa palavra.",
+    "- Moedas com furo de flecha aparecem no comércio de Hluthvar."
+   ]
+  },
+  {
+   "nome": "Montanhas do Crepúsculo",
+   "outros": [
+    "Sunset Mountains",
+    "Montanhas do Pôr do Sol"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Sunset_Mountains",
+   "pos": [
+    0.34,
+    0.2944
+   ],
+   "resumo": "A serra onde o sol de Cormyr se põe e a Rede Negra tem casa.",
+   "dados": {
+    "Moradores": "dragões vermelhos, gigantes, orcs e Zhentarim",
+    "Fortaleza": "[[Forte Negro]]"
+   },
+   "texto": [
+    "Separam o oeste das terras do meio. A estrada passa por dentro, em curvas, debaixo dos olhos do Forte Negro, e quem não paga proteção costuma aprender o preço.",
+    "As caravanas contam as fogueiras nas encostas. Um número par é bom sinal, dizem. Ninguém lembra por quê."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dragão vermelho e os Zhentarim têm um contrato. O dragão achou uma cláusula.",
+    "- Uma trilha antiga evita o Forte Negro. Passa pelo quintal de alguém muito maior."
+   ]
+  },
+  {
+   "nome": "Colinas Distantes",
+   "outros": [
+    "Far Hills"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Far_Hills",
+   "pos": [
+    0.329,
+    0.3028
+   ],
+   "resumo": "Morros ao lado do Forte Negro, com uma cidade de magos drow debaixo.",
+   "dados": {
+    "Em cima": "pastores e batedores Zhentarim",
+    "Embaixo": "Sshamath, cidade drow"
+   },
+   "texto": [
+    "Por cima são colinas comuns, com ovelha magra e gente que fala pouco. As trilhas têm mais movimento do que deviam para tão pouco pastor.",
+    "Mercadores de coisas mágicas conhecem outra porta. Bem fundo fica **Sshamath**, uma cidade de elfos negros governada por magos, onde se compra quase tudo sem que perguntem para quê."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um pastor vende varinhas usadas a preço de lenha.",
+    "- Um mago de Sshamath quer ver o céu uma vez e precisa de guias que não façam perguntas."
+   ]
+  },
+  {
+   "nome": "Floresta do Manto",
+   "outros": [
+    "Cloakwood"
+   ],
+   "tipo": "area",
+   "regiao": "A Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Cloakwood",
+   "pos": [
+    0.212,
+    0.3574
+   ],
+   "resumo": "Mata velha e fechada ao sul de [[Portal de Baldur]], melhor de contornar.",
+   "dados": {
+    "Moradores": "aranhas gigantes, tasloi, druidas zangados",
+    "Perigo": "alto"
+   },
+   "texto": [
+    "As copas são tão juntas que o dia fica verde-escuro. Quem mora na costa diz que ela tem mais de uma floresta dentro, e que se sai de uma para entrar em outra sem ter andado.",
+    "Há mais de dez anos havia uma mina escondida no meio dela. Foi inundada, com o resto da história."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A água da mina inundada está baixando sozinha.",
+    "- Um druida jura que falta uma floresta: ontem eram quatro."
+   ]
+  },
+  {
+   "nome": "Floresta dos Dentes Afiados",
+   "outros": [
+    "Wood of Sharp Teeth"
+   ],
+   "tipo": "area",
+   "regiao": "A Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Wood_of_Sharp_Teeth",
+   "pos": [
+    0.254,
+    0.3645
+   ],
+   "resumo": "Uma floresta grande no lugar mais prático do mapa, que ninguém consegue usar.",
+   "dados": {
+    "Moradores": "dragões, hidras, feras enormes",
+    "Perigo": "muito alto",
+    "Beirada sul": "[[Torre de Durlag]]"
+   },
+   "texto": [
+    "Cortar caminho por ela pouparia uma semana entre a costa e o rio. Por isso todo ano alguém tenta. As estradas dão a volta, e isso já é a história inteira.",
+    "As feras aqui são do dobro do tamanho certo. Os lenhadores trabalham no sol, de costas uns para os outros."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma companhia de Portal de Baldur vende terrenos dentro da floresta. Já vendeu quarenta.",
+    "- Uma hidra segue um grupo de crianças. Parece estar brincando."
+   ]
+  },
+  {
+   "nome": "Os Campos Verdes",
+   "outros": [
+    "Green Fields",
+    "Greenfields"
+   ],
+   "tipo": "area",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Green_Fields",
+   "pos": [
+    0.3,
+    0.3785
+   ],
+   "resumo": "Pasto sem fim, sem imposto e com uma rainha halfling nova a cada tantos anos.",
+   "dados": {
+    "Manda agora": "Dharva, uma halfling que quer ser rainha",
+    "Conhecida por": "espaço, água e nenhum cobrador",
+    "Vila": "[[Ninho Verde]]"
+   },
+   "texto": [
+    "Séculos de senhores pequenos já fincaram bandeira aqui. A grama cobre rápido. É terra boa, plana e longe de qualquer exército.",
+    "A dona do momento é **Dharva**, uma halfling que gosta do lugar porque só ela cobra. As caravanas usam o atalho entre [[Berdusk]] e os [[Picos Nebulosos]] e pagam sem muita briga."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Dharva quer uma coroa de verdade e um bardo que a leve a sério.",
+    "- Um meteorologista de Iriaebor calcula que nunca choveu em certo quadrado de pasto."
+   ]
+  },
+  {
+   "nome": "Floresta das Cobras",
+   "outros": [
+    "Snakewood"
+   ],
+   "tipo": "area",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Snakewood",
+   "pos": [
+    0.322,
+    0.4065
+   ],
+   "resumo": "Cobra preta, cobra verde e um templo de paz bem no meio.",
+   "dados": {
+    "Moradores": "sacerdotes de Eldath, aranhas, licantropos, beholders e um dragão verde",
+    "Perigo": "alto fora do centro"
+   },
+   "texto": [
+    "O centro é dos sacerdotes de **Eldath**, a deusa das águas paradas, e lá ninguém ergue a mão. O resto da mata não recebeu o recado.",
+    "No canto nordeste vive um dragão verde ambicioso, que manda os vizinhos chamarem a floresta pelo nome dele. Até agora ninguém chamou."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um assassino pediu abrigo no templo de Eldath. A família da vítima acampou do lado de fora e espera.",
+    "- As cobras verdes e as pretas, que nunca se misturam, estão andando em pares."
+   ]
+  },
+  {
+   "nome": "Picos Nebulosos",
+   "outros": [
+    "Cloud Peaks"
+   ],
+   "tipo": "area",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Cloud_Peaks",
+   "pos": [
+    0.255,
+    0.4163
+   ],
+   "resumo": "A muralha do norte de Amn, com ferro embaixo e dragão branco em cima.",
+   "dados": {
+    "Moradores": "dragões brancos, remorhazes, mineiros",
+    "Passagem": "os Caninos, no Caminho do Comércio",
+    "Riqueza": "ferro, metais e gemas"
+   },
+   "texto": [
+    "Toda carga que entra em Amn pelo norte passa entre os **Caninos**, dois rochedos altos com soldados em cima. O resto da serra é de quem aguenta o frio.",
+    "Há minas, algumas boas. Os mineiros descem no outono e contam quem falta. [[Nashkel]] fica logo do lado de cá."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos Caninos está inclinando. Os engenheiros dizem que não, e se mudaram.",
+    "- Um dragão branco começou a colecionar sinos."
+   ]
+  },
+  {
+   "nome": "Os Pequenos Dentes",
+   "outros": [
+    "Small Teeth",
+    "Montanhas dos Pequenos Dentes"
+   ],
+   "tipo": "area",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Small_Teeth",
+   "pos": [
+    0.265,
+    0.4864
+   ],
+   "resumo": "Serra baixa que era um incômodo e virou a espinha de um império de ogros.",
+   "dados": {
+    "Governo": "o Império Sythillisiano, de dois ogros magos",
+    "Moradores": "ogros, gigantes, goblins, kobolds",
+    "Templo": "[[Torres Gêmeas]] fica do outro lado do vale"
+   },
+   "texto": [
+    "Por séculos o reino mandou soldado para cá só para espantar gigante. Em 1370 os gigantes desceram junto com todo o resto, e hoje quem quer atravessar pede licença a ogro.",
+    "Os fortes de colina de Amn estão vazios ou têm outra bandeira. A estrada de [[Imnescar]] a [[Murann]] é uma fronteira que ninguém desenhou."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dragão azul, **Iryklathagra**, dorme aqui e acorda uma vez por século. O despertador já está tocando.",
+    "- Um chefe gigante se cansou de esperar pela guerra prometida e aceita propostas."
+   ]
+  },
+  {
+   "nome": "Montanhas dos Trolls",
+   "outros": [
+    "Troll Mountains"
+   ],
+   "tipo": "area",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Troll_Mountains",
+   "pos": [
+    0.355,
+    0.3995
+   ],
+   "resumo": "Montanhas cheias de gema e de trolls mais espertos do que deviam.",
+   "dados": {
+    "Moradores": "trolls, gnomos de Quarrelshigh, um dragão vermelho",
+    "Riqueza": "gemas",
+    "Perigo": "muito alto"
+   },
+   "texto": [
+    "Os trolls daqui já tiveram um reino, com leis e tudo, e não esqueceram. Por isso a serra continua quase sem mapa, apesar das pedras preciosas.",
+    "Os gnomos de **Quarrelshigh** mineram atrás de muros e vendem pouco. Num pico ao lado há um templo de Talos que leva um raio todos os dias."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O dragão vermelho Balagos, a Chama Voadora, usa a serra como atalho. Quem o vê passar deita no chão.",
+    "- Hoje o raio não caiu."
+   ]
+  },
+  {
+   "nome": "Planície do Gigante",
+   "outros": [
+    "Giant's Plain"
+   ],
+   "tipo": "area",
+   "regiao": "Entre Amn e o Vilhon",
+   "link": "https://forgottenrealms.fandom.com/wiki/Giant%27s_Plain",
+   "pos": [
+    0.379,
+    0.4051
+   ],
+   "resumo": "Capim alto entre duas serras de gigantes, por onde eles iam e vinham.",
+   "dados": {
+    "Moradores": "manadas, gigantes de passagem, poucos pastores",
+    "Viagem": "fácil e muito exposta"
+   },
+   "texto": [
+    "Uma guerra antiga entre anões e gigantes acabou com metade dos gigantes desta parte do mundo. Boa parte dela foi aqui. Os montes compridos que a grama cobre não são morros.",
+    "Hoje é caminho. Quem viaja pela planície vê o perigo de longe, e o perigo também vê."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos montes compridos se virou de lado.",
+    "- Um pastor cobra para deixar dormir numa pegada seca, a salvo do vento."
+   ]
+  },
+  {
+   "nome": "Montanha da Fuga dos Gigantes",
+   "outros": [
+    "Giant's Run Mountains",
+    "Montanhas da Fuga dos Gigantes"
+   ],
+   "tipo": "area",
+   "regiao": "Costa do Dragão",
+   "link": "https://forgottenrealms.fandom.com/wiki/Giant%27s_Run_Mountains",
+   "pos": [
+    0.408,
+    0.3995
+   ],
+   "resumo": "Serra com escadas esculpidas para pernas de quinze metros.",
+   "dados": {
+    "Moradores": "gigantes da colina e da pedra, em número normal",
+    "Ruínas": "palácios e escadarias gigantes",
+    "Perigo": "alto"
+   },
+   "texto": [
+    "Os degraus têm mais de um metro cada. Sobem em espiral por dezenas de picos e terminam em salões que caberiam uma praça. Quem os fez era muito maior que os gigantes de hoje, que evitam o assunto.",
+    "O povo da costa conta que o **\"dragão\" da Costa do Dragão** não era o lago: era um que dormia aqui."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um explorador subiu uma das escadas até o fim. Havia mais um degrau novo, ainda com pó.",
+    "- Dormindo sob um dos picos há um dragão vermelho antigo que todos julgam morto."
+   ]
+  },
+  {
+   "nome": "Lago Esmel",
+   "outros": [
+    "Lake Esmel"
+   ],
+   "tipo": "area",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Lake_Esmel",
+   "pos": [
+    0.306,
+    0.4668
+   ],
+   "resumo": "Água azul-escura e sem fundo de um lado, banho quente do outro.",
+   "dados": {
+    "Conhecida por": "termas, no oeste",
+    "Fundo": "nunca medido",
+    "Cidade": "[[Esmeltaran]]"
+   },
+   "texto": [
+    "Do lado oeste brotam fontes quentes, e os ricos do país vêm cozinhar os joelhos. Do lado leste a água esfria e some no azul.",
+    "Fala-se de um monstro. A guarda da cidade explica que é só um dragão vermelho que passa voando baixo, e acha que isso acalma."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um mergulhador trouxe do fundo uma maçaneta.",
+    "- As fontes quentes subiram três graus em um mês. Os hóspedes adoraram."
+   ]
+  },
+  {
+   "nome": "Shilmista",
+   "outros": [
+    "Forest of Shadows",
+    "Floresta das Sombras"
+   ],
+   "tipo": "area",
+   "regiao": "Fronteira de Tethyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Forest_of_Shadows",
+   "pos": [
+    0.375,
+    0.4878
+   ],
+   "resumo": "Mata de sombra e de elfos poucos, com um rei cansado de enterrar gente.",
+   "dados": {
+    "Governo": "um rei elfo",
+    "Moradores": "uma só tribo de elfos, em acampamentos escondidos",
+    "Regra": "quem corta ou mata, morre"
+   },
+   "texto": [
+    "O rei decretou que nenhuma árvore e nenhum elfo a mais vão cair nesta floresta. Ele cumpre. Sobrou uma tribo só, que muda de acampamento e desconfia até do vento.",
+    "A rainha de Tethyr mandou recados gentis. A resposta demorou um ano e foi quase simpática."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma árvore caiu sozinha, de velha. A corte discute quem é o culpado.",
+    "- Um mensageiro da rainha precisa atravessar a mata com um machado de presente."
+   ]
+  },
+  {
+   "nome": "Montanhas Manto de Neve",
+   "outros": [
+    "Snowflake Mountains",
+    "Montanhas Floco de Neve"
+   ],
+   "tipo": "area",
+   "regiao": "Erlkazar",
+   "link": "https://forgottenrealms.fandom.com/wiki/Snowflake_Mountains",
+   "pos": [
+    0.398,
+    0.4836
+   ],
+   "resumo": "Picos brancos com uma biblioteca que foi ruína e virou catedral.",
+   "dados": {
+    "Conhecida por": "a Catedral Espírito Elevado",
+    "Moradores": "anões, orogs, um dragão velho",
+    "Vizinha": "[[Shilmista]]"
+   },
+   "texto": [
+    "No alto ficava a Biblioteca Edificante, até um vampiro e muito azar acabarem com ela. No mesmo lugar o sacerdote **Cadderly Bonaduce** ergueu uma catedral para Deneir e Oghma, e pagou por ela com os próprios anos.",
+    "Hoje sobem até lá estudiosos de todo o sul. Descem com mais perguntas e as pernas doendo."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um livro devolvido à catedral foi emprestado pela biblioteca antiga, dois dias antes do incêndio.",
+    "- Os anões da serra querem indenização por um túnel que passa debaixo da nave."
+   ]
+  },
+  {
+   "nome": "Pântano de Tun",
+   "outros": [
+    "Marsh of Tun",
+    "Tun Marsh"
+   ],
+   "tipo": "area",
+   "regiao": "Fronteira de Cormyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Marsh_of_Tun",
+   "pos": [
+    0.358,
+    0.2803
+   ],
+   "resumo": "Brejo doente entre Cormyr e as montanhas, com bandidos na parte seca.",
+   "dados": {
+    "Moradores": "bandidos, doenças, coisas antigas",
+    "Líder": "o bandido Thaalim Torchtower"
+   },
+   "texto": [
+    "Aqui houve uma cidade-estado, e no [[Pântano do Mar Distante]], ao norte, outra. As duas brigaram e jogaram pragas uma na outra. Dizem que quem aconselhou as duas foi a mesma velha.",
+    "Os bandidos ocupam os trechos que não fazem mal e atacam o que sai de Cormyr pelo oeste."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma velha simpática oferece conselho ao grupo e aos bandidos na mesma semana.",
+    "- Um bandido quer se render, mas só a alguém que não respire perto dele."
+   ]
+  },
+  {
+   "nome": "Pântano do Mar Distante",
+   "outros": [
+    "Farsea Marshes",
+    "Farsea Marsh"
+   ],
+   "tipo": "area",
+   "regiao": "Fronteira de Cormyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Farsea_Marshes",
+   "pos": [
+    0.373,
+    0.2523
+   ],
+   "resumo": "Ruínas de vidro mais duro que aço, no meio da peste.",
+   "dados": {
+    "Moradores": "pragas e criaturas sem nome",
+    "Tesouro": "ouro nas ruínas",
+    "Perigo": "muito alto"
+   },
+   "texto": [
+    "Os prédios que restam são de vidro trabalhado, finos e inteiros, e pegam a luz da tarde de um jeito que se vê de longe. O povo que os fez é mais antigo que os elfos.",
+    "Quem chega perto costuma ver só isso, porque adoece antes. O ouro é verdadeiro, e é o que mantém o lugar visitado."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um caco de vidro à venda em Arabel mostra um quarto do outro lado, com alguém arrumando a mesa.",
+    "- Um médico quer entrar no pântano de propósito e sair doente."
+   ]
+  },
+  {
+   "nome": "Terras Rochosas",
+   "outros": [
+    "Stonelands"
+   ],
+   "tipo": "area",
+   "regiao": "Fronteira de Cormyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Stonelands",
+   "pos": [
+    0.394,
+    0.2425
+   ],
+   "resumo": "Pedra e mais pedra entre Cormyr e o deserto, de graça para quem conseguir ficar.",
+   "dados": {
+    "Moradores": "goblins, gnolls, orcs e bandidos",
+    "Oferta": "a coroa de Cormyr dá terras a quem as limpar"
+   },
+   "texto": [
+    "Há décadas a coroa oferece título e terra a aventureiro que ponha ordem aqui. A papelada está pronta. Falta sobrar algum candidato.",
+    "Os Zhentarim preferem organizar os goblins, com resultados irregulares. O goblin aceita a moeda, a arma e a bandeira, e faz o que quer."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um grupo antigo ganhou mesmo um feudo aqui. Convida para o jantar. O convite tem dez anos.",
+    "- Uma tribo de goblins pede à coroa o mesmo título prometido aos aventureiros. Limpou as terras."
+   ]
+  },
+  {
+   "nome": "Picos das Tempestades",
+   "outros": [
+    "Storm Horns",
+    "Chifres da Tempestade"
+   ],
+   "tipo": "area",
+   "regiao": "Cormyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Storm_Horns",
+   "pos": [
+    0.377,
+    0.2846
+   ],
+   "resumo": "O muro natural de Cormyr, com dois portões e muito trovão.",
+   "dados": {
+    "Passagens": "Alto Chifre e Passo dos Gnolls, com castelos",
+    "Moradores": "tribos humanoides, algumas já comerciantes"
+   },
+   "texto": [
+    "A serra abraça o reino pelo norte e pelo oeste. Protege de invasão e também impede o reino de crescer, e os cormyrianos discutem qual das duas coisas pesa mais.",
+    "As tribos da montanha perderam a força há muito tempo. Algumas aprenderam que vender queijo dá menos enterro que roubar."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um xamã novo reúne três tribos para fazer uma feira. Ninguém acredita, e o exército está a caminho.",
+    "- O castelo do Alto Chifre recebeu ordem escrita do rei Azoun IV, morto há dez anos."
+   ]
+  },
+  {
+   "nome": "Floresta do Rei",
+   "outros": [
+    "King's Forest"
+   ],
+   "tipo": "area",
+   "regiao": "Cormyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/King%27s_Forest",
+   "pos": [
+    0.394,
+    0.2846
+   ],
+   "resumo": "Mata alta e limpa, propriedade da coroa, boa de cavalgar outra vez.",
+   "dados": {
+    "Dona": "a coroa de Cormyr",
+    "Moradores": "caça, guardas-florestais e orcs que sobraram",
+    "Regra": "caçar, só com licença"
+   },
+   "texto": [
+    "Os elfos a deixaram aos humanos há muito tempo. Tem pouco mato rasteiro, muito veado e copas tão altas que a chuva chega atrasada.",
+    "Quando os orcs foram expulsos de [[Arabel]], vieram para cá. Os Dragões Púrpuras passaram anos tirando um por um. Dizem que acabou."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um guarda-florestal protege um acampamento orc onde só há velhos e crianças.",
+    "- Alguém caça os caçadores sem licença e deixa um recibo."
+   ]
+  },
+  {
+   "nome": "Floresta Hullack",
+   "outros": [
+    "Hullack Forest"
+   ],
+   "tipo": "area",
+   "regiao": "Cormyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Hullack_Forest",
+   "pos": [
+    0.439,
+    0.2649
+   ],
+   "resumo": "A mata mais selvagem de Cormyr, com vales que ninguém vê há décadas.",
+   "dados": {
+    "Moradores": "fantasmas, goblins, monstros esquisitos",
+    "Viagem": "difícil",
+    "Vila perto": "Thunderstone"
+   },
+   "texto": [
+    "Foi parte de [[Cormanthor]] e ainda se comporta como tal. Os colonos comeram a beirada, mas o meio continua fechado, escuro e cheio de buracos onde o sol não chega.",
+    "Os guardas do reino mandam aventureiros para cá com um sorriso e um formulário."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um vale que não está nos mapas tem uma vila em festa. É a mesma festa há oitenta anos.",
+    "- Goblins dos picos pedem abrigo aos lenhadores. Não dizem de quê."
+   ]
+  },
+  {
+   "nome": "Picos do Trovão",
+   "outros": [
+    "Thunder Peaks"
+   ],
+   "tipo": "area",
+   "regiao": "Cormyr e Sembia",
+   "link": "https://forgottenrealms.fandom.com/wiki/Thunder_Peaks",
+   "pos": [
+    0.446,
+    0.2509
+   ],
+   "resumo": "Montanhas de tempestade entre Cormyr e Sembia, com um dragão que é osso.",
+   "dados": {
+    "Moradores": "orcs, goblins, drows de passagem",
+    "Passagem": "o Passo do Trovão",
+    "Perigo": "alto"
+   },
+   "texto": [
+    "O trovão bate nas paredes e volta, e quem não é daqui passa a noite sentado. A estrada cruza a serra perto de [[Tilverton]] e outra vez ao sul, sempre com escolta.",
+    "No alto há um dragão morto-vivo, **Aurgloroasa**, que mora numa cidade de anões abandonada. Os pastores a chamam de Dama do Sussurro e não a chamam alto."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A Dama do Sussurro responde cartas deixadas numa certa pedra. A letra é de anão.",
+    "- Entre um trovão e outro, há um que não vem do céu."
+   ]
+  },
+  {
+   "nome": "Pântano da Vastidão",
+   "outros": [
+    "Vast Swamp"
+   ],
+   "tipo": "area",
+   "regiao": "Cormyr e Sembia",
+   "link": "https://forgottenrealms.fandom.com/wiki/Vast_Swamp",
+   "pos": [
+    0.441,
+    0.293
+   ],
+   "resumo": "Brejo que dois reinos ricos fazem questão de não ter.",
+   "dados": {
+    "Moradores": "gnolls, povo-lagarto, trolls, dragões negros pequenos, fogos-fátuos",
+    "Dono": "nem Cormyr nem Sembia",
+    "Perigo": "muito alto"
+   },
+   "texto": [
+    "Nos mapas de Cormyr ele fica em Sembia. Nos de Sembia, em Cormyr. Só se fala dele quando alguma coisa sai de lá e entra num pasto.",
+    "Como as criaturas costumam ficar dentro e ninguém tem motivo para entrar, o arranjo funciona."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um cobrador de impostos se perdeu e, por lei, o pântano agora deve aos dois reinos.",
+    "- Um beholder louco governa uma ilha com três súditos e uma constituição."
+   ]
+  },
+  {
+   "nome": "Montanhas da Boca do Deserto",
+   "outros": [
+    "Desertmouth Mountains"
+   ],
+   "tipo": "area",
+   "regiao": "Vales",
+   "link": "https://forgottenrealms.fandom.com/wiki/Desertmouth_Mountains",
+   "pos": [
+    0.426,
+    0.1682
+   ],
+   "resumo": "A última serra antes da areia, com um reino de anões perdido dentro.",
+   "dados": {
+    "Moradores": "goblins, abissais, exilados anões na vizinhança",
+    "Ruína": "[[Minas de Tethyamar]]"
+   },
+   "texto": [
+    "Do lado leste há pinheiro e o [[Vale das Sombra|Vale das Sombras]]. Do lado oeste a pedra racha no calor e [[Anauroch]] começa sem aviso.",
+    "Os anões de **Tethyamar** saíram daqui expulsos e não foram longe. Trabalham nos vales, guardam dinheiro e perguntam todo ano se já é hora."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Desta vez, a resposta é sim, e eles precisam de gente que caiba em túnel.",
+    "- A areia passou pela primeira vez para o lado de cá, por um buraco só."
+   ]
+  },
+  {
+   "nome": "Cormanthor",
+   "outros": [
+    "Cormanthor Forest",
+    "Floresta Cormanthor"
+   ],
+   "tipo": "area",
+   "regiao": "Cormanthor",
+   "link": "https://forgottenrealms.fandom.com/wiki/Cormanthor_Forest",
+   "pos": [
+    0.498,
+    0.1682
+   ],
+   "resumo": "A grande floresta dos elfos, que eles deixaram e estão retomando.",
+   "dados": {
+    "Moradores": "elfos que voltaram, drows, fadas, vales humanos na beirada",
+    "Capital": "[[Myth Drannor]]",
+    "Regra": "não se corta sem pedir"
+   },
+   "texto": [
+    "Cobriu tudo, do deserto ao mar. Depois os homens chegaram, prometeram não cortar mais do que o combinado e ergueram uma pedra para lembrar a promessa. Os Vales contam os anos a partir dela.",
+    "Os elfos partiram, drows da superfície entraram pela porta aberta, e em 1374 um exército elfo voltou para buscar a cidade. A mata ainda está decidindo de quem é."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A pedra da promessa tem uma rachadura nova, no formato de um galho.",
+    "- Um clã drow quer jurar o mesmo acordo que os humanos juraram."
+   ]
+  },
+  {
+   "nome": "Floresta da Fronteira",
+   "outros": [
+    "Border Forest"
+   ],
+   "tipo": "area",
+   "regiao": "Mar da Lua",
+   "link": "https://forgottenrealms.fandom.com/wiki/Border_Forest",
+   "pos": [
+    0.435,
+    0.0981
+   ],
+   "resumo": "Mata de fadas que perderam o bom humor.",
+   "dados": {
+    "Moradores": "sátiros, pixies, dríades, sprites, todos em guerra",
+    "Inimigo": "os lenhadores Zhentarim de Snowmantle",
+    "Vizinhos": "os Vales, o Mar da Lua e o deserto"
+   },
+   "texto": [
+    "Quatro regiões se encontram nela, e nenhuma manda. As fadas daqui não pregam peça: armam armadilha. Foram anos de machado Zhentarim, e isso ensina.",
+    "Quem entra sem ferramenta de corte tem alguma chance de conversar. Quem entra com uma é revistado por mãos muito pequenas."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma dríade contratou mercenários humanos. Paga em bolotas de ouro que voltam a ser bolotas.",
+    "- Um lenhador criança foi trocado, e a família prefere o novo."
+   ]
+  },
+  {
+   "nome": "Floresta do Arco",
+   "outros": [
+    "Arch Wood"
+   ],
+   "tipo": "area",
+   "regiao": "Vales",
+   "link": "https://forgottenrealms.fandom.com/wiki/Arch_Wood",
+   "pos": [
+    0.479,
+    0.2579
+   ],
+   "resumo": "Mata disputada por três vales, que até hoje ninguém cortou.",
+   "dados": {
+    "Vizinhos": "Vale do Arco, Vale Profundo e Vale das Borlas",
+    "Cidade perto": "[[Ponte do Arco]]"
+   },
+   "texto": [
+    "Ela se mistura a [[Cormanthor]] perto de [[Lua Alta]], e por estar tão perto dos elfos escapou do machado. O povo do Vale do Arco sempre quis a madeira. Os outros dois vales sempre disseram que não.",
+    "As reuniões sobre o assunto são famosas pelo tamanho e pelos gritos."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Alguém plantou uma fileira nova de árvores para mudar a divisa.",
+    "- Uma escritura antiga dá a mata inteira a um halfling que só queria achar o gato."
+   ]
+  },
+  {
+   "nome": "Montanhas Pico do Dragão",
+   "outros": [
+    "Dragonspine Mountains"
+   ],
+   "tipo": "area",
+   "regiao": "Mar da Lua",
+   "link": "https://forgottenrealms.fandom.com/wiki/Dragonspine_Mountains",
+   "pos": [
+    0.473,
+    0.0967
+   ],
+   "resumo": "Serra de minas e dragões ao norte do Mar da Lua.",
+   "dados": {
+    "Moradores": "dragões vermelhos e brancos, ogros",
+    "Riqueza": "minério para [[Forte Zhentil]], Melvaunt e Colina Longínqua",
+    "Fortaleza": "[[Cidadela do Corvo]]"
+   },
+   "texto": [
+    "De longe a crista parece mesmo uma espinha. As minas alimentam as forjas das cidades de baixo, que fingem não depender umas das outras.",
+    "Os dragões ficam nos picos menores e nos vales. Os maiores aprenderam a cobrar das minas."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma mina paga tributo a um dragão que ninguém vê há seis anos. Alguém recolhe.",
+    "- Da torre mais ao norte da Cidadela do Corvo não chega relatório. Chega eco."
+   ]
+  },
+  {
+   "nome": "Thar",
+   "outros": [
+    "Great Gray Land of Thar",
+    "Grande Terra Cinzenta de Thar"
+   ],
+   "tipo": "area",
+   "regiao": "Mar da Lua",
+   "link": "https://forgottenrealms.fandom.com/wiki/Great_Gray_Land_of_Thar",
+   "pos": [
+    0.518,
+    0.0953
+   ],
+   "resumo": "Charneca cinzenta de ogros, que já tiveram um rei e querem outro.",
+   "dados": {
+    "Moradores": "ogros, orcs",
+    "Vizinhas": "[[Melvaunt]] e [[Thentia]]",
+    "Perigo": "alto"
+   },
+   "texto": [
+    "Vento, pedra e capim cinza. Os ogros daqui tiveram um reino de verdade, com um trono que hoje é procurado por museus, magos e ogros.",
+    "As cidades do sul mandam patrulha até onde a estrada deixa de ser estrada. Depois dali, dizem, é problema de Thar."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um ogro educado percorre as cidades em busca de alguém que saiba ler o testamento do último rei.",
+    "- Pessoas de Melvaunt estão comprando grama cinza."
+   ]
+  },
+  {
+   "nome": "O Percurso",
+   "outros": [
+    "The Ride"
+   ],
+   "tipo": "area",
+   "regiao": "Mar da Lua",
+   "link": "https://forgottenrealms.fandom.com/wiki/The_Ride",
+   "pos": [
+    0.477,
+    0.0771
+   ],
+   "resumo": "Planície de cavaleiros que não aceitam cerca, muro nem conselho.",
+   "dados": {
+    "Moradores": "os Cavaleiros do Percurso, nômades",
+    "Viagem": "fácil a cavalo",
+    "Vizinha": "[[Cidadela do Corvo]]"
+   },
+   "texto": [
+    "Entre as montanhas do norte e as do dragão há um mar de capim. As tribos que vivem nele nascem na sela e tratam quem anda a pé com pena sincera.",
+    "Os Zhentarim já tentaram comprá-las, assustá-las e contá-las. Os cavalos melhores do Mar da Lua vêm daqui, quando elas querem."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um potro prateado escolheu um cavaleiro de fora, e a tribo levou a sério.",
+    "- Alguém está fazendo uma cerca, à noite, vinda dos dois lados."
+   ]
+  },
+  {
+   "nome": "A Terra Torturada",
+   "outros": [
+    "Tortured Land"
+   ],
+   "tipo": "area",
+   "regiao": "O Norte Gelado",
+   "link": "https://forgottenrealms.fandom.com/wiki/Tortured_Land",
+   "pos": [
+    0.48,
+    0.0294
+   ],
+   "resumo": "Pedra retorcida, frio seco e colunas que parecem gente.",
+   "dados": {
+    "Moradores": "poucos e estranhos",
+    "Clima": "frio e seco",
+    "Viagem": "muito difícil"
+   },
+   "texto": [
+    "As rochas daqui foram torcidas por vento, gelo e outra coisa. Há colunas, arcos e agulhas, e no fim da tarde as sombras delas fazem formas que não combinam.",
+    "As árvores param de repente na beira. Os guias também."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um escultor paga para ser levado até uma pedra que tem o rosto dele.",
+    "- Uma das colunas andou. O rastro tem dez metros e um século."
+   ]
+  },
+  {
+   "nome": "Floresta Gulthmere",
+   "outros": [
+    "Gulthmere Forest"
+   ],
+   "tipo": "area",
+   "regiao": "Costa do Dragão",
+   "link": "https://forgottenrealms.fandom.com/wiki/Gulthmere_Forest",
+   "pos": [
+    0.495,
+    0.3673
+   ],
+   "resumo": "Cedro e pinho sobre morros cheios de topázio, patrulhados por um deus leão.",
+   "dados": {
+    "Moradores": "tribos humanas, wemics, prospectores anões",
+    "Protetor": "Nobanion, o deus leão",
+    "Cidade": "[[Eixo de Cedro]]"
+   },
+   "texto": [
+    "Separa a costa do Braço de Vilhon. O chão tem rubi e topázio, e por isso há sempre um anão novo com uma picareta nova.",
+    "**Nobanion**, o senhor dos leões, anda mesmo por aqui. Quem respeita a caça às vezes ouve um rugido e dorme melhor. Quem não respeita ouve o mesmo rugido."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um leão enorme e calado espera o grupo no caminho e não deixa passar um deles.",
+    "- Uma veia de rubi forma, vista de cima, uma pata."
+   ]
+  },
+  {
+   "nome": "Lago do Braço Longo",
+   "outros": [
+    "Long Arm Lake"
+   ],
+   "tipo": "area",
+   "regiao": "Costa do Dragão",
+   "link": "https://forgottenrealms.fandom.com/wiki/Long_Arm_Lake",
+   "pos": [
+    0.44,
+    0.3757
+   ],
+   "resumo": "Lago comprido de água doce entre a costa e as planícies.",
+   "dados": {
+    "Moradores": "pescadores, contrabandistas",
+    "Cidade": "[[Nathlekh]]"
+   },
+   "texto": [
+    "É tão estreito que se conversa de uma margem à outra em dia sem vento, e tão comprido que quem mora numa ponta nunca viu a outra.",
+    "Os barcos chatos de Nathlekh levam peixe, lã e, à noite, o que a [[Portão Ocidental|cidade grande]] prefere que não passe pela porta."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma ponte de barcos liga as margens toda lua nova. De manhã não há barco faltando.",
+    "- Os pescadores puxaram uma rede cheia de cartas secas."
+   ]
+  },
+  {
+   "nome": "Ilha de Prespur",
+   "outros": [
+    "Prespur",
+    "Pirate Isle"
+   ],
+   "tipo": "area",
+   "regiao": "Mar das Estrelas Cadentes",
+   "link": "https://forgottenrealms.fandom.com/wiki/Prespur",
+   "pos": [
+    0.535,
+    0.3098
+   ],
+   "resumo": "Ilha dividida entre Sembia, Cormyr e o hábito de brigar por ela.",
+   "dados": {
+    "Governo": "metade de Cormyr, metade de Sembia, em princípio",
+    "Conhecida por": "pesca, sinos e fronteira"
+   },
+   "texto": [
+    "Os dois reinos concordam que a ilha tem dois donos e discordam de onde passa a linha. Os moradores usam a lei que for melhor no dia.",
+    "Fica na entrada da [[Lagoa do Dragão]]. Todo navio que vai a Suzail passa à vista das duas bandeiras."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A linha da divisa passa pela mesa de uma taverna. Um crime foi cometido em cima dela.",
+    "- Um farol novo foi aceso. Nenhum dos dois reinos o construiu."
+   ]
+  },
+  {
+   "nome": "Lagoa do Dragão",
+   "outros": [
+    "Dragonmere",
+    "Lake of Dragons",
+    "Lago dos Dragões"
+   ],
+   "tipo": "area",
+   "regiao": "Costa do Dragão",
+   "link": "https://forgottenrealms.fandom.com/wiki/Dragonmere",
+   "pos": [
+    0.412,
+    0.3238
+   ],
+   "resumo": "Um braço de mar com pirata, tempestade e dragão-d'água.",
+   "dados": {
+    "Largura": "160 km no ponto mais largo e 16 no mais estreito",
+    "Portos": "[[Suzail]], [[Marsember]], [[Portão Ocidental]], [[Teziir]]",
+    "Perigo": "piratas e dragões do mar"
+   },
+   "texto": [
+    "Parece lago e não é. Tem onda de mar, pirata de mar e bicho de mar, tudo apertado, e por isso os marinheiros mandam o novato respeitá-lo.",
+    "No estreito entre Portão Ocidental e [[Urmlaspyr]] os navios passam tão perto que dá para xingar pelo nome."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dragão-tartaruga cobra pedágio em queijo, e só de uma companhia.",
+    "- Um navio pirata ancorou em Suzail, pagou a taxa e pediu recibo."
+   ]
+  },
+  {
+   "nome": "Mar da Lua",
+   "outros": [
+    "Moonsea"
+   ],
+   "tipo": "area",
+   "regiao": "Mar da Lua",
+   "link": "https://forgottenrealms.fandom.com/wiki/Moonsea",
+   "pos": [
+    0.52,
+    0.129
+   ],
+   "resumo": "Lago enorme, fundo e gelado, com uma cidade dura em cada canto.",
+   "dados": {
+    "Portos": "[[Forte Zhentil]], [[Melvaunt]], [[Thentia]], [[Mulmaster]], [[Phlan]]",
+    "Clima": "inverno longo, com gelo na beirada",
+    "Saída": "o rio Lis"
+   },
+   "texto": [
+    "A água é escura e fria até no verão. Os elfos lhe deram o nome por causa do luar, que aparece no fundo antes de aparecer em cima.",
+    "As cidades em volta brigam por minério, peixe e orgulho. Mudam de aliado como se muda de casaco, e nunca saem sem casaco.",
+    "Num ponto do lago, em noite calma, ouve-se o [[Sino das Profundezas]]."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Pescadores de três cidades rivais fizeram um acordo em segredo e querem que continue segredo.",
+    "- O gelo deste ano se fechou em volta de um círculo perfeito de água."
+   ]
+  },
+  {
+   "nome": "O Gelo Alto",
+   "outros": [
+    "High Ice"
+   ],
+   "tipo": "area",
+   "regiao": "Anauroch",
+   "link": "https://forgottenrealms.fandom.com/wiki/High_Ice",
+   "pos": [
+    0.34,
+    0.0252
+   ],
+   "resumo": "A geleira que cobre o norte do deserto e está sumindo.",
+   "dados": {
+    "Moradores": "dragões brancos, remorhazes, tribos do gelo",
+    "Embaixo": "cidades de Netheril"
+   },
+   "texto": [
+    "É gelo sobre areia, e ninguém explica direito. Dentro dele há torres, estradas e gente do velho império, vistas de longe como peixe em lago congelado.",
+    "Desde que a [[Cidade Obscura]] voltou, o gelo derrete. Os rios do norte sobem, e as chuvas mudaram em lugares que nunca ouviram falar daqui."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O gelo recuou e deixou uma porta aberta, com luz.",
+    "- Os sombrios derretem o gelo com magia, em segredo, para trazer de volta a terra fértil do império."
+   ]
+  },
+  {
+   "nome": "Planície das Pedras Elevadas",
+   "outros": [
+    "Plain of Standing Stones"
+   ],
+   "tipo": "area",
+   "regiao": "Anauroch",
+   "link": "https://forgottenrealms.fandom.com/wiki/Plain_of_Standing_Stones",
+   "pos": [
+    0.357,
+    0.1149
+   ],
+   "resumo": "A parte do deserto feita de pedra em pé.",
+   "dados": {
+    "Moradores": "asabis, lagartos, quase ninguém",
+    "Água": "nenhuma",
+    "Viagem": "muito difícil"
+   },
+   "texto": [
+    "Entre o gelo e a areia fica esta faixa de rocha, com blocos e colunas espalhados até o horizonte. O vento passa entre eles e faz um som que lembra conversa.",
+    "Os [[Anauroch|bedine]] não vêm para cá. Dizem que as pedras são de quem as pôs em pé, e que ele volta."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Vistas do alto, as pedras marcam um calendário. A última está quase na sombra certa.",
+    "- Uma caravana Zhentarim sumiu, e há doze pedras a mais."
+   ]
+  },
+  {
+   "nome": "Cumes da Cimitarra",
+   "outros": [
+    "Scimitar Spires"
+   ],
+   "tipo": "area",
+   "regiao": "Anauroch",
+   "link": "https://forgottenrealms.fandom.com/wiki/Scimitar_Spires",
+   "pos": [
+    0.39,
+    0.1794
+   ],
+   "resumo": "Lâminas de pedra preta que saem da areia sem pedir licença.",
+   "dados": {
+    "Passagens": "a Fenda dos Crânios e a Estrada dos Chacais",
+    "Água": "nenhuma"
+   },
+   "texto": [
+    "Não há colina antes, nem ravina, nem mato. A areia acaba e a montanha começa, reta e afiada. À tarde a sombra dela atravessa um dia inteiro de viagem.",
+    "Só há dois passos, e o nome de cada um é um aviso honesto. Do outro lado está o [[Mar das Sombras]]."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os chacais da estrada andam em fila e em número contado, como patrulha.",
+    "- Um bedine velho sabe de um terceiro passo e quer trocá-lo por um enterro decente."
+   ]
+  },
+  {
+   "nome": "Mar das Sombras",
+   "outros": [
+    "Shadow Sea"
+   ],
+   "tipo": "area",
+   "regiao": "Anauroch",
+   "link": "https://forgottenrealms.fandom.com/wiki/Shadow_Sea",
+   "pos": [
+    0.384,
+    0.1696
+   ],
+   "resumo": "Um lago fresco e escuro onde antes só havia sal.",
+   "dados": {
+    "Antes": "o Baixio da Sede, a planície mais seca do mundo",
+    "Agora": "água limpa sob nuvem e névoa eternas",
+    "Cidade": "[[Cidade Obscura]], na margem norte"
+   },
+   "texto": [
+    "Era uma bacia de sal, sem uma gota, e quem a cruzava contava os goles. Em 1372 a cidade das sombras voltou, e o sal virou lago.",
+    "A água é boa. O céu em cima dela não abre nunca, e os bichos bebem com pressa."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Quem bebe daqui durante um mês perde a sombra ao meio-dia e a encontra à noite, em outro lugar.",
+    "- No fundo, o sal continua seco."
+   ]
+  },
+  {
+   "nome": "O Saiyaddar",
+   "outros": [
+    "Saiyaddar"
+   ],
+   "tipo": "area",
+   "regiao": "Anauroch",
+   "link": "https://forgottenrealms.fandom.com/wiki/Saiyaddar",
+   "pos": [
+    0.362,
+    0.2004
+   ],
+   "resumo": "Capim e caça no meio da areia: a despensa dos bedine.",
+   "dados": {
+    "Moradores": "tribos bedine, gazelas e quem as come",
+    "Conhecida por": "a única fartura do deserto"
+   },
+   "texto": [
+    "Umas dezenas de léguas de mato seco, e para o deserto isso é um banquete. As tribos caçam aqui por acordo antigo, cada uma em sua época.",
+    "Dentro do Saiyaddar não se cobra dívida de sangue. Dois inimigos podem dividir a água e se matar no dia seguinte, um passo depois da última moita."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Soldados sombrios acamparam na área de caça. Trouxeram a própria comida e não entendem a ofensa.",
+    "- Um casamento entre duas tribos rivais foi marcado bem na divisa."
+   ]
+  },
+  {
+   "nome": "Azirrhat",
+   "outros": [
+    "Azirrhat Mountains"
+   ],
+   "tipo": "area",
+   "regiao": "Anauroch",
+   "link": "https://forgottenrealms.fandom.com/wiki/Azirrhat_Mountains",
+   "pos": [
+    0.398,
+    0.0841
+   ],
+   "resumo": "Rochedos rachados, com gente-lagarto saindo das rachaduras.",
+   "dados": {
+    "Moradores": "asabis",
+    "Vizinho": "o Vidro Espelhado de At'ar",
+    "Perigo": "alto"
+   },
+   "texto": [
+    "A leste da planície de pedra polida a que os bedine chamam **Vidro Espelhado de At'ar**, onde o sol bate de baixo para cima, ficam estes picos partidos. As fendas descem até cavernas fundas.",
+    "Os asabis saem delas para atacar tudo num raio de muitos dias. Voltam antes do amanhecer, porque o espelho não perdoa ninguém."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os asabis trocam prisioneiros por espelhos.",
+    "- No fundo da maior fenda há degraus pequenos demais para um lagarto."
+   ]
+  },
+  {
+   "nome": "Wealdath",
+   "outros": [
+    "Darthiir Wood",
+    "The Wealdath",
+    "Floresta de Tethir"
+   ],
+   "tipo": "area",
+   "regiao": "Tethyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Darthiir_Wood",
+   "pos": [
+    0.3,
+    0.5271
+   ],
+   "resumo": "A mata dos elfos de Tethyr, defendida por duas tribos e pela lembrança do que fizeram com elas.",
+   "dados": {
+    "Moradores": "as tribos Elmanesse e Suldusk, fadas, lythari",
+    "Perigo": "quem vem cortar é o perigo",
+    "Vila perto": "[[Pedra Musgo]]"
+   },
+   "texto": [
+    "Reis passados de Tethyr tentaram acabar com os elfos daqui, e quase conseguiram. A rainha de agora ofereceu paz, e as tribos aceitaram devagar, com arqueiros nas árvores.",
+    "Gnolls, wyverns e aranhas também vivem na mata, e aprenderam a dar a volta nos acampamentos. Quem passa pelo Caminho do Comércio não acende fogo dentro da floresta. Em Pedra Musgo explicam isso duas vezes."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os lythari, elfos que viram lobo, guardam portais para o próprio plano. Um deles ficou aberto.",
+    "- Um nobre devolveu aos elfos uma terra que não era dele."
+   ]
+  },
+  {
+   "nome": "Montanhas Pináculo Estelar",
+   "outros": [
+    "Starspire Mountains",
+    "Montanhas Pinaculo Estelar"
+   ],
+   "tipo": "area",
+   "regiao": "Tethyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Starspire_Mountains",
+   "pos": [
+    0.272,
+    0.5705
+   ],
+   "resumo": "Serra baixa e traiçoeira, com um vulcão morto que serve de casa de campo a um dragão.",
+   "dados": {
+    "Moradores": "clãs pequenos de anões, peritons, ogros, lobisomens",
+    "Pico": "Monte Thargill, um vulcão apagado"
+   },
+   "texto": [
+    "As trilhas enrolam, somem e voltam mais estreitas. Os anões que vivem aqui gostam assim e não consertam nada.",
+    "O **Monte Thargill**, no extremo leste, está morto há muito tempo. Mesmo assim, de vez em quando brilha por dentro."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O dono do vulcão é Balagos, dragão vermelho. Ele deixou dois dragões presos ali como vigias, e um deles quer negociar.",
+    "- Um lobisomem anão toca a taverna da vila. Todo mundo sabe, menos ele."
+   ]
+  },
+  {
+   "nome": "Montanhas Omlarandin",
+   "outros": [
+    "Omlarandin Mountains"
+   ],
+   "tipo": "area",
+   "regiao": "Tethyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Omlarandin_Mountains",
+   "pos": [
+    0.388,
+    0.5677
+   ],
+   "resumo": "Serra quase sem altura, famosa por pedras que quase ninguém achou.",
+   "dados": {
+    "Riqueza": "omlares, gemas raras que guardam magia",
+    "Moradores": "wyverns, feras deslocadoras",
+    "Perigo": "alto"
+   },
+   "texto": [
+    "Mal passam das colinas em volta. O que as fez famosas são os **omlares**, gemas ótimas para prender feitiço. Acharam três ou quatro em séculos, e cada uma comprou um castelo.",
+    "Por isso há sempre alguém cavando. As feras deslocadoras acham isso muito conveniente."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um omlar está à venda em Saradush por um preço baixo demais. Dentro dele há alguém.",
+    "- Uma wyvern forrou o ninho com lascas azuis."
+   ]
+  },
+  {
+   "nome": "Floresta de Mir",
+   "outros": [
+    "Forest of Mir"
+   ],
+   "tipo": "area",
+   "regiao": "Tethyr e Calimshan",
+   "link": "https://forgottenrealms.fandom.com/wiki/Forest_of_Mir",
+   "pos": [
+    0.355,
+    0.6168
+   ],
+   "resumo": "Mata de morro, cheia de monstros com ambição.",
+   "dados": {
+    "Moradores": "goblins, gigantes pequenos, drows, dríders",
+    "Ruína": "Myth Unnohyr",
+    "Perigo": "muito alto"
+   },
+   "texto": [
+    "O terreno é ruim, e os donos são muitos. Cada bando tem seu feudo, sua bandeira e sua guerra. De tempos em tempos um deles cresce e sai para assaltar o norte ou o sul.",
+    "No fundo há a ruína de uma cidade élfica com um campo mágico estragado. Magia que devia curar, ali, machuca."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Há três povoados drow logo abaixo do chão, perto das montanhas, e cada um acha que os outros dois não existem mais.",
+    "- Um chefe goblin fundou uma escola. Procura professores e não pergunta se querem."
+   ]
+  },
+  {
+   "nome": "Montanhas da Marcha",
+   "outros": [
+    "Marching Mountains"
+   ],
+   "tipo": "area",
+   "regiao": "Calimshan",
+   "link": "https://forgottenrealms.fandom.com/wiki/Marching_Mountains",
+   "pos": [
+    0.335,
+    0.6378
+   ],
+   "resumo": "A serra que protege Calimshan e esconde quem liberta escravos dele.",
+   "dados": {
+    "Moradores": "orcs, ogros e os Janessar",
+    "Conhecida por": "ataques em massa a cada poucos anos"
+   },
+   "texto": [
+    "É coberta de mata e forma a fronteira norte há séculos. Os orcs e ogros se juntam de tempos em tempos e descem todos de uma vez, e daí vem o nome.",
+    "No meio deles, em postos escondidos, vivem os **Janessar**: gente que cruza o deserto à noite e volta com escravos soltos. Os paxás oferecem fortuna pela localização. Os pastores nunca viram nada."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um escravo fugido traz no braço a tatuagem de um paxá e a de um Janessar.",
+    "- Os ogros também têm escravos. Os Janessar não sabem o que fazer com isso."
+   ]
+  },
+  {
+   "nome": "Deserto de Calim",
+   "outros": [
+    "Calim Desert"
+   ],
+   "tipo": "area",
+   "regiao": "Calimshan",
+   "link": "https://forgottenrealms.fandom.com/wiki/Calim_Desert",
+   "pos": [
+    0.265,
+    0.6658
+   ],
+   "resumo": "Areia que não é natural: é o campo de batalha de dois gênios que ainda brigam.",
+   "dados": {
+    "Causa": "Calim, o djinn, e Memnon, o efreet, presos em luta",
+    "Perigo": "tempestades com vontade própria",
+    "Ruínas": "cidades inteiras embaixo da areia"
+   },
+   "texto": [
+    "Dois gênios poderosos foram presos juntos por elfos cansados de assistir. A luta não acabou. Quando a mente deles acorda, a areia levanta e fala.",
+    "A Estrada do Comércio corta o deserto de [[Memnon]] a [[Porto de Calim]]. As caravanas prestam atenção na voz do vento e param quando ele responde."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O vento ofereceu um acordo a um condutor de camelos, com cláusulas bem escritas.",
+    "- Uma tempestade descobriu um telhado. Há degraus, e estão varridos."
+   ]
+  },
+  {
+   "nome": "Pântano da Aranha",
+   "outros": [
+    "Spider Swamp"
+   ],
+   "tipo": "area",
+   "regiao": "Calimshan",
+   "link": "https://forgottenrealms.fandom.com/wiki/Spider_Swamp",
+   "pos": [
+    0.373,
+    0.6798
+   ],
+   "resumo": "Brejo quente nascido da morte de um gênio da água, onde as aranhas vendem seda.",
+   "dados": {
+    "Moradores": "araneas, aranhas monstruosas, bullywugs, povo-lagarto",
+    "Comércio": "seda fina e ervas raras",
+    "Perigo": "muito alto"
+   },
+   "texto": [
+    "Uma marid enorme foi morta perto de dois rios preguiçosos, e a terra nunca secou. Quem tem juízo dá a volta.",
+    "Os mercadores com pouco juízo e bom olho negociam com as **araneas**, aranhas que pensam, falam e às vezes parecem gente. A seda delas veste metade da corte."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- No norte fica Ajhuutal Perdida, cidade alagada de araneas, dividida entre as que vendem e as que rezam.",
+    "- Uma noiva em Porto de Calim nasceu no pântano e só a costureira sabe."
+   ]
+  },
+  {
+   "nome": "Montanhas Alamir",
+   "outros": [
+    "Alimir Mountains",
+    "Montanhas Alimir"
+   ],
+   "tipo": "area",
+   "regiao": "Calimshan",
+   "link": "https://forgottenrealms.fandom.com/wiki/Alimir_Mountains",
+   "pos": [
+    0.4,
+    0.6448
+   ],
+   "resumo": "Serra comprida entre Calimshan e o Lago de Vapor, usada como desculpa por todo mundo.",
+   "dados": {
+    "Moradores": "anões perdidos, bandidos, monstros",
+    "Vizinhas": "[[Almraiven]], [[Suldolphor]] e o Lago de Vapor"
+   },
+   "texto": [
+    "Impérios já pararam aqui. A península tem mais trilha de contrabando que estrada, e as cidades dos dois lados cobram imposto só de quem é bobo.",
+    "O calor do lago sobe por dentro de algumas cavernas. No inverno, os bandidos moram melhor que os soldados."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Duas quadrilhas usam a mesma caverna em turnos, e o calendário foi trocado.",
+    "- Um muro antigo separa a serra ao meio. Os dois lados dizem que é defesa."
+   ]
+  },
+  {
+   "nome": "Floresta dos Espinhos",
+   "outros": [
+    "Thornwood"
+   ],
+   "tipo": "area",
+   "regiao": "Lago de Vapor",
+   "link": "https://forgottenrealms.fandom.com/wiki/Thornwood",
+   "pos": [
+    0.45,
+    0.5537
+   ],
+   "resumo": "Mata em guerra com ela mesma, onde de dez em dez anos nasce uma espada.",
+   "dados": {
+    "Moradores": "elfos da floresta, druidas e entes, contra goblins, plantas ruins e um beholder",
+    "Perigo": "muito alto"
+   },
+   "texto": [
+    "O nome é gentil. Os espinhos se mexem, e alguns escolhem. Elfos, druidas e entes seguram a mata como podem, um pedaço de cada vez.",
+    "Num bosque cercado de sarça brota, a cada dez anos, a **Espada Verde**: uma lâmina de planta, que só sai na mão de quem merece."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Este é o décimo ano. Há fila, e nela há gente muito ruim com um plano para parecer boa.",
+    "- A espada da última vez voltou sozinha e se plantou ao contrário."
+   ]
+  },
+  {
+   "nome": "Floresta do Inverno",
+   "outros": [
+    "Winterwood"
+   ],
+   "tipo": "area",
+   "regiao": "Lago de Vapor",
+   "link": "https://forgottenrealms.fandom.com/wiki/Winterwood",
+   "pos": [
+    0.5,
+    0.5383
+   ],
+   "resumo": "Mata quente com chão de névoa branca, que parece neve e engana.",
+   "dados": {
+    "Moradores": "elfos verdes, orcs, criaturas de bolor",
+    "Perigo": "alto"
+   },
+   "texto": [
+    "A copa quase não deixa passar sol, e a névoa baixa cobre as raízes o ano inteiro. De longe jura-se que nevou. De perto está abafado.",
+    "Elfos, orcs e um povo de bolor que pensa disputam a terra. O bolor está ganhando, sem pressa."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dragão verde velho, Foilsunder, é druida e juiz das três partes. Ele quer se aposentar.",
+    "- Botas deixadas na névoa durante a noite amanhecem limpas e com flores dentro."
+   ]
+  },
+  {
+   "nome": "Floresta Ankh",
+   "outros": [
+    "Ankhwood"
+   ],
+   "tipo": "area",
+   "regiao": "Lago de Vapor",
+   "link": "https://forgottenrealms.fandom.com/wiki/Ankhwood",
+   "pos": [
+    0.522,
+    0.5775
+   ],
+   "resumo": "Mata pequena das Terras de Fronteira, com mais dono que árvore.",
+   "dados": {
+    "Moradores": "pequenos senhores, aventureiros aposentados, monstros",
+    "Cidade perto": "[[Ankhapur]]"
+   },
+   "texto": [
+    "As **Terras de Fronteira** são feitas de reinos do tamanho de uma fazenda, e vários deles reivindicam esta mata. Um põe marco, o outro tira, e os esquilos já nem olham.",
+    "Aventureiro velho gosta daqui: ninguém pergunta o que ele fez, e a coroa é barata."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O grupo acorda dentro das fronteiras de um reino fundado durante a noite.",
+    "- Um rei daqui abdica em favor do primeiro que passar. Já são três nesta semana."
+   ]
+  },
+  {
+   "nome": "Rocha Arn",
+   "outros": [
+    "Arnrock"
+   ],
+   "tipo": "area",
+   "regiao": "Lago de Vapor",
+   "link": "https://forgottenrealms.fandom.com/wiki/Arnrock",
+   "pos": [
+    0.483,
+    0.628
+   ],
+   "resumo": "Um vulcão aberto no meio do lago, com halflings morando dentro.",
+   "dados": {
+    "Moradores": "os Arn, halflings",
+    "Fonte de renda": "peixe, cobre e barro quente",
+    "Vulcão": "ativo, mas educado há mil anos"
+   },
+   "texto": [
+    "Há uns mil anos ele explodiu e ficou baixo e largo, como uma tigela. Dentro cresceu mata, brotaram fontes quentes, e uma família de halflings achou ótimo.",
+    "Os **Arn** pescam, plantam e trabalham cobre no calor do próprio chão. Eles batem o pé antes de entrar em casa. Não é por causa da lama."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Pela primeira vez, alguém bateu de volta.",
+    "- Uma peça de cobre dos Arn, posta no ouvido, dá a previsão das cinzas."
+   ]
+  },
+  {
+   "nome": "Baía dos Dragonetes de Fogo",
+   "outros": [
+    "Firedrake Bay"
+   ],
+   "tipo": "area",
+   "regiao": "Tethyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Firedrake_Bay",
+   "pos": [
+    0.225,
+    0.5439
+   ],
+   "resumo": "Baía calma e rica, com as melhores lagostas do sul.",
+   "dados": {
+    "Conhecida por": "lagosta-estrela",
+    "Portos": "Porto Kir e [[Zazesspur]]",
+    "Perigo": "baixo para o mar, alto para o bolso"
+   },
+   "texto": [
+    "A água é mansa como lago, e cem navios ancoram sem se encostar. Os pescadores tiram daqui a **lagosta-estrela**, que não existe em outro lugar e que os ricos de [[Porto de Calim]] mandam buscar viva.",
+    "O nome vem dos dragonetes que faziam ninho nas pedras. Ainda há alguns. Gostam de lagosta."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os dragonetes voltaram em bando e estão levando as redes, não os peixes.",
+    "- Uma lagosta com um anel de noivado no casco vai a leilão. Os dois noivos estão na sala."
+   ]
+  },
+  {
+   "nome": "Mintarn",
+   "outros": [
+    "Mintarn Island",
+    "Ilha de Mintarn"
+   ],
+   "tipo": "area",
+   "regiao": "O Mar das Espadas",
+   "link": "https://forgottenrealms.fandom.com/wiki/Mintarn_Island",
+   "pos": [
+    0.13,
+    0.335
+   ],
+   "resumo": "Ilha de mercenários e fugitivos, com um tirano querido.",
+   "dados": {
+    "Governo": "o Tirano Tarnheel Embuirhan",
+    "Conhecida por": "porto livre, uísque de fumaça e soldados de aluguel",
+    "Perigo": "um dragão vermelho aposentado"
+   },
+   "texto": [
+    "Pirata, desertor e exilado sabem que em Mintarn ninguém pergunta. O **Tirano** só exige que não se roube dentro do porto, e a palavra dele vale mais que muita lei.",
+    "O uísque daqui tira tinta de casco. Os marinheiros recomendam, chorando."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O dragão Hoondarrh, a Fúria de Mintarn, dorme numa ilha ao lado e cobra tributo ao acordar. O tributo deste ano sumiu.",
+    "- Mercenários de Mintarn foram contratados pelos dois lados da mesma guerra. Marcaram um jogo."
+   ]
+  },
+  {
+   "nome": "Orlumbor",
+   "outros": [
+    "Orlumbor Island"
+   ],
+   "tipo": "area",
+   "regiao": "O Mar das Espadas",
+   "link": "https://forgottenrealms.fandom.com/wiki/Orlumbor_Island",
+   "pos": [
+    0.174,
+    0.2902
+   ],
+   "resumo": "Uma ilha de pedra onde se fazem os melhores navios da costa.",
+   "dados": {
+    "Conhecida por": "construtores de navios",
+    "Governo": "as famílias de estaleiro",
+    "Defesa": "o próprio porto, cavado na rocha"
+   },
+   "texto": [
+    "A ilha não tem árvore, e mesmo assim todo capitão quer um casco de Orlumbor. A madeira vem de fora, o segredo não sai. Os estaleiros ficam dentro da rocha, e os moradores também.",
+    "[[Águas Profundas]] e [[Portal de Baldur]] já tentaram dar proteção à ilha. Ela agradeceu e aumentou o preço."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um casco encomendado há quarenta anos ficou pronto. O dono que veio buscar tem vinte.",
+    "- Alguém está comprando toda a madeira antes de ela chegar."
+   ]
+  },
+  {
+   "nome": "Arquipélago Korin",
+   "outros": [
+    "Korinn Archipelago",
+    "Arquipélago Korinn"
+   ],
+   "tipo": "area",
+   "regiao": "Ilhas Moonshae",
+   "link": "https://forgottenrealms.fandom.com/wiki/Korinn_Archipelago",
+   "pos": [
+    0.08,
+    0.2958
+   ],
+   "resumo": "Dezenas de ilhotas ao norte das Moonshae, boas para esconder um barco.",
+   "dados": {
+    "Moradores": "pescadores nortistas, piratas, focas",
+    "Viagem": "pedras demais para navio grande"
+   },
+   "texto": [
+    "Cada ilha tem uma vila, uma cabra e uma opinião. Os nortistas daqui não reconhecem rei nenhum e recebem bem os cobradores, uma vez.",
+    "Piratas conhecem os canais. A marinha da Alta Rainha conhece os piratas."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Duas ilhas trocaram de lugar nos mapas, e as famílias estão discutindo a herança.",
+    "- Uma foca segue os barcos e bate palmas quando eles erram o canal."
+   ]
+  },
+  {
+   "nome": "Os Ossos de Baleia",
+   "outros": [
+    "Whalebones",
+    "The Whalebones"
+   ],
+   "tipo": "area",
+   "regiao": "O Mar das Espadas",
+   "link": "https://forgottenrealms.fandom.com/wiki/Whalebones",
+   "pos": [
+    0.066,
+    0.2313
+   ],
+   "resumo": "Ilhas nuas e geladas, onde as baleias vão morrer.",
+   "dados": {
+    "Moradores": "poucos nortistas, pássaros",
+    "Riqueza": "osso, marfim e óleo"
+   },
+   "texto": [
+    "As praias são brancas, e não de areia. As baleias velhas vêm para cá desde sempre, e os nortistas constroem casa com as costelas.",
+    "É lugar de respeito. Caçar baleia perto das ilhas dá azar. Dá também uma flechada."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma baleia chegou à praia, morreu, e no dia seguinte tinha a boca aberta e pegadas saindo.",
+    "- Um comprador de marfim de Luskan trouxe serras demais para o que diz."
+   ]
+  },
+  {
+   "nome": "Yulash",
+   "outros": [
+    "Yûlash"
+   ],
+   "tipo": "cidade",
+   "regiao": "Mar da Lua",
+   "link": "https://forgottenrealms.fandom.com/wiki/Y%C3%BBlash",
+   "pos": [
+    0.486,
+    0.1325
+   ],
+   "resumo": "Meia cidade e meia ruína, em cima de um morro que todo mundo quer.",
+   "dados": {
+    "Governo": "quem ganhou a última batalha, em geral [[Forte Zhentil]]",
+    "População": "cerca de 1.100",
+    "Raças": "90% humanos, 4% meio-orcs, 3% halflings, 2% anões, 1% outras (estimativa)",
+    "Conhecida por": "muralhas quebradas e cercos"
+   },
+   "texto": [
+    "De cima do morro se veem todas as estradas, e essa foi a desgraça dela. Forte Zhentil e [[Colina Longiqua|Colina Longínqua]] já a tomaram tantas vezes que os moradores guardam as duas bandeiras no mesmo baú.",
+    "Metade dos prédios é entulho. Na outra metade se vive bem, dentro do possível, e se vende muito prego."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O deus Moander tinha um templo debaixo do morro. Algo verde nasce entre os tijolos e volta quando se corta.",
+    "- Um general quer um cerco falso, para receber verba."
+   ]
+  },
+  {
+   "nome": "Pedra Musgo",
+   "outros": [
+    "Mosstone"
+   ],
+   "tipo": "cidade",
+   "regiao": "Tethyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Mosstone",
+   "pos": [
+    0.2613,
+    0.5425
+   ],
+   "resumo": "Vila murada no Caminho do Comércio, onde druidas mandam apagar o cachimbo.",
+   "dados": {
+    "Governo": "moradores e druidas, em conjunto",
+    "População": "cerca de 1.700, até 6 mil na época das caravanas",
+    "Raças": "70% humanos, 14% halflings, 10% meio-elfos, 3% meio-orcs, 3% outras",
+    "Conhecida por": "guias da floresta, carroças e o bosque dos druidas"
+   },
+   "texto": [
+    "Um muro alto, árvores em volta e carroças por toda parte. Parece vila de caravana, mas a pressa fica do lado de fora: aqui importa mais estar em paz com a mata do que chegar na hora.",
+    "Perto de duzentos **druidas** cuidam de um bosque sagrado logo depois dos muros. Com os moradores, eles ensinam ao viajante o que não fazer para não irritar os elfos do [[Wealdath]]. A lista é curta e começa por fogo."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma caravana impaciente pegou o atalho. Voltou só a mula, com flores trançadas na crina.",
+    "- O arquidruida quer votar a mudança do Caminho do Comércio. Mudança de lugar."
+   ]
+  },
+  {
+   "nome": "Colina do Limite",
+   "outros": [
+    "Hill's Edge"
+   ],
+   "tipo": "cidade",
+   "regiao": "O Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Hill%27s_Edge",
+   "pos": [
+    0.308,
+    0.2867
+   ],
+   "resumo": "Cidade próspera de negócios sujos, onde ninguém mata quem pagou a bebida.",
+   "dados": {
+    "Governo": "um prefeito eleito todo ano, se aparecer candidato",
+    "População": "cerca de 10 mil",
+    "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
+    "Conhecida por": "tavernas neutras e companhias estranhas"
+   },
+   "texto": [
+    "Caravana honesta e caravana Zhentarim param no mesmo pátio. Bandido, matador e mercador se conhecem de mesa, e é difícil matar alguém com quem se bebeu ontem. A cidade vive disso.",
+    "O cargo de prefeito é anual. Quem já foi não quer de novo, e quem quer costuma ser a pessoa errada. Os Magos Vermelhos abriram um enclave há alguns anos e pagam o aluguel adiantado."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O grupo dormiu na cidade e acordou candidato.",
+    "- Os Magos Vermelhos querem comprar a taverna onde ninguém briga. Fizeram as contas de quanto ela vale."
+   ]
+  },
+  {
+   "nome": "Eixo de Cedro",
+   "outros": [
+    "Cedarspoke"
+   ],
+   "tipo": "cidade",
+   "regiao": "[[Floresta Gulthmere]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Cedarspoke",
+   "pos": [
+    0.5017,
+    0.3631
+   ],
+   "resumo": "Cidade de druidas partida ao meio por um rio, no coração da mata.",
+   "dados": {
+    "Governo": "círculo de druidas",
+    "População": "cerca de 6 mil",
+    "Raças": "92% humanos, 3% halflings, 2% meio-elfos, 2% gnomos, 1% outras (média da região)",
+    "Conhecida por": "vida simples, cedro e silêncio",
+    "Relações": "vizinhos do Enclave Esmeralda, mas não membros"
+   },
+   "texto": [
+    "Quem vem morar aqui quer pouco: uma casa de cedro, uma horta e que ninguém grite. O rio corre no meio, e as duas metades se visitam de barco.",
+    "Os druidas não são do Enclave Esmeralda, que vigia toda a região ao sul. Raramente discordam dele, e quando discordam é por escrito."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um ricaço de Portão Ocidental comprou uma casa e trouxe quarenta criados.",
+    "- O rio mudou de lado durante a noite. Agora a cidade inteira está numa margem só."
+   ]
+  }
+ ]
+}

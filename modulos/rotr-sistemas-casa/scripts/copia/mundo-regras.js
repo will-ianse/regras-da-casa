@@ -4,7 +4,8 @@ export const FORMATO_MUNDO = "regras-da-casa-mundo", VERSAO_MUNDO = 1;
 export const TIPOS = { Folder: "Pastas", Actor: "Fichas", Item: "Itens", JournalEntry: "Diários", Scene: "Cenas", RollTable: "Tabelas", Macro: "Macros", Cards: "Cartas", Playlist: "Músicas" };
 /** Texto igual para o mesmo conteúdo, sem as marcas que mudam sozinhas e em ordem fixa de campos. */
 export function retrato(o) {
-  const l = (v) => Array.isArray(v) ? v.map(l) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).filter(k => k !== "_stats" && v[k] !== undefined).sort().map(k => [k, l(v[k])])) : v; return JSON.stringify(l(o));
+  // o que está dentro (itens da ficha, páginas) conta em qualquer ordem e sem o dono, que o Foundry anota sozinho ao recriar
+  const l = (v) => Array.isArray(v) ? (v[0]?._id ? [...v].sort((a, b) => a._id < b._id ? -1 : 1).map(({ ownership, ...x }) => x) : v).map(l) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).filter(k => k !== "_stats" && v[k] !== undefined).sort().map(k => [k, l(v[k])])) : v; return JSON.stringify(l(o));
 }
 /** Compara a cópia com o que existe: [{ tipo, id, nome, estado: "apagado" | "mudou", pack }]. O que está igual fica de fora. */
 export function comparar(j, achar) {
