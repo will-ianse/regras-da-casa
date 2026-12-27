@@ -1,0 +1,507 @@
+{
+ "tipo": "rotr-lugares",
+ "versao": 1,
+ "mapa": "Faerûn, de Tethyr ao Lago de Vapor",
+ "lugares": [
+  {
+   "nome": "Darromar",
+   "outros": [],
+   "tipo": "capital",
+   "regiao": "Tethyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Darromar",
+   "resumo": "A capital nova de um reino que passou vinte anos sem rei e ainda está aprendendo a ter um.",
+   "dados": {
+    "Governo": "Rainha Zaranda Star Rhindaun, com o rei consorte Haedrak",
+    "População": "cerca de 69 mil",
+    "Raças": "76% humanos, 20% halflings, 3% elfos, 1% outras (média da região)",
+    "Conhecida por": "o palácio novo, as pontes e a paz"
+   },
+   "texto": [
+    "A cidade fica no meio do país, longe do mar e dos velhos inimigos, e por isso foi escolhida. Metade dela cheira a cal fresca: ministérios, quartéis e casas de nobres que voltaram do exílio e querem tudo pronto para ontem.",
+    "Zaranda foi mercadora e mercenária antes de ser rainha. Conhece o preço das coisas, inclusive o dos nobres, e recebe queixas de qualquer um num dia fixo do mês. A fila começa de madrugada.",
+    "Aqui a pergunta mais perigosa é o que cada um fez durante a guerra civil. Por educação, quase ninguém pergunta."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um nobre recém-chegado prova que é herdeiro de um condado. Outro apareceu com a mesma prova.",
+    "- A rainha quer que um velho companheiro de estrada seja encontrado antes que os inimigos dela o encontrem."
+   ]
+  },
+  {
+   "nome": "Zazesspur",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Tethyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Zazesspur",
+   "resumo": "O maior porto de Tethyr, antiga capital, com saudade de mandar.",
+   "dados": {
+    "Governo": "um conselho de lordes, abaixo da coroa",
+    "População": "cerca de 116 mil",
+    "Raças": "76% humanos, 20% halflings, 3% elfos, 1% outras (média da região)",
+    "Conhecida por": "o porto, os palácios velhos e as conspirações"
+   },
+   "texto": [
+    "Zazesspur tem de tudo o que [[Darromar]] ainda não tem: teatro, ruína, esgoto antigo e famílias que se odeiam há dez gerações. As ruas sobem em arcos, com varandas de treliça que lembram o tempo em que Calimshan mandava aqui.",
+    "Durante a guerra civil a cidade foi governada por quem estivesse com mais facas na semana. Muita gente ficou rica assim e hoje faz caridade em voz alta.",
+    "Os navios saem para o mundo inteiro, e as notícias entram com eles. O conselho garante que é leal à rainha. Garante com frequência demais."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma sociedade secreta marca encontros com um escudo desenhado a giz. O último estava na porta do quarto do grupo.",
+    "- Um palácio abandonado paga imposto em dia, há vinte anos."
+   ]
+  },
+  {
+   "nome": "Myratma",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Tethyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Myratma",
+   "resumo": "Cidade murada entre o rio e o mar, por onde sai a comida e o vinho do reino.",
+   "dados": {
+    "Governo": "uma duquesa, em nome da rainha",
+    "População": "cerca de 51 mil",
+    "Raças": "76% humanos, 20% halflings, 3% elfos, 1% outras (média da região)",
+    "Conhecida por": "vinho, azeite e a Guarda Jaguar"
+   },
+   "texto": [
+    "As Colinas Púrpuras, logo ao lado, são terra de halflings, e o que eles plantam desce em barcaças até Myratma. Nos dias de colheita a cidade inteira cheira a uva pisada.",
+    "Foi das últimas a se render à coroa e a que mais demorou a ser perdoada. A muralha tem remendo de três cercos.",
+    "A **Guarda Jaguar** é formada por guerreiros de Maztica, do outro lado do oceano, que vieram parar aqui sem querer e juraram lealdade à rainha. Usam pele pintada sobre a armadura, e nenhuma criança tem medo deles."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um guerreiro jaguar recebeu um recado de casa, numa língua que só ele lê, e pediu demissão no mesmo dia.",
+    "- Um carregamento de vinho halfling foi trocado por outro melhor. Os halflings estão ofendidos e curiosos."
+   ]
+  },
+  {
+   "nome": "Velen",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Tethyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Velen",
+   "resumo": "Porto fortificado na ponta da península, com piratas na frente e fantasmas dentro.",
+   "dados": {
+    "Governo": "um conde, em nome da rainha",
+    "População": "cerca de 14 mil",
+    "Raças": "76% humanos, 20% halflings, 3% elfos, 1% outras (média da região)",
+    "Conhecida por": "a marinha, os pescadores e as casas assombradas"
+   },
+   "texto": [
+    "Do outro lado do canal ficam as ilhas dos piratas, e Velen existe para que eles não passem. O farol nunca apaga, e há balistas em cada torre e um sino para cada tipo de vela.",
+    "A cidade tem mais assombração por rua que qualquer outra da costa. Uma onda gigante a destruiu há quinze séculos, e muitos dos afogados não receberam a notícia. Os moradores deixam um lugar vazio à mesa e não se sentam nele."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O sino da onda tocou, e não há ninguém vivo que saiba o toque.",
+    "- Um capitão pirata quer se entregar, com navio e tudo, para ser enterrado em Velen quando morrer."
+   ]
+  },
+  {
+   "nome": "Saradush",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Tethyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Saradush",
+   "resumo": "Cidade do leste, cercada de montanhas e de histórias de um cerco recente.",
+   "dados": {
+    "Governo": "um conde, em nome da rainha",
+    "População": "cerca de 39 mil",
+    "Raças": "76% humanos, 20% halflings, 3% elfos, 1% outras (média da região)",
+    "Conhecida por": "minas, pedreiras e muralhas refeitas"
+   },
+   "texto": [
+    "Saradush vive do que sai das montanhas: pedra, gemas e minério. A cidade é compacta, de casas encostadas, e os muros são mais novos que quase tudo o que protegem.",
+    "Em 1369 um exército de gigantes de fogo e mercenários quase a apagou do mapa. O chefe deles, dizem, não podia ser morto enquanto o próprio coração ardesse em outro lugar. Alguém achou o lugar.",
+    "As crianças brincam de cerco. Ninguém quer ser o gigante."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um pedreiro achou, dentro de um bloco do muro, um pedaço de carvão que ainda bate.",
+    "- Uma família voltou depois de doze anos e encontrou a casa habitada por ela mesma."
+   ]
+  },
+  {
+   "nome": "Castelo Tethyr",
+   "outros": [
+    "Castle Tethyr"
+   ],
+   "tipo": "ruina",
+   "regiao": "Tethyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Castle_Tethyr",
+   "resumo": "O castelo queimado onde uma família real inteira morreu em uma noite.",
+   "dados": {
+    "Governo": "ninguém",
+    "Povo": "guardas da rainha do lado de fora",
+    "Perigo": "o que ficou nos corredores"
+   },
+   "texto": [
+    "Em 1347 um príncipe impaciente e um general fizeram um acordo para tomar o trono. Naquela noite o castelo pegou fogo com quase todos dentro, os traidores também. Nos **Dez Dias Negros** seguintes o povo caçou nobres pelo país inteiro.",
+    "Sobraram as paredes, pretas e altas, no meio de campos onde ninguém planta. A guerra que começou aqui durou mais de vinte anos.",
+    "A nova rainha mandou pôr guardas na estrada e pretende construir um memorial. Os pedreiros vêm, olham e pedem mais dinheiro."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- As joias da coroa que se pensava queimadas estão sendo vendidas, uma por ano, sempre no aniversário do incêndio.",
+    "- Um dos fantasmas pede só que alguém diga a verdade sobre quem abriu o portão."
+   ]
+  },
+  {
+   "nome": "Porto de Calim",
+   "outros": [
+    "Calimport"
+   ],
+   "tipo": "capital",
+   "regiao": "Calimshan",
+   "link": "https://forgottenrealms.fandom.com/wiki/Calimport",
+   "resumo": "Uma das cidades mais velhas do mundo, com outra por baixo e outra por cima da lei.",
+   "dados": {
+    "Governo": "o Sil-Paxá Ralan el Pesarkhal",
+    "População": "cerca de 193 mil",
+    "Raças": "95% humanos, 2% halflings, 2% meio-orcs, 1% meio-elfos",
+    "Conhecida por": "bazares, arenas, guildas de ladrões e a cidade de baixo"
+   },
+   "texto": [
+    "Calimport é feita de bairros murados dentro de bairros murados. Cada um tem portão, chefe e costumes, e uma pessoa pode nascer, casar e morrer sem ver o do outro lado da rua. Há cúpulas, fontes e perfume no ar; há também o resto.",
+    "Aqui a aparência é parte da conversa. Um insulto se faz com chá servido morno, e uma fortuna se mostra fingindo que não existe. As guildas de ladrões têm endereço, contabilidade e aprendizes.",
+    "Embaixo das ruas fica o **Muzad**: ruas inteiras de cidades anteriores, soterradas e habitadas. Quase tudo o que falta em cima está lá."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um paxá aposta a própria casa numa luta de arena e quer que o grupo garanta que ele perca.",
+    "- Uma porta do Muzad só abre para quem já morreu. Alguém passou por ela e voltou para jantar."
+   ]
+  },
+  {
+   "nome": "Memnon",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Calimshan",
+   "link": "https://forgottenrealms.fandom.com/wiki/Memnon",
+   "resumo": "Cidade de muros escuros e lisos à beira do deserto, erguida por um senhor do fogo.",
+   "dados": {
+    "Governo": "um sultão, com o vizir Anders el Gnurlbrach mandando de fato",
+    "População": "cerca de 29 mil",
+    "Raças": "94% humanos, 2% meio-orcs, 2% halflings, 1% meio-elfos, 1% outras (média da região)",
+    "Conhecida por": "as muralhas dos gênios, a marinha e as caravanas"
+   },
+   "texto": [
+    "Há oito mil anos um efreet chamado Memnon construiu aqui a sua capital para guerrear contra um djinn, Calim. Os dois acabaram presos numa joia no meio do deserto, onde, dizem, ainda brigam. As muralhas são daquele tempo, de uma pedra escura que não racha nem esfria.",
+    "O vizir é meio-orc e o homem mais querido da cidade. Criou um conselho eleito, coisa escandalosa em Calimshan, e funcionou.",
+    "Para o sul só há areia. As caravanas até [[Porto de Calim]] saem de noite e contam as pessoas duas vezes."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- As muralhas esquentaram três noites seguidas, e os adivinhos pararam de atender.",
+    "- Alguém quer o vizir morto e escolheu o grupo para levar a culpa. O vizir já sabe, e quer combinar os detalhes."
+   ]
+  },
+  {
+   "nome": "Almraiven",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Calimshan",
+   "link": "https://forgottenrealms.fandom.com/wiki/Almraiven",
+   "resumo": "Estaleiros enormes e magos discretos, na mesma cidade e às vezes na mesma família.",
+   "dados": {
+    "Governo": "um sultão, aconselhado pelos magos",
+    "População": "cerca de 44 mil",
+    "Raças": "94% humanos, 2% meio-orcs, 2% halflings, 1% meio-elfos, 1% outras (média da região)",
+    "Conhecida por": "navios e três mil anos de estudo de magia"
+   },
+   "texto": [
+    "Os maiores navios do sul nascem em Almraiven. O barulho de martelo começa cedo, a serragem voa até o bazar, e a cada lançamento a cidade para, come e bebe.",
+    "A outra metade da fama é silenciosa. Estuda-se magia aqui desde antes de haver reino. As escolas não têm placa, os mestres não anunciam, e o aluno errado descobre que nunca houve casa naquele endereço."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um navio pronto não desce para a água. Os magos dizem que é culpa dos carpinteiros, e os carpinteiros dizem o contrário.",
+    "- Um aprendiz fugiu com o caderno do mestre, e o caderno está tentando voltar."
+   ]
+  },
+  {
+   "nome": "Manshaka",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Calimshan",
+   "link": "https://forgottenrealms.fandom.com/wiki/Manshaka",
+   "resumo": "Porto rude, conhecido pelas Arenas de Sangue e pelo que se paga para lutar nelas.",
+   "dados": {
+    "Governo": "um sultão nomeado pelo Sil-Paxá",
+    "População": "cerca de 100 mil",
+    "Raças": "94% humanos, 2% meio-orcs, 2% halflings, 1% meio-elfos, 1% outras (média da região)",
+    "Conhecida por": "as duas Arenas de Sangue, o mercado de escravos e o porto"
+   },
+   "texto": [
+    "Em Manshaka se aposta. Há duas grandes arenas, e nos dias de luta as lojas fecham, os navios esperam e até os guardas têm um favorito. Quem luta é quase sempre escravo, e a liberdade é um prêmio que se anuncia muito e se entrega pouco.",
+    "O homem que hoje governa Calimshan inteiro começou aqui, eliminando doze conselheiros em menos de um ano. A cidade conta isso com orgulho e com a voz baixa."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um campeão ganhou a liberdade e continua lutando. Ele procura alguém na plateia.",
+    "- Um grupo que tira escravos do país precisa de um barco e de uma luta longa o bastante para distrair a cidade."
+   ]
+  },
+  {
+   "nome": "Schamedar",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Calimshan",
+   "link": "https://forgottenrealms.fandom.com/wiki/Schamedar",
+   "resumo": "Cidade da costa no caminho das caravanas do leste, que sabe viver à sombra das grandes.",
+   "dados": {
+    "Governo": "um sultão nomeado pelo Sil-Paxá",
+    "População": "cerca de 30 mil",
+    "Raças": "94% humanos, 2% meio-orcs, 2% halflings, 1% meio-elfos, 1% outras (média da região)",
+    "Conhecida por": "caravanas, tapetes e a noite em que queimou"
+   },
+   "texto": [
+    "Schamedar não é a maior nem a mais rica, e resolveu ser a mais agradável. As hospedarias têm pátio com sombra, a água é boa, e um viajante pode passar um mês aqui sem lembrar o que veio fazer.",
+    "Em 681 o fogo levou bairros inteiros. A reconstrução proibiu lampião de parede nas ruas estreitas, e desde então a cidade se ilumina com espelhos e braseiros no meio das praças. De longe parece um céu de cabeça para baixo."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos espelhos mostra a rua como era antes do incêndio, e há gente nela pedindo ajuda.",
+    "- Os espelhos, os tapetes e as hospedarias foram inventados para a mesa; pouco se publicou sobre esta cidade."
+   ]
+  },
+  {
+   "nome": "Suldolphor",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Calimshan",
+   "link": "https://forgottenrealms.fandom.com/wiki/Suldolphor",
+   "resumo": "A cidade grande do leste, que paga os impostos de Calimshan com má vontade e atraso.",
+   "dados": {
+    "Governo": "um sultão que age como rei",
+    "População": "cerca de 144 mil",
+    "Raças": "94% humanos, 2% meio-orcs, 2% halflings, 1% meio-elfos, 1% outras (média da região)",
+    "Conhecida por": "a independência, o comércio com o Lago de Vapor e o tamanho"
+   },
+   "texto": [
+    "Fica tão longe da capital que as ordens chegam velhas. Suldolphor lê, agradece, guarda na gaveta e faz do seu jeito. O Sil-Paxá sabe, e por enquanto prefere o imposto atrasado a uma guerra.",
+    "É uma cidade de encontro. Os povos do [[Mintar|Lago de Vapor]] compram aqui, os de Calimshan vendem, e os preços são gritados em quatro línguas. No bairro alto há jardins; no baixo há de tudo."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O cobrador de impostos do ano sumiu. O do ano passado também, e vive muito bem numa casa do bairro alto.",
+    "- O sultão procura um ator parecido com ele, para uma visita oficial à capital."
+   ]
+  },
+  {
+   "nome": "Nemesser",
+   "outros": [
+    "Nemessor"
+   ],
+   "tipo": "porto",
+   "regiao": "Ilhas Nelanther",
+   "link": "https://forgottenrealms.fandom.com/wiki/Nemessor",
+   "resumo": "Ancoradouro de piratas onde a água doce vale mais do que o saque.",
+   "dados": {
+    "Governo": "o capitão que controla o poço",
+    "População": "algumas centenas",
+    "Raças": "30% orcs, 20% humanos, 15% meio-orcs, 15% homens-lagarto, 10% ogros, 10% outras (média da região)",
+    "Perigo": "sede, facas e vizinhos"
+   },
+   "texto": [
+    "Das quase mil ilhas da região, poucas têm água. Esta tem um poço, e o poço tem dono, que muda com frequência. As tripulações pagam para encher os barris e brigam na fila.",
+    "Há umas poucas cabanas, um navio encalhado que serve de taverna e um campo de remos fincados na areia, um para cada capitão que já mandou aqui. Dá para contar mais de cem."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A água do poço ficou salgada, e o capitão ainda não contou a ninguém.",
+    "- O poço, a taverna e os remos foram inventados para a mesa."
+   ]
+  },
+  {
+   "nome": "Mintar",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Lago de Vapor",
+   "link": "https://forgottenrealms.fandom.com/wiki/Mintar",
+   "resumo": "Cidade conquistada por sacerdotes de Bane, onde o passo é marcado e o riso é anotado.",
+   "dados": {
+    "Governo": "Teldorn Darkhope, sacerdote de Bane",
+    "População": "cerca de 21 mil",
+    "Raças": "90% humanos, 9% halflings, 1% outras (média da região)",
+    "Conhecida por": "a Tirania, as forjas e o toque de recolher"
+   },
+   "texto": [
+    "Mintar era um porto comum do Lago de Vapor. Em poucos dias um exército de Bane a tomou, e desde então há uniforme, senha e sermão obrigatório. Os jovens são recrutados; os que não servem para soldado são vendidos.",
+    "Tudo funciona. As ruas estão limpas, os barcos saem na hora, e ninguém deve dinheiro a ninguém. As pessoas aprenderam a conversar com as mãos embaixo da mesa.",
+    "Metade dos moradores antigos fugiu para [[Saelmur]]."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um cetro foi forjado aqui e roubado antes de esfriar. Teldorn finge que não falta nada.",
+    "- Um grupo de avós organiza a resistência, usando receitas de bolo como código."
+   ]
+  },
+  {
+   "nome": "Saelmur",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Lago de Vapor",
+   "link": "https://forgottenrealms.fandom.com/wiki/Saelmur",
+   "resumo": "Cidade cheia demais, com vizinho perigoso e portão aberto.",
+   "dados": {
+    "Governo": "os mercadores mais antigos",
+    "População": "cerca de 25 mil",
+    "Raças": "90% humanos, 9% halflings, 1% outras (média da região)",
+    "Conhecida por": "os refugiados, a lã e o medo de ser a próxima"
+   },
+   "texto": [
+    "Quando [[Mintar]] caiu, quem conseguiu correr correu para cá. Saelmur abriu o portão e não fechou mais, em parte por bondade e em parte porque já não dava. Há famílias morando em escadas, em barcos e em turnos.",
+    "O pão está caro, os aluguéis são um crime e, apesar disso, a cidade nunca esteve tão viva. Os que perderam tudo trabalham em dobro, e os antigos moradores ainda não decidiram se gostam."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Há espiões de Bane entre os refugiados. Uma lista com os nomes circula, e cada cópia é diferente.",
+    "- Alguém está comprando barato as casas que os refugiados deixaram em Mintar, como se soubesse de alguma coisa."
+   ]
+  },
+  {
+   "nome": "Yeshpek",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Lago de Vapor",
+   "link": "https://forgottenrealms.fandom.com/wiki/Yeshpek",
+   "resumo": "Porto pequeno entre fontes quentes, bom para curar o corpo e perder a bolsa.",
+   "dados": {
+    "Governo": "conselho de donos de barco",
+    "População": "cerca de 5 mil",
+    "Raças": "90% humanos, 9% halflings, 1% outras (média da região)",
+    "Conhecida por": "banhos, enxofre e tintas"
+   },
+   "texto": [
+    "O lago ganhou o nome do vapor que sobe das margens, e em Yeshpek ele sobe dentro das casas. Os banhos públicos são quentes o ano todo, e quase todo negócio se fecha dentro da água, onde ninguém esconde uma faca.",
+    "Do enxofre e da lama colorida saem tintas que a costa toda compra. As mãos dos moradores são amarelas, azuis ou vermelhas, conforme a família."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um banho esfriou de um dia para o outro, e no fundo há uma escotilha.",
+    "- Os banhos, as tintas e o governo foram inventados para a mesa."
+   ]
+  },
+  {
+   "nome": "Tulmon",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Lago de Vapor",
+   "link": "https://forgottenrealms.fandom.com/wiki/Tulmon",
+   "resumo": "Vila de pescadores e contrabandistas numa enseada que os mapas costumam errar.",
+   "dados": {
+    "Governo": "uma família grande, que é quase a vila toda",
+    "População": "cerca de mil",
+    "Raças": "90% humanos, 9% halflings, 1% outras (média da região)",
+    "Conhecida por": "peixe seco e silêncio"
+   },
+   "texto": [
+    "Quem procura Tulmon passa direto na primeira vez. A entrada da enseada fica atrás de uma cortina de vapor, e os moradores só acendem o farol para quem conhecem.",
+    "Todos são primos, e o que um sabe todos sabem. A um estranho, dirão que não viram nada, com tanta calma que ele começará a duvidar do que viu."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um primo que ninguém reconhece mora aqui há três gerações.",
+    "- A enseada, a família e o farol foram inventados para a mesa."
+   ]
+  },
+  {
+   "nome": "Ankhapur",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Lago de Vapor",
+   "link": "https://forgottenrealms.fandom.com/wiki/Ankhapur",
+   "resumo": "Cidade alegre de princesas mortas, sidra quente e gatos com asas.",
+   "dados": {
+    "Governo": "Rei Janol Famisso",
+    "População": "cerca de 33 mil",
+    "Raças": "90% humanos, 9% halflings, 1% outras (média da região)",
+    "Conhecida por": "o trono disputado, os festivais e os tressym"
+   },
+   "texto": [
+    "Ankhapur teve uma família real que se envenenava com tanta dedicação que acabou. Depois teve um rei morto-vivo. O atual foi ladrão, e o povo acha que as coisas melhoraram.",
+    "Nos telhados vive uma multidão de **tressym**, gatos com asas, que ninguém convidou e ninguém expulsa. Uma vez por ano, na véspera do alto verão, todos somem ao mesmo tempo. Voltam dois dias depois, com fome, e nunca trazem explicação."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Este ano um tressym ficou para trás, com um bilhete amarrado na pata.",
+    "- O rei quer devolver uma coisa que roubou antes de ser rei, sem que ninguém fique sabendo."
+   ]
+  },
+  {
+   "nome": "Inmarlith",
+   "outros": [
+    "Innarlith"
+   ],
+   "tipo": "porto",
+   "regiao": "Lago de Vapor",
+   "link": "https://forgottenrealms.fandom.com/wiki/Innarlith",
+   "resumo": "Grande porto do leste do lago, onde se vende tudo, inclusive veneno com receita.",
+   "dados": {
+    "Governo": "o Ransar Pristoleph, um genasi do fogo",
+    "População": "cerca de 49 mil",
+    "Raças": "90% humanos, 9% halflings, 1% outras (média da região)",
+    "Conhecida por": "comércio sem perguntas, o Canal e o título que se compra"
+   },
+   "texto": [
+    "Quem governa a cidade é o **Ransar**, e o cargo é de quem tiver mais ouro e mais guarda. O atual nasceu na rua, tem o cabelo de brasa e não esconde nenhuma das duas coisas.",
+    "O mercado vende remédio, narcótico e o antídoto dos dois. Para o oriente sonha-se com um canal que ligaria o lago ao Mar das Estrelas Cadentes: anos de obra, fortunas gastas e uma vala muito comprida."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O engenheiro do canal sumiu com os planos, e a vala continua avançando durante a noite.",
+    "- Três famílias juntam dinheiro para comprar o próximo Ransar. O candidato é o cozinheiro do atual."
+   ]
+  },
+  {
+   "nome": "Derlusk",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Reinos da Fronteira",
+   "link": "https://forgottenrealms.fandom.com/wiki/Derlusk",
+   "resumo": "Porto de livreiros e marinheiros, no meio de uma terra onde todo mundo é rei de alguma coisa.",
+   "dados": {
+    "Governo": "os mercadores, quando concordam",
+    "População": "cerca de 2 mil",
+    "Raças": "90% humanos, 9% halflings, 1% outras (média da região)",
+    "Conhecida por": "livros, vinho e bom senso"
+   },
+   "texto": [
+    "Nos Reinos da Fronteira qualquer um com um castelo e trinta amigos se declara soberano, e alguns duram o verão inteiro. Derlusk vende para todos eles e não obedece a nenhum.",
+    "A cidade gosta de livro. Há copistas em cada rua, sebos nos porões e leitores que discutem na taverna até a mesa virar. Um volume raro pode render mais briga do que uma herança."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um sebo vendeu um diário que ainda está sendo escrito, e quem o escreve não sabe que alguém está lendo.",
+    "- Dois \"reis\" vizinhos contrataram o mesmo copista para falsificar o mesmo mapa."
+   ]
+  },
+  {
+   "nome": "Yallasch",
+   "outros": [
+    "Yallash"
+   ],
+   "tipo": "porto",
+   "regiao": "Reinos da Fronteira",
+   "link": "https://forgottenrealms.fandom.com/wiki/Yallash",
+   "resumo": "Cidade de aventureiros aposentados, ou quase, na costa dos reinos de um dia.",
+   "dados": {
+    "Governo": "um conselho que muda com os ventos",
+    "População": "cerca de 2 mil",
+    "Raças": "90% humanos, 9% halflings, 1% outras (média da região)",
+    "Conhecida por": "madeira, estaleiro e companhias livres"
+   },
+   "texto": [
+    "Yallasch corta árvores, faz barcos e recebe todo tipo de gente armada que terminou um serviço e ainda não achou outro. O quadro de avisos da praça é maior que o templo, e mais visitado.",
+    "O costume é tirar o chapéu para quem voltou e pagar a primeira rodada para quem vai. Muita gente que passou a semana planejando partir acaba comprando uma casa."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um aviso no quadro oferece uma fortuna por um serviço simples, assinado com o nome de alguém do grupo.",
+    "- O quadro e o costume da rodada foram inventados para a mesa."
+   ]
+  }
+ ]
+}

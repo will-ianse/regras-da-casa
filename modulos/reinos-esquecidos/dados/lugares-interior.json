@@ -12,7 +12,8 @@
    "resumo": "A capital do Reino da Floresta: jardins do palácio em cima, porto cheirando a alcatrão embaixo.",
    "dados": {
     "Governo": "Rei Azoun V, ainda criança, com a princesa Alusair como regente",
-    "Povo": "humanos na maioria, cerca de 45 mil",
+    "População": "cerca de 47 mil",
+    "Raças": "85% humanos, 10% meio-elfos, 4% elfos, 1% outras (média da região)",
     "Conhecida por": "o Palácio Real, os Dragões Púrpura e os Magos de Guerra"
    },
    "texto": [
@@ -35,8 +36,9 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Marsember",
    "resumo": "Cidade de canais, neblina e especiarias, onde se mora em cima da água e se negocia embaixo dela.",
    "dados": {
-    "Governo": "um lorde nomeado pela coroa",
-    "Povo": "humanos, cerca de 36 mil",
+    "Governo": "Lorde Bledryn Scoril, em nome da coroa",
+    "População": "cerca de 36 mil",
+    "Raças": "85% humanos, 10% meio-elfos, 4% elfos, 1% outras (média da região)",
     "Conhecida por": "canais, contrabando e cheiro"
    },
    "texto": [
@@ -59,7 +61,8 @@
    "resumo": "A cidade do norte de Cormyr: caravanas, mercenários e um longo costume de se rebelar.",
    "dados": {
     "Governo": "um lorde guardião, em nome da coroa",
-    "Povo": "humanos na maioria, cerca de 30 mil",
+    "População": "cerca de 31 mil",
+    "Raças": "85% humanos, 10% meio-elfos, 4% elfos, 1% outras (média da região)",
     "Conhecida por": "o comércio das estradas do norte e as rebeliões"
    },
    "texto": [
@@ -110,7 +113,8 @@
    "resumo": "Uma cidade voadora de Netheril que passou dezessete séculos nas sombras e voltou.",
    "dados": {
     "Governo": "o Altíssimo Telamont Tanthul e seus filhos, os Príncipes de Shade",
-    "Povo": "humanos e sombrios",
+    "População": "cerca de 25 mil",
+    "Raças": "93% humanos, 6% sombrios, 1% outras (estimativa)",
     "Perigo": "um império com boa memória"
    },
    "texto": [
@@ -136,7 +140,8 @@
    "resumo": "Uma vila de fazendeiros que derrotou exércitos e continua discutindo o preço do queijo.",
    "dados": {
     "Governo": "Lorde Mourngrym Amcathra",
-    "Povo": "humanos, com alguns de quase todas as raças",
+    "População": "cerca de 700 na vila",
+    "Raças": "84% humanos, 6% meio-elfos, 3% elfos, 3% halflings, 2% gnomos, 1% anões, 1% outras (estimativa)",
     "Conhecida por": "Elminster, a Torre Retorcida e a estalagem O Velho Crânio"
    },
    "texto": [
@@ -163,7 +168,8 @@
    "resumo": "A vila principal do Vale da Névoa: campos largos, uma ponte sobre o vau e cavaleiros de capa branca.",
    "dados": {
     "Governo": "conselho de seis moradores",
-    "Povo": "humanos na maioria, pouco mais de mil na vila",
+    "População": "cerca de 1.200 na vila",
+    "Raças": "87% humanos, 5% anões, 3% gnomos, 2% halflings, 2% meio-elfos, 1% outras (média do vale)",
     "Conhecida por": "os Cavaleiros do Vale da Névoa e as neblinas da manhã"
    },
    "texto": [
@@ -186,7 +192,8 @@
    "resumo": "Capital do Vale da Batalha, onde o arado sempre acha uma ponta de lança.",
    "dados": {
     "Governo": "o Chanceler da Guerra, Lorde Ilmeth",
-    "Povo": "humanos, com meio-elfos e halflings, cerca de mil na vila",
+    "População": "cerca de mil na vila",
+    "Raças": "87% humanos, 5% meio-elfos, 4% halflings, 2% gnomos, 1% anões, 1% outras (média do vale)",
     "Conhecida por": "a estrada para o Mar da Lua e campos de batalha antigos"
    },
    "texto": [
@@ -211,7 +218,8 @@
    "resumo": "Vila de lenhadores e meio-elfos na entrada do Vale Profundo.",
    "dados": {
     "Governo": "Lorde Theremen Ulath, meio-elfo",
-    "Povo": "humanos e muitos meio-elfos, cerca de 8 mil",
+    "População": "cerca de 8 mil",
+    "Raças": "70% humanos, 20% meio-elfos, 9% elfos, 1% outras (média do vale)",
     "Conhecida por": "madeira, arcos e hospitalidade"
    },
    "texto": [
@@ -236,7 +244,8 @@
    "resumo": "A cidade mais rica e mais murada dos Vales, governada por três rostos escondidos.",
    "dados": {
     "Governo": "os Três Espadas, mascarados",
-    "Povo": "humanos, cerca de 8 mil",
+    "População": "cerca de 8 mil",
+    "Raças": "92% humanos, 3% meio-elfos, 2% gnomos, 2% halflings, 1% outras (média do vale)",
     "Conhecida por": "comércio, soldados e segredo"
    },
    "texto": [
@@ -261,7 +270,8 @@
    "resumo": "Vila de muro de pedra ao lado de uma queda d'água, livre há pouco tempo e ainda com medo.",
    "dados": {
     "Governo": "Randal Morn, senhor do Vale da Adaga",
-    "Povo": "humanos, com alguns anões, menos de mil na vila",
+    "População": "cerca de 900 na vila",
+    "Raças": "88% humanos, 5% anões, 3% meio-orcs, 2% gnomos, 1% halflings, 1% outras (média do vale)",
     "Conhecida por": "a resistência contra os Zhentarim"
    },
    "texto": [
@@ -286,7 +296,8 @@
    "resumo": "Porto nas margens de um desfiladeiro, que já foi conquistador, ocupado e doente.",
    "dados": {
     "Governo": "um lorde local, com as docas nas mãos de estrangeiros",
-    "Povo": "humanos, alguns milhares",
+    "População": "cerca de 4 mil",
+    "Raças": "94% humanos, 3% meio-orcs, 2% halflings, 1% outras (média do vale)",
     "Conhecida por": "o porto, a tentativa de Lashan e a praga"
    },
    "texto": [
@@ -311,7 +322,8 @@
    "resumo": "O vale mais velho de todos, com um porto pequeno, uma cervejaria famosa e contas em dia.",
    "dados": {
     "Governo": "os Sete Burgueses",
-    "Povo": "humanos, pouco mais de mil na vila",
+    "População": "cerca de 1.100 na vila",
+    "Raças": "90% humanos, 5% meio-elfos, 4% elfos, 1% outras (média do vale)",
     "Conhecida por": "comércio, a cerveja Old Smoke e ser o primeiro dos Vales"
    },
    "texto": [
@@ -360,7 +372,8 @@
    "resumo": "A cidade mais bela que os elfos já fizeram, ruína por seis séculos e meio, e de novo uma cidade.",
    "dados": {
     "Governo": "a Coronel Ilsevele Miritar",
-    "Povo": "elfos, com humanos e outros aliados",
+    "População": "alguns milhares, crescendo",
+    "Raças": "78% elfos, 12% meio-elfos, 7% humanos, 1% anões, 1% halflings, 1% outras (estimativa)",
     "Perigo": "as partes que ainda não foram limpas"
    },
    "texto": [
@@ -383,7 +396,8 @@
    "resumo": "O porto mais rico de Sembia, onde o dinheiro velho finge que nunca foi novo.",
    "dados": {
     "Governo": "o Hulorn, Thamalon Uskevren II",
-    "Povo": "humanos, cerca de 56 mil",
+    "População": "cerca de 77 mil",
+    "Raças": "96% humanos, 3% halflings, 1% outras (média da região)",
     "Conhecida por": "famílias mercadoras, moda, teatro e jardins particulares"
    },
    "texto": [
@@ -407,7 +421,8 @@
    "resumo": "A segunda cidade de Sembia, que acha uma injustiça ser a segunda.",
    "dados": {
     "Governo": "conselho de mercadores, sob olhos de fora",
-    "Povo": "humanos, cerca de 54 mil",
+    "População": "cerca de 74 mil",
+    "Raças": "96% humanos, 3% halflings, 1% outras (média da região)",
     "Conhecida por": "arquitetura carregada, estaleiros e a guerra que perdeu"
    },
    "texto": [
@@ -453,7 +468,8 @@
    "resumo": "Cidade pendurada numa pedreira, entre a rocha e o mar.",
    "dados": {
     "Governo": "um conselho de mercadores, com um conde à frente",
-    "Povo": "humanos, cerca de 25 mil",
+    "População": "cerca de 20 mil, mais os refugiados",
+    "Raças": "96% humanos, 3% halflings, 1% outras (média da região)",
     "Conhecida por": "a pedreira, as escadas e o porto do norte"
    },
    "texto": [
@@ -475,7 +491,8 @@
    "resumo": "A cidade de Sembia que mais parece de Cormyr, e que tira proveito disso.",
    "dados": {
     "Governo": "conselho de mercadores",
-    "Povo": "humanos, cerca de 52 mil",
+    "População": "cerca de 52 mil",
+    "Raças": "96% humanos, 3% halflings, 1% outras (média da região)",
     "Conhecida por": "o comércio com Cormyr, bancos e espiões"
    },
    "texto": [
@@ -498,7 +515,8 @@
    "resumo": "Porto pequeno na divisa com Cormyr, feito em terraços até a beira da água.",
    "dados": {
     "Governo": "conselho de mercadores",
-    "Povo": "humanos, cerca de 18 mil",
+    "População": "cerca de 26 mil",
+    "Raças": "96% humanos, 3% halflings, 1% outras (média da região)",
     "Conhecida por": "pescado, passageiros e papéis falsos bem feitos"
    },
    "texto": [
@@ -522,7 +540,8 @@
    "resumo": "O porto mais rico e mais sujo da Costa do Dragão, onde se compra tudo e se confia em ninguém.",
    "dados": {
     "Governo": "o croamarkh, eleito pelas famílias mercadoras",
-    "Povo": "humanos na maioria, mais de 100 mil com os arredores",
+    "População": "cerca de 29 mil",
+    "Raças": "92% humanos, 3% halflings, 2% meio-elfos, 2% gnomos, 1% outras (média da região)",
     "Conhecida por": "as Máscaras da Noite, contrabando e tolerância com quase tudo"
    },
    "texto": [
@@ -545,7 +564,8 @@
    "resumo": "Cidade nova, com pouca lei, muito templo e a vontade de ser a maior.",
    "dados": {
     "Governo": "um conselho de comércio",
-    "Povo": "humanos na maioria, perto de 40 mil",
+    "População": "cerca de 11 mil",
+    "Raças": "92% humanos, 3% halflings, 2% meio-elfos, 2% gnomos, 1% outras (média da região)",
     "Conhecida por": "estaleiros, armazéns e concorrer com o Portão Ocidental"
    },
    "texto": [
@@ -567,7 +587,8 @@
    "resumo": "Um porto de vila, dividido entre a pesca, a muamba e a irmã do outro lado da baía.",
    "dados": {
     "Governo": "os donos dos barcos",
-    "Povo": "humanos, cerca de 2 mil",
+    "População": "cerca de 1.900",
+    "Raças": "92% humanos, 3% halflings, 2% meio-elfos, 2% gnomos, 1% outras (média da região)",
     "Conhecida por": "ser o cais de Elversult"
    },
    "texto": [
@@ -589,7 +610,8 @@
    "resumo": "Vila de cais fundo e paredes grossas, onde cada casa tem um porão a mais.",
    "dados": {
     "Governo": "conselho de donos de armazém",
-    "Povo": "humanos, cerca de 2 mil",
+    "População": "cerca de 2.400",
+    "Raças": "92% humanos, 3% halflings, 2% meio-elfos, 2% gnomos, 1% outras (média da região)",
     "Conhecida por": "depósitos escondidos"
    },
    "texto": [
@@ -611,7 +633,8 @@
    "resumo": "Cidade de comércio governada por duas aventureiras que resolveram limpar a casa.",
    "dados": {
     "Governo": "a Senhora Lorde Yanseldara e a condestável Vaerana Hawklyn",
-    "Povo": "humanos na maioria, cerca de 9 mil",
+    "População": "cerca de 9 mil",
+    "Raças": "92% humanos, 3% halflings, 2% meio-elfos, 2% gnomos, 1% outras (média da região)",
     "Conhecida por": "armazéns, estradas e uma lei que funciona"
    },
    "texto": [
@@ -635,7 +658,8 @@
    "resumo": "Vila de encruzilhada, conhecida dos aventureiros como o lugar certo para saber das coisas.",
    "dados": {
     "Governo": "o dono da maior estalagem, na prática",
-    "Povo": "humanos, menos de mil",
+    "População": "cerca de 600",
+    "Raças": "92% humanos, 3% halflings, 2% meio-elfos, 2% gnomos, 1% outras (média da região)",
     "Conhecida por": "boatos confiáveis"
    },
    "texto": [
@@ -657,7 +681,8 @@
    "resumo": "A Cidade dos Gatos, longe do mar, com templos estranhos e visitantes de muito longe.",
    "dados": {
     "Governo": "famílias antigas da cidade",
-    "Povo": "humanos, com uma colônia Shou que cresce",
+    "População": "cerca de 8 mil",
+    "Raças": "92% humanos, 3% halflings, 2% meio-elfos, 2% gnomos, 1% outras (média da região)",
     "Conhecida por": "gatos, muitos gatos"
    },
    "texto": [
@@ -681,7 +706,8 @@
    "resumo": "Porto rico que faz negócio com quem mora embaixo da água.",
    "dados": {
     "Governo": "conselho de mercadores",
-    "Povo": "humanos, cerca de 28 mil",
+    "População": "cerca de 6 mil",
+    "Raças": "92% humanos, 3% halflings, 2% meio-elfos, 2% gnomos, 1% outras (média da região)",
     "Conhecida por": "o comércio com elfos do mar, tritões e sereias"
    },
    "texto": [
@@ -705,7 +731,8 @@
    "resumo": "A cidade da Rede Negra, destruída uma vez e reconstruída com mais raiva.",
    "dados": {
     "Governo": "Fzoul Chembryl, Escolhido de Bane",
-    "Povo": "humanos, soldados e sacerdotes",
+    "População": "cerca de 15 mil",
+    "Raças": "88% humanos, 6% meio-orcs, 4% orcs, 1% anões, 1% outras (estimativa)",
     "Perigo": "chamar atenção"
    },
    "texto": [
@@ -730,7 +757,8 @@
    "resumo": "Uma cadeia de fortalezas nas montanhas, unidas num muro que ninguém deveria precisar.",
    "dados": {
     "Governo": "um comandante Zhentarim",
-    "Povo": "soldados, alguns milhares",
+    "População": "cerca de 3.300",
+    "Raças": "85% humanos, 8% meio-orcs, 6% orcs, 1% outras (estimativa)",
     "Conhecida por": "os quilômetros de muralha"
    },
    "texto": [
@@ -754,7 +782,8 @@
    "resumo": "Vila queimada e refeita na margem do Tesh, sempre no caminho de um exército.",
    "dados": {
     "Governo": "um oficial Zhentarim",
-    "Povo": "humanos, algumas centenas",
+    "População": "cerca de 1.250",
+    "Raças": "90% humanos, 4% meio-orcs, 3% halflings, 2% anões, 1% outras (estimativa)",
     "Conhecida por": "o Vale do Tesh, que deixou de existir"
    },
    "texto": [
@@ -776,7 +805,8 @@
    "resumo": "Vila de estrada que não é dos Vales nem do Mar da Lua, e apanha dos dois.",
    "dados": {
     "Governo": "um lorde que recebe ordens de Forte Zhentil",
-    "Povo": "humanos, cerca de 2 mil",
+    "População": "cerca de 1.800",
+    "Raças": "90% humanos, 4% meio-orcs, 3% halflings, 2% anões, 1% outras (estimativa)",
     "Conhecida por": "o templo de Bane e os vizinhos teimosos"
    },
    "texto": [
@@ -798,7 +828,8 @@
    "resumo": "Cidade que já foi ruína de monstros e foi retomada rua por rua.",
    "dados": {
     "Governo": "um conselho de dez",
-    "Povo": "humanos, alguns milhares",
+    "População": "cerca de 3.200",
+    "Raças": "90% humanos, 4% meio-orcs, 3% halflings, 2% anões, 1% outras (estimativa)",
     "Conhecida por": "o castelo Valjevo e a retomada pelos aventureiros"
    },
    "texto": [
@@ -820,7 +851,8 @@
    "resumo": "Cidade de fornalha e fumaça, onde o dinheiro compra o voto, a rua e o silêncio.",
    "dados": {
     "Governo": "um conselho de lordes",
-    "Povo": "humanos, cerca de 40 mil",
+    "População": "cerca de 33 mil",
+    "Raças": "90% humanos, 4% meio-orcs, 3% halflings, 2% anões, 1% outras (estimativa)",
     "Conhecida por": "ferro, ferreiros e escravos"
    },
    "texto": [
@@ -843,7 +875,8 @@
    "resumo": "O porto mais livre do Mar da Lua, com poucas leis e muitos magos.",
    "dados": {
     "Governo": "um vigia eleito e as casas de mercadores",
-    "Povo": "humanos, alguns milhares",
+    "População": "cerca de 27 mil",
+    "Raças": "90% humanos, 4% meio-orcs, 3% halflings, 2% anões, 1% outras (estimativa)",
     "Conhecida por": "magos independentes e ausência de regras"
    },
    "texto": [
@@ -867,7 +900,8 @@
    "resumo": "Porto em cima das ruínas de uma cidade maior, com poucos moradores e muito alicerce.",
    "dados": {
     "Governo": "uma família antiga e o que restou da guarda",
-    "Povo": "humanos, algumas centenas",
+    "População": "algumas centenas",
+    "Raças": "90% humanos, 4% meio-orcs, 3% halflings, 2% anões, 1% outras (estimativa)",
     "Conhecida por": "ruínas, penhascos e recomeços"
    },
    "texto": [
@@ -890,7 +924,8 @@
    "resumo": "Cidade dura entre a montanha e a água gelada, com espiões até na família.",
    "dados": {
     "Governo": "a Alta Lâmina e os Zor, a nobreza",
-    "Povo": "humanos, cerca de 45 mil",
+    "População": "cerca de 47 mil",
+    "Raças": "90% humanos, 4% meio-orcs, 3% halflings, 2% anões, 1% outras (estimativa)",
     "Conhecida por": "os Mantos, os Gaviões e a marinha"
    },
    "texto": [
@@ -916,7 +951,8 @@
    "resumo": "Cidade comercial de plumas vermelhas e arena cheia, onde só humano entra sem escolta.",
    "dados": {
     "Governo": "o Primeiro Lorde, cercado pelas Plumas Vermelhas",
-    "Povo": "humanos, cerca de 40 mil",
+    "População": "cerca de 40 mil",
+    "Raças": "99% humanos, 1% outras (estimativa)",
     "Conhecida por": "a Arena, a Grande Lei do Comércio e o ódio a quem não é humano"
    },
    "texto": [
@@ -941,7 +977,8 @@
    "resumo": "Vila de pescadores que recebe qualquer navio e não faz pergunta a nenhum.",
    "dados": {
     "Governo": "o condestável e os vizinhos",
-    "Povo": "humanos, cerca de 3 mil",
+    "População": "cerca de 3 mil",
+    "Raças": "90% humanos, 4% meio-orcs, 3% halflings, 2% anões, 1% outras (estimativa)",
     "Conhecida por": "peixe, ancoradouro neutro e bom humor"
    },
    "texto": [
@@ -965,7 +1002,8 @@
    "resumo": "Uma vila em cima e embaixo das árvores, na divisa entre a floresta dos elfos e o mundo dos homens.",
    "dados": {
     "Governo": "conselho de humanos e elfos",
-    "Povo": "humanos, elfos e meio-elfos, cerca de mil",
+    "População": "cerca de 370",
+    "Raças": "45% humanos, 28% meio-elfos, 20% elfos, 3% gnomos, 3% halflings, 1% outras (estimativa)",
     "Conhecida por": "harpistas, o templo de Mielikki e o refúgio"
    },
    "texto": [
@@ -984,10 +1022,11 @@
    "tipo": "cidade",
    "regiao": "Mar da Lua",
    "link": "https://forgottenrealms.fandom.com/wiki/Ylraphon",
-   "resumo": "Vila de barro e palafita onde o rio Lis encontra o mar, longe de qualquer lei.",
+   "resumo": "Vila de barro e palafita onde o rio Lis encontra o mar, longe de quase qualquer lei.",
    "dados": {
-    "Governo": "ninguém por muito tempo",
-    "Povo": "humanos, com homens-lagarto nos brejos, cerca de mil",
+    "Governo": "conselho de mercadores independentes",
+    "População": "cerca de 1.700",
+    "Raças": "80% humanos, 8% homens-lagarto, 5% meio-orcs, 3% halflings, 3% anões, 1% outras (estimativa)",
     "Conhecida por": "lama, caçadores e ruínas em camadas"
    },
    "texto": [

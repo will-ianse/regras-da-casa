@@ -15,7 +15,8 @@
    "resumo": "O maior porto entre Águas Profundas e Amn: neblina, mercenários e negócio para todo mundo.",
    "dados": {
     "Governo": "quatro Grão-Duques, o Conselho dos Quatro",
-    "Povo": "quase todas as raças, cerca de 42 mil",
+    "População": "cerca de 42 mil",
+    "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
     "Conhecida por": "o porto no Chionthar, o Punho Flamejante e a tolerância"
    },
    "texto": [
@@ -42,7 +43,8 @@
    "resumo": "Uma fortaleza de livros num penhasco sobre o mar. Para entrar, traga um que eles não tenham.",
    "dados": {
     "Governo": "o Guardião dos Tomos e o Primeiro Leitor",
-    "Povo": "monges estudiosos, os Declarados",
+    "População": "cerca de 300",
+    "Raças": "85% humanos, 6% elfos, 4% meio-elfos, 3% gnomos, 1% halflings, 1% outras (estimativa)",
     "Conhecida por": "a maior biblioteca aberta de Faerûn e as profecias de Alaundo"
    },
    "texto": [
@@ -65,7 +67,8 @@
    "resumo": "Vila de estrada, com mais camas para alugar do que moradores para dormir nelas.",
    "dados": {
     "Governo": "Keldath Ormlyr, sacerdote de Lathander",
-    "Povo": "humanos, cerca de 3 mil",
+    "População": "cerca de 3 mil",
+    "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
     "Conhecida por": "estalagens, ferreiros e o templo Canção da Manhã"
    },
    "texto": [
@@ -88,7 +91,8 @@
    "resumo": "A primeira vila de Amn para quem vem do norte, com uma mina, uma guarnição e poucas risadas.",
    "dados": {
     "Governo": "um prefeito escolhido pelos moradores",
-    "Povo": "humanos, cerca de 3 mil",
+    "População": "cerca de 3 mil",
+    "Raças": "83% humanos, 15% halflings, 1% meio-orcs, 1% outras (média da região)",
     "Conhecida por": "as minas de ferro e o posto do exército amniano"
    },
    "texto": [
@@ -139,7 +143,8 @@
    "resumo": "Uma ponte de pedra negra, um acampamento que muda todo dia e um rio onde um deus morreu.",
    "dados": {
     "Governo": "os aventureiros que estiverem dispostos a manter a ordem",
-    "Povo": "viajantes, em tendas",
+    "População": "de 50 a 500, conforme o dia",
+    "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
     "Conhecida por": "a morte de Bhaal"
    },
    "texto": [
@@ -162,7 +167,8 @@
    "resumo": "Uma parada murada no meio do nada, onde se dorme com um olho aberto.",
    "dados": {
     "Governo": "quem tiver mais espadas na semana",
-    "Povo": "humanos, menos de mil",
+    "População": "cerca de 900",
+    "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
     "Conhecida por": "ser a única cama entre a Ponte Boareskyr e Triel"
    },
    "texto": [
@@ -185,7 +191,8 @@
    "resumo": "Vila de paliçada onde a Estrada do Crepúsculo encontra a Rota do Comércio.",
    "dados": {
     "Governo": "um senhor local e a guarda dele",
-    "Povo": "humanos e halflings, algumas centenas",
+    "População": "cerca de 400",
+    "Raças": "80% humanos, 12% halflings, 4% gnomos, 2% meio-orcs, 1% meio-elfos, 1% outras (estimativa)",
     "Conhecida por": "feno, cavalos descansados e o entroncamento"
    },
    "texto": [
@@ -208,7 +215,8 @@
    "resumo": "A Cidade das Caravanas: doze mil pessoas no inverno, seis vezes isso no verão.",
    "dados": {
     "Governo": "os Altos Senhores da cidade e os Mantos Vermelhos",
-    "Povo": "de toda parte, e sempre de passagem",
+    "População": "cerca de 12 mil no inverno, até 80 mil no verão",
+    "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
     "Conhecida por": "caravanas, balsas e mercadoria sem nome"
    },
    "texto": [
@@ -233,7 +241,8 @@
    "resumo": "Cidade no alto de um penhasco, limpa, séria e guardada pela melhor cavalaria da região.",
    "dados": {
     "Governo": "Alto Cavaleiro Lorde Dhelt, paladino de Helm",
-    "Povo": "humanos na maioria, cerca de 22 mil",
+    "População": "cerca de 22 mil",
+    "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
     "Conhecida por": "os Cavaleiros do Inferno e as fazendas em volta"
    },
    "texto": [
@@ -257,7 +266,8 @@
    "resumo": "A Joia do Vale: rio bravo, boa música e harpistas que todo mundo finge não ver.",
    "dados": {
     "Governo": "Alta Dama Cylyria Dragonbreast",
-    "Povo": "humanos e meio-elfos, cerca de 20 mil",
+    "População": "cerca de 20 mil",
+    "Raças": "74% humanos, 11% meio-elfos, 6% elfos, 4% halflings, 2% gnomos, 1% anões, 1% meio-orcs, 1% outras (estimativa)",
     "Conhecida por": "o Salão do Crepúsculo, os mercados e a tranquilidade"
    },
    "texto": [
@@ -280,7 +290,8 @@
    "resumo": "A Cidade das Mil Torres, construída para cima porque não coube para os lados.",
    "dados": {
     "Governo": "Lorde Bron",
-    "Povo": "humanos na maioria, cerca de 16 mil",
+    "População": "cerca de 16 mil",
+    "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
     "Conhecida por": "torres, pontes e casas de comércio que se odeiam"
    },
    "texto": [
@@ -304,7 +315,8 @@
    "resumo": "Vila de fazendeiros com cavaleiros de manto vermelho e túneis que ninguém abre.",
    "dados": {
     "Governo": "conselho dos fazendeiros",
-    "Povo": "humanos, cerca de 5 mil",
+    "População": "cerca de 5 mil",
+    "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
     "Conhecida por": "a feira, os Cavaleiros de Manto Vermelho e o que há embaixo"
    },
    "texto": [
@@ -326,7 +338,8 @@
    "resumo": "Uma vila de muros altos que olha todos os dias para a fortaleza dos inimigos.",
    "dados": {
     "Governo": "o conselho da vila e o alto sacerdote de Helm",
-    "Povo": "humanos, algumas centenas a poucos milhares",
+    "População": "cerca de 2 mil",
+    "Raças": "90% humanos, 3% meio-elfos, 3% halflings, 2% anões, 1% gnomos, 1% outras (estimativa)",
     "Conhecida por": "o templo de Helm e a teimosia diante de Forte Negro"
    },
    "texto": [
@@ -349,7 +362,8 @@
    "resumo": "Quinze casas humanas, um morro cheio de tocas e muito mais facas do que parece.",
    "dados": {
     "Governo": "Lorde Dundast Hultel, um humano",
-    "Povo": "halflings na maioria, quase todos nas colinas",
+    "População": "cerca de 1.200, contando as colinas",
+    "Raças": "85% halflings, 13% humanos, 1% gnomos, 1% outras (estimativa)",
     "Conhecida por": "cerâmica de barro vermelho e o encontro de Shieldmeet"
    },
    "texto": [
@@ -374,7 +388,8 @@
    "resumo": "O castelo de pedra preta de onde os Zhentarim vigiam todas as estradas do Oeste.",
    "dados": {
     "Governo": "o comandante Zhentarim do momento",
-    "Povo": "cerca de mil soldados, magos e sacerdotes de Bane",
+    "População": "cerca de mil",
+    "Raças": "82% humanos, 10% meio-orcs, 5% orcs, 1% anões, 2% outras (estimativa)",
     "Perigo": "todos os itens anteriores"
    },
    "texto": [
@@ -449,7 +464,8 @@
    "resumo": "Vila de pasto e pomar em volta de um forte pequeno, longe de qualquer reino.",
    "dados": {
     "Governo": "um governador escolhido na vila",
-    "Povo": "halflings e humanos, cerca de mil",
+    "População": "cerca de mil",
+    "Raças": "62% humanos, 33% halflings, 2% meio-elfos, 2% gnomos, 1% outras (estimativa)",
     "Conhecida por": "cavalos, maçãs e o riacho que nunca seca"
    },
    "texto": [
@@ -471,7 +487,8 @@
    "resumo": "Vila tranquila a leste de Iriaebor, onde a estrada decide para que lado vai.",
    "dados": {
     "Governo": "conselho de proprietários",
-    "Povo": "humanos, cerca de 2 mil",
+    "População": "cerca de 2 mil",
+    "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
     "Conhecida por": "estábulos, flores nas fachadas e boa conversa"
    },
    "texto": [
@@ -493,7 +510,8 @@
    "resumo": "Vila de lavoura e rebanho que só acorda nos dias de mercado.",
    "dados": {
     "Governo": "um senhor local",
-    "Povo": "humanos, cerca de 2 mil",
+    "População": "cerca de 2 mil",
+    "Raças": "78% humanos, 7% elfos, 4% meio-elfos, 4% halflings, 3% meio-orcs, 2% gnomos, 1% anões, 1% outras (média da região)",
     "Conhecida por": "lã, queijo e um cerco de que ainda se fala"
    },
    "texto": [
@@ -516,7 +534,8 @@
    "resumo": "Cidade de comércio entre Cormyr e a Costa do Dragão, com fama de ter os dedos leves.",
    "dados": {
     "Governo": "conselho de mercadores",
-    "Povo": "humanos na maioria, cerca de 10 mil",
+    "População": "cerca de 14 mil",
+    "Raças": "92% humanos, 3% halflings, 2% meio-elfos, 2% gnomos, 1% outras (média da região)",
     "Conhecida por": "preço bom, mercadoria estranha e o nabo vermelho"
    },
    "texto": [
@@ -539,7 +558,8 @@
    "resumo": "A Cidade da Moeda: aqui tudo tem preço, inclusive a resposta para quanto custa.",
    "dados": {
     "Governo": "o Conselho dos Seis, de identidade secreta",
-    "Povo": "humanos na maioria, cerca de 120 mil",
+    "População": "cerca de 118 mil",
+    "Raças": "83% humanos, 15% halflings, 1% meio-orcs, 1% outras (média da região)",
     "Conhecida por": "o Passeio de Waukeen, os Magos Encapuzados e os Ladrões das Sombras"
    },
    "texto": [
@@ -564,7 +584,8 @@
    "resumo": "Cidade murada das caravanas, onde toda carga de Amn é contada pelo menos duas vezes.",
    "dados": {
     "Governo": "representantes do Conselho dos Seis",
-    "Povo": "humanos na maioria, perto de 40 mil",
+    "População": "cerca de 35 mil",
+    "Raças": "83% humanos, 15% halflings, 1% meio-orcs, 1% outras (média da região)",
     "Conhecida por": "currais, armazéns e os Ladrões das Sombras"
    },
    "texto": [
@@ -587,7 +608,8 @@
    "resumo": "O celeiro de Amn: silos, poeira de trigo e carregadores que levantam um boi.",
    "dados": {
     "Governo": "famílias donas dos silos, sob o Conselho dos Seis",
-    "Povo": "humanos e muitos meio-orcs, cerca de 27 mil",
+    "População": "cerca de 27 mil",
+    "Raças": "72% humanos, 15% meio-orcs, 12% halflings, 1% outras (estimativa)",
     "Conhecida por": "grãos, silos e caravanas"
    },
    "texto": [
@@ -636,7 +658,8 @@
    "resumo": "Vila de estrada, saqueada na guerra e reerguida em volta de um templo da lua.",
    "dados": {
     "Governo": "um prefeito e os sacerdotes de Selûne",
-    "Povo": "humanos, alguns milhares",
+    "População": "cerca de 3 mil",
+    "Raças": "83% humanos, 15% halflings, 1% meio-orcs, 1% outras (média da região)",
     "Conhecida por": "a velha vitória contra os ogros e a nova derrota"
    },
    "texto": [
@@ -659,7 +682,8 @@
    "resumo": "Cidade de descanso à beira do Lago Esmel, com termas, varandas e cicatrizes de guerra.",
    "dados": {
     "Governo": "famílias nobres, sob o Conselho dos Seis",
-    "Povo": "humanos e halflings, cerca de 35 mil",
+    "População": "cerca de 35 mil",
+    "Raças": "68% humanos, 29% halflings, 1% meio-elfos, 1% meio-orcs, 1% outras (estimativa)",
     "Conhecida por": "o lago, as termas e as casas de verão"
    },
    "texto": [
@@ -682,7 +706,8 @@
    "resumo": "Cidade de mineiros que já ficou pobre uma vez e enriqueceu de novo com pedras preciosas.",
    "dados": {
     "Governo": "famílias de mineradores, sob o Conselho dos Seis",
-    "Povo": "humanos, com anões e gnomos, cerca de 47 mil",
+    "População": "cerca de 47 mil",
+    "Raças": "78% humanos, 12% halflings, 5% anões, 4% gnomos, 1% outras (estimativa)",
     "Conhecida por": "gemas, joalheiros e fortunas repentinas"
    },
    "texto": [
@@ -705,7 +730,8 @@
    "resumo": "A Cidade Escudo: a maior guarnição de Amn, com trolls de um lado e prejuízo do outro.",
    "dados": {
     "Governo": "os generais, em nome do Conselho dos Seis",
-    "Povo": "humanos, cerca de 24 mil, bem menos que antes da guerra",
+    "População": "cerca de 24 mil",
+    "Raças": "83% humanos, 15% halflings, 1% meio-orcs, 1% outras (média da região)",
     "Conhecida por": "o exército, armas e as Montanhas dos Trolls"
    },
    "texto": [
@@ -728,7 +754,8 @@
    "resumo": "Era o segundo porto de Amn. Hoje é a capital de um reino de monstros.",
    "dados": {
     "Governo": "os ogros magos Sothillis e Cyrvisnea",
-    "Povo": "ogros, goblins, kobolds e humanos escravizados",
+    "População": "cerca de 44 mil, antes da conquista",
+    "Raças": "45% humanos, 20% goblins, 15% kobolds, 10% ogros, 8% halflings, 1% gigantes, 1% outras (estimativa)",
     "Perigo": "ser humano"
    },
    "texto": [
@@ -748,10 +775,11 @@
    "tipo": "cidade",
    "regiao": "Amn",
    "link": "https://forgottenrealms.fandom.com/wiki/Brost",
-   "resumo": "Vila pequena entre as colinas e a floresta, acostumada a apagar as luzes cedo.",
+   "resumo": "Cidadezinha entre as colinas e a floresta, acostumada a apagar as luzes cedo.",
    "dados": {
     "Governo": "uma prefeita e três velhos que discordam dela",
-    "Povo": "humanos, menos de mil",
+    "População": "cerca de 7 mil",
+    "Raças": "83% humanos, 15% halflings, 1% meio-orcs, 1% outras (média da região)",
     "Conhecida por": "madeira, couro e silêncio"
    },
    "texto": [
@@ -773,7 +801,8 @@
    "resumo": "Cidade rica que trocou de país sem sair do lugar.",
    "dados": {
     "Governo": "conselho de mercadores, agora fiel a Tethyr",
-    "Povo": "humanos na maioria, dezenas de milhares",
+    "População": "cerca de 86 mil",
+    "Raças": "76% humanos, 20% halflings, 3% elfos, 1% outras (média da região)",
     "Conhecida por": "a separação de 1370, cavalos e o escritório dos Arautos"
    },
    "texto": [
@@ -798,7 +827,8 @@
    "resumo": "A capital branca das Ilhas Moonshae, onde uma rainha tenta fazer dois povos velhos virarem um só.",
    "dados": {
     "Governo": "Alta Rainha Alicia Kendrick",
-    "Povo": "os Ffolk, com cada vez mais nortistas",
+    "População": "cerca de 21 mil",
+    "Raças": "89% humanos, 4% halflings, 3% elfos, 1% anões, 1% meio-elfos, 2% outras (média da região)",
     "Conhecida por": "o castelo sobre a baía e a paz de 1371"
    },
    "texto": [
@@ -823,7 +853,8 @@
    "resumo": "Castelo de madeira e pedra num rochedo, casa antiga da família que hoje reina nas ilhas.",
    "dados": {
     "Governo": "a família Kendrick",
-    "Povo": "os Ffolk, cerca de 11 mil",
+    "População": "cerca de 11 mil",
+    "Raças": "89% humanos, 4% halflings, 3% elfos, 1% anões, 1% meio-elfos, 2% outras (média da região)",
     "Conhecida por": "o castelo no rochedo e a batalha de 1345"
    },
    "texto": [
@@ -846,7 +877,8 @@
    "resumo": "Porto de casas baixas no sul de Alaron, com cheiro de peixe e pão.",
    "dados": {
     "Governo": "um lorde que responde à rainha",
-    "Povo": "os Ffolk, alguns milhares",
+    "População": "cerca de 2 mil",
+    "Raças": "89% humanos, 4% halflings, 3% elfos, 1% anões, 1% meio-elfos, 2% outras (média da região)",
     "Conhecida por": "pesca, barcos e a Estrada do Alto Rei"
    },
    "texto": [
@@ -872,7 +904,8 @@
    "resumo": "A fortaleza dos nortistas na Ilha de Oman, que já foi o nome mais temido do arquipélago.",
    "dados": {
     "Governo": "um rei nortista, ligado por juramento à Alta Rainha",
-    "Povo": "nortistas, cerca de 6 mil",
+    "População": "cerca de 6 mil",
+    "Raças": "97% humanos, 2% anões, 1% outras (estimativa)",
     "Conhecida por": "navios compridos, muralhas e memória longa"
    },
    "texto": [
@@ -895,7 +928,8 @@
    "resumo": "Um dos poucos portos fixos das ilhas piratas, onde ninguém confia no cais.",
    "dados": {
     "Governo": "o capitão mais forte que estiver ancorado",
-    "Povo": "orcs, ogros, homens-lagarto, minotauros e alguns humanos",
+    "População": "algumas centenas",
+    "Raças": "30% orcs, 20% humanos, 15% meio-orcs, 15% homens-lagarto, 10% ogros, 10% outras (média da região)",
     "Perigo": "todos os vizinhos"
    },
    "texto": [

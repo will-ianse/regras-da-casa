@@ -14,7 +14,8 @@
    "resumo": "A joia do Norte: uma cidade de bibliotecas, música e magia no meio de uma terra de orcs e neve.",
    "dados": {
     "Governo": "Alto Mago Taern Hornblade",
-    "Povo": "humanos, elfos, meio-elfos, anões e gnomos, cerca de 37 mil",
+    "População": "cerca de 37 mil",
+    "Raças": "45% humanos, 20% elfos, 15% meio-elfos, 8% anões, 6% halflings, 4% gnomos, 1% meio-orcs, 1% outras (estimativa)",
     "Conhecida por": "Ponte da Lua, Cofre dos Sábios, Cavaleiros de Prata"
    },
    "texto": [
@@ -38,7 +39,8 @@
    "resumo": "Cidade redonda de muralhas duplas, erguida sobre uma fortaleza anã e sobre um fogo que nunca apaga.",
    "dados": {
     "Governo": "Helm Amigo-dos-Anões, mestre da cidade",
-    "Povo": "humanos e anões, cerca de 14 mil",
+    "População": "cerca de 14 mil",
+    "Raças": "62% humanos, 30% anões, 3% halflings, 2% meio-elfos, 2% gnomos, 1% outras (estimativa)",
     "Conhecida por": "forjas, muralhas e as Forjas do Fogo Eterno"
    },
    "texto": [
@@ -63,7 +65,8 @@
    "resumo": "Cidade-mercado cercada de muros, na curva do Rauvin, onde o Norte troca cavalos, armas e notícias.",
    "dados": {
     "Governo": "conselho de seis anciãos, com Kayl Moorwalker à frente",
-    "Povo": "humanos, meio-elfos, elfos e halflings, cerca de 21 mil",
+    "População": "cerca de 21 mil",
+    "Raças": "60% humanos, 14% meio-elfos, 12% elfos, 7% halflings, 4% anões, 2% gnomos, 1% outras (estimativa)",
     "Conhecida por": "mercado, caravanas e a Torre Brilho da Lua"
    },
    "texto": [
@@ -88,7 +91,8 @@
    "resumo": "A fortaleza anã mais ao norte e mais teimosa: quase tudo nela fica debaixo da terra.",
    "dados": {
     "Governo": "Rei Harbromm",
-    "Povo": "anões do escudo, cerca de 20 mil",
+    "População": "cerca de 20 mil",
+    "Raças": "97% anões, 2% gnomos, 1% outras (estimativa)",
     "Conhecida por": "aço, túneis de guerra e nunca ter caído"
    },
    "texto": [
@@ -113,7 +117,8 @@
    "resumo": "Perdida para os orcs por três séculos e retomada por anões que se recusaram a esquecer.",
    "dados": {
     "Governo": "Rei Emerus Warcrown",
-    "Povo": "anões do escudo, cerca de 7 mil",
+    "População": "cerca de 7 mil",
+    "Raças": "96% anões, 2% humanos, 1% gnomos, 1% outras (estimativa)",
     "Antigo nome orc": "Cidadela das Muitas Flechas"
    },
    "texto": [
@@ -138,7 +143,8 @@
    "resumo": "O lar do Clã Martelo de Batalha: mitral, ferreiros e a história mais cantada do Norte.",
    "dados": {
     "Governo": "Rei Bruenor Martelo de Batalha",
-    "Povo": "anões do escudo e alguns amigos improváveis",
+    "População": "cerca de 5 mil",
+    "Raças": "95% anões, 3% gnomos, 1% humanos, 1% outras (estimativa)",
     "Conhecida por": "mitral, a Garganta de Garumn e seus heróis"
    },
    "texto": [
@@ -165,7 +171,8 @@
    "resumo": "Cidade de fronteira à beira do pântano dos trolls, acostumada a dormir de armadura.",
    "dados": {
     "Governo": "conselho e os Cavaleiros de Nesmê",
-    "Povo": "humanos, cerca de 6 mil antes da destruição",
+    "População": "cerca de 6 mil, antes da destruição",
+    "Raças": "88% humanos, 4% meio-elfos, 4% halflings, 2% anões, 1% meio-orcs, 1% outras (estimativa)",
     "Perigo": "trolls e gigantes do pântano"
    },
    "texto": [
@@ -188,7 +195,8 @@
    "resumo": "Porto de rio murado, rico em barcaças e em gente que some com a bolsa alheia.",
    "dados": {
     "Governo": "o Barão das Águas (hoje, uma mulher: Belleethe Kheldorna)",
-    "Povo": "humanos, cerca de 6 mil",
+    "População": "cerca de 6 mil",
+    "Raças": "82% humanos, 6% halflings, 5% anões, 4% meio-elfos, 2% gnomos, 1% outras (estimativa)",
     "Conhecida por": "barcaças, peixe e a Mão de Yartar"
    },
    "texto": [
@@ -211,7 +219,8 @@
    "resumo": "Encruzilhada de duas grandes estradas, terra de cavalos, ferradores e guias.",
    "dados": {
     "Governo": "Lorde Protetor Faurael Blackhammer",
-    "Povo": "humanos, pouco mais de 2 mil",
+    "População": "cerca de 2.500",
+    "Raças": "85% humanos, 5% halflings, 4% meio-elfos, 3% anões, 2% meio-orcs, 1% outras (estimativa)",
     "Conhecida por": "cavalos, carroças e guias de caravana"
    },
    "texto": [
@@ -234,8 +243,9 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Red_Larch",
    "resumo": "Parada de estrada com boa cerveja, pedreiras e vizinhos que reparam em tudo.",
    "dados": {
-    "Povo": "humanos, algumas centenas",
-    "Conhecida por": "pedreiras, estalagens e carpintaria"
+    "Conhecida por": "pedreiras, estalagens e carpintaria",
+    "População": "cerca de 600",
+    "Raças": "88% humanos, 5% halflings, 3% meio-elfos, 2% anões, 1% gnomos, 1% outras (estimativa)"
    },
    "texto": [
     "O lariço vermelho que deu nome ao lugar foi cortado há muito tempo, mas ninguém pensou em mudar a placa. A vila vive das pedreiras e dos viajantes da Estrada Longa.",
@@ -258,7 +268,8 @@
    "resumo": "Uma abadia-fazenda murada, a maior do Norte, onde a deusa do grão alimenta uma cidade inteira.",
    "dados": {
     "Governo": "Abade Tolgar Anuvien, sacerdote de Chauntea",
-    "Povo": "clero e lavradores, alguns milhares",
+    "População": "cerca de 8 mil",
+    "Raças": "80% humanos, 10% halflings, 5% meio-elfos, 2% gnomos, 2% elfos, 1% outras (estimativa)",
     "Conhecida por": "celeiros que sustentam Águas Profundas"
    },
    "texto": [
@@ -282,7 +293,8 @@
    "resumo": "A Cidade dos Esplendores: porto, dinheiro, intriga e uma masmorra debaixo de tudo.",
    "dados": {
     "Governo": "Piergeiron, o Lorde Aberto, e os Lordes Mascarados",
-    "Povo": "de todo tipo, mais de 130 mil",
+    "População": "cerca de 132 mil na cidade",
+    "Raças": "64% humanos, 10% anões, 10% elfos, 5% halflings, 5% meio-elfos, 3% gnomos, 2% meio-orcs, 1% outras (média da região)",
     "Conhecida por": "guildas, o Portal Bocejante e a Montanha Subterrânea"
    },
    "texto": [
@@ -309,7 +321,8 @@
    "resumo": "A cidade dos artesãos, onde o rio corre morno o ano todo e as flores não sabem que é inverno.",
    "dados": {
     "Governo": "Lorde Nasher Alagondar",
-    "Povo": "humanos, meio-elfos e outros, cerca de 23 mil",
+    "População": "cerca de 23 mil",
+    "Raças": "78% humanos, 8% meio-elfos, 5% anões, 3% elfos, 3% halflings, 2% gnomos, 1% outras (estimativa)",
     "Conhecida por": "relógios de água, lamparinas, jardins e três pontes esculpidas"
    },
    "texto": [
@@ -332,7 +345,8 @@
    "resumo": "A Cidade das Velas: piratas com cargo, magos com torre e nenhum dos dois com escrúpulo.",
    "dados": {
     "Governo": "cinco Altos Capitães, com a Irmandade Arcana por trás",
-    "Povo": "humanos, cerca de 14 mil",
+    "População": "cerca de 14 mil",
+    "Raças": "90% humanos, 4% meio-orcs, 2% halflings, 2% anões, 1% meio-elfos, 1% outras (estimativa)",
     "Perigo": "andar sozinho"
    },
    "texto": [
@@ -355,6 +369,8 @@
    "resumo": "A cidade mais rica em metal da região: humanos em cima, anões embaixo, contas no meio.",
    "dados": {
     "Governo": "o Marquês Elastul Raurym e o Conselho das Pedras Brilhantes",
+    "População": "cerca de 10 mil",
+    "Raças": "79% humanos, 15% anões, 3% gnomos, 2% halflings, 1% outras (estimativa)",
     "Conhecida por": "minas, ferro, pedras e a guarda do Machado de Mirabar"
    },
    "texto": [
@@ -378,8 +394,9 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Longsaddle",
    "resumo": "Um povoado de criadores de gado, com uma família de magos excêntricos no alto do morro.",
    "dados": {
-    "Povo": "humanos, pouco mais de cem na vila e muitos nas fazendas",
-    "Conhecida por": "a família Harpell e a Mansão da Hera"
+    "Conhecida por": "a família Harpell e a Mansão da Hera",
+    "População": "cerca de 120 na vila",
+    "Raças": "90% humanos, 4% halflings, 3% meio-elfos, 2% gnomos, 1% outras (estimativa)"
    },
    "texto": [
     "Uma rua, uma estalagem (a Ferradura Dourada), gado até perder de vista e, no morro, a **Mansão da Hera**. Os Harpells são magos há gerações, têm bom coração e quase nenhum bom senso.",
@@ -493,8 +510,9 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Secomber",
    "resumo": "Vila de três colinas, meia dúzia de povos e uma capital esquecida debaixo das hortas.",
    "dados": {
-    "Povo": "humanos, halflings e gnomos, pouco mais de mil",
-    "Conhecida por": "guias, pesca e achados no quintal"
+    "Conhecida por": "guias, pesca e achados no quintal",
+    "População": "cerca de 1.400",
+    "Raças": "62% humanos, 18% halflings, 12% gnomos, 4% meio-elfos, 2% anões, 1% elfos, 1% outras (estimativa)"
    },
    "texto": [
     "Onde a Corredeira do Unicórnio sai da [[Floresta Alta]] e encontra o Delimbiyr, Secomber recebe quem vai entrar na mata e cuida de quem sai. Halflings e gnomos vivem nas encostas; os humanos, perto da água.",
@@ -514,7 +532,8 @@
    "resumo": "Cidade de mineiros sem minério, ocupada por gente que paga em prata e cobra em medo.",
    "dados": {
     "Governo": "Lorde Geildarr, posto pela Rede Negra",
-    "Povo": "humanos, alguns anões",
+    "População": "cerca de 3 mil",
+    "Raças": "87% humanos, 7% anões, 3% meio-orcs, 2% halflings, 1% outras (estimativa)",
     "Perigo": "Zhentarim"
    },
    "texto": [
@@ -537,9 +556,10 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Loudwater",
    "resumo": "Vila de jardins e rio, meio humana e meio élfica, bonita o bastante para alguém querer tomar.",
    "dados": {
-    "Povo": "humanos, meio-elfos, elfos e halflings",
     "Conhecida por": "fontes, jardins e hospitalidade",
-    "Ameaça": "os Zhentarim de Llorkh"
+    "Ameaça": "os Zhentarim de Llorkh",
+    "População": "cerca de 8 mil",
+    "Raças": "70% humanos, 15% meio-elfos, 7% halflings, 4% elfos, 3% anões, 1% outras (estimativa)"
    },
    "texto": [
     "Chamam de vila, mas tem ponte de pedra, porto de rio e canteiros em toda janela. Metade das famílias tem avó elfa, e isso aparece nas festas, que duram mais do que deviam.",
@@ -564,7 +584,8 @@
    "resumo": "O último refúgio élfico escondido do Oeste: quase ninguém entra, e o caminho não se ensina.",
    "dados": {
     "Governo": "os Anciãos da Colina",
-    "Povo": "elfos da lua e do sol",
+    "População": "cerca de 20 mil",
+    "Raças": "97% elfos, 2% meio-elfos, 1% outras (estimativa)",
     "Proteção": "um mythal, magia antiga que guarda o vale"
    },
    "texto": [
@@ -589,7 +610,8 @@
    "resumo": "Vila murada no melhor vau do Delimbiyr, com um castelo pequeno e um duque grande.",
    "dados": {
     "Governo": "Duque Pwyll Grande-Brado",
-    "Povo": "humanos, algumas centenas na vila",
+    "População": "cerca de 900 na vila",
+    "Raças": "82% humanos, 6% meio-elfos, 5% halflings, 3% anões, 2% elfos, 1% gnomos, 1% outras (estimativa)",
     "Conhecida por": "o vau, a milícia e boa carona para Águas Profundas"
    },
    "texto": [
@@ -611,8 +633,9 @@
    "link": "https://forgottenrealms.fandom.com/wiki/Griffon%27s_Nest",
    "resumo": "Fortaleza de madeira dos bárbaros uthgardt que resolveram parar de andar.",
    "dados": {
-    "Povo": "a tribo do Grifo",
-    "Costume": "hospitalidade armada"
+    "Costume": "hospitalidade armada",
+    "População": "algumas centenas",
+    "Raças": "99% humanos, 1% outras (estimativa)"
    },
    "texto": [
     "Enquanto as outras tribos seguem os rebanhos, a tribo do Grifo levantou uma paliçada no alto de um monte e ficou. Comerciam com quem sobe sem mentir, e observam as cidades com muita atenção.",
