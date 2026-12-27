@@ -2,6 +2,17 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.8.1",
+      "data": "27/12/2026",
+      "itens": [
+        "**Forja em Dupla**: saiu o \"tudo ou nada\". O Aid do parceiro ficou mais forte e, se for crítico, um sucesso vira sucesso crítico.",
+        "**Communal Crafting**: texto novo no compêndio e no diário de regras.",
+        "**Prazo das lojas**: agora inclui o trabalho extra que paga o lucro do artesão. O Mestre recalcula no editor da loja, aba Artesão.",
+        "**Ajudantes na oficina**: um personagem ou um contratado encurta a encomenda.",
+        "**Taxa de urgência**: quem tem pressa paga até 50% a mais para o artesão largar o trabalho extra."
+      ]
+    },
+    {
       "versao": "1.8.0",
       "data": "27/12/2026",
       "itens": [
