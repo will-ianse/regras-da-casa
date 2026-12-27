@@ -1,6 +1,6 @@
 // Mapa de viagem — o que aparece por cima do mapa: caminhos, terrenos, lugares e a rota.
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { CAMINHOS, TERRENOS } from "./regras.js";
+import { CAMINHOS, TERRENOS, pontoEm } from "./regras.js";
 import { correnteza } from "./rios.js";
 import { mapaPronto, dadosDe, rotaDe, visiveis, areaDa } from "./dados.js";
 import { pinosLigados } from "./pinos.js";
@@ -46,7 +46,7 @@ export function pintar(p) {
     if (f?.modo === "corrente") setas(l, mapaPronto(s), e);
     const pinos = pinosLigados(s) && game.settings.get(MODULO, "viagemPinos"), ls = visiveis(d.lugares).filter(x => (!pinos || f?.alvo?.id === x.id || canvas.stage.scale.x > 0.6) && naVista.ponto([x.x, x.y])), nomes = ls.length < 70 && canvas.stage.scale.x > 0.15; for (const x of ls) { const aceso = f?.alvo?.tipo === "lugares" && f.alvo.id === x.id; l.lineStyle(2 * e, 0x14110a, 1).beginFill(aceso ? 0xffffff : x.oculto ? 0x8a8f9c : 0xf0c96a).drawCircle(x.x, x.y, 6 * e).endFill(); if (nomes || aceso) texto(c.textos, x.nome, [x.x, x.y - 8 * e], e, x.oculto ? 0xb0b5c2 : 0xffffff, 14); }
   }
-  const r = p?.rota ?? rotaDe(s); if (r?.pts?.length > 1) pintarRota(l, c.textos, r, e);
+  const na = rotaDe(s), r = p?.rota ?? (na && { ...na, naMesa: true }); if (r?.pts?.length > 1) pintarRota(l, c.textos, r, e);
   if (p?.pontos?.length) for (const [i, q] of p.pontos.entries()) { l.lineStyle(2 * e, 0x14110a, 1).beginFill(0x35d0ba).drawCircle(...q.p, 8 * e).endFill(); texto(c.textos, String.fromCharCode(65 + i % 26), [q.p[0], q.p[1] + 7 * e], e, 0xffffff, 12); }
   if (f?.modo) f.pintar(l, e, c.textos, texto, tracado);
 }
@@ -57,10 +57,12 @@ function setas(l, m, e) {
 }
 function pintarRota(l, textos, r, e) {
   tracado(l, r.pts, 8, 0x14110a, e); tracado(l, r.pts, 4.5, 0x35d0ba, e);
+  const onde = r.andou > 0 && r.segs?.length ? pontoEm(r, r.escala, r.mph, r.andou) : null; if (onde) tracado(l, [...r.pts.slice(0, onde.i + 1), onde.p], 4.5, 0x8d97a6, e); // o que já foi andado
   // os números dos dias só aparecem onde cabem
   const vao = r.camp.length > 1 ? Math.hypot(r.camp[1].p[0] - r.camp[0].p[0], r.camp[1].p[1] - r.camp[0].p[1]) / e : 99, pula = Math.max(1, Math.ceil(48 / Math.max(vao, 1)));
   for (const a of r.camp) { l.lineStyle(2 * e, 0x14110a, 1).beginFill(0xffffff).drawCircle(...a.p, 5 * e).endFill(); if (a.dia % pula === 0) texto(textos, `dia ${a.dia}`, [a.p[0], a.p[1] - 7 * e], e, 0xd9fff7, 12); }
   const [x, y] = r.pts.at(-1); l.lineStyle(2.5 * e, 0x14110a, 1).beginFill(0xe9453a).drawPolygon([x, y, x - 8 * e, y - 16 * e, x + 8 * e, y - 16 * e]).endFill().beginFill(0xe9453a).drawCircle(x, y - 18 * e, 9 * e).endFill();
+  if (r.naMesa) { const [a, b] = onde?.p ?? r.pts[0]; l.lineStyle(3 * e, 0x14110a, 1).beginFill(0xf0c96a).drawCircle(a, b, 9 * e).endFill().lineStyle(0).beginFill(0x14110a).drawCircle(a, b, 3 * e).endFill(); texto(textos, "o grupo", [a, b - 11 * e], e, 0xf0c96a, 13); }
 }
 export const apagarDesenho = () => { g?.destroy({ children: true }); g = null; };
 export { MODULO };

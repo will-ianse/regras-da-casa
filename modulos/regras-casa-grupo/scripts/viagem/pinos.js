@@ -12,6 +12,15 @@ export const pinosLigados = (s) => !!dadosDe(s).pinos;
 const euVejo = () => { try { return game.settings.get(MODULO, "viagemPinos"); } catch { return true; } };
 /** Tipos escondidos por este usuário (filtro da lista de lugares). */
 export const filtro = new Set();
+/** Outros nomes de cada lugar (o inglês, o antigo): os escritos no lugar e os que os módulos trazem. */
+const apelidos = new Map();
+export async function lerApelidos() { for (const f of fontes()) try { const j = await (await fetch(foundry.utils.getRoute(f.src))).json(); for (const l of j.lugares ?? []) if (l.outros?.length) juntarApelido(l.nome, l.outros); for (const [n, o] of Object.entries(j.nomes ?? {})) juntarApelido(n, o); } catch (e) { console.warn("rotr | nomes de lugares", e); } }
+function juntarApelido(nome, outros) { const todos = [nome, ...outros]; for (const n of todos) apelidos.set(norma(n), [...new Set([...(apelidos.get(norma(n)) ?? []), ...todos])]); }
+export const outrosNomes = (l) => [...new Set([...(l.outros ?? []), ...(apelidos.get(norma(l.nome)) ?? [])])].filter(n => norma(n) !== norma(l.nome));
+/** O texto em que a busca procura. */
+export const buscaDe = (l) => norma([l.nome, ...outrosNomes(l)].join(" "));
+/** Com o painel traçando uma rota, o clique no pino escolhe o lugar em vez de abrir a descrição. fn(lugar) → true se usou. */
+let desvio = null; export const desviarClique = (fn) => { desvio = fn; };
 export const lerPagina = (l) => { const p = l.pagina ? fromUuidSync(l.pagina) : null; return p && (game.user.isGM || p.testUserPermission?.(game.user, "OBSERVER")) ? p : null; };
 
 // ---- desenho -------------------------------------------------------------------------
@@ -30,7 +39,7 @@ const some = () => { sobre?.(); sobre = null; if (dica) dica.style.display = "no
 let sobre = null; const noMapa = (ev) => !ev?.target || ev.target === canvas.app?.view;
 window.addEventListener("pointermove", (ev) => { if (sobre && !noMapa(ev)) some(); }, { capture: true, passive: true });
 function mostra(l, sp) {
-  const b = balao(), p = lerPagina(l), r = sp.getBounds(), resumo = p?.getFlag(MODULO, "lugar")?.resumo; b.innerHTML = `<b>${esc(l.nome)}</b><small>${esc(PINOS[tipoDoPino(l)].nome)}${l.oculto ? ", escondido dos jogadores" : ""}</small>${resumo ? `<p>${esc(resumo)}</p>` : ""}${p ? "<em>Clique para ler</em>" : game.user.isGM ? "<em>Sem descrição. Clique para escrever</em>" : ""}`;
+  const b = balao(), p = lerPagina(l), r = sp.getBounds(), resumo = p?.getFlag(MODULO, "lugar")?.resumo; b.innerHTML = `<b>${esc(l.nome)}</b>${outrosNomes(l).length ? `<small>${esc(outrosNomes(l).join(", "))}</small>` : ""}<small>${esc(PINOS[tipoDoPino(l)].nome)}${l.oculto ? ", escondido dos jogadores" : ""}</small>${resumo ? `<p>${esc(resumo)}</p>` : ""}${p ? "<em>Clique para ler</em>" : game.user.isGM ? "<em>Sem descrição. Clique para escrever</em>" : ""}`;
   b.style.display = "block"; const q = canvas.app.view.getBoundingClientRect(), L = b.offsetWidth, A = b.offsetHeight; b.style.left = `${Math.max(6, Math.min(innerWidth - L - 6, q.left + r.x + r.width / 2 - L / 2))}px`; const cima = q.top + r.y - A - 8; b.style.top = `${cima > 6 ? cima : q.top + r.bottom + 8}px`;
 }
 const tamanho = () => { const z = canvas.stage.scale.x; return (z < 0.2 ? 24 : z < 0.35 ? 30 : 36) / 72 / z; };
@@ -44,7 +53,7 @@ export function pintarPinos() {
     sp.anchor.set(0.5, 68 / 72); sp.position.set(l.x, l.y); sp.scale.set(k / 2); sp.zIndex = l.y; sp.eventMode = "static"; sp.cursor = "pointer"; sp.lugar = l.id; let baixou = null;
     const larga = () => { if (sp.destroyed) return; sp.zIndex = l.y; sp.tint = 0xffffff; }, entra = (e) => { if (sobre === larga || !noMapa(e.nativeEvent)) return; some(); sobre = larga; sp.zIndex = 1e7; sp.tint = 0xffe9b0; mostra(l, sp); };
     sp.on("pointerover", entra); sp.on("pointermove", entra); sp.on("pointerout", () => { if (sobre === larga) some(); });
-    sp.on("pointerdown", (e) => { if (e.button) return; e.stopPropagation(); baixou = [e.global.x, e.global.y]; }); sp.on("pointerup", (e) => { if (!baixou) return; e.stopPropagation(); const d = Math.hypot(e.global.x - baixou[0], e.global.y - baixou[1]); baixou = null; if (d < 6) { some(); abrirLugar(s, l.id); } });
+    sp.on("pointerdown", (e) => { if (e.button) return; e.stopPropagation(); baixou = [e.global.x, e.global.y]; }); sp.on("pointerup", (e) => { if (!baixou) return; e.stopPropagation(); const d = Math.hypot(e.global.x - baixou[0], e.global.y - baixou[1]); baixou = null; if (d < 6) { some(); if (!desvio?.(l)) abrirLugar(s, l.id); } });
   }
 }
 export function escalarPinos() { if (!c) return; some(); const k = tamanho() / 2; for (const sp of c.children) sp.scale.set(k); }
@@ -60,12 +69,17 @@ async function diarioDoMapa(s, nome) {
   const n = await JournalEntry.create({ name: nome || `Mapa: ${s.name}`, folder: pasta.id, flags: { [MODULO]: { tipo: "mapas" } } }); await s.setFlag(MODULO, "viagem", { ...dadosDe(s), diario: n.uuid }); return n;
 }
 async function ligar(s, id, uuid) { const v = foundry.utils.deepClone(dadosDe(s)), l = v.lugares.find(x => x.id === id); if (!l) return; if (uuid) l.pagina = uuid; else delete l.pagina; await s.setFlag(MODULO, "viagem", v); }
+/** Cria a página do lugar no diário do mapa e abre para escrever. */
+export async function escreverLugar(s, id) {
+  const l = dadosDe(s).lugares.find(x => x.id === id); if (!l || !game.user.isGM) return; const d = await diarioDoMapa(s), [n] = await d.createEmbeddedDocuments("JournalEntryPage", [{ name: l.nome, type: "text", text: { content: "" }, flags: { [MODULO]: { lugar: { cena: s.id, id, resumo: "" } } } }]);
+  await ligar(s, id, n.uuid); await abrirPagina(n); return game.modules.get(MODULO).api?.diario?.janela?.()?.editarPagina?.(n);
+}
 export async function abrirLugar(s, id) {
   const l = dadosDe(s).lugares.find(x => x.id === id); if (!l) return; const p = lerPagina(l); if (p) return abrirPagina(p); if (!game.user.isGM) return ui.notifications.info(`Você ainda não sabe nada sobre ${l.nome}.`);
   const r = await DialogV2.wait({ window: { title: l.nome, icon: "fa-solid fa-map-pin" }, rejectClose: false, content: `<p>Este lugar ainda não tem descrição.</p><div class="form-group"><label>Página que já existe</label><input name="u" placeholder="Solte aqui a página ou o diário"></div>`,
     buttons: [{ action: "nova", label: "Escrever uma", icon: "fa-solid fa-pen", default: true }, { action: "ligar", label: "Usar a página", icon: "fa-solid fa-link", callback: (e, b) => b.form.elements.u.value.trim() || "vazio" }, { action: "nao", label: "Cancelar" }],
     render: (ev, d) => { const i = (d.element ?? ev.target.element).querySelector("[name=u]"); i.addEventListener("drop", (e) => { e.preventDefault(); try { const x = JSON.parse(e.dataTransfer.getData("text/plain")); if (/^JournalEntry/.test(x.type)) i.value = x.uuid; } catch { /* não era um diário */ } }); } });
-  if (r === "nova") { const d = await diarioDoMapa(s), [n] = await d.createEmbeddedDocuments("JournalEntryPage", [{ name: l.nome, type: "text", text: { content: "" }, flags: { [MODULO]: { lugar: { cena: s.id, id, resumo: "" } } } }]); await ligar(s, id, n.uuid); await abrirPagina(n); const j = game.modules.get(MODULO).api?.diario?.janela?.(); return j?.editarPagina?.(n); }
+  if (r === "nova") return escreverLugar(s, id);
   if (r === "vazio") return ui.notifications.warn("Solte uma página no campo primeiro."); if (typeof r === "string" && /^JournalEntry\./.test(r)) { let q = await fromUuid(r); if (q?.documentName === "JournalEntry") q = q.pages.contents.sort((a, b) => a.sort - b.sort)[0]; if (!q) return ui.notifications.warn("Não achei essa página."); await q.setFlag(MODULO, "lugar", { cena: s.id, id, resumo: q.getFlag(MODULO, "lugar")?.resumo ?? "" }); await ligar(s, id, q.uuid); return abrirPagina(q); }
 }
 /** Da página para o mapa: abre a cena e centraliza no pino. */

@@ -12,15 +12,18 @@
 import { semRepetir, pontosDe, alinhar, area, projetar, simplificar, endireitar, balde, ima, unirFormas } from "../../../rotr-sistemas-casa/scripts/mapas/regras.js";
 import { pixels } from "../../../rotr-sistemas-casa/scripts/mapas/fundo.js";
 import { detectar } from "./detectar.js";
+import { pegaDe, puxadores, puxar, prender, entre } from "./moldura.js";
 import { corDe, especieDe } from "./especies.js";
 
 export const NAS_PAREDES = ["porta", "dupla", "secreta", "janela", "vao", "apagar", "tipo"];
 const SOLTAS = ["porta", "dupla", "secreta", "janela"]; // também se criam fora de uma parede, arrastando
+const CURSOR = { no: "nwse-resize", se: "nwse-resize", ne: "nesw-resize", so: "nesw-resize", n: "ns-resize", s: "ns-resize", l: "ew-resize", o: "ew-resize", meio: "move" };
 const COR = { chao: 0x35d0ba, menos: 0xff6b5e, parede: 0xffc24a, copia: 0x7ab8ff };
 
 export class Ferramenta {
   modo = null; formas = []; linhas = []; // linhas: paredes achadas, ainda não feitas
   pontos = []; de = null; ate = null; carimbo = null; alvo = null;
+  moldura = null; // recortar: { x, y, w, h } em px do mapa, até confirmar
   constructor(ao) { this.ao = ao; } // ao: { chao(), parede(modo, w, p, q), copiou(r), colou(ponto), medir(px), saiu(), paredes(), op }
 
   get #livre() { return this.modo === "livre" || this.modo === "recLivre"; } get #cantos() { return this.modo === "poligono" || this.modo === "recPontos"; }
@@ -46,8 +49,9 @@ export class Ferramenta {
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target?.tagName) && ev.key !== "Escape") return;
     const parar = () => { ev.preventDefault(); ev.stopImmediatePropagation(); };
     if (ev.key === "Alt") { ev.preventDefault(); }
-    if (ev.key === "Escape") { parar(); if (this.pontos.length || this.de) { this.pontos = []; this.de = null; this.pintar(); } else this.ao.saiu(); }
+    if (ev.key === "Escape") { parar(); if (this.modo === "moldura") this.moldura = null; if (this.pontos.length || this.de) { this.pontos = []; this.de = null; this.pintar(); } else this.ao.saiu(); }
     else if (ev.key === "Enter" && this.#cantos) { parar(); this.#fecharPoligono(); }
+    else if (ev.key === "Enter" && this.modo === "moldura") { parar(); if (this.moldura) this.ao.recortar(); }
     else if (ev.key === "Enter" && this.modo === "linha") { parar(); this.#fecharLinha(); }
     else if (ev.key === "Backspace" && this.pontos.length) { parar(); this.pontos.pop(); this.pintar(); }
     else if (this.modo === "colar" && /^f$/i.test(ev.key)) { parar(); this.carimbo.espelho = !this.carimbo.espelho; this.pintar(); }
@@ -67,6 +71,7 @@ export class Ferramenta {
       return this.pintar();
     }
     this.shift = ev.shiftKey;
+    if (ev.type === "pointermove" && this.modo === "moldura") { this.ate = p; if (this.de) { parar(); this.moldura = this.pega ? puxar(this.antesM, this.pega, this.de, p, this.#limites()) : prender(entre(this.de, p), this.#limites()); } canvas.app.view.style.cursor = CURSOR[this.pega ?? pegaDe(this.moldura, p, 11 / canvas.stage.scale.x)] ?? "crosshair"; return this.pintar(); }
     if (ev.type === "pointermove") { this.ate = p; if (this.#livre && this.pontos.length) { const u = this.pontos.at(-1); if (Math.hypot(p[0] - u[0], p[1] - u[1]) * canvas.stage.scale.x > 4) this.pontos.push(p); } if (NAS_PAREDES.includes(this.modo) && !this.de) this.alvo = this.#paredePerto(p); if (this.modo === "mover") this.#levaRemendo(p, ev.altKey); if (this.modo === "borracha") { this.menos = ev.altKey; if (this.de) this.pontos.push(p); else this.alvo = this.#remendoEm(p); } if (this.modo === "ajustar") { if (!this.de) this.alvo = this.#pegaPerto(p); else this.para = this.#destino(p, ev.shiftKey); } if (arrastando || !ev.buttons && ["mover", "borracha"].includes(this.modo)) parar(); return this.pintar(); }
     if (ev.button === 2) { // clique direito parado cancela o desenho; arrastar com ele continua movendo o mapa
       if (ev.type === "pointerdown") this.#direito = [ev.clientX, ev.clientY];
@@ -79,7 +84,10 @@ export class Ferramenta {
     if (ev.type === "pointerdown") return this.#desce(p, ev);
     if (ev.type === "pointerup") return this.#sobe(p, ev);
   }
+  #limites() { const d = canvas.scene.dimensions; return { x: d.sceneX, y: d.sceneY, w: d.sceneWidth, h: d.sceneHeight }; }
+  porMoldura(q) { this.moldura = q ? prender(q, this.#limites()) : null; this.usar(q || this.modo === "moldura" ? "moldura" : this.modo); }
   #desce(p, ev) {
+    if (this.modo === "moldura") { this.pega = pegaDe(this.moldura, p, 11 / canvas.stage.scale.x); this.antesM = this.moldura; this.de = p; this.ate = p; return this.pintar(); }
     if (!this.pontos.length && (this.#cantos || this.modo === "linha") && performance.now() < this.#descanso) return; // acabou de terminar: ainda não começa outro
     this.menos = ev.altKey;
     if (this.modo === "mover") { this.alvo = this.#remendoEm(p); if (this.alvo) { this.de = p; this.para = null; } return this.pintar(); }
@@ -103,6 +111,7 @@ export class Ferramenta {
     this.pintar();
   }
   #sobe(p) {
+    if (this.modo === "moldura") { if (!this.de) return; this.de = null; const q = this.moldura, z = canvas.stage.scale.x; if (!q || q.w * z < 12 || q.h * z < 12) this.moldura = this.antesM; this.pega = null; this.ao.emoldurou(); return this.pintar(); }
     if (this.modo === "mover") { const { alvo, para, copia } = this; this.de = this.para = null; if (alvo && para) this.ao.moverRemendo(alvo, para, copia); return this.pintar(); }
     if (this.modo === "borracha") { const l = this.pontos, t = this.alvo; this.pontos = []; this.de = null; if (t && l.length) this.ao.apagarParte(t, l, this.raio, !!this.menos); return this.pintar(); }
     if (this.#livre && this.pontos.length) { const l = this.pontos; this.pontos = []; if (l.length > 5) this.#forma(simplificar(l, canvas.grid.size * (this.modo === "recLivre" ? 0.012 : 0.05))); return this.pintar(); }
@@ -272,9 +281,10 @@ export class Ferramenta {
     if (!canvas.ready) return;
     if (!this.g || this.g.destroyed) { this.g = canvas.interface.addChild(new PIXI.Graphics()); this.g.eventMode = "none"; this.g.zIndex = 9999; }
     const g = this.g.clear(), e = 1 / canvas.stage.scale.x, poli = (p, cor, a = 0.28) => { g.lineStyle(2 * e, cor, 1).beginFill(cor, a).drawPolygon(p.flat()).endFill(); };
+    if (this.modo === "moldura") this.#pintarMoldura(g, e);
     if (this.modo === "grade") this.#pintarGrade(g, e);
     // todas as paredes, cada espécie na sua cor (apagadas quando se mexe em remendo)
-    const fraco = ["colar", "copiar", "recLivre", "recPontos", "mover", "medir", "borracha", "grade"].includes(this.modo) ? 0.3 : 0.9;
+    const fraco = ["colar", "copiar", "recLivre", "recPontos", "mover", "medir", "borracha", "grade", "moldura"].includes(this.modo) ? 0.3 : 0.9;
     for (const w of this.ao.paredes("ajustar")) g.lineStyle(6 * e, 0x101318, fraco * 0.6).moveTo(w.c[0], w.c[1]).lineTo(w.c[2], w.c[3]);
     for (const w of this.ao.paredes("ajustar")) g.lineStyle(3 * e, corDe(especieDe(w)), fraco).moveTo(w.c[0], w.c[1]).lineTo(w.c[2], w.c[3]);
     g.lineStyle(0);
@@ -294,6 +304,12 @@ export class Ferramenta {
     if (this.modo === "ajustar") this.#pintarAjuste(g, e); if (this.modo === "borracha") this.#pintarBorracha(g, e); this.#rotular();
     if (this.modo === "mover") this.#pintarRemendos(g, e);
     this.#carimbo();
+  }
+  #pintarMoldura(g, e) {
+    const q = this.moldura, a = this.#limites(); if (!q) return; g.lineStyle(0).beginFill(0x000000, 0.55); // o que fica de fora escurece
+    for (const [x, y, w, h] of [[a.x, a.y, a.w, q.y - a.y], [a.x, q.y + q.h, a.w, a.y + a.h - q.y - q.h], [a.x, q.y, q.x - a.x, q.h], [q.x + q.w, q.y, a.x + a.w - q.x - q.w, q.h]]) if (w > 0 && h > 0) g.drawRect(x, y, w, h); g.endFill();
+    g.lineStyle(5 * e, 0x101318, 0.8).drawRect(q.x, q.y, q.w, q.h); g.lineStyle(2.5 * e, COR.copia, 1).drawRect(q.x, q.y, q.w, q.h);
+    for (const u of puxadores(q)) g.lineStyle(2 * e, 0x101318, 1).beginFill(0xffffff).drawRect(u.p[0] - 6 * e, u.p[1] - 6 * e, 12 * e, 12 * e).endFill();
   }
   #carimbo() {
     const c = this.carimbo, vale = this.modo === "colar" && c && this.ate;

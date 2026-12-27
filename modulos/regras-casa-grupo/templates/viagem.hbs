@@ -3,14 +3,23 @@
   <p class="rm-cena"><b>{{cena}}</b>{{#if (eq aba "marcar")}}<span><a data-action="desfazer" class="{{#unless podeDesfazer}}apagado{{/unless}}" data-tooltip="Ctrl + Z"><i class="fa-solid fa-rotate-left"></i> desfazer</a></span>{{/if}}</p>
   <div class="rm-linha"><button type="button" data-action="aba" data-aba="lugares" class="{{#if (eq aba "lugares")}}ativo{{/if}}"><i class="fa-solid fa-map-pin"></i> Lugares</button><button type="button" data-action="aba" data-aba="rota" class="{{#if (eq aba "rota")}}ativo{{/if}}"><i class="fa-solid fa-route"></i> Rota</button>{{#if gm}}<button type="button" data-action="aba" data-aba="marcar" class="{{#if (eq aba "marcar")}}ativo{{/if}}"><i class="fa-solid fa-pen"></i> Marcar</button>{{/if}}</div>
 
+  {{#if naMesa}}<fieldset class="rv-andamento"><legend>Viagem em andamento</legend>
+    <p>{{#if naMesa.de}}De <b>{{naMesa.de}}</b> {{/if}}{{#if naMesa.ate}}até <b>{{naMesa.ate}}</b>, {{/if}}{{naMesa.dist}}. {{#if naMesa.chegou}}Chegaram.{{else}}{{#if naMesa.dia}}Dia {{naMesa.dia}} de {{naMesa.dias}}. {{/if}}Faltam <b>{{naMesa.falta}}</b>.{{/if}}</p>
+    <div class="rv-barra" role="img" aria-label="{{naMesa.pct}}% do caminho"><i style="width:{{naMesa.pct}}%"></i></div>
+    <div class="rm-linha"><button type="button" class="rm-forte" data-action="verRota"><i class="fa-solid fa-magnifying-glass-location"></i> Ver a rota</button>{{#if gm}}<button type="button" data-action="esconder"><i class="fa-solid fa-eye-slash"></i> Tirar</button>{{/if}}</div>
+    {{#if gm}}{{#unless naMesa.chegou}}<div class="rm-linha"><button type="button" data-action="andar" data-quanto="dia"><i class="fa-solid fa-campground"></i> Andar 1 dia</button><button type="button" data-action="andar" data-quanto="tudo"><i class="fa-solid fa-flag-checkered"></i> Até o fim</button></div>
+    <label class="rm-caixa"><input type="checkbox" name="relogio" {{#if op.relogio}}checked{{/if}}> Avançar o relógio do mundo junto</label>{{/unless}}{{/if}}
+  </fieldset>{{/if}}
+
   {{#if (eq aba "lugares")}}
   <fieldset><legend>Lugares do mapa</legend>
-    <input type="search" name="buscaLugar" value="{{buscaLugar}}" placeholder="Procurar um lugar">
+    <input type="search" name="buscaLugar" value="{{buscaLugar}}" placeholder="Procurar, em português ou inglês">
     <div class="rv-tipos">{{#each tiposPino}}<a data-action="tipoPino" data-id="{{id}}" class="{{#if apagado}}apagado{{/if}}" style="--cor:{{cor}}" data-tooltip="{{#if apagado}}Mostrar{{else}}Esconder{{/if}} no meu mapa"><i class="fa-solid {{icone}}"></i> {{nome}} <small>{{n}}</small></a>{{/each}}</div>
-    <div class="rv-lista rv-lugares">{{#each achados}}<div data-nome="{{busca}}" class="{{#if oculto}}oculto{{/if}}"><i class="fa-solid {{icone}}" style="color:{{cor}}"></i><a data-action="achar" data-id="{{id}}">{{nome}}</a>{{#if (or texto ../gm)}}<a data-action="abrirLugar" data-id="{{id}}" data-tooltip="{{#if texto}}Ler a descrição{{else}}Escrever a descrição{{/if}}"><i class="fa-solid {{#if texto}}fa-book-open{{else}}fa-pen-to-square rv-falta{{/if}}"></i></a>{{/if}}</div>{{else}}<p>Nenhum lugar marcado ainda.</p>{{/each}}</div>
+    <div class="rv-lista rv-lugares">{{#each achados}}<div data-nome="{{busca}}" class="{{#if oculto}}oculto{{/if}}"><i class="fa-solid {{icone}}" style="color:{{cor}}"></i><a data-action="achar" data-id="{{id}}" {{#if outros}}data-tooltip="{{outros}}"{{/if}}>{{nome}}</a><a data-action="porNaRota" data-id="{{id}}" data-tooltip="Pôr na rota"><i class="fa-solid fa-route"></i></a>{{#if (or texto ../gm)}}<a data-action="abrirLugar" data-id="{{id}}" data-tooltip="{{#if texto}}Ler a descrição{{else}}Escrever a descrição{{/if}}"><i class="fa-solid {{#if texto}}fa-book-open{{else}}fa-pen-to-square rv-falta{{/if}}"></i></a>{{/if}}</div>{{else}}<p>Nenhum lugar marcado ainda.</p>{{/each}}</div>
     {{#if temPinos}}<label class="rm-caixa"><input type="checkbox" name="verPinos" {{#if verPinos}}checked{{/if}}> Ver os pinos no meu mapa</label>{{/if}}
   </fieldset>
   {{#if gm}}<fieldset><legend>Mestre</legend>
+    <div class="rm-linha"><button type="button" data-action="modo" data-modo="lugar" class="{{#if pondoLugar}}ativo{{/if}}" data-tooltip="Clique aqui e depois no ponto do mapa: nome, tipo e descrição"><i class="fa-solid fa-plus"></i> Lugar novo</button></div>
     <div class="rm-linha"><button type="button" data-action="pinos" class="{{#if temPinos}}ativo{{/if}}" data-tooltip="Os jogadores veem só os lugares que não estão escondidos"><i class="fa-solid fa-map-pin"></i> {{#if temPinos}}Pinos ligados{{else}}Ligar os pinos{{/if}}</button><button type="button" data-action="trazer"><i class="fa-solid fa-file-import"></i> Trazer textos</button></div>
     {{#if semTexto}}<small>{{semTexto}} lugares ainda sem descrição.</small>{{/if}}
   </fieldset>
@@ -32,6 +41,7 @@
   </fieldset>
   <fieldset><legend>Rota</legend>
     <div class="rm-linha"><button type="button" data-action="modo" data-modo="rota" class="{{#if tracando}}ativo{{/if}}"><i class="fa-solid fa-map-pin"></i> Traçar</button>{{#if pontos}}<button type="button" data-action="volta" data-tooltip="Acrescenta o caminho de volta"><i class="fa-solid fa-arrow-right-arrow-left"></i> Ida e volta</button><button type="button" data-action="limpar"><i class="fa-solid fa-trash"></i> Limpar</button>{{/if}}</div>
+    <div class="rv-porNome"><input type="search" name="paraRota" autocomplete="off" placeholder="Acrescentar lugar pelo nome"><div class="rv-sugere" hidden>{{#each paraRota}}<a data-action="porNaRota" data-id="{{id}}" data-busca="{{busca}}" hidden>{{nome}}{{#if outros}} <small>{{outros}}</small>{{/if}}</a>{{/each}}</div></div>
     {{#if pontos}}<div class="rv-pontos">{{#each pontos}}<span><b>{{letra}}</b> {{nome}} <a data-action="tirarPonto" data-i="{{i}}"><i class="fa-solid fa-xmark"></i></a></span>{{/each}}</div>{{/if}}
     {{#if erro}}<p class="rm-aviso">{{erro}}</p>{{/if}}
     {{#if rota}}
@@ -41,12 +51,6 @@
     <div class="rm-linha">{{#if gm}}<button type="button" class="rm-forte" data-action="mostrar"><i class="fa-solid fa-eye"></i> Mostrar a todos</button>{{/if}}<button type="button" data-action="chat"><i class="fa-solid fa-comment"></i> Chat</button></div>
     {{/if}}
   </fieldset>
-  {{#if naMesa}}<fieldset><legend>Viagem em andamento</legend>
-    <p>{{#if naMesa.ate}}Até <b>{{naMesa.ate}}</b>: {{/if}}{{#if naMesa.chegou}}chegaram.{{else}}faltam <b>{{naMesa.falta}}</b>.{{/if}}</p>
-    {{#if gm}}{{#unless naMesa.chegou}}<div class="rm-linha"><button type="button" data-action="andar" data-quanto="dia"><i class="fa-solid fa-campground"></i> Andar 1 dia</button><button type="button" data-action="andar" data-quanto="tudo"><i class="fa-solid fa-flag-checkered"></i> Até o fim</button></div>
-    <label class="rm-caixa"><input type="checkbox" name="relogio" {{#if op.relogio}}checked{{/if}}> Avançar o relógio do mundo junto</label>{{/unless}}
-    <a data-action="esconder"><i class="fa-solid fa-eye-slash"></i> Tirar a rota do mapa</a>{{/if}}
-  </fieldset>{{/if}}
   {{else if cores}}
   <fieldset><legend>Que terreno é cada cor?{{#if soPedaco}} (só da área contornada){{/if}}</legend>
     <small>Confira a película no mapa e troque o que estiver errado. Nada é gravado até você usar.{{#if conferindo}} <b>O Gemini está conferindo os palpites…</b>{{/if}}{{#if falhou}} O Gemini não respondeu; estes são os palpites pela cor.{{/if}}</small>

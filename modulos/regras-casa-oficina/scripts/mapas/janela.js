@@ -40,6 +40,7 @@ const AJUDA = {
   recLivre: "Segure e contorne o objeto, passando um pouco por fora. Solte para abrir o acabamento.",
   recPontos: "Clique em volta do objeto; duplo clique ou Enter fecha e abre o acabamento.",
   colar: "Clique para pôr. Shift + roda gira, Ctrl + roda muda o tamanho, F espelha. Esc termina.",
+  moldura: "Puxe um retângulo no mapa. Depois arraste os cantos, os lados ou o meio até ficar como quer, e confirme (ou Enter). Puxar por fora começa outro.",
   medir: "Arraste de um lado ao outro da parede desenhada."
 };
 
@@ -61,7 +62,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       async semComeco() { await canvas.scene.update({ initial: { x: null, y: null, scale: null } }); return this.render(); },
       voltarOriginal() { return this.trabalharPesado("Voltando ao mapa original", () => voltarOriginal(this.cena)); },
       levar() { return levarMapa(this.cena); }, trazer() { return trazerMapa(); },
-      dividir() { return this.dividirMapa(); }, recortar() { return this.recortarMapa(); },
+      dividir() { return this.dividirMapa(); }, recortar() { return this.recortarMapa(); }, daVista() { return this.molduraDaVista(); }, semMoldura() { this.f.moldura = null; return this.modo(null); },
       limparChao() { const f = this.f, p = { formas: [f.formas, []], linhas: [f.linhas, []] }; f.formas = []; f.linhas = []; f.ultimo = null; f.pintar(); this.guardar(p); return this.render(); },
       duplicar(ev, el) { return this.duplicar(canvas.scene.tiles.get(el.closest("[data-id]").dataset.id)); },
       estoque() { abrirEstoque(); }, acabar() { return this.acabar(); },
@@ -95,6 +96,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     parede: (modo, w, p, q) => this.naParede(modo, w, p, q),
     medir: (d) => { this.modo(null); return this.gravarParedes({ espessura: Math.max(2, Math.round(d)) }); },
     numeros: () => numerosDe(canvas.scene), apagarParte: (t, l, r, volta) => this.mudar(() => apagarParte(t, l, r, volta)), grade: (r) => this.medirGrade(r),
+    emoldurou: () => this.render(), recortar: () => this.recortarMapa(),
     copiou: (r) => this.copiou(r), contornou: (l) => this.contornou(l), colou: (p) => this.colou(p)
   });
 
@@ -114,7 +116,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       chao: [bt("seguir", "Seguir parede", "fa-route"), bt("retangulo", "Retângulo", "fa-vector-square"), bt("poligono", "Cantos", "fa-draw-polygon"), bt("livre", "Mão livre", "fa-signature"), bt("balde", "Balde", "fa-fill-drip")],
       cortes: [bt("ajustar", "Ajustar", "fa-bezier-curve"), bt("linha", "Parede", "fa-grip-lines"), bt("porta", "Porta", "fa-door-closed"), bt("dupla", "Dupla", "fa-dungeon"), bt("secreta", "Secreta", "fa-user-secret"), bt("janela", "Janela", "fa-window-maximize"), bt("vao", "Passagem", "fa-archway"), bt("tipo", "Trocar tipo", "fa-paint-roller"), bt("apagar", "Apagar", "fa-eraser")].map(b => ({ ...b, cor: b.id === "linha" || b.id === "tipo" ? ESPECIES[this.op.tipo].cor : ESPECIES[b.id]?.cor })),
       formas: this.f.formas.length + this.f.linhas.length, movendo: m === "mover", op: this.op, ajuda: AJUDA[m] ?? "", modo: m, medindo: m === "medir", copiando: m === "copiar", recLivre: m === "recLivre", recPontos: m === "recPontos", temArea: !!this.#area, colando: m === "colar", temCopia: !!this.f.carimbo, podeDesfazer: this.feitos.length > 0, podeRefazer: this.desfeitos.length > 0, ocupado: this.ocupado,
-      apagando: m === "borracha", alinhando: m === "grade", grade: s.grid.size, comGrade: !!gradeAntes(s),
+      emoldurando: m === "moldura", moldura: this.f.moldura && m === "moldura" ? { l: Math.round(this.f.moldura.w / s.grid.size), a: Math.round(this.f.moldura.h / s.grid.size) } : null, apagando: m === "borracha", alinhando: m === "grade", grade: s.grid.size, comGrade: !!gradeAntes(s),
       remendos: remendosDe(s).map(t => ({ id: t.id, num: nums.get(t.id), acesa: !!t.getFlag(MODULO, "luz") || !!t.getFlag(MODULO, "teto"), nome: (t.getFlag(MODULO, "remendo") ?? "").replace(/^Remendo \d+$/, "Remendo"), src: t.texture.src, oculto: t.hidden, travado: t.locked })).sort((a, b) => a.num - b.num)
     };
   }
@@ -180,10 +182,12 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!r || r[0] * r[1] < 2) return; const l = await this.trabalharPesado("Dividindo o mapa", (av) => dividir(s, Math.min(6, r[0]), Math.min(6, r[1]), Math.min(10, r[2]), av)); if (l) ui.notifications.info(`${l.length} cenas criadas, fora da navegação: ${l.map(x => x.name).join(", ")}.`);
   }
 
+  /** A moldura começa no que está na tela; dali se ajusta. */
+  molduraDaVista() { const t = canvas.app.renderer.screen, a = canvas.stage.toLocal({ x: 0, y: 0 }), b = canvas.stage.toLocal({ x: t.width, y: t.height }), fx = (b.x - a.x) * 0.06, fy = (b.y - a.y) * 0.06; this.f.porMoldura({ x: a.x + fx, y: a.y + fy, w: b.x - a.x - 2 * fx, h: b.y - a.y - 2 * fy }); return this.render(); }
   async recortarMapa() {
-    const s = this.cena, t = canvas.app.renderer.screen, a = canvas.stage.toLocal({ x: 0, y: 0 }), b = canvas.stage.toLocal({ x: t.width, y: t.height });
-    const r = await DialogV2.prompt({ window: { title: "Usar só esta parte" }, rejectClose: false, content: `<p>Cria uma cena só com o que você está vendo agora na tela (chegue o zoom antes, se precisar). Vão junto paredes, luzes, tokens e, num mapa de viagem, os pinos, estradas e terrenos. Esta cena continua como está.</p><div class="form-group"><label>Nome da cena</label><input name="n" value="${foundry.utils.escapeHTML(s.name)}: recorte" autofocus></div>`, ok: { label: "Criar", callback: (ev, x) => x.form.elements.n.value.trim() || "Recorte" } });
-    if (!r) return; const l = await this.trabalharPesado("Recortando o mapa", (av) => recortarCena(s, { x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y }, r, av)); if (l) ui.notifications.info(`Cena "${l[0].name}" criada, fora da navegação.`); return l;
+    const s = this.cena, q = this.f.moldura; if (!q) return ui.notifications.warn("Puxe um retângulo no mapa primeiro.");
+    const r = await DialogV2.prompt({ window: { title: "Criar cena com esta parte" }, rejectClose: false, content: `<p>Cria uma cena só com o que está dentro do retângulo. Vão junto paredes, luzes, tokens e, num mapa de viagem, os pinos, estradas e terrenos. Esta cena continua como está.</p><div class="form-group"><label>Nome da cena</label><input name="n" value="${foundry.utils.escapeHTML(s.name)}: recorte" autofocus></div>`, ok: { label: "Criar", callback: (ev, x) => x.form.elements.n.value.trim() || "Recorte" } });
+    if (!r) return; const l = await this.trabalharPesado("Recortando o mapa", (av) => recortarCena(s, q, r, av)); if (l) { this.f.moldura = null; this.modo(null); ui.notifications.info(`Cena "${l[0].name}" criada, fora da navegação.`); } return l;
   }
   gravarNevoa(d) { return this.#trabalhar(() => this.cena.setFlag(MODULO, "nevoa", { ...nevoaDe(this.cena), ...d })); }
   gravarParedes(d) {

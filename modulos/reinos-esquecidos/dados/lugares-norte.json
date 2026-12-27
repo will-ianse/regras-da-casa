@@ -859,5 +859,158 @@
     "- Um grupo de elfos quer trazer o reino de volta, e tem magia para tentar."
    ]
   }
- ]
+ ],
+ "nomes": {
+  "Torres Gêmeas": [
+   "Twin Towers"
+  ],
+  "Hulburgo": [
+   "Hulburg"
+  ],
+  "Reluzente": [
+   "Glister"
+  ],
+  "Poço dos Dragões": [
+   "Well of Dragons"
+  ],
+  "Cripta do Bruxo": [
+   "Warlock's Crypt"
+  ],
+  "Forte Zhentil": [
+   "Zhentil Keep"
+  ],
+  "Esporão de Ar": [
+   "Airspur"
+  ],
+  "Castelo Tethyr": [
+   "Castle Tethyr"
+  ],
+  "Forte da Vela": [
+   "Candlekeep"
+  ],
+  "Forte Negro": [
+   "Darkhold"
+  ],
+  "Vale da Cicatriz": [
+   "Scardale"
+  ],
+  "Cidadela Rashemen": [
+   "Citadel Rashemar"
+  ],
+  "Sino das Profundezas": [
+   "Bell in the Deep"
+  ],
+  "Torre de Durlag": [
+   "Durlag's Tower"
+  ],
+  "Floresta dos Olmos": [
+   "Elmwood"
+  ],
+  "Árvore Elfica": [
+   "Elventree"
+  ],
+  "Clareira Gilden": [
+   "Gildenglade"
+  ],
+  "Ponte do Arco": [
+   "Archenbridge"
+  ],
+  "Minas de Tethyamar": [
+   "Mines of Tethyamar"
+  ],
+  "Covil da Maça-Estela": [
+   "Morningstar Hollows"
+  ],
+  "Lua Alta": [
+   "Highmoon"
+  ],
+  "Blefe do Corvo": [
+   "Ravens Bluff"
+  ],
+  "Caveira Phanna": [
+   "Phannaskull"
+  ],
+  "Porto Castigliar": [
+   "Port Castigliar"
+  ],
+  "Vigília de Ilm": [
+   "Ilmwatch"
+  ],
+  "Cidadela do Corvo": [
+   "Citadel of the Raven"
+  ],
+  "Porto de Calim": [
+   "Calimport"
+  ],
+  "Ninho Verde": [
+   "Greenest"
+  ],
+  "Castelo dos Perigos": [
+   "Castle Perilous"
+  ],
+  "Trompa Branca": [
+   "Whitehorn"
+  ],
+  "Onda Tesh": [
+   "Teshwave"
+  ],
+  "Duas Estrelas": [
+   "Two Stars"
+  ],
+  "Forte Beluarian": [
+   "Fort Beluarian"
+  ],
+  "Portão Ocidental": [
+   "Westgate"
+  ],
+  "Picos da Chama": [
+   "Peaks of Flame"
+  ],
+  "Manto Estelar": [
+   "Starmantle"
+  ],
+  "Mishtan Cidade dos Mortos": [
+   "Mishtan, Land of the Dead"
+  ],
+  "Vale do Rastelo": [
+   "Harrowdale"
+  ],
+  "Torre do Falcão Noturno": [
+   "Nighthawk Tower"
+  ],
+  "Cachoeira da Adaga": [
+   "Dagger Falls"
+  ],
+  "Monte Talath": [
+   "Mount Talath"
+  ],
+  "Vau Ashaben": [
+   "Ashabenford"
+  ],
+  "Portal de Baldur": [
+   "Baldur's Gate",
+   "Portão de Baldur"
+  ],
+  "Forte Arran": [
+   "Fort Arran"
+  ],
+  "Vale das Sombra": [
+   "Shadowdale"
+  ],
+  "Forte do Inverno": [
+   "Winterkeep"
+  ],
+  "Portal Channath": [
+   "Channathgate"
+  ],
+  "Lago Luo": [
+   "Lake Luo"
+  ],
+  "Boareskyr": [
+   "Boareskyr Bridge"
+  ],
+  "O Carvalho de Mauberg": [
+   "Mauberg's Oak"
+  ]
+ }
 }

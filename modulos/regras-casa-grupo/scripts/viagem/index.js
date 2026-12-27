@@ -3,7 +3,7 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { abrirViagem, painelAberto, cenaMudou, tempoDe } from "./janela.js";
 import { pintar, apagarDesenho } from "./desenho.js";
 import { temMapa, rotaDe } from "./dados.js";
-import { pintarPinos, escalarPinos, apagarPinos, verNoMapa, importarLugares, abrirLugar } from "./pinos.js";
+import { pintarPinos, escalarPinos, apagarPinos, verNoMapa, importarLugares, abrirLugar, lerApelidos } from "./pinos.js";
 
 /** Nas réguas do Foundry, ao lado da distância, quanto tempo leva. Só nos mapas de viagem. */
 function tempoNasReguas() {
@@ -16,7 +16,7 @@ function tempoNasReguas() {
   }
 }
 export function registrarViagemInit() {
-  Hooks.once("ready", tempoNasReguas);
+  Hooks.once("ready", () => { tempoNasReguas(); lerApelidos().then(() => painelAberto()?.render()); });
   game.settings.register(MODULO, "viagemPinos", { scope: "client", config: false, type: Boolean, default: true, onChange: () => pintarPinos() });
   Hooks.on("getSceneControlButtons", (c) => {
     const g = c.tokens; if (!g?.tools || !(game.user.isGM || temMapa(canvas.scene))) return;
@@ -28,6 +28,7 @@ export function registrarViagemInit() {
   Hooks.on("canvasPan", foundry.utils.throttle(() => { escalarPinos(); const p = painelAberto(); if (p || rotaDe(canvas.scene)) pintar(p); }, 80));
   Hooks.on("updateScene", (s, d) => {
     if (s.id !== canvas.scene?.id) return; const f = d.flags?.[MODULO]; if (!f || !Object.keys(f).some(k => /viagem|rota/.test(k))) return;
+    if (f.rota?.pts && !game.user.isGM) ui.notifications.info(`Rota no mapa${f.rota.ate ? ` até ${f.rota.ate}` : ""}: abra o Mapa de viagem e clique em "Ver a rota".`);
     pintarPinos(); const p = painelAberto(); pintar(p); if (!p) { ui.controls?.render?.({ reset: true }); return; } if (!p.ocupado) p.render();
   });
 }

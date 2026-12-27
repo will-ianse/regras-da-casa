@@ -1,5 +1,5 @@
 import test from "node:test"; import assert from "node:assert/strict";
-import { calcular, palpite, nivelPara, repetidas, semAnotar, daPericia } from "../../modulos/regras-casa-combate/scripts/ficha/pericias-regras.js";
+import { calcular, palpite, nivelPara, repetidas, semAnotar, daPericia, quantasDa, fontesExtras } from "../../modulos/regras-casa-combate/scripts/ficha/pericias-regras.js";
 const N = [3, 5, 7, 9, 11, 13, 15, 17, 19], p = (k, grau, auto = 0) => ({ k, nome: k, grau, auto });
 const guerreiro = { nivel: 7, adicionais: 3, int: 1, niveis: N, pericias: [p("ath", 3, 1), p("int", 2, 2), p("acr", 1), p("cra", 1), p("dip", 1), p("occ", 1)] };
 test("treinadas livres, aumentos e o que falta", () => { const c = calcular(guerreiro); assert.deepEqual([c.livres, c.usadas, c.faltamTreinar, c.aumentos, c.gastos, c.faltamAumentar, c.semNivel, c.proximo], [4, 4, 0, 3, 2, 1, 2, 9]); });
@@ -13,3 +13,8 @@ test("treinada comprada com aumento é anotada", () => { const d = { nivel: 3, a
 test("ladino aumenta todo nível", () => assert.equal(calcular({ nivel: 4, niveis: Array.from({ length: 19 }, (_, i) => i + 2) }).aumentos, 3));
 test("repetidas valem outra à escolha", () => { assert.equal(repetidas([["occultism", "performance"], ["performance"]]), 1); assert.equal(repetidas([["a"], ["b"]]), 0); });
 test("textos que dão perícia", () => { assert.ok(daPericia("<p>You become trained in the skill of your choice.</p>")); assert.ok(daPericia("if you were already trained, you instead become trained in another skill")); assert.ok(!daPericia("You gain a +1 bonus to Athletics.")); });
+test("caixinhas: talento que dá duas, número antigo e o que sobra", () => {
+  assert.equal(quantasDa("You become trained in two skills of your choice."), 2); assert.equal(quantasDa("choose three additional skills"), 3); assert.equal(quantasDa("trained in a skill of your choice"), 1);
+  const c = [{ id: "a", sugere: true, n: 1 }, { id: "b", sugere: true, n: 2 }, { id: "x", sugere: false, n: 1 }];
+  assert.deepEqual(fontesExtras(c, null, 4), { dar: { a: 1, b: 2 }, solto: 1, total: 4 }); assert.deepEqual(fontesExtras(c, { b: 2, x: 1, sumiu: 1 }, 0), { dar: { b: 2, x: 1 }, solto: 0, total: 3 }); assert.deepEqual(fontesExtras(c, {}, 0).total, 0);
+});

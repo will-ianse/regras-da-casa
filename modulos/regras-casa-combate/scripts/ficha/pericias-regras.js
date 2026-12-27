@@ -40,5 +40,14 @@ export function palpite(d) {
 export function nivelPara(d, k) { const s = semAnotar(d, k).find(x => x.k === k); if (!s) return null; const c = calcular(d), v = c.linhas.filter(l => !l.k).map(l => l.nivel); return v.find(n => n >= s.min) ?? null; }
 /** Perícias dadas duas vezes (classe e antecedente, por exemplo): cada repetição vale outra à escolha. */
 export const repetidas = (listas) => { const l = listas.flatMap(x => [...new Set(x)]); return l.length - new Set(l).size; };
+/** Quantas perícias à escolha o texto promete de uma vez (1 a 3). */
+export const quantasDa = (html) => { const t = String(html ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " "), m = t.match(/\b(two|three|2|3)\b[^.]{0,40}\bskills? of your choice/i) ?? t.match(/choose (two|three|2|3)\b[^.]{0,30}\bskills/i); return m ? (/three|3/i.test(m[1]) ? 3 : 2) : 1; };
+/** De onde vêm as perícias a mais. candidatos: [{ id, nome, sugere, n }]; dar: { [id]: quantas }; extras: número solto de antes das caixinhas.
+ *  O número antigo entra sozinho nos candidatos sugeridos; o que sobra fica em "solto". */
+export function fontesExtras(candidatos, dar = null, extras = 0) {
+  const d = {}; let solto = Math.max(0, extras); for (const c of candidatos) if (dar?.[c.id] > 0) d[c.id] = Math.min(4, dar[c.id]);
+  if (!dar) for (const c of candidatos) if (c.sugere && solto > 0) { d[c.id] = Math.min(solto, c.n); solto -= d[c.id]; }
+  return { dar: d, solto, total: solto + Object.values(d).reduce((a, b) => a + b, 0) };
+}
 /** O texto dá uma perícia à escolha? (só para avisar o jogador de onde pode vir uma a mais) */
 export const daPericia = (html) => { const t = String(html ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " "); return /(trained|expert) in[^.]{0,90}skills? of your choice|skills? of your choice[^.]{0,40}trained|instead become trained|already trained[^.]{0,80}(become|choose|select)/i.test(t); };

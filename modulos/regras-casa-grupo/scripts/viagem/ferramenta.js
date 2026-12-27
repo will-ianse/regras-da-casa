@@ -47,7 +47,7 @@ export class Ferramenta {
   #evento(ev) {
     if (ev.target !== canvas.app.view && !(this.de && ev.type !== "pointerdown")) return;
     const q = canvas.canvasCoordinatesFromClient({ x: ev.clientX, y: ev.clientY }), p = [q.x, q.y], parar = () => { ev.preventDefault(); ev.stopImmediatePropagation(); };
-    if (ev.type === "pointermove") { this.ate = p; if (["apagar", "ajustar", "corrente"].includes(this.modo) && !this.de) this.alvo = this.#perto(p); if (this.de) parar(); return this.ao.pintar(); }
+    if (ev.type === "pointermove") { this.ate = p; if (["apagar", "ajustar", "corrente"].includes(this.modo) && !this.de) this.alvo = this.#perto(p); if (this.modo === "rota") { const l = this.#noPino(p); this.alvo = l ? { tipo: "lugares", id: l.id } : null; } if (this.de) parar(); return this.ao.pintar(); }
     if (ev.button === 2) { // clique direito parado cancela o desenho; arrastar com ele continua movendo o mapa
       if (ev.type === "pointerdown") this.#direito = [ev.clientX, ev.clientY];
       else if (ev.type === "pointerup" && this.#direito) { const [x, y] = this.#direito; this.#direito = null; if (Math.hypot(ev.clientX - x, ev.clientY - y) < 6 && this.pontos.length) { this.#largar(); ui.notifications.info("Desenho cancelado."); } }
@@ -62,7 +62,7 @@ export class Ferramenta {
   }
   #desce(p, ev) {
     const e = 1 / canvas.stage.scale.x;
-    if (this.modo === "rota") { const l = this.#lugar(p); return this.ao.ponto(l ? [l.x, l.y] : p, l?.nome); }
+    if (this.modo === "rota") { const l = this.#noPino(p); return this.ao.ponto(l ? [l.x, l.y] : p, l?.nome); }
     if (this.modo === "lugar") return this.ao.lugar(p);
     if (this.modo === "apagar") { const a = this.#perto(p); return a && this.ao.apagar(a); }
     if (this.modo === "corrente") { const a = this.#perto(p); return a && this.ao.corrente(a.id); }
@@ -82,6 +82,8 @@ export class Ferramenta {
   /** O contorno foi por alto: acha a borda desenhada no mapa. Sem achar, fica o contorno como está. */
   #borda(l) { const b = acharBorda(l); if (!b) ui.notifications.info("Não achei uma borda clara aí; ficou o contorno como você desenhou."); return b ?? l; }
   #lugar(p, r = 16) { return visiveis(dadosDe(canvas.scene).lugares).map(l => ({ l, d: Math.hypot(l.x - p[0], l.y - p[1]) * canvas.stage.scale.x })).filter(x => x.d < r).sort((a, b) => a.d - b.d)[0]?.l; }
+  /** O lugar no ponto ou na cabeça do pino, que fica acima dele. */
+  #noPino(p) { return this.#lugar(p) ?? this.#lugar([p[0], p[1] + 24 / canvas.stage.scale.x], 16); }
   /** Gruda num lugar ou num ponto/linha de caminho que já existe (encruzilhada). */
   #gruda(p) {
     const l = this.#lugar(p, 12); if (l) return [l.x, l.y]; const e = 1 / canvas.stage.scale.x; let m = null;

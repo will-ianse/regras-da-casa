@@ -14,13 +14,13 @@ import { pintar } from "./desenho.js";
 import { verCores, montarGrade, verEstradas, verCidades, verEscala, verPantanos, corEm, corDoRio, semSobras, colarGrade, alisar, palpitePelaGrade } from "./reconhecimento.js";
 import { semDestino, pintarCaixas, trocarMancha } from "../../../rotr-sistemas-casa/scripts/viagem/reconhecer.js";
 import { PINOS, tipoDoPino, norma } from "../../../rotr-sistemas-casa/scripts/viagem/lugares.js";
-import { filtro, pintarPinos, calarPinos, janelaImportar, abrirLugar, lerPagina, fontes, pinosLigados } from "./pinos.js";
+import { filtro, pintarPinos, calarPinos, janelaImportar, abrirLugar, escreverLugar, lerPagina, fontes, pinosLigados, buscaDe, outrosNomes, desviarClique } from "./pinos.js";
 import { temChave } from "../pontes/traducao-gemini.js";
 const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api;
 const kmTxt = (v) => (v >= 20 ? Math.round(v) : Math.round(v * 10) / 10).toLocaleString("pt-BR");
 const esc = (t) => foundry.utils.escapeHTML(String(t ?? ""));
 const AJUDA = {
-  rota: "Clique no começo, nos lugares por onde passa e na chegada. Backspace tira o último ponto.",
+  rota: "Clique no começo, nos lugares por onde passa e na chegada, ou escreva o nome. Clicar num pino escolhe aquele lugar. Backspace tira o último ponto.",
   lugar: "Clique em cima da cidade ou ponto e dê o nome.", escala: "Arraste entre dois lugares de distância conhecida e escreva quantos quilômetros são.",
   estrada: "Clique ao longo da estrada; ela gruda nos lugares e nas outras estradas. Duplo clique termina. Botão direito cancela. Alt + clique vai reto, sem seguir o desenho.",
   terreno: "Clique em volta da área; duplo clique fecha e o botão direito cancela. Com “achar a borda” ligado, basta passar por alto: eu procuro a borda do desenho. O que é pintado depois fica por cima.", balde: "Clique no mar, num lago ou numa mancha de cor igual.",
@@ -33,9 +33,13 @@ const AJUDA = {
 AJUDA.trilha = AJUDA.rio = AJUDA.estrada;
 
 async function perguntar(titulo, campos, valores = {}) {
-  return DialogV2.prompt({ window: { title: titulo }, rejectClose: false, content: campos.map(([n, r, t]) => t === "checkbox" ? `<div class="form-group"><label>${r}</label><input type="checkbox" name="${n}" ${valores[n] ? "checked" : ""}></div>` : `<div class="form-group"><label>${r}</label><input type="text" name="${n}" value="${esc(valores[n])}" autofocus></div>`).join(""),
+  return DialogV2.prompt({ window: { title: titulo }, rejectClose: false, content: campos.map(([n, r, t]) => t && typeof t === "object" ? `<div class="form-group"><label>${r}</label><select name="${n}">${Object.entries(t).map(([k, v]) => `<option value="${k}" ${k === (valores[n] ?? "") ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></div>` : t === "checkbox" ? `<div class="form-group"><label>${r}</label><input type="checkbox" name="${n}" ${valores[n] ? "checked" : ""}></div>` : `<div class="form-group"><label>${r}</label><input type="text" name="${n}" value="${esc(valores[n])}" autofocus></div>`).join(""),
     ok: { label: "Pronto", callback: (ev, b) => Object.fromEntries(campos.map(([n, , t]) => [n, t === "checkbox" ? b.form.elements[n].checked : b.form.elements[n].value.trim()])) } });
 }
+
+const TIPOS_LUGAR = { "": "Pelo nome", ...Object.fromEntries(Object.entries(PINOS).map(([k, t]) => [k, t.nome])) };
+const CAMPOS_LUGAR = [["nome", "Nome"], ["outros", "Outros nomes (inglês, antigo), com vírgula"], ["tipo", "Tipo", TIPOS_LUGAR], ["oculto", "Escondido dos jogadores", "checkbox"]];
+const doLugar = (r) => ({ nome: r.nome, oculto: r.oculto, outros: r.outros.split(",").map(x => x.trim()).filter(Boolean), tipo: r.tipo || undefined });
 
 class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
@@ -61,7 +65,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       limpar() { this.pontos = []; this.calcular(); return this.render(); },
       tirarPonto(ev, el) { this.pontos.splice(Number(el.dataset.i), 1); this.calcular(); return this.render(); },
       volta() { this.pontos = [...this.pontos, ...this.pontos.slice(0, -1).reverse()]; this.calcular(); return this.render(); },
-      mostrar() { return this.mostrar(); }, esconder() { return canvas.scene.unsetFlag(MODULO, "rota"); }, chat() { return this.chat(); },
+      porNaRota(ev, el) { return this.porLugar(el.dataset.id); }, verRota() { return this.verRota(); }, mostrar() { return this.mostrar(); }, esconder() { return canvas.scene.unsetFlag(MODULO, "rota"); }, chat() { return this.chat(); },
       andar(ev, el) { return this.andar(el.dataset.quanto); },
       editar(ev, el) { return this.editar(el.dataset.tipo, el.dataset.id); }, olho(ev, el) { return this.trocar(el.dataset.tipo, el.dataset.id, (x) => ({ oculto: !x.oculto })); },
       achar(ev, el) { const l = dadosDe(canvas.scene).lugares.find(x => x.id === el.dataset.id); if (l) canvas.animatePan({ x: l.x, y: l.y, duration: 300 }); }
@@ -73,7 +77,10 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   f = new Ferramenta({
     op: this.op, pintar: () => pintar(this), saiu: () => { this.f.usar(null); this.render(); },
     ponto: (p, nome) => { this.pontos.push({ p, nome }); this.calcular(); this.render(); }, voltarPonto: () => { this.pontos.pop(); this.calcular(); this.render(); },
-    lugar: async (p) => { const r = await perguntar("Lugar", [["nome", "Nome"], ["oculto", "Escondido dos jogadores", "checkbox"]]); if (r?.nome) this.mudar(d => { d.lugares.push({ id: foundry.utils.randomID(8), nome: r.nome, oculto: r.oculto, x: Math.round(p[0]), y: Math.round(p[1]) }); }); },
+    lugar: async (p) => {
+      const novo = this.aba === "lugares", r = await perguntar(novo ? "Lugar novo" : "Lugar", [...CAMPOS_LUGAR, ...(novo ? [["texto", "Escrever a descrição agora", "checkbox"]] : [])], { texto: true }); if (!r?.nome) return;
+      const id = foundry.utils.randomID(8); await this.mudar(d => { if (novo) d.pinos = true; d.lugares.push({ id, ...doLugar(r), x: Math.round(p[0]), y: Math.round(p[1]) }); }); if (novo) { this.f.usar(null); this.render(); if (r.texto) escreverLugar(canvas.scene, id); }
+    },
     escala: async (px) => { const r = await perguntar("Escala do mapa", [["mi", "Distância em km (para milhas, escreva 100 mi)"]]); const n = parseFloat(String(r?.mi ?? "").replace(/\.(?=\d{3}\b)/g, "").replace(",", ".")); if (n > 0) this.mudar(d => { d.escala = (/mi/i.test(r.mi) ? n : n / 1.609) / px; }).then(() => { this.f.usar(null); this.render(); }); },
     fez: async (modo, l) => {
       if (modo === "area") { this.f.usar(null); return this.terrenos(l); }
@@ -108,18 +115,25 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     this.rota = { ...r, ...resumo(r, esc, m.mph), camp: acampamentos(r, esc, m.mph, m.horasDia), mph: m.mph, horasDia: m.horasDia, escala: esc, meio: m.meio.nome, de: this.pontos[0].nome ?? "", ate: this.pontos.at(-1).nome ?? "", andou: 0 };
     pintar(this);
   }
+  /** Um lugar vira o próximo ponto da rota. */
+  porLugar(id) { const l = visiveis(dadosDe(canvas.scene).lugares).find(x => x.id === id); if (!l) return; if (this.aba !== "rota") { this.aba = "rota"; this.f.usar("rota"); } this.pontos.push({ p: [l.x, l.y], nome: l.nome }); this.calcular(); return this.render(); }
+  /** Aproxima o mapa para a rota mostrada caber inteira. */
+  verRota() {
+    const r = this.rota ?? rotaDe(canvas.scene); if (!r?.pts?.length) return; const xs = r.pts.map(p => p[0]), ys = r.pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), t = canvas.app.renderer.screen;
+    return canvas.animatePan({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, scale: Math.min(1.5, Math.max(canvas.dimensions.scale?.min ?? 0.02, Math.min((t.width - 760) / Math.max(1, x1 - x0), (t.height - 260) / Math.max(1, y1 - y0)))), duration: 500 });
+  }
   tempo(h, hd) { const d = Math.floor(h / hd + 1e-6), r = h - d * hd; return [d ? `${d} dia${d > 1 ? "s" : ""}` : "", r > 0.05 || !d ? duracaoTxt(Math.max(1, r * 60)) : ""].filter(Boolean).join(" e "); }
 
   async _prepareContext() {
     const s = canvas.scene; if (!s) return { semCena: true };
     const gm = game.user.isGM, d = dadosDe(s), m = this.f.modo, e = escalaDe(s), c = this.meio(), bt = (id, nome, icone, cor) => ({ id, nome, icone, cor, ativo: m === id });
     const r = this.rota, dias = r ? Math.ceil(r.horas / r.horasDia - 0.02) : 0, comida = r && this.party ? doGrupo(this.party).comida.porPessoa : null, naMesa = rotaDe(s);
-    const andando = naMesa ? { falta: this.tempo(Math.max(0, naMesa.horas - naMesa.andou), naMesa.horasDia), chegou: naMesa.andou >= naMesa.horas - 0.01, de: naMesa.de, ate: naMesa.ate } : null;
+    const andando = naMesa ? { falta: this.tempo(Math.max(0, naMesa.horas - naMesa.andou), naMesa.horasDia), chegou: naMesa.andou >= naMesa.horas - 0.01, de: naMesa.de, ate: naMesa.ate, dist: milhasTxt(naMesa.milhas), dia: Math.floor(naMesa.andou / naMesa.horasDia + 1e-6), dias: Math.ceil(naMesa.horas / naMesa.horasDia - 0.02), pct: Math.round(100 * Math.min(1, naMesa.andou / naMesa.horas)) } : null;
     const vistos = visiveis(d.lugares), q = norma(this.buscaLugar);
     return {
       temPinos: pinosLigados(s), verPinos: game.settings.get(MODULO, "viagemPinos"), buscaLugar: this.buscaLugar, comeco: s.initial?.x != null || s.initial?.scale != null, temFonte: fontes().length > 0, semTexto: vistos.filter(l => !lerPagina(l)).length,
       tiposPino: Object.entries(PINOS).map(([id, t]) => ({ id, ...t, n: vistos.filter(l => tipoDoPino(l) === id).length, apagado: filtro.has(id) })).filter(t => t.n),
-      achados: vistos.filter(l => !filtro.has(tipoDoPino(l))).map(l => { const t = PINOS[tipoDoPino(l)], pg = lerPagina(l); return { id: l.id, nome: l.nome, busca: norma(l.nome), icone: t.icone, cor: t.cor, texto: !!pg, oculto: l.oculto }; }).sort((a, b) => b.texto - a.texto || a.nome.localeCompare(b.nome)), q,
+      achados: vistos.filter(l => !filtro.has(tipoDoPino(l))).map(l => { const t = PINOS[tipoDoPino(l)], pg = lerPagina(l); return { id: l.id, nome: l.nome, busca: buscaDe(l), outros: outrosNomes(l).join(", "), icone: t.icone, cor: t.cor, texto: !!pg, oculto: l.oculto }; }).sort((a, b) => b.texto - a.texto || a.nome.localeCompare(b.nome)), q,
       deBarco: c.via === "agua", correntes: Object.fromEntries(Object.entries(CORRENTES).map(([k, [n]]) => [k, n])), podeAtracar: c.horasDia > 12, vendoTabela: this.vendoTabela, corrigindoCorrente: m === "corrente", temRios: d.caminhos.some(k => k.tipo === "rio"),
       tabela: tabelaDeTerrenos(c.via, c.mph, c.horasDia, this.rio(c)).map(t => ({ ...t, kmh: kmTxt(t.kmh), kmDia: Math.round(t.kmDia).toLocaleString("pt-BR"), cem: t.cem < Infinity ? this.tempo(t.cem, c.horasDia) : "", trilha: t.trilha ? kmTxt(t.trilha) : "" })), passoTxt: `${c.meio.nome}, ${c.pes} pés, ${c.horasDia} h por dia`,
       gm, cena: s.name, aba: gm || this.aba !== "marcar" ? this.aba : "rota", semMapa: !temMapa(s) && !e, op: this.op, modo: m, ajuda: AJUDA[m] ?? "", podeDesfazer: this.feitos.length > 0, calc: c, tracando: m === "rota", erro: this.erro, naMesa: andando,
@@ -130,6 +144,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       terrenosB: [bt("terreno", "Contorno", "fa-draw-polygon"), bt("balde", "Balde", "fa-fill-drip")], medindo: m === "escala", tracaLinha: m in CAMINHOS,
       terrenos: Object.entries(TERRENOS).map(([id, t]) => ({ id, ...t, ativo: this.op.terreno === id, dica: t.fator === 1 ? "Velocidade normal" : t.fator ? (t.fator < 0.4 ? "Um terço da velocidade" : "Metade da velocidade") : "" })), bases: Object.fromEntries(Object.entries(TERRENOS).map(([k, t]) => [k, t.nome])), base: d.base,
       ia: temChave(), amostrando: m === "amostra", temGrade: !!d.grade, conferindo: this.cores?.conferindo, falhou: this.cores?.falhou, cores: this.cores?.cores.filter(c => c.parte > 0.002).toSorted((a, b) => b.parte - a.parte).map(c => ({ ...c, pct: Math.max(1, Math.round(c.parte * 100)) })), escolhas: { "": "Letra ou linha (ignorar)", ...Object.fromEntries(Object.entries(TERRENOS).map(([k, t]) => [k, t.nome])) }, autos: d.caminhos.filter(k => k.auto && !k.nome && k.tipo !== "rio").length, riosAuto: d.caminhos.filter(k => k.auto && !k.nome && k.tipo === "rio").length, soPedaco: !!this.cores?.area, contornando: m === "terreno", amostrandoRio: m === "amostraRio", escolhendoArea: m === "area",
+      paraRota: this.aba === "rota" ? vistos.map(l => ({ id: l.id, nome: l.nome, outros: outrosNomes(l).join(", "), busca: buscaDe(l) })).sort((a, b) => a.nome.localeCompare(b.nome)) : [], pondoLugar: m === "lugar",
       lugares: d.lugares.toSorted((a, b) => a.nome.localeCompare(b.nome)), caminhos: d.caminhos.filter(k => !k.auto || k.nome).map(k => ({ ...k, nomeTipo: CAMINHOS[k.tipo].nome, cor: CAMINHOS[k.tipo].cor, dist: e ? milhasTxt(k.pts.slice(1).reduce((t, p, i) => t + Math.hypot(p[0] - k.pts[i][0], p[1] - k.pts[i][1]), 0) * e) : "" }))
     };
   }
@@ -143,10 +158,14 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     for (const s of this.element.querySelectorAll("[data-cor]")) s.addEventListener("change", () => { Object.assign(this.cores.cores.find(c => c.i === Number(s.dataset.cor)), { terreno: s.value, mexido: true }); this.cores.grade = montarGrade(this.cores); pintar(this); });
     muda("verPinos", (t) => game.settings.set(MODULO, "viagemPinos", t.checked)); const bl = q("buscaLugar"), filtra = () => { const w = norma(this.buscaLugar).split(" "); for (const e of this.element.querySelectorAll("[data-nome]")) e.hidden = !w.every(x => e.dataset.nome.includes(x)); };
     bl?.addEventListener("input", () => { this.buscaLugar = bl.value; filtra(); }); if (bl) filtra(); calarPinos(!!this.f.modo);
+    const pr = q("paraRota"), li = this.element.querySelector(".rv-sugere"); if (pr && li) {
+      const mostra = () => { const w = norma(pr.value).split(" ").filter(Boolean); let n = 0; for (const e of li.children) { e.hidden = !w.length || n >= 8 || !w.every(x => e.dataset.busca.includes(x)); if (!e.hidden) n++; } li.hidden = !n; };
+      pr.addEventListener("input", mostra); pr.addEventListener("keydown", (ev) => { if (ev.key !== "Enter") return; ev.preventDefault(); ev.stopPropagation(); const e = [...li.children].find(x => !x.hidden); if (e) { this.focaRota = true; this.porLugar(e.dataset.id); } }); if (this.focaRota) { this.focaRota = false; pr.focus(); }
+    }
     pintar(this);
   }
-  _onFirstRender(c, o) { super._onFirstRender?.(c, o); if (game.user.isGM && naRegua(canvas.scene) && canvas.scene.grid.units === "mi") porNaRegua(canvas.scene); /* mapas de antes: a régua passa para km */ if (pinosLigados(canvas.scene)) this.aba = "lugares"; else this.f.usar("rota"); if (game.user.isGM && !temMapa(canvas.scene)) { this.aba = "marcar"; this.f.usar(null); } this.render(); window.addEventListener("keydown", this.#teclas, { capture: true }); }
-  _onClose(o) { super._onClose(o); window.removeEventListener("keydown", this.#teclas, { capture: true }); this.f.usar(null); painel = null; calarPinos(false); pintar(null); }
+  _onFirstRender(c, o) { super._onFirstRender?.(c, o); if (game.user.isGM && naRegua(canvas.scene) && canvas.scene.grid.units === "mi") porNaRegua(canvas.scene); /* mapas de antes: a régua passa para km */ if (pinosLigados(canvas.scene)) this.aba = "lugares"; else this.f.usar("rota"); desviarClique((l) => this.aba === "rota" && !this.ocupado && (this.porLugar(l.id), true)); if (game.user.isGM && !temMapa(canvas.scene)) { this.aba = "marcar"; this.f.usar(null); } this.render(); window.addEventListener("keydown", this.#teclas, { capture: true }); }
+  _onClose(o) { super._onClose(o); window.removeEventListener("keydown", this.#teclas, { capture: true }); this.f.usar(null); painel = null; desviarClique(null); calarPinos(false); pintar(null); }
   #teclas = (ev) => { if ((ev.ctrlKey || ev.metaKey) && !ev.shiftKey && /^z$/i.test(ev.key) && this.aba === "marcar" && this.feitos.length && !/^(INPUT|TEXTAREA)$/.test(ev.target?.tagName)) { ev.preventDefault(); ev.stopImmediatePropagation(); this.desfazer(); } };
 
   // ---- marcar (Mestre) -----------------------------------------------------------------
@@ -156,7 +175,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   }
   async desfazer() { const d = this.feitos.pop(); if (!d) return; const e = escalaDe(canvas.scene); await canvas.scene.setFlag(MODULO, "viagem", d); if (d.escala && d.escala !== e && !d.semRegua) await porNaRegua(canvas.scene); if (this.pontos.length > 1) this.calcular(); return this.render(); }
   trocar(tipo, id, fn) { return this.mudar(d => { const x = d[tipo].find(y => y.id === id); if (x) Object.assign(x, fn(x)); }); }
-  async editar(tipo, id) { const x = dadosDe(canvas.scene)[tipo].find(y => y.id === id); if (!x) return; const r = await perguntar(tipo === "lugares" ? "Lugar" : "Caminho", [["nome", "Nome"], ["oculto", "Escondido dos jogadores", "checkbox"]], x); if (r) return this.trocar(tipo, id, () => r); }
+  async editar(tipo, id) { const x = dadosDe(canvas.scene)[tipo].find(y => y.id === id); if (!x) return; const lugar = tipo === "lugares", r = await perguntar(lugar ? "Lugar" : "Caminho", lugar ? CAMPOS_LUGAR : [["nome", "Nome"], ["oculto", "Escondido dos jogadores", "checkbox"]], lugar ? { ...x, outros: (x.outros ?? []).join(", ") } : x); if (r) return this.trocar(tipo, id, () => lugar ? doLugar(r) : r); }
 
   // ---- reconhecer o desenho -----------------------------------------------------------------
   cores = null;
