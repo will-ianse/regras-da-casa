@@ -49,9 +49,9 @@ export function efeitosDe(c) {
 /** Efeito de clima da cena do Foundry que combina. */
 export const naCena = (c) => ({ garoa: "rain", chuva: "rain", temporal: "rainStorm", neve: "snow", nevasca: "blizzard", neblina: "fog" })[c?.ceu] ?? "";
 
-/** Quanto o tempo atrapalha: 0 normal, 1 ruim (cansa mais cedo ou atrapalha), 2 severo (machuca ou é perigoso). */
+/** Pelo meio do dia, que é quando se viaja, quanto o tempo atrapalha: 0 normal, 1 ruim (cansa mais cedo ou atrapalha), 2 severo (machuca ou é perigoso). */
 export function gravidade(c) {
-  if (!c || c.subterraneo) return 0; const t = (c.min + c.max) / 2, danos = /dano/.test(faixa(t)?.[3] ?? ""); // vale o meio do dia, que é quando se viaja if (danos || ["temporal", "nevasca", "areia"].includes(c.ceu) || c.vento === 3) return 2;
+  if (!c || c.subterraneo) return 0; const t = (c.min + c.max) / 2, danos = /dano/.test(faixa(t)?.[3] ?? ""); if (danos || ["temporal", "nevasca", "areia"].includes(c.ceu) || c.vento === 3) return 2;
   return ["chuva", "neve", "neblina"].includes(c.ceu) || c.max > 34 || t <= 0 || c.vento === 2 ? 1 : 0;
 }
 /** As três propostas de semana. Cada dia escolhe entre algumas rolagens: a melhor, a primeira ou a pior. */
