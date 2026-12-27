@@ -2,6 +2,17 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.7.0",
+      "data": "27/12/2026",
+      "itens": [
+        "**Anotações em lugares e datas**: botão direito num pino do mapa, ou \"Anotar neste dia\" no calendário. Podem ser do grupo ou só suas (o Mestre também lê).",
+        "**Lista de anotações**: lugares e datas ficam recolhidos no alto, com uma busca só para tudo, inclusive pelo nome em inglês.",
+        "**Ir para uma data**: o calendário abre qualquer dia, de qualquer ano, sem mexer no relógio.",
+        "**Cópia de segurança**: o Mestre baixa num arquivo o que os módulos guardam e traz de volta por partes, com lembrete no chat.",
+        "**Reinos Esquecidos**: 38 descrições novas de lugares, da Costa da Espada a Amn e às Ilhas Moonshae."
+      ]
+    },
+    {
       "versao": "1.6.0",
       "data": "27/12/2026",
       "itens": [
