@@ -301,3 +301,8 @@ export function rotulosFaltando(en, pt) { return Object.entries(en).filter(([k, 
 export const ehRotuloCurto = (v) => v.length <= 60 && !/[<@[{]/.test(v);
 /** Só vale a tradução que manteve as lacunas ({nome}, {valor}). */
 export const rotuloBom = (en, pt) => typeof pt === "string" && !!pt.trim() && lacunas(en) === lacunas(pt);
+/** "Reach Spell (Extra)" → traduz o nome e, se der, a escolha. "30 feet" → "30 pés". null = não é um desses. */
+export function porPartes(t, nome) {
+  if (t === "touch") return "toque"; const d = t.match(/^(\d+) (feet|ft\.?|foot)$/); if (d) return `${d[1]} pés`;
+  const m = t.match(/^(.{3,60}?) \(([^()]{2,40})\)$/), a = m && nome(m[1]); return a ? `${a} (${nome(m[2]) ?? m[2]})` : null;
+}

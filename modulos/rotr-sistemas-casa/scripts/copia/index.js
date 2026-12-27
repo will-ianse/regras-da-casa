@@ -4,6 +4,8 @@
 // =============================================================================
 import { MODULO } from "../essencia/config.js";
 import { FORMATO, VERSAO, LEMBRAR, entra, hora, conferir, juntarNotas, achar, nossas, contar } from "./regras.js";
+import { FORMATO_MUNDO, conferirMundo } from "./mundo-regras.js";
+import { juntarMundo, salvarMundo, trazerMundo, escolherMundo } from "./mundo.js";
 const { DialogV2 } = foundry.applications.api, h = (t) => foundry.utils.escapeHTML(String(t ?? "")), cfg = (k) => game.settings.get(MODULO, k), troca = (v) => foundry.data.operators.ForcedReplacement.create(foundry.utils.deepClone(v));
 /** A família: a Base, quem precisa dela e quem conversa com ela (os Reinos). */
 const familia = () => [MODULO, ...game.modules.filter(m => m.active && m.id !== MODULO && [...(m.relationships?.requires ?? [])].some(r => r.id === MODULO) || m.active && m.id !== MODULO && m.flags?.[MODULO]).map(m => m.id)];
@@ -48,7 +50,7 @@ export async function trazer(j, quais) {
 }
 async function lerArquivo() {
   const f = await new Promise(ok => { const i = document.createElement("input"); i.type = "file"; i.accept = ".json,application/json"; i.addEventListener("change", () => ok(i.files[0] ?? null)); i.addEventListener("cancel", () => ok(null)); i.click(); }); if (!f) return null;
-  let j = null; try { j = JSON.parse(await f.text()); } catch { /* conferir reclama */ } const erro = conferir(j); if (erro) { ui.notifications.error(erro); return null; } return j;
+  let j = null; try { j = JSON.parse(await f.text()); } catch { /* conferir reclama */ } const erro = j?.formato === FORMATO_MUNDO ? conferirMundo(j) : conferir(j); if (erro) { ui.notifications.error(erro); return null; } return j;
 }
 export async function escolherTrazer(j) {
   const c = contar(j), outro = j.mundo?.id !== game.world.id, q = await DialogV2.wait({ window: { title: "Trazer de volta", icon: "fa-solid fa-clock-rotate-left" }, classes: ["rotr-dlg", "rotr-copia"], position: { width: 540 }, rejectClose: false,
@@ -60,11 +62,11 @@ export async function escolherTrazer(j) {
 }
 export async function abrirCopia() {
   if (!game.user.isGM) return; const t = cfg("copiaUma") ? cfg("copiaQuando") : 0;
-  const r = await DialogV2.wait({ window: { title: "Cópia de segurança", icon: "fa-solid fa-floppy-disk" }, classes: ["rotr-dlg", "rotr-copia"], position: { width: 500 }, rejectClose: false,
-    content: `<p>Baixa num arquivo o que os módulos da casa guardam neste mundo: anotações, mapas de viagem, calendário, cidades, lojas, missões, diários dos módulos e ajustes.</p><p>${t ? `Última cópia: <b>${h(dataCurta(t))}</b>.` : "Nenhuma cópia feita ainda."}</p><div class="form-group"><label>Lembrar de fazer</label><select name="lembrar">${Object.entries(LEMBRAR).map(([k, [n]]) => `<option value="${k}" ${k === cfg("copiaLembrar") ? "selected" : ""}>${n}</option>`).join("")}</select></div><p class="hint">Fichas, cenas e imagens não entram. Para o mundo inteiro, use também o Backup do próprio Foundry, na tela inicial (Setup). O arquivo tem segredos do Mestre: não mande aos jogadores.</p>`,
+  const r = await DialogV2.wait({ window: { title: "Cópia de segurança", icon: "fa-solid fa-floppy-disk" }, classes: ["rotr-dlg", "rotr-copia"], position: { width: 580 }, rejectClose: false,
+    content: `<p><b>Só os módulos:</b> anotações, mapas de viagem, calendário, cidades, lojas, missões e ajustes.</p><p><b>Mundo completo:</b> todas as fichas, itens, diários, cenas, tabelas, macros, músicas, pastas e os compêndios deste mundo. Na volta, você escolhe um por um.</p><p>${t ? `Última cópia: <b>${h(dataCurta(t))}</b>.` : "Nenhuma cópia feita ainda."}</p><div class="form-group"><label>Lembrar de fazer</label><select name="lembrar">${Object.entries(LEMBRAR).map(([k, [n]]) => `<option value="${k}" ${k === cfg("copiaLembrar") ? "selected" : ""}>${n}</option>`).join("")}</select></div><p class="hint">Imagens, sons, chat e usuários não entram: para isso, use também o Backup do próprio Foundry, na tela inicial (Setup). Os arquivos têm segredos do Mestre: não mande aos jogadores.</p>`,
     render: (ev, d) => (d.element ?? ev.target.element).querySelector("[name=lembrar]").addEventListener("change", (e) => game.settings.set(MODULO, "copiaLembrar", e.target.value)),
-    buttons: [{ action: "salvar", label: "Baixar uma cópia", icon: "fa-solid fa-download", default: true }, { action: "trazer", label: "Trazer de volta", icon: "fa-solid fa-clock-rotate-left" }, { action: "x", label: "Fechar" }] });
-  if (r === "salvar") { await salvar(); await game.settings.set(MODULO, "copiaUma", true); } if (r === "trazer") { const j = await lerArquivo(); if (j) return escolherTrazer(j); }
+    buttons: [{ action: "salvar", label: "Só os módulos", icon: "fa-solid fa-download", default: true }, { action: "mundo", label: "Mundo completo", icon: "fa-solid fa-globe" }, { action: "trazer", label: "Trazer de volta", icon: "fa-solid fa-clock-rotate-left" }, { action: "x", label: "Fechar" }] });
+  if (r === "salvar") { await salvar(); await game.settings.set(MODULO, "copiaUma", true); } if (r === "mundo") await salvarMundo(); if (r === "trazer") { const j = await lerArquivo(); if (j) return j.formato === FORMATO_MUNDO ? escolherMundo(j) : escolherTrazer(j); }
 }
 export function registrarCopiaInit() {
   const r = (k, type, d, x = {}) => game.settings.register(MODULO, k, { scope: "world", config: false, type, default: d, ...x });
@@ -73,7 +75,7 @@ export function registrarCopiaInit() {
 }
 export function registrarCopiaReady() {
   document.addEventListener("click", (e) => { const b = e.target.closest?.("[data-rotr-copia]"); if (b) { e.preventDefault(); abrirCopia().catch(x => { console.error("rotr | cópia", x); ui.notifications.error(x.message); }); } });
-  if (game.users.activeGM?.isSelf) lembrar().catch(e => console.warn("rotr | lembrete da cópia", e)); return { abrir: abrirCopia, salvar, juntar, trazer, escolherTrazer };
+  if (game.users.activeGM?.isSelf) lembrar().catch(e => console.warn("rotr | lembrete da cópia", e)); return { abrir: abrirCopia, salvar, juntar, trazer, escolherTrazer, mundo: { juntar: juntarMundo, salvar: salvarMundo, trazer: trazerMundo, escolher: escolherMundo } };
 }
 async function lembrar() {
   const t = cfg("copiaQuando"); if (!t) return game.settings.set(MODULO, "copiaQuando", Date.now()); // a conta começa na primeira vez

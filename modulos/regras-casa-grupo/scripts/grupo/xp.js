@@ -4,7 +4,7 @@
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
-import { barra, somar, subirNivel, desfazer } from "./xp-regras.js";
+import { barra, somar, subirNivel, desfazer, quemSobe, quemVolta, tirarSubida } from "./xp-regras.js";
 import { personagensDe } from "./dados.js";
 const { DialogV2 } = foundry.applications.api;
 const h = (t) => foundry.utils.escapeHTML(String(t ?? ""));
@@ -24,7 +24,10 @@ export function registrarXpReady() {
   pintar(); if (!ligada("grupo")) return;
   Hooks.on("deleteCombat", (c, _op, uid) => { if (uid === game.user.id && game.user.isGM && game.settings.get(MODULO, "xpSugerir")) sugerirCombate(c).catch(e => console.warn("rotr | xp", e)); });
   Hooks.on("rotrMissaoConcluida", (m) => { if (game.user.isGM && game.settings.get(MODULO, "xpSugerir")) sugerirMissao(m); });
-  Hooks.on("renderChatMessageHTML", (_m, el) => el.querySelector("[data-rotr-xp-nivel]")?.addEventListener("click", (ev) => { const p = game.actors.get(ev.currentTarget.dataset.rotrXpNivel); if (p && game.user.isGM) subir(p); }));
+  Hooks.on("renderChatMessageHTML", (m, el) => {
+    const b = el.querySelector("[data-rotr-xp-nivel]"), v = el.querySelector("[data-rotr-xp-voltar]"); if (!game.user.isGM) return v?.remove(); const uma = (bt, fn) => bt?.addEventListener("click", async () => { if (bt.disabled) return; bt.disabled = true; try { await fn(); } catch (e) { console.error("rotr | nível do grupo", e); ui.notifications.error(e.message); } finally { bt.disabled = false; } });
+    uma(b, async () => { const p = game.actors.get(b.dataset.rotrXpNivel); if (p) await subir(p); }); uma(v, async () => { const p = game.actors.get(v.dataset.rotrXpVoltar); if (p) await voltarNivel(p, Number(v.dataset.t), m); });
+  });
 }
 
 /** O que a ficha do grupo mostra. */
@@ -32,13 +35,24 @@ export function xpDaFicha(party) { const d = dados(party), b = barra(d); return 
 
 export async function dar(party, q, motivo) {
   if (!game.user.isGM || !party || !Number(q)) return; const { d, passou } = somar(dados(party), q, motivo, Date.now()); await gravar(party, d);
-  if (passou) await ChatMessage.implementation.create({ whisper: mestres(), speaker: { alias: party.name }, content: `<div class="rotr-xp-aviso"><p><b>${h(party.name)}</b> chegou a <b>${d.xp} XP</b>: já dá para subir de nível.</p><button type="button" data-rotr-xp-nivel="${party.id}"><i class="fa-solid fa-star"></i> Subiram de nível (−1000, sobra ${d.xp - 1000})</button></div>` });
+  if (passou) await ChatMessage.implementation.create({ whisper: mestres(), speaker: { alias: party.name }, content: `<div class="rotr-xp-aviso"><p><b>${h(party.name)}</b> chegou a <b>${d.xp} XP</b>: já dá para subir de nível.</p><button type="button" data-rotr-xp-nivel="${party.id}"><i class="fa-solid fa-star"></i> Subir todos de nível</button><p class="hint">Sobe um nível em cada ficha, tira 1000 XP da barra (sobram ${d.xp - 1000}) e avisa o grupo. Dá para voltar.</p></div>` });
 }
+const estado = (a) => ({ id: a.id, nome: a.name, nivel: Number(a.level) || 1, pv: a.system?.attributes?.hp?.value });
+/** Um nível a mais em cada ficha do grupo, com o aviso no chat (e o botão de voltar, só para o Mestre). */
 export async function subir(party) {
-  const d = dados(party); if (!barra(d).pronto) return ui.notifications.info("O grupo ainda não tem 1000 XP."); const n = subirNivel(d, Date.now()); await gravar(party, n);
-  ui.notifications.info(`${party.name}: nível novo, com ${n.xp} XP guardados. O nível de cada ficha é cada um que sobe.`);
+  if (!game.user.isGM) return; const d = dados(party); if (!barra(d).pronto) return ui.notifications.info("O grupo ainda não tem 1000 XP."); const pcs = personagensDe(party), l = quemSobe(pcs.map(estado)); if (!l.length) return ui.notifications.info("Ninguém do grupo pode subir: ou não há personagens, ou todos já estão no nível 20.");
+  const t = Date.now(); await Actor.implementation.updateDocuments(l.map(x => ({ _id: x.id, "system.details.level.value": x.para }))); for (const x of l) x.pvDepois = game.actors.get(x.id)?.system?.attributes?.hp?.value;
+  await gravar(party, subirNivel(d, t, l)); const n = new Set(l.map(x => x.para)), igual = n.size === 1;
+  await ChatMessage.implementation.create({ speaker: { alias: party.name }, content: `<div class="rotr-xp-aviso subiu"><p><i class="fa-solid fa-star"></i> <b>${igual ? `O grupo chegou ao nível ${[...n][0]}!` : "O grupo subiu de nível!"}</b></p><p>${l.map(x => `${h(x.nome)}: ${x.de} → <b>${x.para}</b>`).join("<br>")}</p><button type="button" data-rotr-xp-voltar="${party.id}" data-t="${t}"><i class="fa-solid fa-rotate-left"></i> Voltar o nível</button></div>` });
 }
-export async function voltar(party) { const d = dados(party), u = d.hist.at(-1); if (!u) return; await gravar(party, desfazer(d)); ui.notifications.info(`Desfeito: ${u.q > 0 ? "+" : ""}${u.q} XP (${u.m || "à mão"}).`); }
+async function devolverFichas(fichas) { const l = quemVolta(fichas, (fichas ?? []).map(f => game.actors.get(f.id)).filter(Boolean).map(estado)); if (l.length) await Actor.implementation.updateDocuments(l.map(x => ({ _id: x.id, "system.details.level.value": x.nivel, ...(x.pv !== undefined ? { "system.attributes.hp.value": x.pv } : {}) }))); return l; }
+/** Clicou sem querer: as fichas e o XP voltam. O que já foi escolhido na ficha (talentos, magias) não é apagado. */
+async function voltarNivel(party, t, msg) {
+  const r = tirarSubida(dados(party), t); if (!r) return ui.notifications.info("Essa subida de nível já foi desfeita."); const l = await devolverFichas(r.fichas); await gravar(party, r.d); const fora = r.fichas.length - l.length;
+  await msg?.update({ content: `<div class="rotr-xp-aviso"><p><i class="fa-solid fa-rotate-left"></i> Subida de nível desfeita. ${l.length ? `Voltaram: ${l.map(x => `${h(x.nome)} (nível ${x.nivel})`).join(", ")}.` : ""}</p></div>` });
+  if (fora) ui.notifications.warn(`${fora} ${fora === 1 ? "ficha já estava em outro nível e não foi mexida" : "fichas já estavam em outro nível e não foram mexidas"}.`);
+}
+export async function voltar(party) { const d = dados(party), u = d.hist.at(-1); if (!u) return; if (u.fichas) await devolverFichas(u.fichas); await gravar(party, desfazer(d)); ui.notifications.info(`Desfeito: ${u.q > 0 ? "+" : ""}${u.q} XP (${u.m || "à mão"}).`); }
 
 /** Pergunta quanto somar. "atalhos": [[valor, rótulo]]. */
 async function perguntar(party, { titulo, texto = "", valor = "", motivo = "", atalhos = [] }) {

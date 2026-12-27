@@ -47,3 +47,6 @@ test("arquivo de idioma: comandos e ligações iguais aos do inglês", async () 
   const pt = planas(JSON.parse(fs.readFileSync(new URL("../../modulos/regras-casa-traducao/idioma/pt-BR.json", import.meta.url))));
   assert.equal(pt["PF2E.TraitHumanoid"], "Humanoide"); assert.equal(pt["PF2E.TraitDeadlyD10"], "Mortal d10"); assert.equal(pt["PF2E.Nationality"], "Nacionalidade"); assert.ok(Object.keys(pt).length > 7500); assert.ok(!Object.values(pt).some(v => /<script|javascript:/i.test(v)));
 });
+test("nomes por partes e distâncias", () => {
+  const n = (x) => ({ "Virtuosic Performer": "Artista Virtuoso", Singing: "Canto" })[x]; assert.equal(R.porPartes("Virtuosic Performer (Singing)", n), "Artista Virtuoso (Canto)"); assert.equal(R.porPartes("Virtuosic Performer (Barkeep)", n), "Artista Virtuoso (Barkeep)"); assert.equal(R.porPartes("120 feet", n), "120 pés"); assert.equal(R.porPartes("touch", n), "toque"); assert.equal(R.porPartes("Outro (Coisa)", n), null);
+});

@@ -8,6 +8,8 @@
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { calcular, degraus, palpite, nivelPara, repetidas, daPericia, quantasDa, fontesExtras, MINIMO } from "./pericias-regras.js";
 
+/** O nome em português, se a mesa já traduziu. */
+const emPt = (n) => game.modules.get(MODULO)?.api?.traducao?.nome?.(n) ?? n;
 const h = (t) => foundry.utils.escapeHTML(String(t ?? "")), grauNome = (n) => game.i18n.localize(`PF2E.ProficiencyLevel${n}`);
 const ehPericia = (k) => typeof k === "string" && k in (CONFIG.PF2E.skills ?? {});
 const guardado = (a) => { const f = a.getFlag(MODULO, "pericias") ?? {}; return { aumentos: f.aumentos ?? {}, extras: Number(f.extras) || 0, ...(f.dar ? { dar: f.dar } : {}) }; };
@@ -71,10 +73,11 @@ function extraHtml(ex, aberto) {
 function painel(a, pode) {
   const d = dadosDe(a); if (!d) return `<p class="rp-nota">Escolha a classe para ver quantas perícias cabem.</p>`; const c = calcular(d), aberto = a.isOwner && pode;
   const partes = [`${d.adicionais} da classe`, d.int > 0 && `${d.int} de Inteligência`, d.dobradas && `${d.dobradas} por perícia repetida entre classe e antecedente`, d.extras && `${d.extras} de talentos e herança`].filter(Boolean).join(" + ");
-  const dadas = d.pericias.filter(p => p.auto > 0).map(p => p.nome).join(", "), ex = extrasDe(a), ordem = [...d.pericias].sort((x, y) => (x.lore ? 1 : 0) - (y.lore ? 1 : 0) || x.nome.localeCompare(y.nome));
+  const porNome = (l) => l.map(p => p.nome).sort((x, y) => x.localeCompare(y)).join(", "), fixas = d.pericias.filter(p => p.auto > 0), minhas = d.pericias.filter(p => !(p.auto > 0) && p.grau >= 1), total = fixas.length + minhas.length, ex = extrasDe(a), ordem = [...d.pericias].sort((x, y) => (x.lore ? 1 : 0) - (y.lore ? 1 : 0) || x.nome.localeCompare(y.nome));
   const linha = (l) => `<label class="rp-nivel ${l.k ? "" : "vago"} ${l.cedo ? "cedo" : ""}"${l.cedo ? ` data-tooltip="${h(`${grauNome(l.grau)} só a partir do nível ${MINIMO[l.grau]}`)}"` : ""}><span>Nível ${l.nivel}</span><select data-rp-nivel="${l.nivel}" ${aberto ? "" : "disabled"}><option value="">${c.faltamAumentar || !c.semNivel ? "a gastar" : "não anotado"}</option>${ordem.map(p => `<option value="${p.k}" ${p.k === l.k ? "selected" : ""}>${h(p.nome)}</option>`).join("")}</select><em>${l.k ? h(grauNome(l.grau)) : ""}</em></label>`;
-  return `<div class="rp-placares">${placar("Treinadas à escolha", c.escolhidas - c.alem + (c.passou ? Math.min(c.alem, c.passou) : 0), c.livres, c.faltamTreinar, Math.min(c.alem, c.passou), `À escolha: ${partes}.`)}${placar("Aumentos de perícia", c.gastos - c.passou + Math.max(0, c.passou - c.alem), c.aumentos, c.faltamAumentar, Math.max(0, c.passou - c.alem), c.proximo ? `O próximo é no nível ${c.proximo}.` : "Não há mais aumentos.")}</div>
-    <p class="rp-nota">Já vêm prontas, fora da conta: ${h(dadas || "nenhuma")}.</p>
+  return `<div class="rp-placares"><div class="rp-placar total" data-tooltip="Tudo em que o personagem já é pelo menos Treinado, com os Saberes."><span>Total de perícias</span><b>${total}</b><small>${minhas.length} à escolha + ${fixas.length} ${fixas.length === 1 ? "fixa" : "fixas"}</small></div>${placar("Treinadas à escolha", c.escolhidas - c.alem + (c.passou ? Math.min(c.alem, c.passou) : 0), c.livres, c.faltamTreinar, Math.min(c.alem, c.passou), `À escolha: ${partes}.`)}${placar("Aumentos de perícia", c.gastos - c.passou + Math.max(0, c.passou - c.alem), c.aumentos, c.faltamAumentar, Math.max(0, c.passou - c.alem), c.proximo ? `O próximo é no nível ${c.proximo}.` : "Não há mais aumentos.")}</div>
+    <p class="rp-nota"><b>Fixas (${fixas.length}):</b> ${h(porNome(fixas) || "nenhuma")}.</p>
+    <p class="rp-nota"><b>À escolha (${minhas.length}):</b> ${h(porNome(minhas) || "nenhuma ainda")}.</p>
     ${c.linhas.length ? `<div class="rp-niveis">${c.linhas.map(linha).join("")}</div>` : `<p class="rp-nota">O primeiro aumento é no nível ${c.proximo ?? "—"}.</p>`}
     ${c.semNivel && c.linhas.some(l => !l.k) ? `<p class="rp-nota">${c.semNivel === 1 ? "1 aumento já feito ainda não tem" : `${c.semNivel} aumentos já feitos ainda não têm`} o nível anotado.${aberto ? ` <a data-rp-palpite>Preencher sozinho</a>` : ""}</p>` : ""}
     ${extraHtml(ex, aberto)}`;

@@ -1,11 +1,13 @@
 // Tradução — o arquivo de traduções do mundo, o que há para traduzir em cada documento e a troca na tela.
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { chave, ehIngles, naTela, TAMANHOS, semDaga, planas, rotulosFaltando, ehRotuloCurto, rotuloBom } from "./regras.js";
+import { chave, ehIngles, naTela, TAMANHOS, semDaga, planas, rotulosFaltando, ehRotuloCurto, rotuloBom, porPartes } from "./regras.js";
 const FP = () => foundry.applications.apps.FilePicker.implementation, PASTA = () => `worlds/${game.world.id}/traducoes`, ARQ = "pt-br.json";
 let mapa = { t: new Map(), n: new Map() };
 export const quantas = () => ({ textos: mapa.t.size, nomes: mapa.n.size });
 export const mostrando = () => { try { return game.settings.get(MODULO, "traducaoVer"); } catch { return false; } };
 export const nomeDe = (n) => mapa.n.get(String(n).trim()) ?? null;
+/** Nome inteiro; se não houver, "Talento (Escolha)" por partes, e distâncias ("30 feet", "touch"). */
+export function nomeNaTela(t) { const x = mapa.n.get(t); if (x) return x; return porPartes(t, (n) => mapa.n.get(n)); }
 export const textoDe = (k) => mapa.t.get(k) ?? null;
 
 async function ler() { try { const r = await fetch(foundry.utils.getRoute(`${PASTA()}/${ARQ}?v=${Date.now()}`)); return r.ok ? await r.json() : null; } catch { return null; } }
@@ -72,8 +74,8 @@ const TITULO = "h1, h2, h3, h4, .window-title, .name, .item-name, .entry-name, .
 export function trocarNomes(raiz) {
   if (!mapa.n.size || !mostrando() || !raiz?.querySelectorAll) return; const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), l = []; let n;
   while ((n = w.nextNode())) {
-    const t = n.nodeValue.trim(), p = n.parentElement; if (t.length < 2 || t.length > 89 || !(mapa.n.has(t) || Object.hasOwn(TAMANHOS, t)) || p?.closest(PULA) || p?.closest(DEUSES)) continue;
-    const x = Object.hasOwn(TAMANHOS, t) ? naTela(t, mapa.n, { tamanho: !!p?.closest(TAMANHO), titulo: !p?.closest(TAMANHO) && !!p?.closest(TITULO) }) : mapa.n.get(t); if (x) l.push([n, t, x]);
+    const t = n.nodeValue.trim(), p = n.parentElement; if (t.length < 2 || t.length > 89 || !(mapa.n.has(t) || Object.hasOwn(TAMANHOS, t) || porPartes(t, (z) => mapa.n.get(z))) || p?.closest(PULA) || p?.closest(DEUSES)) continue;
+    const x = Object.hasOwn(TAMANHOS, t) ? naTela(t, mapa.n, { tamanho: !!p?.closest(TAMANHO), titulo: !p?.closest(TAMANHO) && !!p?.closest(TITULO) }) : nomeNaTela(t); if (x) l.push([n, t, x]);
   }
   for (const [no, t, x] of l) { no.nodeValue = no.nodeValue.replace(t, () => x); if (!no.parentElement.title && !no.parentElement.dataset.tooltip) no.parentElement.title = t; }
 }
