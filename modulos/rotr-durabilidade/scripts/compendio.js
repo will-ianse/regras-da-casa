@@ -127,7 +127,7 @@ export async function carregarInfo() {
 
 // ---- Talentos da casa (ficam na pasta "Talentos" do compêndio) ----
 /** Sobe quando o texto dos talentos muda: o compêndio se refaz sozinho ao abrir o mundo. */
-export const VERSAO_TALENTOS = 2;
+export const VERSAO_TALENTOS = 3;
 const TALENTOS = [
   {
     chave: "talento:forja-em-dupla", nome: "Forja em Dupla (Cooperative Crafting)", nivel: 2, raridade: "uncommon",
@@ -140,7 +140,7 @@ const TALENTOS = [
 <li><strong>Mãos afinadas.</strong> O principal conta como 1 nível acima para o alcance e o M_Nível.</li>
 <li><strong>Ritmo de dupla.</strong> O parceiro conta como dois ajudantes no M_Grupo (−30%, o limite). Não há espaço para outros ajudantes.</li>
 <li><strong>Confiança de bancada.</strong> O Aid do parceiro dá +2 no sucesso e +3 no sucesso crítico (+4 se ele é mestre, +5 se é lendário).</li>
-<li><strong>No mesmo compasso.</strong> Se o Aid for um sucesso crítico, um sucesso no teste de abertura vira sucesso crítico. Se for uma falha crítica, o Aid dá −1 e o resultado do teste piora um grau.</li>
+<li><strong>No mesmo compasso.</strong> Se o Aid for um sucesso crítico, um sucesso no teste de abertura vira sucesso crítico. Se for uma falha crítica, o Aid dá −1 e o resultado do teste piora um grau. <em>(O Mestre pode desligar este item em Regras de forja.)</em></li>
 </ul>`
   },
   {

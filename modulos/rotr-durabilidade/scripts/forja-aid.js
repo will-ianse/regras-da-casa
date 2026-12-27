@@ -21,7 +21,7 @@ export const aidFoiCritico = (bonus, { dupla = false, extraDupla = 1 } = {}) => 
 
 /** Forja em Dupla, "no mesmo compasso": Aid crítico leva o sucesso a crítico; Aid com falha crítica piora um grau. */
 export function grauNaDupla(grau, bonusDoParceiro, regra = {}) {
-  if (bonusDoParceiro == null || bonusDoParceiro === "") return grau;
+  if (regra.compasso === false || bonusDoParceiro == null || bonusDoParceiro === "") return grau;
   if (Number(bonusDoParceiro) === -1) return Math.max(0, grau - 1);
   return grau === 2 && aidFoiCritico(bonusDoParceiro, { dupla: true, ...regra }) ? 3 : grau;
 }

@@ -260,7 +260,7 @@ ${tabelaHTML(["Resultado", "Efeito"], [
 <li><strong>Mãos afinadas.</strong> O principal conta como <strong>1 nível acima</strong> para o alcance e o M_Nível.</li>
 <li><strong>Ritmo de dupla.</strong> O parceiro conta como <strong>dois ajudantes</strong> no M_Grupo (−${pct(Math.min(R.porAjudante * 2, R.limiteGrupo))}). Não há espaço para outros ajudantes.</li>
 <li><strong>Confiança de bancada.</strong> O Aid do parceiro dá +${1 + R.aidExtraDupla} no sucesso e +${2 + R.aidExtraDupla} no sucesso crítico (+${3 + R.aidExtraDupla} se ele é mestre, +${4 + R.aidExtraDupla} se é lendário).</li>
-<li><strong>No mesmo compasso.</strong> Se o Aid for um <strong>sucesso crítico</strong>, um sucesso no teste de abertura vira sucesso crítico. Se for uma <strong>falha crítica</strong>, o Aid dá −1 e o resultado do teste piora um grau.</li>
+${R.compassoDupla !== false ? `<li><strong>No mesmo compasso.</strong> Se o Aid for um <strong>sucesso crítico</strong>, um sucesso no teste de abertura vira sucesso crítico. Se for uma <strong>falha crítica</strong>, o Aid dá −1 e o resultado do teste piora um grau.</li>` : ""}
 </ul>
 <h2>Communal Crafting (regras da casa)</h2>
 <p>Talento 2 · Comum · Geral · Perícia · <strong>Pré-requisito</strong> especialista em Artesanato</p>
@@ -362,7 +362,7 @@ export async function gerarDiario({ silencioso = false, abrir = false } = {}) {
 }
 
 /** Sobe quando o texto das regras muda: o diário já criado se refaz ao abrir o mundo (se a atualização automática estiver ligada). */
-const VERSAO_TEXTO = 2;
+const VERSAO_TEXTO = 3;
 export async function atualizarTextoDoDiario() {
   const d = diarioExistente();
   if (!d || !config("diarioAuto", true) || (Number(d.getFlag(MOD, "texto")) || 0) >= VERSAO_TEXTO) return;

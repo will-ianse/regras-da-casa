@@ -47,6 +47,7 @@ export const REGRAS_PADRAO = {
   melhorarRuna: 0.5,         // melhorar uma runa fundamental: metade do tempo
   aidCd: 0,                  // CD do Aid de um ajudante comum = CD do teste + este número
   aidCdDupla: -5,            // CD do Aid do parceiro da Forja em Dupla = CD do teste + este número
+  compassoDupla: true,       // "No mesmo compasso": Aid crítico leva o sucesso a crítico; Aid com falha crítica piora um grau
   aidExtraDupla: 1,          // parceiro da Forja em Dupla: +1 no Aid (sucesso +2; crítico +3/+4/+5)
   perdaPorPontoIns: 0.02     // falha crítica: +2% dos insumos por ponto abaixo de (CD − 10), até a máxima
 };
@@ -58,7 +59,7 @@ const baseDaChave = (ch) => (String(ch).startsWith("junto") ? "junto" : Number(S
 export const cdAidMod = (R, artesao) => Number(artesao?.dupla ? R.aidCdDupla : R.aidCd) || 0;
 
 /** Regra do Aid para quem está fabricando (comum ou Forja em Dupla). */
-const regraAid = (R, dupla) => ({ dupla: !!dupla, extraDupla: Number(R.aidExtraDupla) || 0 });
+const regraAid = (R, dupla) => ({ dupla: !!dupla, extraDupla: Number(R.aidExtraDupla) || 0, compasso: R.compassoDupla !== false });
 
 export function regras() {
   const salvas = config("regrasForja", {}) ?? {};
@@ -517,7 +518,7 @@ export class CalculadoraForja extends ApplicationV2 {
     return `<label class="rdur-resultado-sel">Resultado do teste <select data-resultado="${chave}">
       <option value="" ${!v ? "selected" : ""}>— ainda não rolado —</option>
       ${Object.entries(RESULTADOS).map(([k, t]) => `<option value="${k}" ${v === k ? "selected" : ""}>${t}</option>`).join("")}
-    </select></label>${this.artesao?.dupla ? `<span class="rdp-de rdur-dupla-aviso"><i class="fa-solid fa-people-arrows"></i> Forja em Dupla: se o Aid do parceiro foi crítico, um sucesso vira sucesso crítico; se foi falha crítica, piore o resultado em um grau. As rolagens pelo chat já fazem isso sozinhas.</span>` : ""}`;
+    </select></label>${this.artesao?.dupla && regras().compassoDupla !== false ? `<span class="rdp-de rdur-dupla-aviso"><i class="fa-solid fa-people-arrows"></i> Forja em Dupla: se o Aid do parceiro foi crítico, um sucesso vira sucesso crítico; se foi falha crítica, piore o resultado em um grau. As rolagens pelo chat já fazem isso sozinhas.</span>` : ""}`;
   }
 
   async _renderHTML() {
@@ -652,7 +653,7 @@ export class CalculadoraForja extends ApplicationV2 {
         <label data-tooltip="Aid de outro personagem (o ajudante rola antes, contra a CD do teste; o parceiro da Forja em Dupla, contra a CD ${R.aidCdDupla}). Regra da casa: na forja o Aid soma com Specialty Crafting. Conta no teste e no tempo (3% por ponto; −1 atrasa).">Aid <select data-artesao-livre="aid">${opcoesAid(regraAid(R, a.dupla)).map(([k, t]) => `<option value="${k}" ${String(a.aid ?? "") === k ? "selected" : ""}>${t}</option>`).join("")}</select></label>
         <label data-tooltip="Ajudantes trabalhando junto o projeto inteiro (Communal/Cooperative Crafting ou decisão do Mestre): −${pctN(R.porAjudante)} do tempo cada, até −${pctN(R.limiteGrupo)}">Ajudantes <input type="number" data-artesao-livre="ajudantes" value="${a.dupla ? 0 : a.ajudantes ?? 0}" min="0" max="2" step="1" ${a.dupla ? "disabled" : ""}></label>
         ${!a.dupla && !(Number(a.ajudantes) > 0) ? `<label data-tooltip="Alguém ajuda só no teste, sem talento: rola o Aid (mesma CD do teste) e o resultado conta no teste e no tempo, mas não dá o desconto de grupo."><input type="checkbox" data-artesao-livre="aidAvulso" ${a.aidAvulso ? "checked" : ""}> Aid avulso</label>` : ""}
-        <label data-tooltip="Talento da casa Forja em Dupla (Cooperative Crafting): o parceiro trabalha junto o projeto todo e conta como 2 ajudantes; o principal conta como 1 nível acima para alcance e tempo. O Aid do parceiro é mais forte; se for crítico, um sucesso vira sucesso crítico. Falha crítica no Aid piora o resultado em um grau."><input type="checkbox" data-artesao-livre="dupla" ${a.dupla ? "checked" : ""}> Forja em Dupla</label>
+        <label data-tooltip="Talento da casa Forja em Dupla (Cooperative Crafting): o parceiro trabalha junto o projeto todo e conta como 2 ajudantes; o principal conta como 1 nível acima para alcance e tempo. O Aid do parceiro é mais forte.${R.compassoDupla !== false ? " Se for crítico, um sucesso vira sucesso crítico; falha crítica no Aid piora o resultado em um grau." : ""}"><input type="checkbox" data-artesao-livre="dupla" ${a.dupla ? "checked" : ""}> Forja em Dupla</label>
         ${a.temImpecavel ? `<label data-tooltip="Impeccable Crafting: um sucesso ao fabricar item da sua especialidade (Specialty Crafting) vira sucesso crítico. Marque se este item é da especialidade."><input type="checkbox" data-artesao-livre="impecavel" ${a.impecavel ? "checked" : ""}> Impeccable (especialidade)</label>` : ""}
         <label data-tooltip="Bônus que só vale na rolagem: Heroism, Guidance, bônus de momento">Bônus no teste <input type="number" data-artesao-livre="bonusTeste" value="${a.bonusTeste ?? 0}" step="1"></label>
         <label data-tooltip="Bônus que vale o projeto inteiro e não está na ficha (ex.: Specialty Crafting para esta especialidade, decisão do Mestre)">Bônus no tempo <input type="number" data-artesao-livre="bonusTempo" value="${a.bonusTempo ?? 0}" step="1"></label>
@@ -686,7 +687,7 @@ export class CalculadoraForja extends ApplicationV2 {
   #avisoAid(chave) {
     const brutos = Object.values(this.aidsBrutos?.[chave] ?? {}).map(Number);
     if (!brutos.includes(-1)) return "";
-    return `<br><span class="rdp-aviso"><i class="fa-solid fa-triangle-exclamation"></i> Aid com falha crítica: −1 no teste${this.artesao.dupla ? "; na Forja em Dupla o resultado do artesão cai um grau" : ""}.</span>`;
+    return `<br><span class="rdp-aviso"><i class="fa-solid fa-triangle-exclamation"></i> Aid com falha crítica: −1 no teste${this.artesao.dupla && regras().compassoDupla !== false ? "; na Forja em Dupla o resultado do artesão cai um grau" : ""}.</span>`;
   }
 
   /** O que o crítico dá, conforme a etapa (chassi, runa, consumível). */
@@ -960,7 +961,7 @@ export class CalculadoraForja extends ApplicationV2 {
     await ChatMessage.create({
       speaker: a.uuid ? ChatMessage.getSpeaker({ actor: fromUuidSync(a.uuid) }) : ChatMessage.getSpeaker(),
       content: `<div class="rdur-chat rdur-chat-forja"><h3><i class="fa-solid fa-fire-burner"></i> Forja: ${esc(this.titulo || "projeto")}</h3>
-        <p>Artesão: <b>${esc(a.nome || "—")}</b>${ajud.length ? ` · ${a.dupla ? "Parceiro" : "Ajudantes"}: <b>${ajud.map(h => esc(h.nome)).join(", ")}</b>` : ""}. ${a.dupla ? "<b>Forja em Dupla</b> (Aid crítico leva o sucesso a crítico). " : ""}Primeiro o ajudante rola o <b>Aid</b>, depois o artesão rola o teste. As rolagens são <b>às cegas</b>: só o Mestre vê o resultado.</p>
+        <p>Artesão: <b>${esc(a.nome || "—")}</b>${ajud.length ? ` · ${a.dupla ? "Parceiro" : "Ajudantes"}: <b>${ajud.map(h => esc(h.nome)).join(", ")}</b>` : ""}. ${a.dupla ? "<b>Forja em Dupla</b>${R.compassoDupla !== false ? " (Aid crítico leva o sucesso a crítico)" : ""}. " : ""}Primeiro o ajudante rola o <b>Aid</b>, depois o artesão rola o teste. As rolagens são <b>às cegas</b>: só o Mestre vê o resultado.</p>
         <ol>${linhas}</ol></div>`,
       flags: { [MOD]: { forja: { id, artesao: a.uuid, nome: a.nome, ajudantes: ajud,
         dupla: !!a.dupla, bonusTeste: Number(a.bonusTeste) || 0, testes, aids: {} } } }
@@ -1022,6 +1023,7 @@ const CAMPOS_REGRAS = [
   ["aidCd", "CD do Aid de ajudante comum: CD do teste + (padrão 0)"],
   ["aidCdDupla", "CD do Aid do parceiro na Forja em Dupla: CD do teste + (padrão −5)"],
   ["aidExtraDupla", "Aid do parceiro na Forja em Dupla: quanto soma no sucesso e no crítico (padrão +1)"],
+  ["compassoDupla", "Forja em Dupla: usar “No mesmo compasso” (Aid crítico leva o sucesso a crítico; Aid com falha crítica piora um grau)"],
   ["perdaPorPontoIns", "Falha crítica: perda a mais por ponto abaixo de (CD − 10), em fração dos insumos"],
   ["rankPorGrau.baixo", "Grau mínimo pelo material baixo (1 treinado … 4 lendário)"], ["rankPorGrau.padrao", "Grau mínimo pelo material padrão"], ["rankPorGrau.alto", "Grau mínimo pelo material alto"],
   ["cdRaridade.uncommon", "CD: + se incomum"], ["cdRaridade.rare", "CD: + se raro"], ["cdRaridade.unique", "CD: + se único"],
@@ -1044,6 +1046,7 @@ export class JanelaRegrasForja extends ApplicationV2 {
     const R = regras(), P = REGRAS_PADRAO, g = foundry.utils.getProperty;
     const linhas = CAMPOS_REGRAS.map(([k, rot]) => {
       const v = g(R, k), p = g(P, k);
+      if (typeof p === "boolean") return `<tr><th>${esc(rot)}</th><td><input type="checkbox" data-regra="${k}" ${v !== false ? "checked" : ""}></td><td class="rdp-de">${v !== p ? `padrão ${p ? "ligado" : "desligado"}` : ""}</td></tr>`;
       return `<tr><th>${esc(rot)}</th><td><input type="number" step="0.01" data-regra="${k}" value="${v}"></td><td class="rdp-de">${v !== p ? `padrão ${p}` : ""}</td></tr>`;
     }).join("");
     return `<div class="rdur-forja-corpo">
@@ -1061,7 +1064,7 @@ export class JanelaRegrasForja extends ApplicationV2 {
     conteudo.innerHTML = resultado;
     conteudo.querySelector('[data-acao="salvar"]').addEventListener("click", async () => {
       const novo = {};
-      conteudo.querySelectorAll("[data-regra]").forEach(el => foundry.utils.setProperty(novo, el.dataset.regra, Number(el.value)));
+      conteudo.querySelectorAll("[data-regra]").forEach(el => foundry.utils.setProperty(novo, el.dataset.regra, el.type === "checkbox" ? el.checked : Number(el.value)));
       await game.settings.set(MOD, "regrasForja", novo);
       ui.notifications.info("Regras de forja salvas.");
       this.render();
@@ -1139,7 +1142,7 @@ async function lerRolagemDaForja(msg) {
     if (calc) { calc.aids[t.chave] = somarAids(todos); calc.aidsBrutos ??= {}; calc.aidsBrutos[t.chave] = todos; calc.render(); }
     if (bonus === -1) await ChatMessage.create({
       whisper: ChatMessage.getWhisperRecipients("GM").map(u => u.id),
-      content: `<div class="rdur-chat"><i class="fa-solid fa-triangle-exclamation"></i> <b>Aid com falha crítica</b> em ${esc(t.nome)} (${esc(dados.ajudantes?.[vaga]?.nome ?? "ajudante")}): −1 no teste do artesão${dados.dupla ? ", e na <b>Forja em Dupla</b> o resultado do artesão cai um grau" : ""}.</div>`
+      content: `<div class="rdur-chat"><i class="fa-solid fa-triangle-exclamation"></i> <b>Aid com falha crítica</b> em ${esc(t.nome)} (${esc(dados.ajudantes?.[vaga]?.nome ?? "ajudante")}): −1 no teste do artesão${dados.dupla && regras().compassoDupla !== false ? ", e na <b>Forja em Dupla</b> o resultado do artesão cai um grau" : ""}.</div>`
     });
     return;
   }

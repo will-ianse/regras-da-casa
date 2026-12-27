@@ -7,6 +7,7 @@ test("Aid comum e Aid do parceiro", () => {
 test("no mesmo compasso", () => {
   assert.equal(g(2, 3), 3); assert.equal(g(2, 5), 3); assert.equal(g(2, 2), 2); assert.equal(g(1, 3), 1); assert.equal(g(0, 5), 0);
   assert.equal(g(3, -1), 2); assert.equal(g(2, -1), 1); assert.equal(g(1, -1), 0); assert.equal(g(0, -1), 0); assert.equal(g(1, 0), 1); assert.equal(g(2, undefined), 2);
+  assert.equal(g(2, 5, { compasso: false }), 2); assert.equal(g(2, -1, { compasso: false }), 2);
 });
 test("vários ajudantes, seletor e troca", () => {
   assert.equal(somarAids({ 0: 3, 1: -1 }), 2); assert.equal(somarAids({ 0: 1, 1: 2 }), 2); assert.equal(somarAids(), 0);
