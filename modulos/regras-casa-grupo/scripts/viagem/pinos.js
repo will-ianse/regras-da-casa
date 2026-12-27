@@ -25,14 +25,24 @@ export const buscaDe = (l) => norma([l.nome, ...outrosNomes(l)].join(" "));
 let desvio = null; export const desviarClique = (fn) => { desvio = fn; };
 export const lerPagina = (l) => { const p = l.pagina ? fromUuidSync(l.pagina) : null; return p && (game.user.isGM || p.testUserPermission?.(game.user, "OBSERVER")) ? p : null; };
 
+// ---- anotações presas aos lugares (parte do módulo da Cidade; sem ela, nada muda) ----
+const notas = () => game.modules.get(MODULO).api?.anotacoes ?? null, ondeDe = (s, l) => ({ k: "lugar", cena: s.id, id: l.id, nome: l.nome });
+export const notasDoLugar = (s, l) => l.cena ? 0 : notas()?.de(ondeDe(s, l)).length ?? 0;
+export const anotarLugar = (s, id) => { const l = dadosDe(s).lugares.find(x => x.id === id); return l && notas()?.abrir({ onde: ondeDe(s, l) }); };
+export const podeAnotar = () => !!notas();
+/** Os lugares que este usuário pode escolher ao anotar, de todos os mapas que ele vê; o mapa aberto primeiro. */
+export const lugaresAnotaveis = () => game.scenes.filter(s => temMapa(s) && podeIr(s)).sort((a, b) => (b.id === canvas.scene?.id) - (a.id === canvas.scene?.id)).flatMap(s => visiveis(dadosDe(s).lugares).filter(l => !l.cena).map(l => ({ cena: s.id, id: l.id, nome: l.nome, outros: outrosNomes(l), mapa: game.user.isGM ? s.name : s.navName || s.name })).sort((a, b) => a.nome.localeCompare(b.nome, "pt")));
+export const nomesDoLugar = (cena, id) => { const l = dadosDe(game.scenes.get(cena)).lugares.find(x => x.id === id); return l ? [l.nome, ...outrosNomes(l)] : []; };
+
 // ---- desenho -------------------------------------------------------------------------
 const texturas = new Map(); let c = null, dica = null, mudo = false;
 function glifo(icone) { const i = document.createElement("i"); i.className = icone.includes("fa-brands") ? icone : `fa-solid ${icone}`; i.style.cssText = "position:absolute;visibility:hidden"; document.body.append(i); const s = getComputedStyle(i, "::before"), r = { t: s.content.replace(/^["']|["']$/g, "").charAt(0), f: `${s.fontWeight || 900} 25px ${s.fontFamily}` }; i.remove(); return r; }
-function textura(tipo, cheio, oculto) {
-  const k = `${tipo}|${cheio}|${oculto}`; if (texturas.has(k)) return texturas.get(k); const p = PINOS[tipo], e = 2, cv = document.createElement("canvas"); cv.width = 56 * e; cv.height = 72 * e; const g = cv.getContext("2d"); g.scale(e, e);
+function textura(tipo, cheio, oculto, nota) {
+  const k = `${tipo}|${cheio}|${oculto}|${nota}`; if (texturas.has(k)) return texturas.get(k); const p = PINOS[tipo], e = 2, cv = document.createElement("canvas"); cv.width = 56 * e; cv.height = 72 * e; const g = cv.getContext("2d"); g.scale(e, e);
   g.beginPath(); g.moveTo(28, 68); g.bezierCurveTo(22, 54, 5, 44, 5, 27); g.arc(28, 27, 23, Math.PI, 0); g.bezierCurveTo(51, 44, 34, 54, 28, 68); g.closePath();
   g.fillStyle = oculto ? "#6d717b" : p.cor; g.fill(); g.lineWidth = 3.5; g.strokeStyle = "#17130d"; g.stroke(); g.beginPath(); g.arc(28, 27, 17.5, 0, 7); g.fillStyle = cheio ? "#fff8e6" : "rgba(23,19,13,.32)"; g.fill();
   const q = glifo(p.icone); g.font = q.f.replace("25px", "20px"); g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = cheio ? (oculto ? "#50545e" : p.cor) : "#fff8e6"; g.fillText(q.t, 28, 28);
+  if (nota) { g.beginPath(); g.arc(46, 10, 8.5, 0, 7); g.fillStyle = "#ffd257"; g.fill(); g.lineWidth = 2.5; g.stroke(); const n = glifo("fa-feather-pointed"); g.font = n.f.replace("25px", "10px"); g.fillStyle = "#17130d"; g.fillText(n.t, 46, 10.5); }
   const t = PIXI.Texture.from(cv); texturas.set(k, t); return t;
 }
 /** A seta de uma passagem: disco com a flecha virada para onde se vai. */
@@ -56,7 +66,7 @@ let sobre = null; const noMapa = (ev) => !ev?.target || ev.target === canvas.app
 window.addEventListener("pointermove", (ev) => { if (sobre && !noMapa(ev)) some(); }, { capture: true, passive: true });
 function mostra(l, sp) {
   if (l.cena) { const b = balao(), r = sp.getBounds(), q = canvas.app.view.getBoundingClientRect(), s = game.scenes.get(l.cena); b.innerHTML = `<b>${esc(l.nome)}</b><small>${s ? `Abre o mapa ${esc(game.user.isGM ? s.name : s.navName || s.name)}` : "O mapa foi apagado"}${l.oculto ? ", escondida dos jogadores" : ""}</small>${podeIr(s) ? `<em>Clique para ir${game.user.isGM ? ". Shift + clique leva todos" : ""}</em>` : ""}`; b.style.display = "block"; b.style.left = `${Math.max(6, Math.min(innerWidth - b.offsetWidth - 6, q.left + r.x + r.width / 2 - b.offsetWidth / 2))}px`; const c = q.top + r.y - b.offsetHeight - 8; b.style.top = `${c > 6 ? c : q.top + r.bottom + 8}px`; return; }
-  const b = balao(), p = lerPagina(l), r = sp.getBounds(), resumo = p?.getFlag(MODULO, "lugar")?.resumo; b.innerHTML = `<b>${esc(l.nome)}</b>${outrosNomes(l).length ? `<small>${esc(outrosNomes(l).join(", "))}</small>` : ""}<small>${esc(PINOS[tipoDoPino(l)].nome)}${l.oculto ? ", escondido dos jogadores" : ""}</small>${resumo ? `<p>${esc(resumo)}</p>` : ""}${p || destinos(canvas.scene, l).length ? `<em>${destinos(canvas.scene, l).length > 1 ? `Clique: ${destinos(canvas.scene, l).map(x => x.nome.toLowerCase()).join(", ")}` : p ? "Clique para ler" : "Clique para abrir"}</em>` : game.user.isGM ? "<em>Sem descrição. Clique para escrever</em>" : ""}`;
+  const b = balao(), p = lerPagina(l), r = sp.getBounds(), resumo = p?.getFlag(MODULO, "lugar")?.resumo; b.innerHTML = `<b>${esc(l.nome)}</b>${outrosNomes(l).length ? `<small>${esc(outrosNomes(l).join(", "))}</small>` : ""}<small>${esc(PINOS[tipoDoPino(l)].nome)}${l.oculto ? ", escondido dos jogadores" : ""}</small>${resumo ? `<p>${esc(resumo)}</p>` : ""}${notasDoLugar(canvas.scene, l) ? `<small><i class="fa-solid fa-feather-pointed"></i> ${notasDoLugar(canvas.scene, l)} ${notasDoLugar(canvas.scene, l) > 1 ? "anotações" : "anotação"}</small>` : ""}${p || destinos(canvas.scene, l).length ? `<em>${destinos(canvas.scene, l).length > 1 ? `Clique: ${destinos(canvas.scene, l).map(x => x.nome.toLowerCase()).join(", ")}` : p ? "Clique para ler" : "Clique para abrir"}</em>` : game.user.isGM ? "<em>Sem descrição. Clique para escrever</em>" : ""}${podeAnotar() ? "<em>Botão direito: anotar</em>" : ""}`;
   b.style.display = "block"; const q = canvas.app.view.getBoundingClientRect(), L = b.offsetWidth, A = b.offsetHeight; b.style.left = `${Math.max(6, Math.min(innerWidth - L - 6, q.left + r.x + r.width / 2 - L / 2))}px`; const cima = q.top + r.y - A - 8; b.style.top = `${cima > 6 ? cima : q.top + r.bottom + 8}px`;
 }
 const tamanho = () => { const z = canvas.stage.scale.x; return (z < 0.2 ? 24 : z < 0.35 ? 30 : 36) / 72 / z; };
@@ -64,12 +74,13 @@ export function apagarPinos() { some(); c?.destroy({ children: true }); c = null
 /** Refaz os pinos (mudou a cena, os lugares ou o filtro). */
 export function pintarPinos() {
   apagarPinos(); const s = canvas.scene; if (!canvas.ready || !s || !pinosLigados(s) || !euVejo()) return;
-  c = canvas.interface.addChild(new PIXI.Container()); c.zIndex = 9990; c.eventMode = mudo ? "none" : "passive"; c.sortableChildren = true; const k = tamanho();
+  c = canvas.interface.addChild(new PIXI.Container()); c.zIndex = 9990; c.eventMode = mudo ? "none" : "passive"; c.sortableChildren = true; const k = tamanho(), porLugar = notas()?.porChave() ?? {};
   for (const l of visiveis(dadosDe(s).lugares)) {
-    const tipo = tipoDoPino(l); if (filtro.has(tipo)) continue; const sp = c.addChild(new PIXI.Sprite(l.cena ? texturaSeta(l.seta, !!l.oculto) : textura(tipo, !!lerPagina(l), !!l.oculto)));
+    const tipo = tipoDoPino(l); if (filtro.has(tipo)) continue; const sp = c.addChild(new PIXI.Sprite(l.cena ? texturaSeta(l.seta, !!l.oculto) : textura(tipo, !!lerPagina(l), !!l.oculto, !!porLugar[`l:${s.id}.${l.id}`])));
     sp.anchor.set(0.5, l.cena ? 0.5 : 68 / 72); sp.position.set(l.x, l.y); sp.scale.set(k / 2); sp.zIndex = l.y; sp.eventMode = "static"; sp.cursor = "pointer"; sp.lugar = l.id; let baixou = null;
     const larga = () => { if (sp.destroyed) return; sp.zIndex = l.y; sp.tint = 0xffffff; }, entra = (e) => { if (sobre === larga || !noMapa(e.nativeEvent)) return; some(); sobre = larga; sp.zIndex = 1e7; sp.tint = 0xffe9b0; mostra(l, sp); };
     sp.on("pointerover", entra); sp.on("pointermove", entra); sp.on("pointerout", () => { if (sobre === larga) some(); });
+    let direito = null; sp.on("rightdown", (e) => { direito = [e.global.x, e.global.y]; }); sp.on("rightup", (e) => { const d = direito && Math.hypot(e.global.x - direito[0], e.global.y - direito[1]); direito = null; if (d === null || d >= 6 || l.cena || !podeAnotar()) return; some(); anotarLugar(s, l.id); });
     sp.on("pointerdown", (e) => { if (e.button) return; e.stopPropagation(); baixou = [e.global.x, e.global.y]; }); sp.on("pointerup", (e) => { if (!baixou) return; e.stopPropagation(); const d = Math.hypot(e.global.x - baixou[0], e.global.y - baixou[1]); baixou = null; if (d < 6) { some(); if (desvio?.(l)) return; if (l.cena) atravessar(l, e.shiftKey).catch(x => console.error("rotr | passagem", x)); else irAoLugar(s, l.id); } });
   }
 }
@@ -78,7 +89,9 @@ export function escalarPinos() { if (!c) return; some(); const k = tamanho() / 2
 const cadernoDe = (l) => { try { return game.modules.get(MODULO).api?.cidades?.doLugar?.([l.nome, ...outrosNomes(l)]) ?? null; } catch { return null; } };
 export function destinos(s, l) {
   const o = [], c = cadernoDe(l), m = l.mapa ? game.scenes.get(l.mapa) : null; if (lerPagina(l)) o.push({ nome: "Ler a descrição", icone: "fa-book-open", fazer: () => abrirPagina(lerPagina(l)) });
-  if (c) o.push({ nome: `Caderno da Cidade${norma(c.nome) === norma(l.nome) ? "" : `: ${c.nome}`}`, icone: "fa-city", fazer: () => game.modules.get(MODULO).api.cidades.abrirCaderno(c.id) }); if (podeIr(m)) o.push({ nome: "Ir para o mapa da cidade", icone: "fa-diamond-turn-right", fazer: (ev) => atravessar({ id: l.id, cena: l.mapa }, ev?.shiftKey) }); return o;
+  if (c) o.push({ nome: `Caderno da Cidade${norma(c.nome) === norma(l.nome) ? "" : `: ${c.nome}`}`, icone: "fa-city", fazer: () => game.modules.get(MODULO).api.cidades.abrirCaderno(c.id) }); if (podeIr(m)) o.push({ nome: "Ir para o mapa da cidade", icone: "fa-diamond-turn-right", fazer: (ev) => atravessar({ id: l.id, cena: l.mapa }, ev?.shiftKey) });
+  const n = notasDoLugar(s, l); if (n || !o.length && !game.user.isGM && podeAnotar()) o.push({ nome: n ? `Anotações (${n})` : "Anotar", icone: "fa-feather-pointed", fazer: () => anotarLugar(s, l.id) });
+  return o;
 }
 let menu = null; const fechaMenu = () => { menu?.remove(); menu = null; };
 /** Um destino só: abre direto. Mais de um: pergunta num menu ao lado do pino. */
@@ -116,8 +129,9 @@ export async function abrirLugar(s, id) {
   if (r === "vazio") return ui.notifications.warn("Solte uma página no campo primeiro."); if (typeof r === "string" && /^JournalEntry\./.test(r)) { let q = await fromUuid(r); if (q?.documentName === "JournalEntry") q = q.pages.contents.sort((a, b) => a.sort - b.sort)[0]; if (!q) return ui.notifications.warn("Não achei essa página."); await q.setFlag(MODULO, "lugar", { cena: s.id, id, resumo: q.getFlag(MODULO, "lugar")?.resumo ?? "" }); await ligar(s, id, q.uuid); return abrirPagina(q); }
 }
 /** Da página para o mapa: abre a cena e centraliza no pino. */
-export async function verNoMapa(p) {
-  const f = p?.getFlag(MODULO, "lugar"), s = f && game.scenes.get(f.cena); if (!s?.testUserPermission(game.user, "LIMITED") && !s?.isOwner) return ui.notifications.warn("O mapa deste lugar não está aberto para você."); if (canvas.scene?.id !== s.id) await s.view();
+export const verNoMapa = (p) => irAte(p?.getFlag(MODULO, "lugar")?.cena, p?.getFlag(MODULO, "lugar")?.id);
+export async function irAte(cena, id) {
+  const f = { cena, id }, s = game.scenes.get(cena); if (!s?.testUserPermission(game.user, "LIMITED") && !s?.isOwner) return ui.notifications.warn("O mapa deste lugar não está aberto para você."); if (canvas.scene?.id !== s.id) await s.view();
   const l = dadosDe(s).lugares.find(x => x.id === f.id); if (!l) return ui.notifications.warn("Este lugar não está mais no mapa."); await canvas.animatePan({ x: l.x, y: l.y, scale: Math.max(canvas.stage.scale.x, 0.5), duration: 500 }); return canvas.interface.createScrollingText?.({ x: l.x, y: l.y }, l.nome, { anchor: CONST.TEXT_ANCHOR_POINTS.TOP, fontSize: 60 });
 }
 

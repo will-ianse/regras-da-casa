@@ -41,7 +41,7 @@ export const PARTES = [
     dica: "Mapa de cada cidade com pinos, lista dos locais, pessoas e lojas de cada um; o Mestre libera local por local (Shift+U).",
     configs: [] },
   { id: "anotacoes", modulo: "regras-casa-cidade", nome: "Anotações do grupo", icone: "fa-feather-pointed",
-    dica: "Bloco de notas comum: cada jogador anota (todos veem ou só ele), com o nome de quem escreveu; o Mestre vê tudo (Shift+N).",
+    dica: "Bloco de notas comum: cada jogador anota (todos veem ou só ele), com o nome de quem escreveu; o Mestre vê tudo (Shift+N). A anotação pode ficar presa a um pino do mapa de viagem ou a um dia do calendário.",
     configs: [] },
   { id: "caderno", modulo: "regras-casa-cidade", nome: "Caderno dos personagens", icone: "fa-book-bookmark",
     dica: "Um lugar só para os jogadores: cartas, bilhetes, símbolos, mapas e objetos que receberam, e mais os lugares, as pessoas e as missões que já conhecem. O Mestre solta um diário e escolhe quem lê.",

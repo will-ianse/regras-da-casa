@@ -56,3 +56,13 @@ test("autores com contagem", () => {
   const l = [{ autor: "a" }, { autor: "a" }, { autor: "b" }];
   assert.deepEqual(autores(l), [{ id: "a", n: 2 }, { id: "b", n: 1 }]);
 });
+
+test("anotação presa a lugar ou data", async () => {
+  const { lerOnde, chaveOnde, separar } = await import("../../modulos/regras-casa-cidade/scripts/anotacoes/regras.js");
+  assert.equal(lerOnde({ k: "data", iso: "ontem" }), null); assert.equal(lerOnde({ k: "lugar", cena: "a" }), null);
+  const t = { k: "lugar", cena: "c", id: "t", nome: "Triboar" }, d1 = { k: "data", iso: "0835-01-05" }, d2 = { k: "data", iso: "2026-01-05" };
+  assert.equal(notaNova("x", "oi", "todos", { onde: t }).onde.nome, "Triboar"); assert.ok(!("onde" in notaNova("x", "oi")));
+  const l = [{ id: "1", criado: 1, onde: t }, { id: "2", criado: 2 }, { id: "3", criado: 3, onde: d1 }, { id: "4", criado: 4, onde: d2 }, { id: "5", criado: 5, onde: t }], s = separar(l);
+  assert.deepEqual([s.gerais.length, s.lugares.length, s.lugares[0].notas.map(n => n.id).join(), s.datas.map(x => x.onde.iso).join()], [1, 1, "5,1", "2026-01-05,0835-01-05"]);
+  assert.equal(filtrar(l, { onde: chaveOnde(t) }).length, 2); assert.equal(filtrar(l, { busca: "triboar", extra: (o) => o.nome ?? "" }).length, 2);
+});

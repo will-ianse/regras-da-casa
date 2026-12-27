@@ -15,9 +15,25 @@ export function lerNotas(json) {
   } catch { return {}; }
 }
 
-export function notaNova(id, texto, vis = "todos", { titulo = "", personagem = "", agora = Date.now() } = {}) {
+export function notaNova(id, texto, vis = "todos", { titulo = "", personagem = "", onde = null, agora = Date.now() } = {}) {
+  const o = lerOnde(onde);
   return { id, titulo: String(titulo ?? "").trim(), texto: String(texto ?? "").trim(), vis: VIS[vis] ? vis : "todos",
-    personagem, criado: agora, editado: 0 };
+    personagem, criado: agora, editado: 0, ...(o ? { onde: o } : {}) };
+}
+
+/** Onde a anotação está presa: { k: "lugar", cena, id, nome } (pino do mapa) ou { k: "data", iso }. Outra coisa = nenhuma. */
+export function lerOnde(o) {
+  if (o?.k === "lugar" && o.cena && o.id) return { k: "lugar", cena: String(o.cena), id: String(o.id), nome: String(o.nome ?? "").slice(0, 120) };
+  if (o?.k === "data" && /^-?\d{4,}-\d\d-\d\d$/.test(o.iso ?? "")) return { k: "data", iso: o.iso };
+  return null;
+}
+export const chaveOnde = (o) => !o ? "" : o.k === "lugar" ? `l:${o.cena}.${o.id}` : `d:${o.iso}`;
+/** Gerais de um lado; as presas a lugares e datas agrupadas. nomeDe(onde) dá o título do grupo. */
+export function separar(lista, nomeDe = (o) => o.nome ?? o.iso) {
+  const gerais = [], g = new Map();
+  for (const n of lista) { const k = chaveOnde(n.onde); if (!k) { gerais.push(n); continue; } if (!g.has(k)) g.set(k, { chave: k, onde: n.onde, nome: nomeDe(n.onde), notas: [] }); g.get(k).notas.push(n); }
+  const l = [...g.values()]; for (const x of l) x.notas.sort((a, b) => (b.criado ?? 0) - (a.criado ?? 0));
+  return { gerais, lugares: l.filter(x => x.onde.k === "lugar").sort((a, b) => a.nome.localeCompare(b.nome, "pt")), datas: l.filter(x => x.onde.k === "data").sort((a, b) => b.onde.iso.localeCompare(a.onde.iso)) };
 }
 
 /** Junta as anotações de todos os usuários que este usuário pode ver. */
@@ -33,12 +49,13 @@ export function visiveis(usuarios, eu, gm) {
   return out;
 }
 
-export function filtrar(lista, { autor = "", minhas = false, eu = "", privadas = false, busca = "" } = {}) {
+export function filtrar(lista, { autor = "", minhas = false, eu = "", privadas = false, busca = "", onde = "", extra = () => "" } = {}) {
   return lista.filter(n => {
     if (autor && n.autor !== autor) return false;
     if (minhas && n.autor !== eu) return false;
     if (privadas && n.vis !== "eu") return false;
-    if (busca && !combinaPalavras(`${n.titulo ?? ""} ${n.texto ?? ""} ${n.personagem ?? ""}`, busca)) return false;
+    if (onde && chaveOnde(n.onde) !== onde) return false;
+    if (busca && !combinaPalavras(`${n.titulo ?? ""} ${n.texto ?? ""} ${n.personagem ?? ""} ${n.onde ? extra(n.onde) : ""}`, busca)) return false;
     return true;
   });
 }

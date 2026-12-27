@@ -7,14 +7,14 @@
 
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { trechos } from "../../../rotr-sistemas-casa/scripts/diario/marcar.js";
-import { VIS, lerNotas, notaNova, visiveis, filtrar, agruparPorDia, autores } from "./regras.js";
+import { VIS, notaNova, filtrar, agruparPorDia, autores, lerOnde, chaveOnde, separar } from "./regras.js";
+import { notasDe, minhasVisiveis, nomeOnde, extraOnde, mapaDe, podeIr, ir, escolherOnde } from "./onde.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const h = (s) => foundry.utils.escapeHTML(String(s ?? ""));
 const TE = () => foundry.applications.ux.TextEditor.implementation;
 const FLAG = "anotacoes";
 
-const notasDe = (u) => lerNotas(u?.getFlag(MODULO, FLAG));
 async function gravarNotas(usuario, fn) {
   const notas = notasDe(usuario);
   fn(notas);
@@ -36,14 +36,15 @@ function gravarRascunho(r) { try { r ? localStorage.setItem(chaveRascunho(), JSO
 export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(options = {}) {
     super(options);
-    this.filtro = { autor: "", minhas: false, privadas: false, busca: "" };
+    this.filtro = { autor: "", minhas: false, privadas: false, busca: "", onde: null };
+    this.abertos = new Set(); // "lugares", "datas" e cada grupo que a pessoa abriu
     this.ordem = "novas";
-    this.rascunho = { titulo: "", texto: "", vis: "todos" };
+    this.rascunho = { titulo: "", texto: "", vis: "todos", onde: null };
     this.editando = null;
     this.edicao = null;
     const g = lerRascunho();
     if (g) {
-      this.rascunho = { titulo: String(g.titulo ?? ""), texto: String(g.texto ?? ""), vis: g.vis === "eu" ? "eu" : "todos" };
+      this.rascunho = { titulo: String(g.titulo ?? ""), texto: String(g.texto ?? ""), vis: g.vis === "eu" ? "eu" : "todos", onde: lerOnde(g.onde) };
       if (g.editando && notasDe(game.user)[g.editando]) { this.editando = g.editando; this.edicao = String(g.edicao ?? ""); }
     }
     window.addEventListener("pagehide", () => this.guardar());
@@ -65,7 +66,7 @@ export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
       anotar: JanelaAnotacoes.#anotar, editar: JanelaAnotacoes.#editar, salvar: JanelaAnotacoes.#salvar,
       cancelar: JanelaAnotacoes.#cancelar, vis: JanelaAnotacoes.#vis, apagar: JanelaAnotacoes.#apagar,
       autor: JanelaAnotacoes.#autor, minhas: JanelaAnotacoes.#minhas, privadas: JanelaAnotacoes.#privadas,
-      ordem: JanelaAnotacoes.#ordem, limpar: JanelaAnotacoes.#limpar, visNova: JanelaAnotacoes.#visNova, descartar: JanelaAnotacoes.#descartar
+      ordem: JanelaAnotacoes.#ordem, limpar: JanelaAnotacoes.#limpar, visNova: JanelaAnotacoes.#visNova, onde: JanelaAnotacoes.#onde, soltar: JanelaAnotacoes.#soltar, soDaqui: JanelaAnotacoes.#soDaqui, ir: JanelaAnotacoes.#ir, prender: JanelaAnotacoes.#prender, descartar: JanelaAnotacoes.#descartar
     }
   };
 
@@ -73,13 +74,11 @@ export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
 
   async _prepareContext() {
     const gm = game.user.isGM, eu = game.user.id;
-    const usuarios = game.users.map(u => ({ id: u.id, notas: notasDe(u) }));
-    const todas = visiveis(usuarios, eu, gm);
-    const lista = filtrar(todas, { ...this.filtro, eu });
-    const grupos = [];
-    for (const g of agruparPorDia(lista, this.ordem)) {
+    const todas = minhasVisiveis(), so = this.filtro.onde;
+    const lista = filtrar(todas, { ...this.filtro, eu, onde: chaveOnde(so), extra: extraOnde });
+    const pronta = async (l) => {
       const notas = [];
-      for (const n of g.notas) {
+      for (const n of l) {
         const u = game.users.get(n.autor);
         const ator = u?.character;
         const minha = n.autor === eu;
@@ -89,18 +88,27 @@ export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
           img: ator?.img || u?.avatar || "icons/svg/mystery-man.svg", cor: corDe(u), hora: hora(n.criado),
           editadoEm: n.editado ? `${new Date(n.editado).toLocaleDateString("pt-BR")} ${hora(n.editado)}` : "",
           editando: this.editando === n.id, edicao: this.editando === n.id ? (this.edicao ?? n.texto) : "",
+          quando: n.onde ? new Date(n.criado).toLocaleDateString("pt-BR") : "", presa: !!n.onde,
           html: this.editando === n.id ? "" : await TE().enrichHTML(textoHTML(n.texto), { secrets: false })
         });
       }
-      grupos.push({ dia: dataLonga(g.dia), notas });
+      return notas;
+    };
+    const s = separar(lista, nomeOnde), abre = !!(this.filtro.busca || so || this.filtro.autor || this.filtro.minhas || this.filtro.privadas), grupos = [], presas = [];
+    for (const g of agruparPorDia(s.gerais, this.ordem)) grupos.push({ dia: dataLonga(g.dia), notas: await pronta(g.notas) });
+    for (const [id, nome, icone, l] of [["lugares", "Lugares", "fa-map-pin", s.lugares], ["datas", "Datas", "fa-calendar-day", s.datas]]) {
+      if (!l.length) continue; const gs = [];
+      for (const g of l) gs.push({ chave: g.chave, nome: g.nome, mapa: mapaDe(g.onde), n: g.notas.length, ir: podeIr(g.onde), aberto: abre || this.abertos.has(g.chave) || g.notas.some(n => n.id === this.editando), dica: g.onde.k === "data" ? "Abrir o calendário neste dia" : "Ver no mapa", notas: await pronta(g.notas) });
+      presas.push({ id, nome, icone, n: l.reduce((a, g) => a + g.notas.length, 0), aberto: abre || this.abertos.has(id) || gs.some(g => g.notas.some(n => n.editando)), grupos: gs });
     }
+    this.ondes = Object.fromEntries([...s.lugares, ...s.datas].map(g => [g.chave, g.onde])); this.abrindo = abre;
     const chips = autores(todas).map(({ id, n }) => {
       const u = game.users.get(id);
       return { id, n, nome: u?.character?.name || u?.name || "?", cor: corDe(u), ativo: this.filtro.autor === id };
     });
     return {
-      gm, grupos, chips, filtro: this.filtro, ordem: this.ordem, total: todas.length, mostradas: lista.length,
-      algumFiltro: !!(this.filtro.autor || this.filtro.minhas || this.filtro.privadas || this.filtro.busca),
+      gm, grupos, presas, so: so ? { nome: nomeOnde(so) } : null, ondeNova: this.rascunho.onde ? nomeOnde(this.rascunho.onde) : "", nada: !grupos.length && !presas.length, chips, filtro: this.filtro, ordem: this.ordem, total: todas.length, mostradas: lista.length,
+      algumFiltro: !!(so || this.filtro.autor || this.filtro.minhas || this.filtro.privadas || this.filtro.busca),
       rascunho: this.rascunho, visNomes: VIS, privadaNova: this.rascunho.vis === "eu",
       quem: game.user.character?.name ? `${game.user.character.name} (${game.user.name})` : game.user.name
     };
@@ -113,6 +121,7 @@ export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
     this.#marcarRascunho();
     if (this._ligadoEm === el) return;
     this._ligadoEm = el;
+    el.addEventListener("toggle", (ev) => { const k = ev.target.dataset?.abre; if (k && !this.abrindo) this.abertos[ev.target.open ? "add" : "delete"](k); }, true);
     el.addEventListener("focusout", (ev) => {
       if (!this._pendente || el.contains(ev.relatedTarget)) return;
       this._pendente = false;
@@ -179,18 +188,35 @@ export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
     const texto = this.rascunho.texto.trim();
     if (!texto) return ui.notifications.warn("Escreva alguma coisa antes de anotar.");
     const n = notaNova(foundry.utils.randomID(12), texto, this.rascunho.vis,
-      { titulo: this.rascunho.titulo, personagem: game.user.character?.name ?? "" });
+      { titulo: this.rascunho.titulo, personagem: game.user.character?.name ?? "", onde: this.rascunho.onde });
     await gravarNotas(game.user, (notas) => { notas[n.id] = n; });
-    this.rascunho = { titulo: "", texto: "", vis: this.rascunho.vis }; this.guardar();
+    if (n.onde) { this.abertos.add(n.onde.k === "data" ? "datas" : "lugares"); this.abertos.add(chaveOnde(n.onde)); }
+    this.rascunho = { titulo: "", texto: "", vis: this.rascunho.vis, onde: this.filtro.onde }; this.guardar();
     this.render();
   }
 
   static async #descartar() {
     const ok = await foundry.applications.api.DialogV2.confirm({ window: { title: "Descartar o rascunho?" }, content: "<p>O que você escreveu e ainda não anotou será apagado.</p>", rejectClose: false });
-    if (!ok) return; this.rascunho = { titulo: "", texto: "", vis: this.rascunho.vis }; this.guardar(); this.render();
+    if (!ok) return; this.rascunho = { titulo: "", texto: "", vis: this.rascunho.vis, onde: this.filtro.onde }; this.guardar(); this.render();
   }
 
   static #visNova() { this.rascunho.vis = this.rascunho.vis === "eu" ? "todos" : "eu"; this.guardar(); this.render(); }
+
+  static async #onde() { const o = await escolherOnde(this.rascunho.onde); if (o === undefined) return; this.rascunho.onde = o; this.guardar(); this.render(); }
+  static #soltar() { this.rascunho.onde = null; this.guardar(); this.render(); }
+  static #soDaqui(ev, alvo) { ev.preventDefault(); const o = this.ondes?.[alvo.dataset.chave]; if (o) this.focar(o); }
+  static #ir(ev, alvo) { ev.preventDefault(); const o = this.ondes?.[alvo.dataset.chave] ?? this.filtro.onde; if (o) ir(o); }
+  /** Muda onde uma anotação minha está presa. */
+  static async #prender(ev, alvo) {
+    const id = alvo.dataset.id, n = notasDe(game.user)[id]; if (!n) return; const o = await escolherOnde(lerOnde(n.onde)); if (o === undefined) return;
+    await gravarNotas(game.user, (notas) => { if (!notas[id]) return; if (o) notas[id].onde = o; else delete notas[id].onde; }); this.render();
+  }
+  /** Mostra só as anotações de um lugar ou dia, e a próxima já nasce presa ali. */
+  focar(onde) {
+    const o = lerOnde(onde); this.filtro = { autor: "", minhas: false, privadas: false, busca: "", onde: o };
+    if (chaveOnde(this.rascunho.onde) !== chaveOnde(o)) { if (this.rascunho.texto.trim()) ui.notifications.info("Você tem um rascunho começado em outro lugar. Anote ou descarte antes de escrever aqui."); else this.rascunho.onde = o; }
+    return this.render({ force: true });
+  }
 
   static #editar(ev, alvo) {
     const n = notasDe(game.user)[alvo.dataset.id];
@@ -232,12 +258,13 @@ export class JanelaAnotacoes extends HandlebarsApplicationMixin(ApplicationV2) {
   static #minhas() { this.filtro.minhas = !this.filtro.minhas; this.render(); }
   static #privadas() { this.filtro.privadas = !this.filtro.privadas; this.render(); }
   static #ordem() { this.ordem = this.ordem === "novas" ? "antigas" : "novas"; this.render(); }
-  static #limpar() { this.filtro = { autor: "", minhas: false, privadas: false, busca: "" }; this.render(); }
+  static #limpar() { if (this.filtro.onde && !this.rascunho.texto.trim()) this.rascunho.onde = null; this.filtro = { autor: "", minhas: false, privadas: false, busca: "", onde: null }; this.render(); }
 }
 
 let janela = null;
-export function abrirAnotacoes() {
-  janela ??= new JanelaAnotacoes();
+export function abrirAnotacoes({ onde = null } = {}) {
+  janela ??= new JanelaAnotacoes(); if (lerOnde(onde)) return janela.focar(onde);
+  if (!janela.rendered && janela.filtro.onde) { janela.filtro.onde = null; if (!janela.rascunho.texto.trim()) janela.rascunho.onde = null; }
   return janela.render({ force: true });
 }
 /** Redesenha se a janela estiver aberta e ninguém estiver no meio de uma edição. */

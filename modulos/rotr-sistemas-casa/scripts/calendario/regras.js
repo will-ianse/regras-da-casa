@@ -34,7 +34,7 @@ export function ler(iso, mundo, dif = 0) {
   return { ano: p.ano + dif, mes: p.mes, dia: p.dia, festa: null, texto: `${M.dias ? `${M.dias[s]}, ` : `${NOSSOS_DIAS[s]}, `}${p.dia} de ${M.meses[p.mes - 1]} de ${p.ano + dif}`, nosso };
 }
 /** Data digitada no mundo → dia. Fora do mês, devolve null. */
-export function escrever(mundo, ano, mes, dia, dif = 0) { const a = ano - dif; if (mundo === "faerun") return deFaerun(a, mes, dia); return dia >= 1 && dia <= diasNoMes(a, mes) ? `${String(a).padStart(4, "0")}-${p2(mes)}-${p2(dia)}` : null; }
+export function escrever(mundo, ano, mes, dia, dif = 0) { const a = ano - dif; if (!Number.isInteger(a) || a < 0 || a > 9998) return null; if (mundo === "faerun") return deFaerun(a, mes, dia); return dia >= 1 && dia <= diasNoMes(a, mes) ? `${String(a).padStart(4, "0")}-${p2(mes)}-${p2(dia)}` : null; }
 /** Os dias de um mês do mundo, com os vazios do começo da semana (null). colunas: 7, ou 10 em Faerûn. */
 export function grade(mundo, ano, mes) {
   if (mundo === "faerun") { const l = ANOS[+bissexto(ano)].map((x, i) => [x, i]).filter(([x]) => x.mes === mes).map(([, i]) => mais(`${String(ano).padStart(4, "0")}-01-01`, i)); return { colunas: 10, dias: l }; }

@@ -1,4 +1,28 @@
 <div class="an">
+{{#*inline "nota"}}
+      <article class="an-nota {{#if privada}}privada{{/if}} {{#if minha}}minha{{/if}}" style="--cor:{{cor}}">
+        <header>
+          <img src="{{img}}" alt="">
+          <span class="an-autor"><b>{{#if personagem}}{{personagem}}{{else}}{{autorNome}}{{/if}}</b>{{#if personagem}} <small>({{autorNome}})</small>{{/if}}</span>
+          <span class="an-hora">{{#if quando}}{{quando}} {{/if}}{{hora}}{{#if editadoEm}} <i class="fa-solid fa-pen" data-tooltip="Editada em {{editadoEm}}"></i>{{/if}}</span>
+          {{#if privada}}<i class="fa-solid fa-lock an-cadeado" data-tooltip="Só o autor e o Mestre veem"></i>{{/if}}
+          <span class="an-esp"></span>
+          {{#if minha}}{{#unless editando}}
+            <a data-action="vis" data-id="{{id}}" data-tooltip="{{#if privada}}Privada — clique para todos verem{{else}}Todos veem — clique para deixar só sua{{/if}}"><i class="fa-solid {{#if privada}}fa-lock{{else}}fa-users{{/if}}"></i></a>
+            <a data-action="prender" data-id="{{id}}" data-tooltip="{{#if presa}}Mudar de lugar ou dia, ou soltar{{else}}Prender a um lugar do mapa ou a um dia{{/if}}"><i class="fa-solid fa-thumbtack"></i></a>
+            <a data-action="editar" data-id="{{id}}" data-tooltip="Editar"><i class="fa-solid fa-pen"></i></a>
+          {{/unless}}{{/if}}
+          {{#if podeApagar}}{{#unless editando}}<a data-action="apagar" data-id="{{id}}" data-autor="{{autor}}" data-tooltip="Apagar"><i class="fa-solid fa-trash"></i></a>{{/unless}}{{/if}}
+        </header>
+        {{#if titulo}}<h4 class="an-titulo">{{titulo}}</h4>{{/if}}
+        {{#if editando}}
+          <textarea name="edicao" rows="5">{{edicao}}</textarea>
+          <div class="an-nova-pe"><span class="an-esp"></span><button type="button" data-action="cancelar">Cancelar</button><button type="button" data-action="salvar" class="an-principal"><i class="fa-solid fa-floppy-disk"></i> Salvar</button></div>
+        {{else}}
+          <div class="an-texto">{{{html}}}</div>
+        {{/if}}
+      </article>
+{{/inline}}
   <section class="an-nova">
     <div class="an-nova-topo">
       <span class="an-quem"><i class="fa-solid fa-feather-pointed"></i> {{quem}}</span>
@@ -9,6 +33,7 @@
       <button type="button" data-action="visNova" class="an-vis {{#if privadaNova}}privada{{/if}}" data-tooltip="Clique para trocar">
         {{#if privadaNova}}<i class="fa-solid fa-lock"></i> {{visNomes.eu}}{{else}}<i class="fa-solid fa-users"></i> {{visNomes.todos}}{{/if}}
       </button>
+      {{#if ondeNova}}<span class="an-onde"><i class="fa-solid fa-thumbtack"></i> <a data-action="onde" data-tooltip="Clique para trocar">{{ondeNova}}</a> <a data-action="soltar" data-tooltip="Deixar geral" aria-label="Deixar geral"><i class="fa-solid fa-xmark"></i></a></span>{{else}}<button type="button" data-action="onde" data-tooltip="Num pino do mapa ou num dia do calendário"><i class="fa-solid fa-thumbtack"></i> Lugar ou data</button>{{/if}}
       <span class="an-esp"></span>
       <span class="an-rascunho" hidden><i class="fa-solid fa-floppy-disk"></i> rascunho guardado, ainda não anotado · <a data-action="descartar">descartar</a></span>
       <button type="button" data-action="anotar" class="an-principal"><i class="fa-solid fa-pen-nib"></i> Anotar</button>
@@ -23,37 +48,22 @@
     {{#if chips.length}}<div class="an-chips">
       {{#each chips}}<a class="an-chip {{#if ativo}}ativo{{/if}}" data-action="autor" data-id="{{id}}" style="--cor:{{cor}}">{{nome}} <small>{{n}}</small></a>{{/each}}
     </div>{{/if}}
+    {{#if so}}<p class="an-contagem an-so"><i class="fa-solid fa-thumbtack"></i> Só de <b>{{so.nome}}</b> · <a data-action="ir">ver lá</a></p>{{/if}}
     {{#if algumFiltro}}<p class="an-contagem">{{mostradas}} de {{total}} · <a data-action="limpar">limpar filtros</a></p>{{/if}}
   </section>
 
   <section class="an-lista">
+    {{#each presas}}<details class="an-presas" data-abre="{{id}}" {{#if aberto}}open{{/if}}><summary><i class="fa-solid {{icone}}"></i> {{nome}} <small>{{n}}</small></summary>
+      {{#each grupos}}<details class="an-grupo" data-abre="{{chave}}" {{#if aberto}}open{{/if}}><summary><b>{{nome}}</b> <small>{{#if mapa}}{{mapa}}, {{/if}}{{n}}</small><span class="an-esp"></span><a data-action="soDaqui" data-chave="{{chave}}" data-tooltip="Anotar aqui"><i class="fa-solid fa-feather-pointed"></i></a>{{#if ir}}<a data-action="ir" data-chave="{{chave}}" data-tooltip="{{dica}}"><i class="fa-solid fa-location-crosshairs"></i></a>{{/if}}</summary>
+        {{#each notas}}{{> nota}}{{/each}}
+      </details>{{/each}}
+    </details>{{/each}}
     {{#each grupos}}
       <h3 class="an-dia">{{dia}}</h3>
       {{#each notas}}
-      <article class="an-nota {{#if privada}}privada{{/if}} {{#if minha}}minha{{/if}}" style="--cor:{{cor}}">
-        <header>
-          <img src="{{img}}" alt="">
-          <span class="an-autor"><b>{{#if personagem}}{{personagem}}{{else}}{{autorNome}}{{/if}}</b>{{#if personagem}} <small>({{autorNome}})</small>{{/if}}</span>
-          <span class="an-hora">{{hora}}{{#if editadoEm}} <i class="fa-solid fa-pen" data-tooltip="Editada em {{editadoEm}}"></i>{{/if}}</span>
-          {{#if privada}}<i class="fa-solid fa-lock an-cadeado" data-tooltip="Só o autor e o Mestre veem"></i>{{/if}}
-          <span class="an-esp"></span>
-          {{#if minha}}{{#unless editando}}
-            <a data-action="vis" data-id="{{id}}" data-tooltip="{{#if privada}}Privada — clique para todos verem{{else}}Todos veem — clique para deixar só sua{{/if}}"><i class="fa-solid {{#if privada}}fa-lock{{else}}fa-users{{/if}}"></i></a>
-            <a data-action="editar" data-id="{{id}}" data-tooltip="Editar"><i class="fa-solid fa-pen"></i></a>
-          {{/unless}}{{/if}}
-          {{#if podeApagar}}{{#unless editando}}<a data-action="apagar" data-id="{{id}}" data-autor="{{autor}}" data-tooltip="Apagar"><i class="fa-solid fa-trash"></i></a>{{/unless}}{{/if}}
-        </header>
-        {{#if titulo}}<h4 class="an-titulo">{{titulo}}</h4>{{/if}}
-        {{#if editando}}
-          <textarea name="edicao" rows="5">{{edicao}}</textarea>
-          <div class="an-nova-pe"><span class="an-esp"></span><button type="button" data-action="cancelar">Cancelar</button><button type="button" data-action="salvar" class="an-principal"><i class="fa-solid fa-floppy-disk"></i> Salvar</button></div>
-        {{else}}
-          <div class="an-texto">{{{html}}}</div>
-        {{/if}}
-      </article>
+      {{> nota}}
       {{/each}}
-    {{else}}
-      <p class="an-vazio">{{#if algumFiltro}}Nada com esses filtros.{{else}}Nenhuma anotação ainda. Escreva a primeira aí em cima!{{/if}}</p>
     {{/each}}
+    {{#if nada}}<p class="an-vazio">{{#if so}}Nada anotado aqui ainda.{{else if algumFiltro}}Nada com esses filtros.{{else}}Nenhuma anotação ainda. Escreva a primeira aí em cima!{{/if}}</p>{{/if}}
   </section>
 </div>

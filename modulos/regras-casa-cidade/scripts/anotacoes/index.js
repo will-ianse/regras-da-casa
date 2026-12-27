@@ -5,6 +5,7 @@
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 import { abrirAnotacoes, redesenharAnotacoes } from "./janela.js";
+import { de, porChave } from "./onde.js";
 
 export function registrarAnotacoesInit() {
   if (!ligada("anotacoes")) return;
@@ -18,9 +19,9 @@ export function registrarAnotacoesInit() {
 export function registrarAnotacoesReady() {
   // alguém anotou, editou ou apagou: redesenha o bloco aberto
   Hooks.on("updateUser", (u, mudou) => {
-    if (foundry.utils.hasProperty(mudou, `flags.${MODULO}.anotacoes`)) redesenharAnotacoes();
+    if (foundry.utils.hasProperty(mudou, `flags.${MODULO}.anotacoes`)) { redesenharAnotacoes(); Hooks.callAll("rotrAnotacoes"); } // o calendário e o mapa mostram as deles
   });
-  return { abrir: abrirAnotacoes };
+  return { abrir: abrirAnotacoes, de, porChave };
 }
 
 Hooks.on("getSceneControlButtons", (controles) => {

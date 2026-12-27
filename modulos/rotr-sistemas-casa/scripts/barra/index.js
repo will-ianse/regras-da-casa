@@ -4,6 +4,7 @@
 // =============================================================================
 import { MODULO } from "../essencia/config.js";
 import { confirmarRecarregar, escolherPartes } from "../partes.js";
+import { abrirCopia } from "../copia/index.js";
 import { abrirGuiaIA } from "../guia-ia/janela.js";
 import { ordenar, mover, SO_MESTRE, IMAGENS } from "./regras.js";
 const h = (t) => foundry.utils.escapeHTML(String(t ?? ""));
@@ -21,7 +22,7 @@ export function registrarBarraInit() {
   Hooks.on("renderSceneControls", (app) => setTimeout(() => porBotao(app.element ?? document), 0));
 }
 /** Linhas fixas do Mestre no painel. */
-const FIXAS = [["_partes", "fa-toggle-on", "Ligar e desligar partes", "Cada parte com os ajustes dela, separada por módulo", () => escolherPartes()], ["_guiaIA", "fa-robot", "Guia para a IA", "Instruções prontas para uma IA escrever NPCs, missões, lojas, diários…", () => abrirGuiaIA()], ["_recarregar", "fa-rotate", "Recarregar jogadores", "Escolha quais jogadores recarregam a página", () => confirmarRecarregar()]];
+const FIXAS = [["_partes", "fa-toggle-on", "Ligar e desligar partes", "Cada parte com os ajustes dela, separada por módulo", () => escolherPartes()], ["_guiaIA", "fa-robot", "Guia para a IA", "Instruções prontas para uma IA escrever NPCs, missões, lojas, diários…", () => abrirGuiaIA()], ["_copia", "fa-floppy-disk", "Cópia de segurança", "Baixar o que os módulos guardam, ou trazer de volta", () => abrirCopia()], ["_recarregar", "fa-rotate", "Recarregar jogadores", "Escolha quais jogadores recarregam a página", () => confirmarRecarregar()]];
 /** Registrado por último, para pegar os botões que os outros módulos da família já puseram. */
 export function registrarBarraReady() {
   Hooks.on("getSceneControlButtons", (c) => {
