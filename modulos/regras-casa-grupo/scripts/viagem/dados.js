@@ -17,7 +17,7 @@ export const areaDa = (s) => { const d = s.dimensions; return { x: d.sceneX, y: 
 export const visiveis = (l) => game.user.isGM ? l : l.filter(x => !x.oculto);
 let pronto = null; // { chave, m }
 export function mapaPronto(s) {
-  const d = dadosDe(s), chave = `${s.id}|${JSON.stringify([d.base, d.regioes, d.caminhos, d.grade?.d])}`;
+  const d = dadosDe(s), chave = `${s.id}|${JSON.stringify([d.base, d.regioes, d.caminhos, d.grade?.d])}|${Object.values(TERRENOS).map(t => t.fator).join()}`;
   if (pronto?.chave !== chave) pronto = { chave, m: preparar({ area: areaDa(s), regioes: d.regioes, grade: d.grade, caminhos: visiveis(d.caminhos), base: d.base in TERRENOS ? d.base : "planicie" }) };
   return pronto.m;
 }

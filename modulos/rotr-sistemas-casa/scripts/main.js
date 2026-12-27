@@ -16,10 +16,11 @@ import { registrarGuiaIA, abrirGuiaIA } from "./guia-ia/janela.js";
 import { registrarOlharInit } from "./olhar/index.js";
 import { registrarSelecaoReady } from "./chat/selecionar.js";
 import { registrarCalendarioInit, registrarCalendarioReady } from "./calendario/index.js";
+import { registrarRegrasInit, registrarRegrasReady } from "./regras-mesa/index.js";
 import { registrarDestaqueInit, registrarDestaqueReady } from "./destaque/index.js";
 
 Hooks.once("init", () => {
-  registrarPartes(); registrarZoom(); registrarNovidades(); registrarMestresInit(); registrarBarraInit(); registrarGuiaIA();
+  registrarPartes(); registrarZoom(); registrarNovidades(); registrarMestresInit(); registrarBarraInit(); registrarGuiaIA(); registrarRegrasInit();
   if (ligada("registro")) registrarRegistroInit();
   if (ligada("destaque")) registrarDestaqueInit();
   if (ligada("voz")) registrarVozInit();
@@ -36,6 +37,7 @@ Hooks.once("ready", () => {
   if (ligada("destaque")) api.destaque = registrarDestaqueReady();
   if (ligada("voz")) api.voz = registrarVozReady();
   if (ligada("calendario")) api.calendario = registrarCalendarioReady();
+  if (ligada("calendario") || ligada("viagem")) api.regras = registrarRegrasReady();
   registrarSelecaoReady(api.registro); api.barra = registrarBarraReady();
   oferecerModulos().catch(e => console.warn("rotr | módulos", e));
 });

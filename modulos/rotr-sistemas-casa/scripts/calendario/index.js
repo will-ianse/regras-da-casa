@@ -1,10 +1,10 @@
 // Calendário da mesa — ligação com o Foundry.
 import { MODULO } from "../essencia/config.js";
 import { abrirCalendario, redesenhar } from "./janela.js";
-import { ouvir, eventos, gravarEvento, diaDe, lerDia, fonte, camposDe, lerCampos } from "./mesa.js";
+import { ouvir, eventos, gravarEvento, diaDe, lerDia, fonte, camposDe, lerCampos, climaDoDia, mais } from "./mesa.js";
 import { MUNDOS } from "./regras.js";
 import { registrarTopo, pintarTopo, refazerRelogios } from "./topo.js";
-import { CLIMAS } from "./clima.js";
+import { CLIMAS, CEUS, horasSeguras, efeitosDe } from "./clima.js";
 const podeAbrir = () => game.settings.get(MODULO, "calendarioRelogio") && (game.user.isGM || game.settings.get(MODULO, "calendarioJogadores"));
 /** O relógio do PF2e e a data do PF2e HUD em cima do chat abrem o nosso. */
 function ligarRelogio() {
@@ -27,4 +27,4 @@ export function registrarCalendarioInit() {
   Hooks.on("updateScene", (s, m) => { if ("weather" in m) redesenhar(); }); Hooks.on("canvasReady", () => redesenhar());
   Hooks.on("getSceneControlButtons", (c) => { const g = c.tokens; if (g?.tools && (game.user.isGM || game.settings.get(MODULO, "calendarioJogadores"))) g.tools.rotrCalendario = { name: "rotrCalendario", title: "Calendário", icon: "fa-solid fa-calendar-days", button: true, visible: true, order: Object.keys(g.tools).length + 1, onChange: () => abrirCalendario() }; });
 }
-export function registrarCalendarioReady() { ouvir(() => { redesenhar(); tudo(); }); tudo(); return { abrir: abrirCalendario, eventos, gravarEvento, hoje: diaDe, ler: (iso) => lerDia(iso).texto, fonte: (fn) => { fonte(fn); redesenhar(); }, redesenhar, campos: camposDe, lerCampos }; }
+export function registrarCalendarioReady() { ouvir(() => { redesenhar(); tudo(); }); tudo(); return { abrir: abrirCalendario, eventos, gravarEvento, hoje: diaDe, ler: (iso) => lerDia(iso).texto, fonte: (fn) => { fonte(fn); redesenhar(); }, redesenhar, campos: camposDe, lerCampos, clima: climaDoDia, mais, horasSeguras, efeitos: efeitosDe, CEUS }; }

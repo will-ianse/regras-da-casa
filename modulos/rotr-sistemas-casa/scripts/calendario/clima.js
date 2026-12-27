@@ -39,13 +39,20 @@ export function climaDe(iso, clima = "temperado", semente = "", troca = 0) {
 /** Categoria de temperatura do GM Core. */
 export const FAIXAS = [[-Infinity, -62, "Frio inacreditável", "viagem cansa em 2 horas; dano de frio moderado por minuto"], [-62, -29, "Frio extremo", "viagem cansa em 4 horas; dano de frio menor a cada 10 minutos"], [-29, -11, "Frio severo", "viagem cansa em 4 horas; dano de frio menor por hora"], [-11, 0, "Frio leve", "viagem cansa em 4 horas"], [0, 34, "Normal", ""], [34, 40, "Calor leve", "viagem cansa em 4 horas"], [40, 45, "Calor severo", "viagem cansa em 4 horas; dano de fogo menor por hora"], [45, 59, "Calor extremo", "viagem cansa em 4 horas; dano de fogo menor a cada 10 minutos"], [59, Infinity, "Calor inacreditável", "viagem cansa em 2 horas; dano de fogo moderado por minuto"]];
 export const faixa = (t) => FAIXAS.find(([a, b]) => t > a && t <= b);
-/** O que o tempo faz na mesa, em frases curtas. */
-export function efeitosDe(c) {
-  if (c.subterraneo) return []; const l = [], frio = faixa(c.min), calor = faixa(c.max), pior = c.max > 34 ? calor : c.min <= 0 ? frio : null; if (pior && pior[3]) l.push(`${pior[2]}${/dano/.test(pior[3]) && faixa((c.min + c.max) / 2) !== pior ? (pior === frio ? " de madrugada" : " nas horas mais quentes") : ""}: ${pior[3]}.${/dano de frio/.test(pior[3]) ? " Roupa de inverno evita ou diminui o dano." : ""}`);
-  if (["chuva", "temporal", "neve", "nevasca"].includes(c.ceu)) l.push("Viagem cansa em 4 horas."); if (["chuva", "temporal"].includes(c.ceu)) l.push(`Apaga chamas desprotegidas.${c.max <= 8 ? " Quem fica encharcado sente um grau a mais de frio." : ""}`);
-  if (["temporal", "nevasca", "areia"].includes(c.ceu)) l.push("De longe, tudo fica Encoberto."); if (c.ceu === "neblina") l.push("Neblina: o que está longe fica Encoberto."); if (["neve", "nevasca"].includes(c.ceu)) l.push("Neve funda é terreno difícil.");
-  if (c.vento === 2) l.push("Vento: atrapalha ouvir e apaga tochas."); if (c.vento === 3) l.push("Ventania: atrapalha ouvir e atirar, apaga tochas; voar contra ela é terreno difícil."); return [...new Set(l)];
+/** O que o tempo faz na mesa: [{ t: frase, regra: página do compêndio de regras }]. */
+export function regrasDe(c) {
+  if (!c || c.subterraneo) return []; const l = [], por = (t, regra) => { if (!l.some(x => x.t === t)) l.push({ t, regra }); }, frio = faixa(c.min), calor = faixa(c.max), pior = c.max > 34 ? calor : c.min <= 0 ? frio : null;
+  if (pior && pior[3]) por(`${pior[2]}${/dano/.test(pior[3]) && faixa((c.min + c.max) / 2) !== pior ? (pior === frio ? " de madrugada" : " nas horas mais quentes") : ""}: ${pior[3]}.${/dano de frio/.test(pior[3]) ? " Roupa de inverno evita ou diminui o dano." : ""}`, "temperatura");
+  if (["chuva", "temporal", "neve", "nevasca"].includes(c.ceu)) por("Viagem cansa em 4 horas.", "cansaco"); if (["chuva", "temporal"].includes(c.ceu)) por(`Apaga chamas desprotegidas.${c.max <= 8 ? " Quem fica encharcado sente um grau a mais de frio." : ""}`, "chuva");
+  if (["temporal", "nevasca", "areia"].includes(c.ceu)) por("De longe, tudo fica Encoberto.", "chuva"); if (c.ceu === "neblina") por("Neblina: o que está longe fica Encoberto.", "chuva"); if (["neve", "nevasca"].includes(c.ceu)) por("Neve funda é terreno difícil.", "terreno");
+  if (c.vento === 2) por("Vento: atrapalha ouvir e apaga tochas.", "vento"); if (c.vento === 3) por("Ventania: atrapalha ouvir e atirar, apaga tochas; voar contra ela é terreno difícil.", "vento"); return l;
 }
+export const efeitosDe = (c) => regrasDe(c).map(x => x.t);
+/** Horas de viagem num dia antes de cansar (GM Core): 8 em tempo bom, 4 com chuva, neve, frio ou calor, 2 nos extremos. Sem clima: 8. */
+export function horasSeguras(c) {
+  if (!c || c.subterraneo) return 8; const f = faixa((c.min + c.max) / 2), h = Number(f?.[3].match(/cansa em (\d)/)?.[1] ?? 8); return Math.min(h, ["chuva", "temporal", "neve", "nevasca", "areia"].includes(c.ceu) ? 4 : 8);
+}
+
 /** Efeito de clima da cena do Foundry que combina. */
 export const naCena = (c) => ({ garoa: "rain", chuva: "rain", temporal: "rainStorm", neve: "snow", nevasca: "blizzard", neblina: "fog" })[c?.ceu] ?? "";
 

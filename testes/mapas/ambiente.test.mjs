@@ -1,0 +1,4 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { TIPOS, LUZES, nivelDentro, mudancas } from "../../modulos/regras-casa-oficina/scripts/mapas/ambiente-regras.js";
+const luz = (n) => n <= .25 ? "plena" : n < .75 ? "penumbra" : "escuro";
+test("interiores de dia e de noite", () => { assert.deepEqual(Object.keys(LUZES).map(k => [luz(nivelDentro(k, 0)), luz(nivelDentro(k, 1))]), [["escuro", "escuro"], ["penumbra", "escuro"], ["plena", "plena"]]); });
+test("tipos de cena", () => { assert.equal(mudancas("nada"), null); assert.equal(mudancas("ar")["flags.pf2e.syncDarkness"], "enabled"); assert.ok(!("environment.darknessLevel" in mudancas("ar"))); assert.equal(mudancas("sub")["environment.darknessLevel"], 1); assert.equal(mudancas("mapa")["environment.darknessLevel"], 0); assert.ok(Object.values(TIPOS).every(t => t.nome)); });

@@ -22,6 +22,12 @@ export const CAMINHOS = {
   trilha: { nome: "Trilha", cor: "#e08a4a", dica: "Um degrau melhor que o terreno em volta." },
   rio: { nome: "Rio ou rota de barco", cor: "#56b4ff", dica: "Só vale para quem viaja de barco." }
 };
+const FABRICA = Object.fromEntries(Object.entries(TERRENOS).map(([k, t]) => [k, t.fator]));
+export const CLASSES = { normal: ["Normal", 1], dificil: ["Difícil", 1 / 2], muito: ["Muito difícil", 1 / 3] };
+export const classeDe = (f) => Object.keys(CLASSES).find(k => Math.abs(CLASSES[k][1] - f) < 1e-6) ?? "normal";
+/** O Mestre muda a classe de cada terreno: { id: "normal" | "dificil" | "muito" }. O que não estiver na lista volta ao de fábrica. */
+export function ajustarTerrenos(m = {}) { for (const [k, t] of Object.entries(TERRENOS)) if (FABRICA[k]) t.fator = CLASSES[m[k]]?.[1] ?? FABRICA[k]; }
+export const deFabrica = (k) => classeDe(FABRICA[k]);
 const DEGRAU = (f) => f >= 1 / 2 - 1e-9 ? 1 : 1 / 2; // a trilha melhora um degrau
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 
@@ -84,7 +90,7 @@ export function calcularRota(m, pontos, { via = "terra", preferirEstrada = false
           const px = dist(nos[ant], q), h0 = corre.altura(ic, corrido), h1 = corre.altura(ic, corrido + px); corrido += px;
           const um = (desce) => { const f = desce === null ? rio.parado : desce ? rio.abaixo : rio.acima; return { fator: f, rel: f / rio.parado, nome: [c.nome, desce === null || rio.abaixo === rio.acima ? (c.nome ? "" : "Rio, água parada") : c.nome ? (desce ? "rio abaixo" : "rio acima") : desce ? "Rio abaixo" : "Rio acima"].filter(Boolean).join(", "), tipo: "rio" }; };
           const s = um(h0 === null || h1 === null || h0 === h1 ? null : h0 > h1), v = um(h0 === null || h1 === null || h0 === h1 ? null : h0 < h1); liga(ant, id, px / s.fator, s, px / v.fator, v);
-        } else if (ant !== null) { const meio = [(q[0] + nos[ant][0]) / 2, (q[1] + nos[ant][1]) / 2], f = c.tipo === "trilha" ? DEGRAU(TERRENOS[m.terrenoEm(...meio)].fator) : 1; liga(ant, id, dist(nos[ant], q) / f, { fator: f, nome: c.nome || CAMINHOS[c.tipo].nome, tipo: c.tipo }); }
+        } else if (ant !== null) { const meio = [(q[0] + nos[ant][0]) / 2, (q[1] + nos[ant][1]) / 2], f = c.tipo === "trilha" ? DEGRAU(TERRENOS[m.terrenoEm(...meio)].fator) : 1; liga(ant, id, dist(nos[ant], q) / f, { fator: f, nome: c.nome || CAMINHOS[c.tipo].nome, tipo: c.tipo, terreno: m.terrenoEm(...meio) }); }
         ant = id;
       }
     });
@@ -194,7 +200,7 @@ export function tabelaDeTerrenos(via, mph, horasDia, rio = null) {
   if (via === "ar") return [l("Pelo ar", "#9aa0ac", 1, "o terreno embaixo não importa")];
   if (via === "agua") return [l("Mar ou lago", TERRENOS.agua.cor, 1, "velocidade do barco"), l("Rio abaixo", CAMINHOS.rio.cor, rio?.abaixo ?? 1, "a água empurra", rio ? rio.abaixo / rio.parado : 1), l("Rio acima", "#2f6fa8", rio?.acima ?? 1, rio?.puxado ? "a água é mais forte que o barco: vai puxado da margem" : "a água segura", rio ? rio.acima / rio.parado : 1)];
   const modo = (f) => f === 1 ? "velocidade normal" : f > 0.4 ? "metade da velocidade" : f ? "um terço da velocidade" : "", o = [l("Estrada", CAMINHOS.estrada.cor, 1, "velocidade normal em qualquer terreno")];
-  for (const t of Object.values(TERRENOS)) if (t.fator) o.push({ ...l(t.nome, t.cor, t.fator, modo(t.fator)), trilha: DEGRAU(t.fator) > t.fator ? kmh * DEGRAU(t.fator) : 0 }); return o;
+  for (const t of Object.values(TERRENOS)) if (t.fator) o.push({ id: Object.keys(TERRENOS).find(k => TERRENOS[k] === t), ...l(t.nome, t.cor, t.fator, modo(t.fator)), trilha: DEGRAU(t.fator) > t.fator ? kmh * DEGRAU(t.fator) : 0 }); return o;
 }
 
 /** Diminui os pontos de uma linha sem mudar o desenho. */
@@ -239,3 +245,15 @@ export function seguirLinha(img, a, b) {
   return simplificar(o.reverse(), 1.2);
 }
 export const milhasTxt = (mi) => { const f = (v) => v >= 20 ? Math.round(v).toLocaleString("pt-BR") : (Math.round(v * 10) / 10).toLocaleString("pt-BR"); return `${f(mi * 1.609)} km (${f(mi)} mi)`; };
+
+/** A viagem dia a dia. seguras(i): horas do dia i antes de cansar. parar: descansa em vez de seguir cansado. → [{ h, seguras, cansado }] */
+export function jornada({ horas, horasDia, seguras = () => 24, parar = false }) {
+  const o = []; let falta = horas; for (let i = 0; i < 400 && falta > 0.01; i++) { const s = seguras(i), h = Math.min(falta, parar ? Math.min(horasDia, s) : horasDia); if (!(h > 0)) break; o.push({ h, seguras: s, cansado: h > s + 1e-6 }); falta -= h; } return o;
+}
+/** Onde cada dia da jornada termina (menos a chegada). */
+export function paradas(rota, escala, mph, dias) { let t = 0; return dias.slice(0, -1).map((d, i) => ({ dia: i + 1, p: pontoEm(rota, escala, mph, t += d.h).p, ...(d.cansado ? { cansado: true } : {}) })); }
+/** O terreno e o caminho que mais aparecem entre duas horas da viagem. */
+export function trechoEntre(rota, escala, mph, de, ate) {
+  const n = {}, c = {}; let t = 0; for (const s of rota.segs) { const h = s.px * escala / (mph * s.fator), d = Math.min(ate, t + h) - Math.max(de, t); if (d > 0) { if (s.terreno) n[s.terreno] = (n[s.terreno] ?? 0) + d; c[s.tipo] = (c[s.tipo] ?? 0) + d; } t += h; if (t >= ate) break; }
+  const m = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null; return { terreno: m(n), caminho: m(c) };
+}

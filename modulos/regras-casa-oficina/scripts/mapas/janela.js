@@ -15,6 +15,8 @@ import { abrirAcabamento, acabamentoAberto } from "./acabamento.js";
 import { abrirEstoque } from "./galeria.js";
 import { novoCanvas } from "../../../rotr-sistemas-casa/scripts/mapas/fundo.js";
 import { levarMapa, trazerMapa } from "./pacote-janela.js";
+import { TIPOS as AMBIENTES, LUZES, tipoDe as ambienteDe, porTipo, novoInterior, mudarInterior, tirarInterior, interioresDe } from "./ambiente.js";
+import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 import { aliviar, voltarOriginal, dividir, recortarCena, medir, pesadoDe, temOriginal, mb } from "./pesado.js";
 import { memoria, tamanhoLeve } from "./pesado-regras.js";
 import { MODELOS, sugerir, agrupar } from "../../../rotr-sistemas-casa/scripts/mapas/obst-regras.js";
@@ -41,6 +43,7 @@ const AJUDA = {
   recPontos: "Clique em volta do objeto; duplo clique ou Enter fecha e abre o acabamento.",
   colar: "Clique para pôr. Shift + roda gira, Ctrl + roda muda o tamanho, F espelha. Esc termina.",
   moldura: "Puxe um retângulo no mapa. Depois arraste os cantos, os lados ou o meio até ficar como quer, e confirme (ou Enter). Puxar por fora começa outro.",
+  dentro: "Puxe um retângulo sobre a casa. Lá dentro a luz é outra e não chove.", dentroPontos: "Clique nos cantos da casa; duplo clique ou Enter fecha.",
   medir: "Arraste de um lado ao outro da parede desenhada."
 };
 
@@ -62,7 +65,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       async semComeco() { await canvas.scene.update({ initial: { x: null, y: null, scale: null } }); return this.render(); },
       voltarOriginal() { return this.trabalharPesado("Voltando ao mapa original", () => voltarOriginal(this.cena)); },
       levar() { return levarMapa(this.cena); }, trazer() { return trazerMapa(); },
-      dividir() { return this.dividirMapa(); }, recortar() { return this.recortarMapa(); }, daVista() { return this.molduraDaVista(); }, semMoldura() { this.f.moldura = null; return this.modo(null); },
+      dividir() { return this.dividirMapa(); }, recortar() { return this.recortarMapa(); }, async tirarInterior(ev, el) { await tirarInterior(this.cena, el.dataset.id); return this.render(); }, verInterior(ev, el) { const x = interioresDe(this.cena).find(y => y.id === el.dataset.id); if (x?.pts.length) return canvas.animatePan({ x: x.pts.reduce((a, p) => a + p[0], 0) / x.pts.length, y: x.pts.reduce((a, p) => a + p[1], 0) / x.pts.length, duration: 300 }); }, daVista() { return this.molduraDaVista(); }, semMoldura() { this.f.moldura = null; return this.modo(null); },
       limparChao() { const f = this.f, p = { formas: [f.formas, []], linhas: [f.linhas, []] }; f.formas = []; f.linhas = []; f.ultimo = null; f.pintar(); this.guardar(p); return this.render(); },
       duplicar(ev, el) { return this.duplicar(canvas.scene.tiles.get(el.closest("[data-id]").dataset.id)); },
       estoque() { abrirEstoque(); }, acabar() { return this.acabar(); },
@@ -96,10 +99,12 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     parede: (modo, w, p, q) => this.naParede(modo, w, p, q),
     medir: (d) => { this.modo(null); return this.gravarParedes({ espessura: Math.max(2, Math.round(d)) }); },
     numeros: () => numerosDe(canvas.scene), apagarParte: (t, l, r, volta) => this.mudar(() => apagarParte(t, l, r, volta)), grade: (r) => this.medirGrade(r),
+    interior: (pts) => novoInterior(this.cena, pts, this.luzNova).then(() => this.render()), interiores: () => interioresDe(canvas.scene),
     emoldurou: () => this.render(), recortar: () => this.recortarMapa(),
     copiou: (r) => this.copiou(r), contornou: (l) => this.contornou(l), colou: (p) => this.colou(p)
   });
 
+  luzNova = "escuro";
   get cena() { return canvas.scene; }
   modo(m) { this.f.usar(m); return this.render(); }
 
@@ -116,7 +121,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       chao: [bt("seguir", "Seguir parede", "fa-route"), bt("retangulo", "Retângulo", "fa-vector-square"), bt("poligono", "Cantos", "fa-draw-polygon"), bt("livre", "Mão livre", "fa-signature"), bt("balde", "Balde", "fa-fill-drip")],
       cortes: [bt("ajustar", "Ajustar", "fa-bezier-curve"), bt("linha", "Parede", "fa-grip-lines"), bt("porta", "Porta", "fa-door-closed"), bt("dupla", "Dupla", "fa-dungeon"), bt("secreta", "Secreta", "fa-user-secret"), bt("janela", "Janela", "fa-window-maximize"), bt("vao", "Passagem", "fa-archway"), bt("tipo", "Trocar tipo", "fa-paint-roller"), bt("apagar", "Apagar", "fa-eraser")].map(b => ({ ...b, cor: b.id === "linha" || b.id === "tipo" ? ESPECIES[this.op.tipo].cor : ESPECIES[b.id]?.cor })),
       formas: this.f.formas.length + this.f.linhas.length, movendo: m === "mover", op: this.op, ajuda: AJUDA[m] ?? "", modo: m, medindo: m === "medir", copiando: m === "copiar", recLivre: m === "recLivre", recPontos: m === "recPontos", temArea: !!this.#area, colando: m === "colar", temCopia: !!this.f.carimbo, podeDesfazer: this.feitos.length > 0, podeRefazer: this.desfeitos.length > 0, ocupado: this.ocupado,
-      emoldurando: m === "moldura", moldura: this.f.moldura && m === "moldura" ? { l: Math.round(this.f.moldura.w / s.grid.size), a: Math.round(this.f.moldura.h / s.grid.size) } : null, apagando: m === "borracha", alinhando: m === "grade", grade: s.grid.size, comGrade: !!gradeAntes(s),
+      luz: ligada("luzCena") ? { tipo: ambienteDe(s), tipos: Object.fromEntries(Object.entries(AMBIENTES).map(([k, x]) => [k, x.nome])), luzes: Object.fromEntries(Object.entries(LUZES).map(([k, x]) => [k, x.nome])), nova: this.luzNova, ret: m === "dentro", pontos: m === "dentroPontos", lista: interioresDe(s) } : null, emoldurando: m === "moldura", moldura: this.f.moldura && m === "moldura" ? { l: Math.round(this.f.moldura.w / s.grid.size), a: Math.round(this.f.moldura.h / s.grid.size) } : null, apagando: m === "borracha", alinhando: m === "grade", grade: s.grid.size, comGrade: !!gradeAntes(s),
       remendos: remendosDe(s).map(t => ({ id: t.id, num: nums.get(t.id), acesa: !!t.getFlag(MODULO, "luz") || !!t.getFlag(MODULO, "teto"), nome: (t.getFlag(MODULO, "remendo") ?? "").replace(/^Remendo \d+$/, "Remendo"), src: t.texture.src, oculto: t.hidden, travado: t.locked })).sort((a, b) => a.num - b.num)
     };
   }
@@ -135,6 +140,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   async _onRender(c, o) {
     await super._onRender?.(c, o); const wc = this.element.querySelector(".window-content"); if (wc) wc.scrollTop = this.altura;
     const el = this.element, q = (n) => el.querySelector(`[name=${n}]`);
+    q("ambiente")?.addEventListener("change", async (ev) => { await porTipo(this.cena, ev.target.value); this.render(); }); q("luzNova")?.addEventListener("change", (ev) => { this.luzNova = ev.target.value; }); for (const x of el.querySelectorAll("[data-interior]")) x.addEventListener("change", async () => { await mudarInterior(this.cena, x.dataset.interior, x.value); this.render(); });
     this.f.pintar();
     q("modelo")?.addEventListener("change", (ev) => { const o = MODELOS.find(x => x.id === ev.target.value); this.obst = o ? { modelo: o.id, nome: o.nome, altura: o.altura, custo: o.custo, cd: o.cd } : { ...this.obst, modelo: "" }; this.render(); });
     q("modeloVao")?.addEventListener("change", (ev) => { const o = MODELOS.find(x => x.id === ev.target.value); this.vao = o ? { ...this.vao, modelo: o.id, nome: o.nome, altura: o.altura } : { ...this.vao, modelo: "" }; this.render(); });

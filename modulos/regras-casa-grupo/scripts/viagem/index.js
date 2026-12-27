@@ -3,6 +3,9 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { abrirViagem, painelAberto, cenaMudou, tempoDe } from "./janela.js";
 import { pintar, apagarDesenho } from "./desenho.js";
 import { temMapa, rotaDe } from "./dados.js";
+import { ajustarTerrenos } from "./regras.js";
+import { registrarImprevistos, abrirImprevistos } from "./imprevistos.js";
+import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 import { pintarPinos, escalarPinos, apagarPinos, verNoMapa, importarLugares, abrirLugar, lerApelidos, nomesDaPagina } from "./pinos.js";
 
 /** Nas réguas do Foundry, ao lado da distância, quanto tempo leva. Só nos mapas de viagem. */
@@ -18,6 +21,10 @@ function tempoNasReguas() {
 export function registrarViagemInit() {
   Hooks.once("ready", () => { tempoNasReguas(); lerApelidos().then(() => painelAberto()?.render()); });
   game.settings.register(MODULO, "viagemPinos", { scope: "client", config: false, type: Boolean, default: true, onChange: () => pintarPinos() });
+  const refaz = () => { const p = painelAberto(); if (p) { p.calcular(); p.render(); } };
+  game.settings.register(MODULO, "viagemClima", { name: "Viagem: clima na estrada", hint: "Com chuva, neve, frio ou calor, o grupo cansa em 4 horas de viagem em vez de 8 (regra do PF2e). Dia sem clima não muda nada.", scope: "world", config: true, type: String, default: "nao", choices: { nao: "Não muda nada", parar: "O grupo para antes de cansar", seguir: "O grupo segue e fica cansado" }, onChange: refaz });
+  game.settings.register(MODULO, "viagemTerrenos", { scope: "world", config: false, type: Object, default: {}, onChange: (m) => { ajustarTerrenos(m); refaz(); } }); Hooks.once("setup", () => ajustarTerrenos(game.settings.get(MODULO, "viagemTerrenos")));
+  if (ligada("imprevistos")) registrarImprevistos(); Hooks.on("updateWorldTime", foundry.utils.debounce(refaz, 200)); Hooks.on("updateSetting", (x) => { if (x.key === `${MODULO}.calendarioClimaDias` || x.key === `${MODULO}.calendarioClima` || x.key === `${MODULO}.viagemImprevistos`) refaz(); });
   Hooks.on("getSceneControlButtons", (c) => {
     const g = c.tokens; if (!g?.tools || !(game.user.isGM || temMapa(canvas.scene))) return;
     g.tools.rotrViagem = { name: "rotrViagem", title: "Mapa de viagem (rota, distância e dias)", icon: "fa-solid fa-route", button: true, visible: true, order: Object.keys(g.tools).length + 1, onChange: () => abrirViagem() };
@@ -32,4 +39,4 @@ export function registrarViagemInit() {
     pintarPinos(); const p = painelAberto(); pintar(p); if (!p) { ui.controls?.render?.({ reset: true }); return; } if (!p.ocupado) p.render();
   });
 }
-export const registrarViagemReady = () => ({ abrir: abrirViagem, verNoMapa, importarLugares, abrirLugar, outrosNomes: nomesDaPagina });
+export const registrarViagemReady = () => ({ abrir: abrirViagem, verNoMapa, importarLugares, abrirLugar, outrosNomes: nomesDaPagina, ...(ligada("imprevistos") ? { imprevistos: abrirImprevistos } : {}) });

@@ -34,10 +34,11 @@
     <label>Horas por dia <input type="number" name="horasDia" min="1" max="24" value="{{calc.horasDia}}"></label>
     {{#if deBarco}}<label data-tooltip="Rio abaixo a água soma na velocidade do barco; rio acima, tira">Correnteza <select name="corrente">{{selectOptions correntes selected=op.corrente}}</select></label>
     {{#if podeAtracar}}<label class="rm-caixa" data-tooltip="No mar o barco segue dia e noite; no rio, com pedras e curvas, ele para ao escurecer (12 h por dia)"><input type="checkbox" name="atracar" {{#if op.atracar}}checked{{/if}}> No rio, atracar à noite</label>{{/if}}{{else}}<label class="rm-caixa"><input type="checkbox" name="preferir" {{#if op.preferir}}checked{{/if}}> Preferir as estradas ao atalho</label>{{/if}}
+    {{#if temClima}}{{#if gm}}<label data-tooltip="Com chuva, neve, frio ou calor o grupo cansa em 4 horas de estrada, em vez de 8. Dia sem clima não muda nada.">Mau tempo <select name="ritmo">{{selectOptions ritmos selected=ritmo}}</select> <a class="rotr-regra" data-regra="cansaco"><i class="fa-solid fa-book"></i></a></label>{{/if}}{{/if}}
     <details class="rv-tabela" {{#if vendoTabela}}open{{/if}}><summary><i class="fa-solid fa-gauge"></i> O que cada terreno faz na viagem</summary>
       <small>{{passoTxt}}</small>
-      <table><thead><tr><th></th><th>km/h</th><th>km por dia</th><th>100 km levam</th></tr></thead><tbody>{{#each tabela}}<tr data-tooltip="{{nota}}{{#if trilha}}. Por trilha: {{trilha}} km/h{{/if}}"><td><i style="background:{{cor}}"></i>{{nome}}</td><td>{{kmh}}</td><td>{{kmDia}}</td><td>{{cem}}</td></tr>{{/each}}</tbody></table>
-      {{#unless deBarco}}<small>Numa trilha, o terreno pesa um degrau a menos: metade vira normal, um terço vira metade. Água só de barco.</small>{{/unless}}
+      <table><thead><tr><th></th><th>km/h</th><th>km por dia</th><th>100 km levam</th></tr></thead><tbody>{{#each tabela}}<tr data-tooltip="{{nota}}{{#if trilha}}. Por trilha: {{trilha}} km/h{{/if}}"><td><i style="background:{{cor}}"></i>{{#if id}}{{nome}} <select data-classe="{{id}}" class="{{#if mudado}}mudado{{/if}}" aria-label="Classe do terreno">{{selectOptions ../classes selected=classe}}</select>{{else}}{{nome}}{{/if}}</td><td>{{kmh}}</td><td>{{kmDia}}</td><td>{{cem}}</td></tr>{{/each}}</tbody></table>
+      {{#unless deBarco}}<small>{{#if gm}}Troque a classe do terreno se nesta região ele for mais fácil ou mais difícil. {{/if}}Numa trilha, o terreno pesa um degrau a menos: metade vira normal, um terço vira metade. Água só de barco.</small>{{/unless}}
     </details>
   </fieldset>
   <fieldset><legend>Rota</legend>
@@ -47,11 +48,18 @@
     {{#if erro}}<p class="rm-aviso">{{erro}}</p>{{/if}}
     {{#if rota}}
     <p class="rv-total"><b>{{rota.tempo}}</b><span>{{rota.dist}}, {{rota.hd}} h por dia</span></p>
+    {{#if diario}}<details class="rv-dias" {{#if diario.aberto}}open{{/if}}><summary><i class="fa-solid fa-cloud-sun-rain"></i> Dia a dia{{#if diario.mudou}}: com tempo bom seriam {{diario.semClima}}{{/if}}{{#if diario.cansados}}. {{diario.cansados}} dia(s) cansados{{/if}}</summary>
+      {{#if diario.soHoje}}<small>Você só conhece o tempo de hoje; os próximos dias podem atrasar.</small>{{/if}}
+      <ol>{{#each diario.dias}}<li data-tooltip="{{ceu}}"><b>{{n}}</b> {{data}} {{#if icone}}<i class="fa-solid {{icone}}"></i>{{/if}}<span class="{{#if cansado}}cansa{{/if}}{{#if menos}}menos{{/if}}">{{horas}}{{#if cansado}}, cansados{{/if}}</span></li>{{/each}}</ol></details>{{/if}}
     <ul class="rv-trechos">{{#each rota.trechos}}<li style="--cor:{{cor}}"><b>{{nome}}</b><span>{{dist}}</span><small>{{tempo}}{{#if passo}}, {{passo}}{{/if}}</small></li>{{/each}}</ul>
     {{#if rota.comida}}<p class="{{#if rota.comida.falta}}rm-aviso{{/if}}"><i class="fa-solid fa-drumstick-bite"></i> {{#if rota.comida.falta}}A comida dá para {{rota.comida.tem}} dia(s) por pessoa: faltam {{rota.comida.falta}}.{{else}}Comida para {{rota.comida.tem}} dias por pessoa: dá para a viagem.{{/if}}</p>{{/if}}
     <div class="rm-linha">{{#if gm}}<button type="button" class="rm-forte" data-action="mostrar"><i class="fa-solid fa-eye"></i> Mostrar a todos</button>{{/if}}<button type="button" data-action="chat"><i class="fa-solid fa-comment"></i> Chat</button></div>
     {{/if}}
   </fieldset>
+  {{#if imprevistos}}<fieldset><legend>Imprevistos</legend>
+    <label>Testar <select name="freqImp">{{selectOptions imprevistos.freqs selected=imprevistos.freq}}</select></label><label>Região <select name="perigoImp">{{selectOptions imprevistos.perigos selected=imprevistos.perigo}}</select></label>
+    <div class="rm-linha"><button type="button" data-action="imprevisto" data-tooltip="Quatro opções para este trecho. Só você vê"><i class="fa-solid fa-road-barrier"></i> Sortear agora</button></div>
+  </fieldset>{{/if}}
   {{else if cores}}
   <fieldset><legend>Que terreno é cada cor?{{#if soPedaco}} (só da área contornada){{/if}}</legend>
     <small>Confira a película no mapa e troque o que estiver errado. Nada é gravado até você usar.{{#if conferindo}} <b>O Gemini está conferindo os palpites…</b>{{/if}}{{#if falhou}} O Gemini não respondeu; estes são os palpites pela cor.{{/if}}</small>

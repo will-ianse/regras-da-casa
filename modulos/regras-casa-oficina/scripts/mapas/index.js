@@ -7,6 +7,8 @@ import { abrirMapas, cenaMudou, painelAberto, carimbar, soltar } from "./janela.
 import { registrarPacote, levarMapa, trazerMapa, receberPacote } from "./pacote-janela.js";
 import { registrarEstoque, abrirEstoque } from "./galeria.js";
 import { registrarLuzes } from "./pecas.js";
+import { TIPOS, tipoDe, porTipo } from "./ambiente.js";
+import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 
 export function registrarMapasInit() {
   registrarNevoa(); registrarPesado(); registrarPacote(); registrarEstoque({ carimbar, soltar }); registrarLuzes();
@@ -30,4 +32,4 @@ export function registrarMapasInit() {
   });
   for (const h of ["createTile", "deleteTile", "updateTile"]) Hooks.on(h, (t) => { if (t.parent?.id === canvas.scene?.id && t.getFlag?.(MODULO, "remendo") && !painelAberto()?.ocupado) painelAberto()?.render(); });
 }
-export const registrarMapasReady = () => ({ abrir: abrirMapas, estoque: abrirEstoque, refazerParedes: () => refazer(canvas.scene), levar: levarMapa, trazer: trazerMapa, receber: receberPacote });
+export const registrarMapasReady = () => ({ abrir: abrirMapas, estoque: abrirEstoque, refazerParedes: () => refazer(canvas.scene), levar: levarMapa, trazer: trazerMapa, receber: receberPacote, ...(ligada("luzCena") ? { ambiente: { TIPOS, de: tipoDe, por: porTipo } } : {}) });

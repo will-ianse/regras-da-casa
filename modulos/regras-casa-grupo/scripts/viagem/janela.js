@@ -3,7 +3,10 @@
 // terrenos; todos traçam rotas e veem distância, tempo, dias e comida.
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { preparar, TERRENOS, CAMINHOS, calcularRota, resumo, acampamentos, pontoEm, milhasTxt, simplificar, tabelaDeTerrenos } from "./regras.js";
+import { preparar, TERRENOS, CAMINHOS, calcularRota, resumo, pontoEm, milhasTxt, simplificar, tabelaDeTerrenos, jornada, paradas, trechoEntre, CLASSES, classeDe, deFabrica } from "./regras.js";
+import { abrirImprevistos, testar, rolarDia } from "./imprevistos.js";
+import { FREQ, PERIGO } from "./imprevistos-regras.js";
+import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 import { limparRios, correnteza, CORRENTES, fatoresDoRio } from "./rios.js";
 import { areaDa, dadosDe, escalaDe, mapaPronto, temMapa, rotaDe, visiveis, porNaRegua, tirarDaRegua, naRegua } from "./dados.js";
 import { MEIOS, calcularViagem, duracaoTxt } from "../grupo/calculos.js";
@@ -43,6 +46,9 @@ const CAMPOS_LUGAR = [["nome", "Nome"], ["outros", "Outros nomes", "", "Em ingl�
 const camposLugar = () => [...CAMPOS_LUGAR.slice(0, 3), ["mapa", "Mapa da cidade (cena)", { "": "Nenhum", ...Object.fromEntries(game.scenes.filter(c => c.id !== canvas.scene.id).sort((a, b) => a.name.localeCompare(b.name)).map(c => [c.id, c.name])) }], ...CAMPOS_LUGAR.slice(3)];
 const doLugar = (r) => ({ nome: r.nome, oculto: r.oculto, outros: r.outros.split(",").map(x => x.trim()).filter(Boolean), tipo: r.tipo || undefined, mapa: r.mapa || undefined });
 
+/** O calendário da mesa, se estiver ligado. */
+const cal = () => { const c = game.modules.get(MODULO).api?.calendario; return c?.clima ? c : null; };
+const RITMOS = { nao: "Não muda nada", parar: "Param antes de cansar", seguir: "Seguem e ficam cansados" };
 class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "rotr-viagem", classes: ["rotr-mapas", "rotr-viagem"], position: { width: 350, height: "auto", left: 130, top: 80 }, window: { title: "Mapa de viagem", icon: "fa-solid fa-route", resizable: false },
@@ -67,7 +73,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       limpar() { this.pontos = []; this.calcular(); return this.render(); },
       tirarPonto(ev, el) { this.pontos.splice(Number(el.dataset.i), 1); this.calcular(); return this.render(); },
       volta() { this.pontos = [...this.pontos, ...this.pontos.slice(0, -1).reverse()]; this.calcular(); return this.render(); },
-      porNaRota(ev, el) { return this.porLugar(el.dataset.id); }, verRota() { return this.verRota(); }, mostrar() { return this.mostrar(); }, esconder() { return canvas.scene.unsetFlag(MODULO, "rota"); }, chat() { return this.chat(); },
+      imprevisto() { return this.imprevisto(); }, porNaRota(ev, el) { return this.porLugar(el.dataset.id); }, verRota() { return this.verRota(); }, mostrar() { return this.mostrar(); }, esconder() { return canvas.scene.unsetFlag(MODULO, "rota"); }, chat() { return this.chat(); },
       andar(ev, el) { return this.andar(el.dataset.quanto); },
       tirarLugar(ev, el) { return this.tirarLugar(el.dataset.id); }, editar(ev, el) { return this.editar(el.dataset.tipo, el.dataset.id); }, olho(ev, el) { return this.trocar(el.dataset.tipo, el.dataset.id, (x) => ({ oculto: !x.oculto })); },
       achar(ev, el) { const l = dadosDe(canvas.scene).lugares.find(x => x.id === el.dataset.id); if (l) canvas.animatePan({ x: l.x, y: l.y, duration: 300 }); }
@@ -115,7 +121,8 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!esc) { this.erro = game.user.isGM ? "Falta a escala: na aba Marcar, use Medir escala." : "O Mestre ainda não marcou a escala deste mapa."; return pintar(this); }
     const m = this.meio(), r = calcularRota(mapaPronto(s), this.pontos.map(x => x.p), { via: m.via, preferirEstrada: this.op.preferir, rio: this.rio(m) });
     if (!r) { this.erro = m.via === "agua" ? "De barco não dá para chegar lá pelas águas marcadas." : "Não há caminho por terra até lá."; return pintar(this); }
-    this.rota = { ...r, ...resumo(r, esc, m.mph), camp: acampamentos(r, esc, m.mph, m.horasDia), mph: m.mph, horasDia: m.horasDia, escala: esc, meio: m.meio.nome, de: this.pontos[0].nome ?? "", ate: this.pontos.at(-1).nome ?? "", andou: 0 };
+    this.rota = { ...r, ...resumo(r, esc, m.mph), mph: m.mph, horasDia: m.horasDia, escala: esc, meio: m.meio.nome, de: this.pontos[0].nome ?? "", ate: this.pontos.at(-1).nome ?? "", via: m.via, andou: 0 };
+    this.rota.jornada = this.dias(this.rota); this.rota.camp = m.horasDia >= 24 && !this.rota.jornada.some(d => d.h < m.horasDia - 0.01 && d !== this.rota.jornada.at(-1)) ? [] : paradas(this.rota, esc, m.mph, this.rota.jornada);
     pintar(this);
   }
   /** Um lugar vira o próximo ponto da rota. */
@@ -127,23 +134,36 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     let L = 0, R = t.width; const a = this.element?.getBoundingClientRect(), b = document.getElementById("sidebar")?.getBoundingClientRect(); if (b?.left > t.width / 2) R = b.left; if (a?.width && a.left < t.width / 2) L = a.right; if (R - L < 260) { L = 0; R = t.width; }
     const scale = Math.min(1.5, Math.max(canvas.dimensions.scale?.min ?? 0.02, Math.min((R - L - 90) / Math.max(1, x1 - x0), (t.height - 240) / Math.max(1, y1 - y0)))); return canvas.animatePan({ x: (x0 + x1) / 2 - ((L + R) / 2 - t.width / 2) / scale, y: (y0 + y1) / 2, scale, duration: 500 });
   }
+  /** O clima pesa nesta viagem? No barco, não: quem anda é ele. */
+  ritmo(via) { return via !== "agua" && cal() ? game.settings.get(MODULO, "viagemClima") : "nao"; }
+  /** Os dias da viagem, a partir de hoje ou de "andou" horas. O jogador só conta com o tempo de hoje: o de amanhã ele não sabe. */
+  dias(r, andou = 0) {
+    const c = cal(), q = this.ritmo(r.via), hoje = c?.hoje(), tempo = (i) => q === "nao" || i > 0 && !game.user.isGM ? null : c.clima(c.mais(hoje, i));
+    return jornada({ horas: r.horas - andou, horasDia: r.horasDia, parar: q === "parar", seguras: q === "nao" ? undefined : (i) => c.horasSeguras(tempo(i)) }).map((d, i) => ({ ...d, ...(q === "nao" ? {} : { iso: c.mais(hoje, i), clima: tempo(i) }) }));
+  }
+  /** "3 dias e 2h30": o último dia pode ser só um pedaço. */
+  duracao(l, hd) { const u = l.at(-1); if (!u) return "nada"; const cheio = u.h >= Math.min(hd, u.seguras) - 0.05, n = cheio ? l.length : l.length - 1; return [n ? `${n} dia${n > 1 ? "s" : ""}` : "", cheio && n ? "" : duracaoTxt(Math.max(1, u.h * 60))].filter(Boolean).join(" e "); }
   tempo(h, hd) { const d = Math.floor(h / hd + 1e-6), r = h - d * hd; return [d ? `${d} dia${d > 1 ? "s" : ""}` : "", r > 0.05 || !d ? duracaoTxt(Math.max(1, r * 60)) : ""].filter(Boolean).join(" e "); }
 
   async _prepareContext() {
     const s = canvas.scene; if (!s) return { semCena: true };
     const gm = game.user.isGM, d = dadosDe(s), m = this.f.modo, e = escalaDe(s), c = this.meio(), bt = (id, nome, icone, cor) => ({ id, nome, icone, cor, ativo: m === id });
-    const r = this.rota, dias = r ? Math.ceil(r.horas / r.horasDia - 0.02) : 0, comida = r && this.party ? doGrupo(this.party).comida.porPessoa : null, naMesa = rotaDe(s);
-    const andando = naMesa ? { falta: this.tempo(Math.max(0, naMesa.horas - naMesa.andou), naMesa.horasDia), chegou: naMesa.andou >= naMesa.horas - 0.01, de: naMesa.de, ate: naMesa.ate, dist: milhasTxt(naMesa.milhas), dia: Math.floor(naMesa.andou / naMesa.horasDia + 1e-6), dias: Math.ceil(naMesa.horas / naMesa.horasDia - 0.02), pct: Math.round(100 * Math.min(1, naMesa.andou / naMesa.horas)) } : null;
-    const vistos = visiveis(d.lugares), q = norma(this.buscaLugar);
+    const r = this.rota, dias = r ? r.jornada.length : 0, comida = r && this.party ? doGrupo(this.party).comida.porPessoa : null, naMesa = rotaDe(s);
+    const resta = naMesa ? this.dias(naMesa, naMesa.andou) : [], q = this.ritmo(c.via), jc = cal(), feitos = naMesa ? naMesa.dias ?? Math.floor(naMesa.andou / naMesa.horasDia + 1e-6) : 0;
+    const andando = naMesa ? { falta: this.duracao(resta, naMesa.horasDia), chegou: naMesa.andou >= naMesa.horas - 0.01, de: naMesa.de, ate: naMesa.ate, dist: milhasTxt(naMesa.milhas), dia: feitos, dias: feitos + resta.length, pct: Math.round(100 * Math.min(1, naMesa.andou / naMesa.horas)) } : null;
+    const vistos = visiveis(d.lugares), qb = norma(this.buscaLugar);
     return {
       temPinos: pinosLigados(s), verPinos: game.settings.get(MODULO, "viagemPinos"), buscaLugar: this.buscaLugar, comeco: s.initial?.x != null || s.initial?.scale != null, temFonte: fontes().length > 0, semTexto: vistos.filter(l => !l.cena && !lerPagina(l)).length,
       tiposPino: Object.entries(PINOS).map(([id, t]) => ({ id, ...t, n: vistos.filter(l => tipoDoPino(l) === id).length, apagado: filtro.has(id) })).filter(t => t.n),
-      achados: vistos.filter(l => !filtro.has(tipoDoPino(l))).map(l => { const t = PINOS[tipoDoPino(l)], pg = lerPagina(l); return { id: l.id, nome: l.nome, busca: buscaDe(l), outros: outrosNomes(l).join(", "), icone: t.icone, cor: t.cor, texto: !!pg || destinos(s, l).length > 0, passa: !!l.cena, oculto: l.oculto }; }).sort((a, b) => b.texto - a.texto || a.nome.localeCompare(b.nome)), q,
+      achados: vistos.filter(l => !filtro.has(tipoDoPino(l))).map(l => { const t = PINOS[tipoDoPino(l)], pg = lerPagina(l); return { id: l.id, nome: l.nome, busca: buscaDe(l), outros: outrosNomes(l).join(", "), icone: t.icone, cor: t.cor, texto: !!pg || destinos(s, l).length > 0, passa: !!l.cena, oculto: l.oculto }; }).sort((a, b) => b.texto - a.texto || a.nome.localeCompare(b.nome)), q: qb,
       deBarco: c.via === "agua", correntes: Object.fromEntries(Object.entries(CORRENTES).map(([k, [n]]) => [k, n])), podeAtracar: c.horasDia > 12, vendoTabela: this.vendoTabela, corrigindoCorrente: m === "corrente", temRios: d.caminhos.some(k => k.tipo === "rio"),
-      tabela: tabelaDeTerrenos(c.via, c.mph, c.horasDia, this.rio(c)).map(t => ({ ...t, kmh: kmTxt(t.kmh), kmDia: Math.round(t.kmDia).toLocaleString("pt-BR"), cem: t.cem < Infinity ? this.tempo(t.cem, c.horasDia) : "", trilha: t.trilha ? kmTxt(t.trilha) : "" })), passoTxt: `${c.meio.nome}, ${c.pes} pés, ${c.horasDia} h por dia`,
+      tabela: tabelaDeTerrenos(c.via, c.mph, c.horasDia, this.rio(c)).map(t => ({ ...t, ...(gm && c.via === "terra" && t.id ? { classe: classeDe(TERRENOS[t.id].fator), mudado: classeDe(TERRENOS[t.id].fator) !== deFabrica(t.id) } : { id: "" }), kmh: kmTxt(t.kmh), kmDia: Math.round(t.kmDia).toLocaleString("pt-BR"), cem: t.cem < Infinity ? this.tempo(t.cem, c.horasDia) : "", trilha: t.trilha ? kmTxt(t.trilha) : "" })), passoTxt: `${c.meio.nome}, ${c.pes} pés, ${c.horasDia} h por dia`,
       gm, cena: s.name, aba: gm || this.aba !== "marcar" ? this.aba : "rota", semMapa: !temMapa(s) && !e, op: this.op, modo: m, ajuda: AJUDA[m] ?? "", podeDesfazer: this.feitos.length > 0, calc: c, tracando: m === "rota", erro: this.erro, naMesa: andando,
       pontos: this.pontos.map((p, i) => ({ i, letra: String.fromCharCode(65 + i % 26), nome: p.nome ?? "ponto no mapa" })), escala: e ? `${milhasTxt(e * 100)} a cada 100 px` : "", escalaDaGrade: e && !d.escala, podeRegua: d.escala > 0, naRegua: naRegua(s), quadro: naRegua(s) ? milhasTxt(s.grid.distance) : "",
-      rota: r && { dist: milhasTxt(r.milhas), tempo: this.tempo(r.horas, r.horasDia), hd: r.horasDia, dias, trechos: r.trechos.map(t => ({ nome: t.nome, dist: milhasTxt(t.milhas), tempo: this.tempo(t.horas, r.horasDia), lento: t.fator < 1, cor: CAMINHOS[t.tipo]?.cor ?? "#9aa0ac", passo: [`${kmTxt(r.mph * (t.rel ?? t.fator) * 1.609)} km/h`, t.tipo === "rio" ? "" : t.fator < 0.4 ? "um terço da velocidade" : t.fator < 1 ? "metade da velocidade" : ""].filter(Boolean).join(", ") })),
+      temClima: !!jc && c.via !== "agua", ritmo: q, ritmos: RITMOS, imprevistos: gm && ligada("imprevistos") ? { freq: game.settings.get(MODULO, "viagemImprevistos"), freqs: Object.fromEntries(Object.entries(FREQ).map(([k, v]) => [k, v[0]])), perigo: game.settings.get(MODULO, "viagemPerigo"), perigos: Object.fromEntries(Object.entries(PERIGO).map(([k, v]) => [k, v[0]])) } : null,
+      diario: r && q !== "nao" ? { semClima: this.tempo(r.horas, r.horasDia), mudou: this.duracao(r.jornada, r.horasDia) !== this.tempo(r.horas, r.horasDia), cansados: r.jornada.filter(x => x.cansado).length, aberto: this.vendoDias, soHoje: !gm, dias: r.jornada.slice(0, 60).map((x, i) => ({ n: i + 1, data: jc.ler(x.iso).replace(/,? (de )?-?\d+$/, ""), icone: jc.CEUS[x.clima?.ceu]?.[1] ?? "", ceu: x.clima?.ceu ? `${jc.CEUS[x.clima.ceu][0]}, ${x.clima.min} a ${x.clima.max} °C` : "sem clima", horas: duracaoTxt(Math.max(1, x.h * 60)), cansado: x.cansado, menos: x.seguras < r.horasDia && !x.cansado })) } : null,
+      classes: Object.fromEntries(Object.entries(CLASSES).map(([k, [n]]) => [k, n])),
+      rota: r && { dist: milhasTxt(r.milhas), tempo: this.duracao(r.jornada, r.horasDia), hd: r.horasDia, dias, trechos: r.trechos.map(t => ({ nome: t.nome, dist: milhasTxt(t.milhas), tempo: this.tempo(t.horas, r.horasDia), lento: t.fator < 1, cor: CAMINHOS[t.tipo]?.cor ?? "#9aa0ac", passo: [`${kmTxt(r.mph * (t.rel ?? t.fator) * 1.609)} km/h`, t.tipo === "rio" ? "" : t.fator < 0.4 ? "um terço da velocidade" : t.fator < 1 ? "metade da velocidade" : ""].filter(Boolean).join(", ") })),
         comida: comida === null ? null : { tem: comida, falta: Math.max(0, dias - comida) } },
       caminhosB: [bt("estrada", "Estrada", "fa-road", CAMINHOS.estrada.cor), bt("trilha", "Trilha", "fa-shoe-prints", CAMINHOS.trilha.cor), bt("rio", "Rio, barco", "fa-water", CAMINHOS.rio.cor)], geral: [bt("lugar", "Lugar", "fa-location-dot"), bt("ajustar", "Ajustar", "fa-up-down-left-right"), bt("apagar", "Apagar", "fa-eraser")],
       terrenosB: [bt("terreno", "Contorno", "fa-draw-polygon"), bt("balde", "Balde", "fa-fill-drip")], medindo: m === "escala", tracaLinha: m in CAMINHOS,
@@ -157,6 +177,8 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     await super._onRender?.(c, o); const q = (n) => this.element.querySelector(`[name=${n}]`), muda = (n, fn) => q(n)?.addEventListener("change", (ev) => fn(ev.target));
     muda("meio", (t) => { this.conta = { ...this.conta, meio: t.value, horasDia: undefined }; this.calcular(); this.render(); });
     muda("pes", (t) => { this.conta.pes = Math.max(5, Number(t.value) || 25); this.calcular(); this.render(); }); muda("horasDia", (t) => { this.conta.horasDia = Math.min(24, Math.max(1, Number(t.value) || 8)); this.calcular(); this.render(); });
+    muda("ritmo", (t) => game.settings.set(MODULO, "viagemClima", t.value)); muda("freqImp", (t) => game.settings.set(MODULO, "viagemImprevistos", t.value)); muda("perigoImp", (t) => game.settings.set(MODULO, "viagemPerigo", t.value));
+    this.element.querySelector("details.rv-dias")?.addEventListener("toggle", (ev) => { this.vendoDias = ev.target.open; }); for (const t of this.element.querySelectorAll("[data-classe]")) t.addEventListener("change", () => { const m = { ...game.settings.get(MODULO, "viagemTerrenos") }; if (t.value === deFabrica(t.dataset.classe)) delete m[t.dataset.classe]; else m[t.dataset.classe] = t.value; game.settings.set(MODULO, "viagemTerrenos", m); });
     muda("preferir", (t) => { this.op.preferir = t.checked; this.calcular(); this.render(); }); muda("naRegua", async (t) => { const sim = t.checked; await this.mudar(d => { if (sim) delete d.semRegua; else d.semRegua = true; }); await (sim ? porNaRegua : tirarDaRegua)(canvas.scene); this.render(); }); muda("base", (t) => this.mudar(d => { d.base = t.value; }));
     muda("corrente", (t) => { this.op.corrente = t.value; this.calcular(); this.render(); }); muda("atracar", (t) => { this.op.atracar = t.checked; this.calcular(); this.render(); }); this.element.querySelector("details.rv-tabela")?.addEventListener("toggle", (ev) => { this.vendoTabela = ev.target.open; });
     for (const n of ["seguir", "relogio", "borda"]) muda(n, (t) => { this.op[n] = t.checked; }); muda("terrenos", (t) => { this.op.terrenos = t.checked; pintar(this); }); q("tolerancia")?.addEventListener("input", (ev) => { this.op.tolerancia = Number(ev.target.value); });
@@ -215,16 +237,21 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   // ---- a rota na mesa ----------------------------------------------------------------------
-  async mostrar() { if (!this.rota || !game.user.isGM) return; const { pts, segs, camp, trechos, ...r } = this.rota; await canvas.scene.unsetFlag(MODULO, "rota"); await canvas.scene.setFlag(MODULO, "rota", { ...r, pts, segs: segs.map(x => ({ px: x.px, fator: x.fator })), camp }); ui.notifications.info("A rota aparece no mapa de todos."); }
+  /** O Mestre pede um imprevisto: no trecho onde o grupo está, ou no começo da rota traçada. */
+  imprevisto() { const s = canvas.scene, r = rotaDe(s) ?? this.rota, t = r ? trechoEntre(r, r.escala, r.mph, r.andou ?? 0, (r.andou ?? 0) + r.horasDia) : {}; return abrirImprevistos({ terreno: t.terreno ?? dadosDe(s).base, caminho: t.caminho ?? "fora", clima: cal()?.clima(cal().hoje()) ?? null }); }
+  async mostrar() { if (!this.rota || !game.user.isGM) return; const { pts, segs, camp, trechos, jornada: _j, ...r } = this.rota; await canvas.scene.unsetFlag(MODULO, "rota"); await canvas.scene.setFlag(MODULO, "rota", { ...r, pts, segs: segs.map(x => ({ px: x.px, fator: x.fator, tipo: x.tipo, ...(x.terreno ? { terreno: x.terreno } : {}) })), camp, dias: 0 }); ui.notifications.info("A rota aparece no mapa de todos."); }
   chat() {
     const r = this.rota; if (!r) return;
-    return ChatMessage.create({ speaker: ChatMessage.getSpeaker(), content: `<div class="rotr-viagem-chat"><h3><i class="fa-solid fa-route"></i> ${esc(r.de || "Daqui")} até ${esc(r.ate || "o destino")}</h3><p><b>${this.tempo(r.horas, r.horasDia)}</b> de viagem (${r.horasDia} h por dia), ${milhasTxt(r.milhas)}.<br>${esc(r.meio)}.</p><ul>${r.trechos.map(t => `<li>${esc(t.nome)}: ${milhasTxt(t.milhas)}, ${this.tempo(t.horas, r.horasDia)}</li>`).join("")}</ul></div>` });
+    return ChatMessage.create({ speaker: ChatMessage.getSpeaker(), content: `<div class="rotr-viagem-chat"><h3><i class="fa-solid fa-route"></i> ${esc(r.de || "Daqui")} até ${esc(r.ate || "o destino")}</h3><p><b>${this.duracao(r.jornada, r.horasDia)}</b> de viagem (${r.horasDia} h por dia), ${milhasTxt(r.milhas)}.<br>${esc(r.meio)}.</p><ul>${r.trechos.map(t => `<li>${esc(t.nome)}: ${milhasTxt(t.milhas)}, ${this.tempo(t.horas, r.horasDia)}</li>`).join("")}</ul></div>` });
   }
   /** Leva o token do grupo pela rota mostrada: um dia de viagem ou até o fim. */
   async andar(quanto) {
     const s = canvas.scene, r = rotaDe(s); if (!r || this.ocupado || !game.user.isGM) return;
     const t = canvas.tokens.controlled[0]?.document ?? s.tokens.find(x => x.actor?.type === "party"); if (!t) return ui.notifications.warn("Ponha o token do grupo no mapa (ou selecione um token) para ele andar pela rota.");
-    const antes = r.andou, depois = quanto === "tudo" ? r.horas : Math.min(r.horas, (Math.floor(antes / r.horasDia + 1e-6) + 1) * r.horasDia); if (depois <= antes) return;
+    const antes = r.andou, feitos = r.dias ?? Math.floor(antes / r.horasDia + 1e-6), dias = this.dias(r, antes); let depois = antes, k = 0, evento = null; const cansou = [];
+    // dia a dia: um imprevisto para o andar ali mesmo
+    for (const d of dias) { const t = trechoEntre(r, r.escala, r.mph, depois, depois + d.h), onde = { terreno: t.terreno ?? dadosDe(s).base, caminho: t.caminho ?? "fora", clima: cal()?.clima(cal().mais(cal().hoje(), k)) ?? null, dia: `Dia ${feitos + k + 1} de viagem` }; const x = ligada("imprevistos") && testar(feitos + k) ? rolarDia(onde) : null; depois += d.h; k++; if (d.cansado) cansou.push(d); if (x?.n) { evento = [onde, x]; break; } if (quanto !== "tudo") break; }
+    depois = Math.min(r.horas, depois); if (depois <= antes) return;
     this.ocupado = true; this.element?.classList.add("ocupado");
     try {
       const a = pontoEm(r, r.escala, r.mph, antes), b = pontoEm(r, r.escala, r.mph, depois), meio = simplificar([a.p, ...r.pts.slice(a.i + 1, b.i + 1), b.p], canvas.grid.size * 0.1);
@@ -232,11 +259,11 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
       // num movimento só: vários updates seguidos se interrompem no meio do caminho
       await t.move(meio.map(p => ({ ...em(p), action: "travel", snapped: false })), { showRuler: false, autoRotate: false, constrainOptions: { ignoreWalls: true, ignoreCost: true }, animation: { duration: 2500 } });
       await t.object?.movementAnimationPromise;
-      await s.setFlag(MODULO, "rota", { andou: depois });
-      if (this.op.relogio) { // noites acampadas contam no relógio
-        const dia = (h) => Math.floor(h / r.horasDia + 1e-6), relogio = (h) => dia(h) * 24 + (h - dia(h) * r.horasDia); await game.time.advance(Math.round((relogio(depois) - relogio(antes)) * 3600));
-      }
-      ui.notifications.info(depois >= r.horas - 0.01 ? `Chegaram${r.ate ? ` a ${r.ate}` : ""}.` : `Fim do dia ${Math.round(depois / r.horasDia)} de viagem.`);
+      await s.setFlag(MODULO, "rota", { andou: depois, dias: feitos + k });
+      const chegou = depois >= r.horas - 0.01, ult = dias[k - 1].h; if (this.op.relogio) await game.time.advance(Math.round((chegou ? (k - 1) * 24 + ult : k * 24) * 3600)); // noites acampadas contam no relógio
+      ui.notifications.info(chegou ? `Chegaram${r.ate ? ` a ${r.ate}` : ""}.` : `Fim do dia ${feitos + k} de viagem.`);
+      if (cansou.length) await ChatMessage.create({ speaker: { alias: "Na estrada" }, content: `<div class="rotr-viagem-chat"><h3><i class="fa-solid fa-person-hiking"></i> Dia puxado</h3><p>${cansou.length > 1 ? `Em ${cansou.length} dias o grupo andou` : `O grupo andou ${duracaoTxt(cansou[0].h * 60)}`} além do que o tempo permite (${[...new Set(cansou.map(d => duracaoTxt(d.seguras * 60)))].join(" ou ")}). Todos ficam @UUID[Compendium.pf2e.conditionitems.Item.HL2l2VRSaQHu9lUw]{Fatigados} até uma noite inteira de sono. <a class="rotr-regra" data-regra="cansaco"><i class="fa-solid fa-book"></i> regra</a></p></div>` });
+      if (evento) abrirImprevistos(...evento);
     } catch (e) { console.error("rotr | viagem", e); ui.notifications.error(`Não deu certo: ${e.message}`); } finally { this.ocupado = false; this.element?.classList.remove("ocupado"); this.render(); }
   }
 }

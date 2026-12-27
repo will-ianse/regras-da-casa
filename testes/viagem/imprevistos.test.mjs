@@ -1,0 +1,8 @@
+import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import * as I from "../../modulos/regras-casa-grupo/scripts/viagem/imprevistos-regras.js";
+const L = JSON.parse(fs.readFileSync(new URL("../../modulos/regras-casa-grupo/dados/imprevistos.json", import.meta.url))).imprevistos;
+test("CD do trecho e quantos caem", () => { assert.deepEqual([I.cdDe("planicie", "fora"), I.cdDe("planicie", "estrada"), I.cdDe("montanha", "fora", "perigosa"), I.cdDe("neve", "ar")], [12, 10, 13, 20]); assert.deepEqual([I.quantos(11, 12), I.quantos(12, 12), I.quantos(20, 17), I.quantos(1, 5)], [0, 1, 2, 0]); assert.deepEqual([I.caiHoje("nao", 0), I.caiHoje("dia", 4), I.caiHoje("tres", 3), I.caiHoje("tres", 4), I.caiHoje("semana", 7)], [false, true, true, false, true]); });
+test("todo trecho dá quatro opções diferentes, com os três tipos", () => {
+  for (const terreno of Object.keys(I.CD)) for (const caminho of ["fora", "estrada"]) { if (terreno === "agua" && caminho === "estrada") continue; for (const tipo of Object.keys(I.TIPOS)) { const o = I.opcoes(L, { terreno, caminho, tempo: null }, tipo); assert.equal(new Set(o.map(x => x.id)).size, 4, `${terreno} ${caminho}`); assert.equal(o[0].tipo, tipo, `${terreno} ${tipo}`); assert.equal(new Set(o.map(x => x.tipo)).size, 3, `${terreno} ${caminho}`); } }
+  assert.ok(I.opcoes(L, { terreno: "planicie", caminho: "ar" }, "calmo").length >= 3); assert.ok(I.opcoes(L, { terreno: "deserto", caminho: "fora", tempo: null }, "perigo").every(x => !x.tempo));
+});
+test("números do nível entram no texto", () => { assert.equal(I.porNivel("CD {cd}, {dano}", 5), "CD 20, 3d6"); for (const x of L) for (const t of [x.texto, ...x.saidas]) assert.ok(!/[{}]/.test(I.porNivel(t, 3)), t); });
