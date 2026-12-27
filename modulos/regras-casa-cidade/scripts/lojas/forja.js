@@ -5,8 +5,9 @@
 // =============================================================================
 
 import { resolverItem } from "./dados.js";
+import { calcularPrazo } from "./prazo-regras.js";
 
-export const ARTESAO_PADRAO = { usar: false, nome: "", nivel: 4, rank: 2, bonus: 12, criacaoMagica: true, criacaoAlquimica: false, ajudantes: 0, horasDia: 12, bonusTempo: 0, atorUuid: "" };
+export const ARTESAO_PADRAO = { usar: false, nome: "", nivel: 4, rank: 2, bonus: 12, criacaoMagica: true, criacaoAlquimica: false, ajudantes: 0, horasDia: 12, bonusTempo: 0, vagas: 2, diaria: "", atorUuid: "" };
 
 export function apiForja() {
   const m = game.modules.get("rotr-durabilidade");
@@ -63,9 +64,11 @@ export function tempoDoDoc(cat, doc, { runa = false } = {}) {
   const partes = etapas.map(et => ({ nome: et.nome, r: F.calcularEtapa(et, art, R) }));
   const dias8 = partes.reduce((s, p) => s + p.r.bruto, 0);
   const horas = dias8 * (Number(R.horasDia) || 8);
-  const dias = Math.max(1, Math.ceil(horas / art.horasDia - 1e-6));
+  // O prazo da loja é o tempo mínimo mais o trabalho extra que paga os outros 50% (o lucro do artesão)
+  const cheio = horas * (1 + (Number(R.janela) || 0));
+  const dias = Math.max(1, Math.ceil(cheio / art.horasDia - 1e-6));
   return {
-    dias, horas, horasDia: art.horasDia, artesao: art,
+    dias, minimo: calcularPrazo({ dias, extra: Number(R.janela) || 0 }).minimo, horas, horasDia: art.horasDia, artesao: art,
     partes: partes.map(p => ({ nome: p.nome, horas: p.r.bruto * (Number(R.horasDia) || 8), cd: p.r.cd, nivel: p.r.nivel, exigido: p.r.exigido, impedimentos: p.r.impedimentos, avisos: p.r.avisos })),
     impedimentos: [...new Set(partes.flatMap(p => p.r.impedimentos))],
     avisos: [...new Set(partes.flatMap(p => p.r.avisos))],

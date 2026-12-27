@@ -20,6 +20,7 @@
           <label>Verbo no chat <input type="text" data-loja="verbo" value="{{r.verbo}}" placeholder="atende, serve, vende…"></label>
           <label>Frase <input type="text" data-loja="frase" value="{{r.frase}}"></label>
           <label title="Vazio = a loja só paga em moedas. Ex.: a loja dá 60% em crédito">Paga em crédito na loja (%) <input type="number" data-loja="pctCredito" value="{{r.pctCredito}}" min="0" max="200" placeholder="—"></label>
+          <label title="Tirar todo o trabalho extra da encomenda custa esta % do valor; tirar metade, a metade dela. Vazio = 50 (o lucro do artesão). 0 = não aceita urgência">Taxa de urgência máxima (%) <input type="number" data-loja="urgencia" value="{{r.urgencia}}" min="0" max="200" placeholder="50"></label>
           <fieldset class="le-largo le-negocia"><legend><i class="fa-solid fa-comments-dollar"></i> Negociação (Diplomacia, Enganação ou Intimidação, uma vez por dia)</legend>
             <label class="le-marca"><input type="checkbox" data-loja="naoNegocia" {{#if r.naoNegocia}}checked{{/if}}> Não negocia</label>
             <label title="Vazio = CD de Vontade do lojista vinculado (ou 15)">CD <input type="number" data-loja="negociaCD" value="{{r.negociaCD}}" min="0" placeholder="Vontade"></label>
@@ -84,7 +85,9 @@
         <label>Proficiência em Artesanato <select data-artesao="rank">{{#each ranks}}<option value="{{v}}" {{#if sel}}selected{{/if}}>{{n}}</option>{{/each}}</select></label>
         <label title="O bônus total do teste (nível + proficiência + Int + itens + talentos)">Bônus total de Artesanato <input type="number" data-artesao="bonus" value="{{artesao.bonus}}"></label>
         <label title="Bônus que só contam no tempo (ex.: Specialty Crafting, decisão do Mestre)">Bônus extra no tempo <input type="number" data-artesao="bonusTempo" value="{{artesao.bonusTempo}}"></label>
-        <label title="Ajudantes que trabalham junto (até 2)">Ajudantes <input type="number" data-artesao="ajudantes" value="{{artesao.ajudantes}}" min="0" max="2"></label>
+        <label title="Ajudantes da própria oficina: já entram no prazo normal (até 2)">Ajudantes da casa <input type="number" data-artesao="ajudantes" value="{{artesao.ajudantes}}" min="0" max="2"></label>
+        <label title="Quantos ajudantes de fora a oficina aceita numa encomenda. O limite é 2, contando os da casa">Vagas para ajudantes de fora <input type="number" data-artesao="vagas" value="{{artesao.vagas}}" min="0" max="2"></label>
+        <label title="Vazio ou 0 = o que um treinado ganha por dia numa tarefa do nível do item (PF2e)">Diária do contratado (po) <input type="number" data-artesao="diaria" value="{{artesao.diaria}}" min="0" step="0.1" placeholder="pelo nível"></label>
         <label title="Um aventureiro conta 8 h por dia">Horas de trabalho por dia <input type="number" data-artesao="horasDia" value="{{artesao.horasDia}}" min="1" max="24"></label>
         <label class="le-marca"><input type="checkbox" data-artesao="criacaoMagica" {{#if artesao.criacaoMagica}}checked{{/if}}> Criação Mágica</label>
         <label class="le-marca" title="Uma encomenda por vez: a próxima começa quando a anterior fica pronta. Consumíveis saem em lotes de 4 por prazo."><input type="checkbox" data-artesao="fila" {{#unless semFila}}checked{{/unless}}> Fila da oficina (uma encomenda por vez)</label>
@@ -98,7 +101,7 @@
       {{#if calc}}
       <div class="le-calc">
         <div class="le-calc-topo">{{#if calc.img}}<img src="{{calc.img}}" alt="">{{/if}}<b>{{calc.nome}}</b>
-          <span class="le-tag">{{calc.dias}} dia(s) de loja</span><span class="le-tag">{{calc.horasTxt}} de trabalho</span><span class="le-tag">{{calc.horasDia}} h/dia</span><span class="le-tag">CD {{calc.cd}}</span>
+          <span class="le-tag">{{calc.dias}} dia(s) de loja</span><span class="le-tag">com urgência, até {{calc.minimo}}</span><span class="le-tag">{{calc.horasTxt}} de trabalho</span><span class="le-tag">{{calc.horasDia}} h/dia</span><span class="le-tag">CD {{calc.cd}}</span>
           <button type="button" data-action="limparCalc" title="Limpar"><i class="fa-solid fa-xmark"></i></button></div>
         <table class="rotr-dup"><tbody>
           {{#each calc.partes}}<tr><td>{{nome}}</td><td>nível {{nivel}}</td><td>{{rank}}</td><td>CD {{cd}}</td><td style="text-align:right">{{horasTxt}}</td></tr>{{/each}}

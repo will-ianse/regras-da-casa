@@ -16,7 +16,7 @@ import { registrarTiposPF2e, registrarFichaMaterial } from "./sistema.js";
 import { conferirRunasNovas } from "./runas.js";
 import { CalculadoraForja, JanelaRegrasForja, calcularEtapa, etapasDoItem, regras as regrasForja } from "./forja.js";
 import { aoRenderizarFichaAtor } from "./ficha-ator.js";
-import { BotaoDiario, gerarDiario, registrarAutoDiario, sincronizarCompendioDiario } from "./diario.js";
+import { BotaoDiario, atualizarTextoDoDiario, gerarDiario, registrarAutoDiario, sincronizarCompendioDiario } from "./diario.js";
 import { registrarTracos, registrarAdamante } from "./tracos.js";
 import { registrarChatForja } from "./forja.js";
 
@@ -194,10 +194,12 @@ Hooks.once("ready", async () => {
   await sincronizarTodosEfeitos();
   // compêndio de materiais: preenche na primeira vez (depois, botão "Atualizar compêndio" na tabela)
   const pack = game.packs.get(`${MOD}.materiais`);
-  if (pack && !pack.index.size) {
-    const { gerarCompendio } = await import("./compendio.js");
-    await gerarCompendio().catch(e => console.error(`${MOD} | compêndio`, e));
+  if (pack) {
+    const { gerarCompendio, talentosAntigos } = await import("./compendio.js");
+    const vazio = !pack.index.size;
+    if (vazio || await talentosAntigos(pack)) await gerarCompendio({ silencioso: !vazio }).catch(e => console.error(`${MOD} | compêndio`, e));
   }
+  await atualizarTextoDoDiario().catch(e => console.warn(`${MOD} | diário`, e));
 });
 
 // ---- Bem cuidado vindo da loja (flag de pedido) ou da versão antiga do módulo da casa ------

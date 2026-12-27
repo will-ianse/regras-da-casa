@@ -23,7 +23,7 @@
     <div class="lj-forja-soltar"><i class="fa-solid fa-hammer"></i> Calculadora do artesão <small>(só você vê)</small>: solte um item aqui (compêndio, aba Itens ou ficha, com runas e material) para ver o prazo.</div>
     {{#if forja.calc}}<div class="lj-forja-res">
       <div class="lj-forja-topo">{{#if forja.calc.img}}<img src="{{forja.calc.img}}" alt="">{{/if}}<b>{{forja.calc.nome}}</b>
-        <span class="lj-tag">{{forja.calc.dias}} dia(s) de loja</span><span class="lj-tag">{{forja.calc.horasTxt}} de trabalho</span><span class="lj-tag">{{forja.calc.horasDia}} h/dia</span><span class="lj-tag">CD {{forja.calc.cd}}</span>
+        <span class="lj-tag">{{forja.calc.dias}} dia(s) de loja</span><span class="lj-tag">com urgência, até {{forja.calc.minimo}}</span><span class="lj-tag">{{forja.calc.horasTxt}} de trabalho</span><span class="lj-tag">{{forja.calc.horasDia}} h/dia</span><span class="lj-tag">CD {{forja.calc.cd}}</span>
         <a data-action="limparForja" data-tooltip="Limpar"><i class="fa-solid fa-xmark"></i></a></div>
       <table class="rotr-dup"><tbody>{{#each forja.calc.partes}}<tr><td>{{nome}}</td><td>nível {{nivel}}</td><td>{{rank}}</td><td>CD {{cd}}</td><td style="text-align:right">{{horasTxt}}</td></tr>{{/each}}</tbody></table>
       {{#each forja.calc.impedimentos}}<p class="lj-dica falta"><i class="fa-solid fa-ban"></i> {{this}}</p>{{/each}}
@@ -115,6 +115,7 @@
         <div class="lj-enc {{#if pronta}}pronta{{/if}}">
           <div><b>{{#if (gt linha.qtd 1)}}{{linha.qtd}}× {{/if}}{{nome}}</b> {{#if para}}<span class="lj-para">para {{para}}</span>{{/if}}</div>
           <div class="lj-enc-prazo">{{#if pronta}}<i class="fa-solid fa-check"></i> Pronta{{else}}<i class="fa-solid fa-hourglass-half"></i> faltam {{falta}} dia(s){{/if}}</div>
+          {{#if combinado}}<div class="lj-dica">{{combinado}}</div>{{/if}}
           {{#if @root.gm}}<div class="lj-enc-botoes">
             <button type="button" data-action="prazo" data-id="{{id}}" data-dias="-1" data-tooltip="Um dia a menos"><i class="fa-solid fa-minus"></i></button>
             <button type="button" data-action="prazo" data-id="{{id}}" data-dias="1" data-tooltip="Um dia a mais"><i class="fa-solid fa-plus"></i></button>
@@ -184,7 +185,13 @@
           {{#if material.falta}}<div class="lj-dica falta"><i class="fa-solid fa-triangle-exclamation"></i> {{material.falta}}</div>{{/if}}
           {{#if material.impedimentos}}<div class="lj-dica falta"><i class="fa-solid fa-hammer"></i> {{material.impedimentos}}</div>{{/if}}
           {{#if repor}}<div class="lj-dica"><i class="fa-solid fa-truck"></i> {{#if repor.agora}}{{repor.agora}} na hora; {{/if}}{{repor.depois}} por encomenda ({{repor.dias}} dia(s))</div>
+          {{else if prazo}}<div class="lj-dica"><i class="fa-solid fa-hourglass-half"></i> encomenda: {{prazo.dias}} dia(s){{#if prazo.mudou}} (normal: {{prazo.normal}}){{/if}}</div>
           {{else if dias}}<div class="lj-dica"><i class="fa-solid fa-hourglass-half"></i> encomenda: {{dias}} dia(s)</div>{{/if}}
+          {{#if prazo}}<div class="lj-linha-sel lj-prazo">
+            {{#each prazo.vagas}}<select data-ajuda-linha="{{../i}}" data-tooltip="Quem ajuda na oficina até o fim encurta o prazo, sem taxa. O contratado cobra diária; o personagem fica ocupado."><option value="" {{#if vazia}}selected{{/if}}>Sem ajudante</option>{{#each opcoes}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>{{/each}}
+            {{#if prazo.urgencia}}<select data-urgencia-linha="{{i}}" data-tooltip="Com pressa? O artesão larga o trabalho extra e cobra a parte do lucro que deixa de fazer">{{#each prazo.urgencia}}<option value="{{corte}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>{{/if}}
+          </div>
+          {{#if prazo.custo}}<div class="lj-dica">ajudantes e urgência: <b>+{{prazo.custo}}</b></div>{{/if}}{{/if}}
         </div>
         {{else}}<p class="lj-vazio">Clique em <i class="fa-solid fa-plus"></i> para pedir.</p>{{/each}}
       </div>

@@ -226,7 +226,7 @@ function paginaForja() {
 <li><strong>Aid</strong> (o ajudante rola antes do artesão):
   <ul>
   <li>CD do ajudante comum: a do teste${R.aidCd ? ` ${R.aidCd > 0 ? "+" : "−"}${Math.abs(R.aidCd)}` : ""}. CD do parceiro da Forja em Dupla: a do teste ${R.aidCdDupla >= 0 ? "+" : "−"}${Math.abs(R.aidCdDupla)}.</li>
-  <li>Resultado: sucesso +1; crítico +2 (+3 se quem ajuda é mestre, +4 se lendário); falha 0; falha crítica −1.</li>
+  <li>Resultado: sucesso +1; crítico +2 (+3 se quem ajuda é mestre, +4 se lendário); falha 0; falha crítica −1. O parceiro da Forja em Dupla dá +${R.aidExtraDupla} a mais no sucesso e no crítico.</li>
   <li>Com vários ajudantes, vale o <strong>melhor bônus</strong> e a <strong>pior penalidade</strong>.</li>
   <li>O Aid conta no teste <strong>e no tempo</strong> (M_Perícia), para o bem e para o mal.</li>
   <li><strong>Regra da casa:</strong> na forja o Aid soma com Specialty Crafting; não disputam.</li>
@@ -253,15 +253,30 @@ ${tabelaHTML(["Resultado", "Efeito"], [
 <p><strong>Forja em Dupla</strong> <em>(Cooperative Crafting, versão da casa)</em> — Talento 2 · Incomum · Geral · Perícia<br>
 <strong>Pré-requisito</strong> especialista em Artesanato<br>
 <strong>Acesso</strong> a critério do Mestre (ex.: ferreiros que aprenderam e trabalham juntos desde sempre)</p>
-<p>Você e um parceiro forjam como se fossem um só par de mãos. Escolha um aliado que também tenha este talento: ele é o seu parceiro de forja. Você só pode ter um parceiro por vez; trocar de parceiro exige uma semana de downtime trabalhando juntos.</p>
+<p>Você e um parceiro forjam como se fossem um só par de mãos. O parceiro precisa ter este talento. Você só pode ter um por vez, e trocar exige uma semana de downtime trabalhando juntos.</p>
 <p>Quando vocês dois fabricam o mesmo item, do começo ao fim, na mesma oficina:</p>
 <ul>
-<li><strong>Papéis.</strong> Um de vocês é o artesão principal e faz o teste de abertura. O outro faz o Aid desse teste com vantagem: CD do teste ${R.aidCdDupla >= 0 ? "+" : "−"}${Math.abs(R.aidCdDupla)} (um ajudante comum usa a CD cheia). Os dois podem dividir os insumos.</li>
-<li><strong>Mãos afinadas.</strong> O artesão principal conta como <strong>1 nível acima</strong> para o alcance e para o M_Nível.</li>
-<li><strong>Ritmo de dupla.</strong> O parceiro conta como <strong>dois ajudantes</strong> no M_Grupo (−${pct(R.porAjudante * 2)}, até o limite de −${pct(R.limiteGrupo)}). Não sobra espaço para outros ajudantes.</li>
-<li><strong>Tudo ou nada.</strong> Se o próprio teste de abertura for uma <strong>falha</strong>, ele vira <strong>falha crítica</strong>. Se o Aid do parceiro for uma falha crítica, o resultado do teste piora um grau depois disso (um sucesso vira falha, não falha crítica).</li>
+<li><strong>Papéis.</strong> Um é o artesão principal e faz o teste de abertura. O outro faz o Aid com Artesanato, contra a CD do teste ${R.aidCdDupla >= 0 ? "+" : "−"}${Math.abs(R.aidCdDupla)}. Os dois podem dividir os insumos.</li>
+<li><strong>Mãos afinadas.</strong> O principal conta como <strong>1 nível acima</strong> para o alcance e o M_Nível.</li>
+<li><strong>Ritmo de dupla.</strong> O parceiro conta como <strong>dois ajudantes</strong> no M_Grupo (−${pct(Math.min(R.porAjudante * 2, R.limiteGrupo))}). Não há espaço para outros ajudantes.</li>
+<li><strong>Confiança de bancada.</strong> O Aid do parceiro dá +${1 + R.aidExtraDupla} no sucesso e +${2 + R.aidExtraDupla} no sucesso crítico (+${3 + R.aidExtraDupla} se ele é mestre, +${4 + R.aidExtraDupla} se é lendário).</li>
+<li><strong>No mesmo compasso.</strong> Se o Aid for um <strong>sucesso crítico</strong>, um sucesso no teste de abertura vira sucesso crítico. Se for uma <strong>falha crítica</strong>, o Aid dá −1 e o resultado do teste piora um grau.</li>
 </ul>
-<p><strong>Communal Crafting</strong> (Player Core) também está no compêndio: os ajudantes contam no M_Grupo (até 2), sem as outras vantagens da dupla.</p>
+<h2>Communal Crafting (regras da casa)</h2>
+<p>Talento 2 · Comum · Geral · Perícia · <strong>Pré-requisito</strong> especialista em Artesanato</p>
+<p>Você dirige outras pessoas na fabricação de um item. Só você precisa deste talento.</p>
+<ul>
+<li><strong>Ajudantes.</strong> Cada um rola o Aid com uma perícia em que é treinado: Artesanato ou outra que o Mestre considere ligada ao item.</li>
+<li><strong>Aid.</strong> A CD e os bônus do ajudante comum (seção 6). Valem só o melhor bônus e a pior penalidade.</li>
+<li><strong>Grupo.</strong> Cada ajudante presente no projeto inteiro tira ${pct(R.porAjudante)} do tempo, até −${pct(R.limiteGrupo)}.</li>
+<li><strong>Mão emprestada.</strong> Você também pode ser o ajudante quando outra pessoa fabrica, se ela aceitar.</li>
+</ul>
+<h2>Encomendar numa oficina</h2>
+<ul>
+<li>O prazo normal da loja é o T<sub>mín</sub> mais o trabalho extra que paga o lucro de 50% do artesão. Ele trabalha mais horas por dia que um aventureiro (12 h, contra ${R.horasDia} h).</li>
+<li><strong>Ajudantes:</strong> personagens do grupo ou gente contratada encurtam o prazo como no Communal Crafting, sem taxa. O contratado cobra diária; o personagem fica ocupado até o fim.</li>
+<li><strong>Taxa de urgência:</strong> tirar todo o trabalho extra custa 50% do valor do item; tirar metade, 25%, e assim por diante. O artesão nunca entrega antes do T<sub>mín</sub>.</li>
+</ul>
 <h2>7. Melhorar o grau do material</h2>
 <ul>
 <li>Um item de material precioso pode subir de grau (ex.: Mitril Padrão → Mitril Alto) sem ser refeito. As runas ficam no item.</li>
@@ -344,6 +359,15 @@ export async function gerarDiario({ silencioso = false, abrir = false } = {}) {
   if (!silencioso) ui.notifications.info(`Diário de regras ${criar.length === PAGINAS.length ? "criado" : "atualizado"} (${criar.length + atualizar.length} página(s)).`);
   if (abrir) diario.sheet.render(true);
   return diario;
+}
+
+/** Sobe quando o texto das regras muda: o diário já criado se refaz ao abrir o mundo (se a atualização automática estiver ligada). */
+const VERSAO_TEXTO = 2;
+export async function atualizarTextoDoDiario() {
+  const d = diarioExistente();
+  if (!d || !config("diarioAuto", true) || (Number(d.getFlag(MOD, "texto")) || 0) >= VERSAO_TEXTO) return;
+  await gerarDiario({ silencioso: true });
+  await d.setFlag(MOD, "texto", VERSAO_TEXTO);
 }
 
 /** Cópia do diário no compêndio "Regras da Casa: Diário" (mesma pasta dos materiais). */

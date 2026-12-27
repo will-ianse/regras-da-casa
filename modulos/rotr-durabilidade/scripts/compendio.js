@@ -126,32 +126,42 @@ export async function carregarInfo() {
 }
 
 // ---- Talentos da casa (ficam na pasta "Talentos" do compêndio) ----
+/** Sobe quando o texto dos talentos muda: o compêndio se refaz sozinho ao abrir o mundo. */
+export const VERSAO_TALENTOS = 2;
 const TALENTOS = [
   {
     chave: "talento:forja-em-dupla", nome: "Forja em Dupla (Cooperative Crafting)", nivel: 2, raridade: "uncommon",
     img: "icons/commodities/metal/ingot-stamped-steel.webp", pre: "especialista em Artesanato",
     desc: `<p><em>Versão da casa do Cooperative Crafting (Highhelm).</em> Acesso: a critério do Mestre (ex.: ferreiros que aprenderam e trabalham juntos).</p>
-<p>Você e um parceiro forjam como se fossem um só par de mãos. Escolha um aliado que também tenha este talento: ele é o seu parceiro de forja. Só um parceiro por vez; trocar exige uma semana de downtime trabalhando juntos.</p>
+<p>Você e um parceiro forjam como se fossem um só par de mãos. O parceiro precisa ter este talento. Você só pode ter um por vez, e trocar exige uma semana de downtime trabalhando juntos.</p>
 <p>Quando vocês dois fabricam o mesmo item, do começo ao fim, na mesma oficina:</p>
 <ul>
-<li><strong>Papéis.</strong> Um é o artesão principal e faz o teste de abertura; o outro faz o Aid com vantagem: CD do teste −5 (um ajudante comum usa a CD cheia). Os dois podem dividir os insumos.</li>
-<li><strong>Mãos afinadas.</strong> O artesão principal conta como 1 nível acima para o alcance e o M_Nível.</li>
+<li><strong>Papéis.</strong> Um é o artesão principal e faz o teste de abertura. O outro faz o Aid com Artesanato, contra a CD do teste −5. Os dois podem dividir os insumos.</li>
+<li><strong>Mãos afinadas.</strong> O principal conta como 1 nível acima para o alcance e o M_Nível.</li>
 <li><strong>Ritmo de dupla.</strong> O parceiro conta como dois ajudantes no M_Grupo (−30%, o limite). Não há espaço para outros ajudantes.</li>
-<li><strong>Tudo ou nada.</strong> Uma falha no teste de abertura vira falha crítica. Uma falha crítica no Aid do parceiro piora o resultado em um grau.</li>
+<li><strong>Confiança de bancada.</strong> O Aid do parceiro dá +2 no sucesso e +3 no sucesso crítico (+4 se ele é mestre, +5 se é lendário).</li>
+<li><strong>No mesmo compasso.</strong> Se o Aid for um sucesso crítico, um sucesso no teste de abertura vira sucesso crítico. Se for uma falha crítica, o Aid dá −1 e o resultado do teste piora um grau.</li>
 </ul>`
   },
   {
     chave: "talento:communal-crafting", nome: "Communal Crafting (regras da casa)", nivel: 2, raridade: "common",
     img: "icons/commodities/metal/ingot-stack-steel.webp", pre: "especialista em Artesanato",
     desc: `<p><em>Talento do Player Core, com o encaixe nas regras da casa.</em></p>
-<p>Você pode ter outros personagens ajudando a fabricar um item, sob a sua direção. Cada ajudante rola o Aid com uma perícia em que é treinado: Artesanato ou outra que o Mestre considere ligada ao item. Com o talento, você também pode ser o ajudante quando outra pessoa fabrica, se ela aceitar.</p>
+<p>Você dirige outras pessoas na fabricação de um item. Só você precisa deste talento.</p>
 <ul>
-<li><strong>Aid:</strong> a mesma CD do teste (o −5 é vantagem da Forja em Dupla). Sucesso +1; crítico +2 (+3 se o ajudante é mestre, +4 se é lendário); falha crítica −1. Vale só o melhor Aid, porque é bônus de circunstância.</li>
-<li><strong>Grupo:</strong> cada ajudante que trabalha junto o projeto inteiro tira −15% do tempo, até 2 ajudantes (−30%).</li>
-<li><strong>Diferença para a Forja em Dupla:</strong> aqui vale qualquer ajudante, com várias perícias e sem o risco do "tudo ou nada"; em troca, não há o +1 nível.</li>
+<li><strong>Ajudantes.</strong> Cada um rola o Aid com uma perícia em que é treinado: Artesanato ou outra que o Mestre considere ligada ao item.</li>
+<li><strong>Aid.</strong> A mesma CD do teste. Sucesso +1; crítico +2 (+3 se o ajudante é mestre, +4 se é lendário); falha crítica −1. Valem só o melhor bônus e a pior penalidade.</li>
+<li><strong>Grupo.</strong> Cada ajudante presente no projeto inteiro tira 15% do tempo, até 2 ajudantes (−30%).</li>
+<li><strong>Mão emprestada.</strong> Você também pode ser o ajudante quando outra pessoa fabrica, se ela aceitar.</li>
 </ul>`
   }
 ];
+
+/** Os talentos do compêndio foram gerados com um texto mais velho que o deste módulo? */
+export async function talentosAntigos(pack) {
+  const idx = await pack.getIndex({ fields: [`flags.${MOD}.compendio`] });
+  return idx.some(d => String(d.flags?.[MOD]?.compendio?.chave ?? "").startsWith("talento:") && (Number(d.flags[MOD].compendio.texto) || 0) < VERSAO_TALENTOS);
+}
 
 async function gerarTalentos(pack, pastaId) {
   const existentes = await pack.getDocuments();
@@ -164,10 +174,10 @@ async function gerarTalentos(pack, pastaId) {
         prerequisites: { value: [{ value: t.pre }] },
         description: { value: t.desc }
       },
-      flags: { [MOD]: { compendio: { chave: t.chave } } }
+      flags: { [MOD]: { compendio: { chave: t.chave, texto: VERSAO_TALENTOS } } }
     };
     const atual = existentes.find(d => d.getFlag(MOD, "compendio")?.chave === t.chave);
-    if (atual) await atual.update({ name: dados.name, folder: pastaId, system: dados.system });
+    if (atual) await atual.update({ name: dados.name, folder: pastaId, system: dados.system, flags: dados.flags });
     else await Item.create(dados, { pack: pack.collection });
   }
 }

@@ -7,7 +7,7 @@ import {
   loja, todasLojas, lojaAberta, abrirFecharLoja, salvarLoja, restaurarLoja, lojaPadrao,
   formatarPC, saldoPC, resolverItem, personagensDoGrupo, fundoDoGrupo, meuPersonagem, itensAlvo
 } from "./dados.js";
-import { precoEntrada, enviarPedido, encomendasDaLoja, entregarEncomenda, cancelarEncomenda, ajustarPrazo } from "./pedidos.js";
+import { precoEntrada, prazosDoPedido, enviarPedido, encomendasDaLoja, entregarEncomenda, cancelarEncomenda, ajustarPrazo } from "./pedidos.js";
 import { artesaoDaLoja, tempoDoDoc } from "./forja.js";
 import { ehRuna } from "./runas.js";
 import { favoritasDoUsuario, alternarFavoritaDoUsuario, ehFavorita, ordenarLojas } from "./favoritos.js";
@@ -115,6 +115,7 @@ export class JanelaLoja extends HandlebarsApplicationMixin(ApplicationV2) {
     const restam = new Map();
     // Encomenda com material: plano do carrinho inteiro (a loja fornece, o que faltar sai da ficha de quem recebe)
     const planos = this.carrinho.some(l => l.material) ? await planoDoPedido(cat, this.carrinho) : [];
+    const prazos = await prazosDoPedido(cat, this.carrinho);
     let lojaMat = null;
     const vol = (d) => d === Infinity ? "à vontade" : `${(d / 10).toLocaleString("pt-BR")} Vol.`;
     for (const [i, l] of this.carrinho.entries()) {
@@ -129,7 +130,7 @@ export class JanelaLoja extends HandlebarsApplicationMixin(ApplicationV2) {
       const unit = await precoEntrada(e, l);
       const x = planos[i] ?? null;
       const desconto = x?.desconto ?? 0;
-      total += unit * l.qtd - desconto;
+      total += unit * l.qtd - desconto + (prazos[i] ? prazos[i].taxa + prazos[i].salario : 0);
       // Materiais que dá para escolher nesta linha
       let material = null;
       const docE = e.tipo === "item" && e.dias && e.estoque == null ? await docDaEntrada(e) : null;
@@ -159,6 +160,7 @@ export class JanelaLoja extends HandlebarsApplicationMixin(ApplicationV2) {
         if (eo?.tipo === "item" && eo.item) alvos.push({ id: `linha:${k}`, nome: `${eo.nome} (deste pedido)`, sel: l.alvo === `linha:${k}` });
       }
       carrinho.push({
+        prazo: this.#contextoPrazo(prazos[i]),
         i, nome: e.nome, qtd: l.qtd, podeLevar: podeLevar(e) && !e.levarSempre, levarSempre: !!e.levarSempre, levar: !!l.levar, multiplo: !e.alvo && e.tipo !== "formula", preco: formatarPC(Math.max(0, unit * l.qtd - desconto)), material,
         para: opcoesPara.map(o => ({ ...o, sel: o.id === l.para })),
         alvos, semAlvo: !!e.alvo && !l.alvo, dias: e.estoque != null ? 0 : (material?.dias ?? e.dias ?? 0),
@@ -193,6 +195,20 @@ export class JanelaLoja extends HandlebarsApplicationMixin(ApplicationV2) {
       ...this.#contextoNegociacao(cat, Math.max(0, total)),
       deSempre: this.#contextoDeSempre(cat, carrinho.length),
       obs: this.obs, podePedir: carrinho.length > 0 && !carrinho.some(c => c.semAlvo || c.material?.falta) && !!this.comprador && !this.#divisaoExcede(Math.max(0, total))
+    };
+  }
+
+  /** Escolhas de prazo de uma linha: quem ajuda na oficina e quantos dias cortar pagando urgência. */
+  #contextoPrazo(p) {
+    if (!p) return null;
+    const pct = (n) => `${Math.round(n)}%`, pcs = personagensDoGrupo();
+    return {
+      dias: p.dias, mudou: p.dias !== p.normal, normal: p.normal,
+      custo: p.taxa + p.salario ? formatarPC(p.taxa + p.salario) : "",
+      vagas: Array.from({ length: p.vagas }, (_, k) => ({ k, vazia: !p.quem[k], opcoes: [
+        { id: "contratar", nome: `Contratar ajudante (${formatarPC(p.diaria)} por dia)`, sel: p.quem[k] === "contratar" },
+        ...pcs.filter(a => a.id === p.quem[k] || !p.quem.includes(a.id)).map(a => ({ id: a.id, nome: `${a.name} ajuda`, sel: a.id === p.quem[k] }))] })),
+      urgencia: p.folga ? p.opcoes.map(o => ({ corte: o.corte, sel: o.sel, nome: o.corte ? `${o.dias} dia(s): urgência +${pct(o.pct)} (${formatarPC(Math.round(p.valor * o.pct / 100))})` : `${o.dias} dia(s), prazo normal` })) : null
     };
   }
 
@@ -342,6 +358,8 @@ export class JanelaLoja extends HandlebarsApplicationMixin(ApplicationV2) {
       else if (el.dataset.alvoLinha != null) this.carrinho[Number(el.dataset.alvoLinha)].alvo = el.value;
       else if (el.dataset.materialLinha != null) { const l = this.carrinho[Number(el.dataset.materialLinha)]; l.material = el.value || undefined; if (!l.material) delete l.meusPrimeiro; }
       else if (el.dataset.meusLinha != null) this.carrinho[Number(el.dataset.meusLinha)].meusPrimeiro = el.checked;
+      else if (el.dataset.urgenciaLinha != null) this.carrinho[Number(el.dataset.urgenciaLinha)].corte = Number(el.value) || 0;
+      else if (el.dataset.ajudaLinha != null) { const l = this.carrinho[Number(el.dataset.ajudaLinha)]; l.ajudantes = [...this.element.querySelectorAll(`[data-ajuda-linha="${el.dataset.ajudaLinha}"]`)].map(s => s.value).filter(Boolean); }
       else if (el.dataset.levarLinha != null) this.carrinho[Number(el.dataset.levarLinha)].levar = el.checked;
       else return;
       this.render();

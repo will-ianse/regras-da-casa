@@ -13,6 +13,8 @@ import { dadosDeMagia } from "./magias.js";
 import { creditoDe, gastarCredito, criarCarta } from "./compras.js";
 import { negociacaoDeHoje } from "./negociacao.js";
 import { podeLevar, criarParaLevar } from "./levar.js";
+import { calcularPrazo, diariaDoNivel, limparAjudantes, urgenciaDaLoja, vagasDaOficina } from "./prazo-regras.js";
+import { apiForja } from "./forja.js";
 import { extraMaterialPC, planoDoPedido, textoPlano, textoFalta, consumirDoJogador, aplicarMaterialNoItem, nomeDoMaterial, docDaEntrada, aceitaMaterial, infoMaterial } from "./material.js";
 
 const elemento = (html) => (html instanceof HTMLElement ? html : html?.[0]);
@@ -65,7 +67,50 @@ export async function totalDoPedido(pedido, planos = null) {
     planos ??= await planoDoPedido(cat, pedido.linhas);
     total -= planos.reduce((s, x) => s + (x?.desconto ?? 0), 0);
   }
+  total += (await prazosDoPedido(cat, pedido.linhas)).reduce((s, p) => s + (p ? p.taxa + p.salario : 0), 0);
   return Math.max(0, total);
+}
+
+/**
+ * Prazo de cada linha que vai para a oficina (as outras ficam null): ajudantes, urgência e o que isso custa.
+ * O que está na prateleira e o que a loja compra fora não têm prazo de oficina.
+ */
+export async function prazosDoPedido(cat, linhas) {
+  const usados = new Map(), saida = [], R = apiForja()?.regras?.() ?? {}, art = cat?.artesao;
+  for (const [i, l] of linhas.entries()) {
+    const e = entradaDe(cat, l.entrada);
+    saida.push(null);
+    if (!e || linhaAlvo(l) != null) continue;
+    const qtd = l.qtd || 1, comEstoque = e.estoque != null;
+    let unidades = qtd;
+    if (comEstoque) {
+      const tem = Math.max(0, e.estoque - (usados.get(e.id) ?? 0));
+      usados.set(e.id, (usados.get(e.id) ?? 0) + qtd);
+      unidades = Math.max(0, qtd - tem);
+    }
+    if (!unidades || !e.dias || (comEstoque && e.reposicao)) continue;
+    // serviços que miram este item vão junto (a não ser que parte dele já saia na hora)
+    const juntos = unidades === qtd ? linhas.filter(x => linhaAlvo(x) === i).map(x => ({ x, e: entradaDe(cat, x.entrada) })).filter(o => o.e) : [];
+    let valor = (await precoEntrada(e, l)) * unidades;
+    for (const o of juntos) valor += (await precoEntrada(o.e, o.x)) * (o.x.qtd || 1);
+    const { dias } = await diasDeOficina(cat, e, { ...l, qtd: unidades }, juntos.reduce((s, o) => s + (o.e.dias ?? 0), 0));
+    const vagas = vagasDaOficina(art), quem = limparAjudantes(l.ajudantes, vagas).filter(a => a === "contratar" || game.actors.get(a));
+    const p = calcularPrazo({ dias, daCasa: art?.usar ? Number(art.ajudantes) || 0 : 0, deFora: quem.length, corte: l.corte, urgencia: urgenciaDaLoja(cat.urgencia),
+      porAjudante: R.porAjudante, limite: R.limiteGrupo, extra: R.janela });
+    const contratados = quem.filter(a => a === "contratar").length;
+    const nivel = e.item ? (await resolverItem(e.item))?.nivel ?? art?.nivel : art?.nivel;
+    const diaria = Number(art?.diaria) > 0 ? Math.round(Number(art.diaria) * 100) : diariaDoNivel(nivel);
+    saida[i] = { ...p, valor, vagas, quem, contratados, diaria, nomes: quem.filter(a => a !== "contratar").map(a => game.actors.get(a).name),
+      taxa: Math.round(valor * p.pct / 100), salario: contratados * diaria * p.dias };
+  }
+  return saida;
+}
+
+/** "urgência −3 dias: +12 po · ajudam: Ana, 1 contratado (4 po)" */
+export function textoPrazo(p) {
+  if (!p) return "";
+  const ajudam = [...p.nomes, ...(p.contratados ? [`${p.contratados} contratado${p.contratados > 1 ? "s" : ""} (${formatarPC(p.salario)})`] : [])];
+  return [ajudam.length ? `ajudam: ${ajudam.join(", ")}` : "", p.corte ? `urgência, ${p.corte} dia${p.corte > 1 ? "s" : ""} a menos: +${formatarPC(p.taxa)}` : ""].filter(Boolean).join(" · ");
 }
 
 /** Nome da entrada com o material escolhido. */
@@ -194,9 +239,11 @@ async function cartaoDeAprovacao(pedido, aviso = "") {
 async function descreverLinhas(cat, pedido) {
   const out = [];
   const planos = pedido.linhas.some(l => l.material) ? await planoDoPedido(cat, pedido.linhas) : [];
+  const prazos = await prazosDoPedido(cat, pedido.linhas);
   for (const [i, l] of pedido.linhas.entries()) {
     const e = entradaDe(cat, l.entrada);
     if (!e) continue;
+    const tp = textoPrazo(prazos[i]), prazo = prazos[i] ? `<br><small><i class="fa-solid fa-hourglass-half"></i> ${prazos[i].dias} dia(s) de oficina${tp ? ` · ${esc(tp)}` : ""}</small>` : "";
     const para = game.actors.get(l.para);
     const alvo = alvoDaLinha(l);
     const k = linhaAlvo(l);
@@ -358,6 +405,7 @@ export async function processarPedido(pedido, { desconto = 0, debitar = true, de
     await debitarPartes();
   }
 
+  const prazos = await prazosDoPedido(cat, pedido.linhas);   // antes de mexer no estoque
   await consumirDoJogador(planos);
   const resultados = [];
   // Serviços que miram um item do mesmo pedido vão junto com ele
@@ -382,12 +430,12 @@ export async function processarPedido(pedido, { desconto = 0, debitar = true, de
     if (agora > 0) {
       const la = { ...l, qtd: agora };
       // o que está na prateleira sai na hora; sem estoque controlado, segue o prazo do item
-      if (diasExtra || (!comEstoque && e.dias)) resultados.push(await criarEncomenda(cat, e, la, pedido, { anexos: extras, diasExtra }));
+      if (diasExtra || (!comEstoque && e.dias)) resultados.push(await criarEncomenda(cat, e, la, pedido, { anexos: extras, diasExtra, prazo: comEstoque ? null : prazos[i] }));
       else resultados.push(await executarLinha(cat, e, la, { anexos: extras }));
     }
     if (depois > 0) {
       const op = { anexos: agora > 0 ? [] : extras, diasExtra: agora > 0 ? 0 : diasExtra };
-      if (e.reposicao) op.diasFixos = Number(e.reposicao);
+      if (e.reposicao) op.diasFixos = Number(e.reposicao); else op.prazo = prazos[i];
       resultados.push(await criarEncomenda(cat, e, { ...l, qtd: depois }, pedido, op));
     }
   }
@@ -584,26 +632,32 @@ function oficinaLivre(lojaId, todas) {
   return Object.values(todas).filter(x => x.loja === lojaId && x.fab).reduce((m, x) => Math.max(m, x.prontaEm), game.time.worldTime);
 }
 
+/** Dias de oficina de uma linha: lotes × prazo (o do material escolhido, se houver) + o que vai junto. */
+async function diasDeOficina(cat, e, l, diasExtra = 0) {
+  // No material escolhido, o prazo é o da calculadora de forja para esse material (nível e grau mudam)
+  let porLote = e.dias;
+  if (l.material) {
+    const doc = await docDaEntrada(e);
+    const info = aceitaMaterial(e, doc, cat) ? infoMaterial(cat, doc, l.material) : null;
+    if (info?.dias) porLote = info.dias;
+  }
+  const lotes = Math.ceil((l.qtd || 1) / await loteDe(e));
+  return { lotes, dias: lotes * porLote + diasExtra };
+}
+
 /**
  * Cria a encomenda. Fabricada (prazo da oficina): conta por lote (8 consumíveis = 2 lotes = 2× o prazo)
  * e, se a loja tem artesão com fila, começa quando a oficina terminar o que já está fazendo.
  * diasFixos (reposição de estoque comprada fora): prazo corrido, sem lote nem fila.
  */
-async function criarEncomenda(cat, e, l, pedido, { anexos = [], diasExtra = 0, diasFixos = null } = {}) {
+async function criarEncomenda(cat, e, l, pedido, { anexos = [], diasExtra = 0, diasFixos = null, prazo = null } = {}) {
   const todas = lerEncomendas();
   const id = foundry.utils.randomID();
   const para = game.actors.get(l.para);
   const qtd = l.qtd || 1;
   const fab = diasFixos == null && !!e.dias;
   let dias, lotes = 1;
-  // No material escolhido, o prazo é o da calculadora de forja para esse material (nível e grau mudam)
-  let porLote = e.dias;
-  if (fab && l.material) {
-    const doc = await docDaEntrada(e);
-    const info = aceitaMaterial(e, doc, cat) ? infoMaterial(cat, doc, l.material) : null;
-    if (info?.dias) porLote = info.dias;
-  }
-  if (fab) { lotes = Math.ceil(qtd / await loteDe(e)); dias = lotes * porLote + diasExtra; }
+  if (fab) { ({ lotes, dias } = await diasDeOficina(cat, e, l, diasExtra)); if (prazo) dias = prazo.dias; }
   else dias = (diasFixos ?? e.dias ?? 0) + diasExtra;
   const comFila = fab && !!cat.artesao?.usar && cat.artesao.fila !== false;
   const inicio = comFila ? oficinaLivre(cat.id, todas) : game.time.worldTime;
@@ -611,11 +665,11 @@ async function criarEncomenda(cat, e, l, pedido, { anexos = [], diasExtra = 0, d
   const total = Math.max(0, Math.ceil((prontaEm - game.time.worldTime) / DIA - 1e-6));
   const nomesAnexos = anexos.map(x => entradaDe(cat, x.entrada)?.nome).filter(Boolean);
   todas[id] = {
-    id, loja: cat.id, entrada: e.id, nome: nomeComMaterial(e, l) + (nomesAnexos.length ? ` + ${nomesAnexos.join(", ")}` : ""), linha: l, anexos, uid: pedido.uid,
+    id, loja: cat.id, entrada: e.id, nome: nomeComMaterial(e, l) + (nomesAnexos.length ? ` + ${nomesAnexos.join(", ")}` : ""), linha: l, anexos, uid: pedido.uid, combinado: textoPrazo(prazo),
     criadaEm: game.time.worldTime, prontaEm, dias: total, fab
   };
   await game.settings.set(MODULO, "encomendas", todas);
-  const det = [lotes > 1 ? `${lotes} lotes` : "", inicio > game.time.worldTime ? "depois do que já está na oficina" : ""].filter(Boolean).join(", ");
+  const det = [lotes > 1 ? `${lotes} lotes` : "", inicio > game.time.worldTime ? "depois do que já está na oficina" : "", esc(textoPrazo(prazo))].filter(Boolean).join(", ");
   return `${qtd > 1 ? `${qtd}× ` : ""}${esc(todas[id].nome)}${para ? ` para ${esc(para.name)}` : ""} — encomenda, pronta em ${total} dia(s)${det ? ` <em>(${det})</em>` : ""}`;
 }
 

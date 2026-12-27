@@ -677,6 +677,8 @@
 .rotr-loja select.falta, .rotr-loja .falta { border-color: #b2432f; color: #b2432f; }
 .rotr-loja .lj-dica { font-size: 11px; color: #6b5a45; margin-top: 3px; }
 .rotr-loja .lj-marca.lj-material { font-size: 11px; margin-top: 3px; display: flex; gap: 4px; align-items: center; }
+.rotr-loja .lj-prazo { margin-top: 4px; }
+.rotr-loja .lj-prazo select { max-width: 100%; }
 .rotr-loja .lj-dica.falta { font-weight: 600; }
 .rotr-loja .lj-campo { display: flex; flex-direction: column; font-size: 11.5px; color: #6b5a45; gap: 2px; }
 .rotr-loja textarea { min-height: 44px; resize: vertical; font-size: 12px; }
