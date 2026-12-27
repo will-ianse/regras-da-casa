@@ -961,7 +961,7 @@ export class CalculadoraForja extends ApplicationV2 {
     await ChatMessage.create({
       speaker: a.uuid ? ChatMessage.getSpeaker({ actor: fromUuidSync(a.uuid) }) : ChatMessage.getSpeaker(),
       content: `<div class="rdur-chat rdur-chat-forja"><h3><i class="fa-solid fa-fire-burner"></i> Forja: ${esc(this.titulo || "projeto")}</h3>
-        <p>Artesão: <b>${esc(a.nome || "—")}</b>${ajud.length ? ` · ${a.dupla ? "Parceiro" : "Ajudantes"}: <b>${ajud.map(h => esc(h.nome)).join(", ")}</b>` : ""}. ${a.dupla ? "<b>Forja em Dupla</b>${R.compassoDupla !== false ? " (Aid crítico leva o sucesso a crítico)" : ""}. " : ""}Primeiro o ajudante rola o <b>Aid</b>, depois o artesão rola o teste. As rolagens são <b>às cegas</b>: só o Mestre vê o resultado.</p>
+        <p>Artesão: <b>${esc(a.nome || "—")}</b>${ajud.length ? ` · ${a.dupla ? "Parceiro" : "Ajudantes"}: <b>${ajud.map(h => esc(h.nome)).join(", ")}</b>` : ""}. ${a.dupla ? `<b>Forja em Dupla</b>${R.compassoDupla !== false ? " (Aid crítico leva o sucesso a crítico)" : ""}. ` : ""}Primeiro o ajudante rola o <b>Aid</b>, depois o artesão rola o teste. As rolagens são <b>às cegas</b>: só o Mestre vê o resultado.</p>
         <ol>${linhas}</ol></div>`,
       flags: { [MOD]: { forja: { id, artesao: a.uuid, nome: a.nome, ajudantes: ajud,
         dupla: !!a.dupla, bonusTeste: Number(a.bonusTeste) || 0, testes, aids: {} } } }

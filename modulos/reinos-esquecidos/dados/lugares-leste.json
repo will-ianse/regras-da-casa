@@ -1,0 +1,1513 @@
+{
+ "tipo": "rotr-lugares",
+ "versao": 1,
+ "mapa": "Faerûn, do Grande Vale a Thay",
+ "lugares": [
+  {
+   "nome": "Velprintalar",
+   "outros": [
+    "Velprintalar"
+   ],
+   "tipo": "capital",
+   "regiao": "Aglarond",
+   "link": "https://forgottenrealms.fandom.com/wiki/Velprintalar",
+   "resumo": "Casas empilhadas em morros verdes, em volta de um porto cheio e de um palácio cor de folha.",
+   "dados": {
+    "Governo": "a Simbul, Rainha-Bruxa de Aglarond, e o Conselho Real quando ela está fora",
+    "População": "cerca de 66 mil",
+    "Raças": "51% humanos, 40% meio-elfos, 3% elfos, 3% halflings, 1% anões, 1% gnomos, 1% meio-orcs",
+    "Conhecida por": "o palácio de pedra verde, os cavaleiros de grifo e uma cerveja esverdeada"
+   },
+   "texto": [
+    "A encosta começa quase na água, e a cidade não teve para onde crescer senão para cima. Um andar foi posto sobre o outro, cada um no gosto da época, e há prédios em que se sobe um século por lance de escada.",
+    "O porto é fundo e abrigado, o único do reino que recebe navio de qualquer tamanho. Desde que Thay trocou a guerra pelo comércio, a população quase dobrou, e nem todo mundo achou isso bom sinal.",
+    "A **Simbul** é uma das maiores magas vivas e raramente está em casa. Quem cuida do dia a dia é o administrador Nerrol Hamastyl, com as quatro aprendizes dela por perto. No alto dos morros ficam a catedral branca de Selûne e a abadia de Chauntea, cujos monges fazem a tal cerveja, dizem que com salsa."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- No fundo do porto está o esqueleto do dragão vermelho que queimou o palácio antigo. Um mergulhador trouxe um dente, e o dente está morno.",
+    "- Duas sociedades secretas se preparam para tomar o reino: uma quer tirar os humanos, a outra quer tirar os elfos. A mesma costureira faz a roupa das duas."
+   ]
+  },
+  {
+   "nome": "Casa Peluda",
+   "outros": [
+    "Furthinghome"
+   ],
+   "tipo": "porto",
+   "regiao": "Aglarond",
+   "link": "https://forgottenrealms.fandom.com/wiki/Furthinghome",
+   "resumo": "Porto antigo de mercadores ricos, estufas de flores e pavões soltos nas colinas.",
+   "dados": {
+    "Governo": "Lorde Fardyl Albin, da velha linhagem real",
+    "População": "cerca de 41 mil",
+    "Raças": "64% humanos, 30% meio-elfos, 5% elfos, 1% outras (média da região)",
+    "Conhecida por": "ervas e flores de estufa, comércio fino e pavões"
+   },
+   "texto": [
+    "O nome certo é **Furthinghome**. O do mapa é uma tradução que alguém fez depressa, e os moradores não acham graça.",
+    "Uma rua redonda sai do cais, dá a volta na cidade e volta. No meio fica a Velha Furthing, uma praça de pedra onde os grandes mercadores combinam em voz baixa o preço das coisas do reino inteiro.",
+    "Do lado leste começa a outra cidade: barracos de palha onde vivem os descendentes de quem foi expulso da beira da floresta. Eles carregam os navios dos senhores e guardam mágoa dos elfos.",
+    "Os pavões eram de um nobre de Mulhorand que morreu há quase cem anos. Ninguém os recolheu, e agora a colina é deles."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os Filhos de Hoar recrutam nos barracos, prometendo um Aglarond só de humanos. Um dos chefes é meio-elfo e esconde isso.",
+    "- Um pavão apareceu no salão de Lorde Albin com um anel no pé. O anel é do nobre morto, e a mensagem dentro é recente."
+   ]
+  },
+  {
+   "nome": "Emmech",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Aglarond",
+   "link": "https://forgottenrealms.fandom.com/wiki/Emmech",
+   "resumo": "Fortaleza cinzenta na foz do Umber, com uma corrente que fecha o rio.",
+   "dados": {
+    "Governo": "Lady Mantelia Parsuns na cidade, Lorde Gante Demelin na fortaleza",
+    "População": "cerca de 7.600",
+    "Raças": "85% humanos, 14% meio-elfos, 1% halflings",
+    "Conhecida por": "a corrente do rio e o Exército do Leão"
+   },
+   "texto": [
+    "Começou como acampamento de quem vendia pão e bota para os soldados. As barracas viraram casas de pedra de praia, mas o jeito de acampamento ficou: aqui se acorda com trombeta.",
+    "Duas torres seguram uma corrente enorme, que fica no fundo do rio e sobe quando é preciso. Mil e quinhentos soldados vigiam o **Vão Tannath**, a passagem por onde Thay já tentou entrar mais de uma vez.",
+    "A paz atual trouxe barcos thayanos carregados de algodão. Lorde Demelin recebe todos com educação e manda contar os remadores."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A corrente subiu sozinha, de madrugada, e partiu ao meio um barco vazio.",
+    "- Um comerciante de Thesk passa informações para Thay dentro de queijos. O último queijo foi para a mesa errada."
+   ]
+  },
+  {
+   "nome": "Glarandar",
+   "outros": [
+    "Glarondar"
+   ],
+   "tipo": "cidade",
+   "regiao": "Aglarond",
+   "link": "https://forgottenrealms.fandom.com/wiki/Glarondar",
+   "resumo": "Quartel de pedra negra e lustrosa, com uma cidadezinha meio-elfa na sombra.",
+   "dados": {
+    "Governo": "Lady Benetia Ordo, com o general Nartandil Greatshield no comando das tropas",
+    "População": "cerca de 5.500, soldados na maioria",
+    "Raças": "58% humanos, 42% meio-elfos",
+    "Conhecida por": "a Fortaleza da Noite, começo da [[Muralha Vigilante]]"
+   },
+   "texto": [
+    "A fortaleza foi feita por **galeb duhrs**, gente de pedra viva, num material preto que nenhuma ferramenta risca. À noite ela some, e só se veem as tochas, no ar.",
+    "Quatro mil dos cinco mil e tantos moradores são soldados. O resto são famílias de meio-elfos que saíram da [[Floresta Yuir]] para tentar a vida ao sol. As casas deles são de árvore que caiu sozinha; ninguém aqui derruba uma."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um grupo de oficiais trama contra a rainha. A capitã que os lidera é a mais querida da tropa.",
+    "- Uma parede da fortaleza rachou. Ela nunca rachou. Do outro lado, alguém pede licença em pedrês."
+   ]
+  },
+  {
+   "nome": "Muralha Vigilante",
+   "outros": [
+    "The Watchwall",
+    "Watchwall"
+   ],
+   "tipo": "forte",
+   "regiao": "Aglarond",
+   "link": "https://forgottenrealms.fandom.com/wiki/The_Watchwall",
+   "resumo": "Dezenas de quilômetros de muro sem porta, sem janela e sem emenda, virado para Thay.",
+   "dados": {
+    "Guarnição": "dois mil soldados do Exército do Dragão Verde",
+    "Tamanho": "nove metros de altura e três de largura",
+    "Perigo": "o que está parado no pântano, olhando"
+   },
+   "texto": [
+    "O primeiro rei de Aglarond pediu ajuda aos **galeb duhrs**, e eles ergueram o muro numa peça só, de [[Glarandar]] até a montanha Umbergoth. Em troca, o reino prometeu socorrê-los no dia em que chamassem. Ainda não chamaram.",
+    "Há escadas do lado de dentro e um quartel a cada milha. Para o lado de fora só se desce por corda, e só sobe quem os guardas conhecem.",
+    "Do alto se vê o [[Pântano Avermelhado]]. De uns tempos para cá, montes de planta do tamanho de carroças se enfileiraram na lama, virados para o muro. Não avançam. Também não vão embora."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os montes são comandados por três druidas mortos-vivos, no fundo do pântano. Nem Aglarond nem Thay sabem.",
+    "- Os galeb duhrs mandaram um recado, séculos depois: é agora."
+   ]
+  },
+  {
+   "nome": "Abrigo de Relkath",
+   "outros": [
+    "Relkath's Foot",
+    "O Abrigo de Relkath"
+   ],
+   "tipo": "cidade",
+   "regiao": "[[Floresta Yuir]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Relkath%27s_Foot",
+   "resumo": "A maior cidade dos meio-elfos, no chão e nas copas de quatro árvores gigantes.",
+   "dados": {
+    "Governo": "Princesa Blindelsyn Olóssyne, com o irmão dela no Conselho Real",
+    "População": "cerca de 5 mil",
+    "Raças": "86% meio-elfos, 8% elfos selvagens, 4% humanos, 1% elfos das estrelas, 1% outras",
+    "Conhecida por": "arqueiros, patrulheiros e uma família de dragões no telhado"
+   },
+   "texto": [
+    "Quatro árvores passam trinta metros acima da mata. Dizem que nasceram do pé enterrado de **Relkath dos Incontáveis Ramos**, um deus mais antigo que os elfos, que dorme debaixo da raiz e um dia acorda.",
+    "Parte do povo mora embaixo, de olho em quem chega. O resto mora em plataformas ligadas por pontes de corda, onde forasteiro quase nunca sobe. Troca-se muito e vende-se pouco: um arco daqui vale mais que o preço.",
+    "No ponto mais alto vive uma família de **dragões da canção**. Os meio-elfos vigiam o chão, os dragões vigiam o céu, e o acordo funciona há tempo.",
+    "Quem visita fica na Raiz Mestra ou no Homem Verde, duas estalagens que disputam tudo, de subir em poste engordurado a acertar flecha entre as árvores."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- As quatro árvores mexeram as raízes na mesma noite, como quem se vira na cama.",
+    "- Um círculo de pedras perto da cidade leva a qualquer canto da floresta. Alguém de fora aprendeu a usá-lo."
+   ]
+  },
+  {
+   "nome": "Spandeliyon",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Altumbel",
+   "link": "https://forgottenrealms.fandom.com/wiki/Spandeliyon",
+   "resumo": "A Cidade dos Piratas, quase toda de piratas aposentados que querem sossego.",
+   "dados": {
+    "Governo": "conselho de mercadores que compram a cadeira, com Lorde Kargil Ninton à frente",
+    "População": "cerca de 4.800",
+    "Raças": "96% humanos, 3% meio-elfos, 1% halflings",
+    "Conhecida por": "madeira cinzenta, vento e ninguém perguntar nada"
+   },
+   "texto": [
+    "Casas baixas, lavadas de cinza por chuva e sal, numa ponta de terra sem árvore. O povo de **Altumbel** não gosta de árvore: lembra elfo. Os antepassados vieram para cá justamente para não dividir o reino com meio-elfos.",
+    "O nome de cidade pirata é mais lembrança que notícia. A rainha de Aglarond afunda pirata, e sem aviso. Quem ficou virou pescador, taberneiro ou conselheiro.",
+    "Aqui se vem para ser deixado em paz. Cada um tem um passado, e a cortesia local é não reparar. Se o perigo vem de fora, porém, a cidade inteira aparece com o arpão na mão."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um velho reconheceu a voz de um personagem. Ele jura que afundou com ela há trinta anos.",
+    "- O farol das redondezas anda guiando navios para cima das pedras. O faroleiro continua simpático, mas esqueceu o nome do próprio gato."
+   ]
+  },
+  {
+   "nome": "Vale Thuntle",
+   "outros": [
+    "Delthuntle"
+   ],
+   "tipo": "porto",
+   "regiao": "Alcance dos Magos",
+   "link": "https://forgottenrealms.fandom.com/wiki/Delthuntle",
+   "resumo": "Vila de pescadores feita com a madeira de navios alheios.",
+   "dados": {
+    "Governo": "a Mestra ou o Mestre dos Pilotos, escolhido por aclamação",
+    "População": "cerca de 3 mil",
+    "Raças": "97% humanos, 2% meio-elfos, 1% halflings (estimativa)",
+    "Conhecida por": "casas feitas de barco e recifes traiçoeiros"
+   },
+   "texto": [
+    "O nome de verdade é **Delthuntle**; o tradutor do mapa viu um vale onde não há nenhum. Quem fundou a vila, há duzentos anos, foi uma tripulação de piratas que fez as contas e concluiu que o risco já não pagava.",
+    "As casas ainda têm vigia, corrimão de tombadilho e um ou outro nome de navio na porta. Boa parte da madeira veio dos naufrágios no recife ali em frente, que continua fornecendo.",
+    "O porto é raso demais para comércio e ótimo para pesca. A cidade é livre, amiga de Aglarond, e nunca pagou nada a Thay."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O mestre antigo quer se aposentar, e só o indicado dele conhece a passagem secreta do recife. O indicado sumiu ontem.",
+    "- Uma casa inteira se soltou da fundação na maré alta e foi vista ao largo, navegando."
+   ]
+  },
+  {
+   "nome": "Laothkund",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Alcance dos Magos",
+   "link": "https://forgottenrealms.fandom.com/wiki/Laothkund",
+   "resumo": "Porto de pescadores, contrabandistas e cobradores thayanos sem muita vontade de cobrar.",
+   "dados": {
+    "Governo": "autoridades da cidade, sob a vista distraída de Thay",
+    "População": "cerca de 10 mil",
+    "Raças": "85% humanos, 8% meio-elfos, 3% halflings, 2% meio-orcs, 2% gnolls (estimativa)",
+    "Conhecida por": "barcos de casco raso e lealdades também rasas"
+   },
+   "texto": [
+    "Entre a floresta e o mar corre uma planície comprida, cheia de mangue e ilhota, onde a estrada antiga vai sumindo no mato. Laothkund fica no meio dela, e por isso tudo chega de barco.",
+    "Thay diz que manda. Manda pouco: há uma guarnição pequena, uma bandeira e um registro de impostos com muitas folhas em branco. Os moradores já foram colônia, conquista e cidade livre tantas vezes que trocam de bandeira sem trocar de assunto."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Quase nada sobre esta cidade foi publicado; o clima e os costumes acima são invenção. Mude à vontade.",
+    "- O novo cobrador é honesto. A cidade inteira quer saber o que há de errado com ele.",
+    "- Uma torre em ruínas na estrada velha acendeu a lareira, sem dono, depois de cem anos."
+   ]
+  },
+  {
+   "nome": "Escalante",
+   "outros": [
+    "Escalant"
+   ],
+   "tipo": "porto",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Escalant",
+   "resumo": "Porto agitado do Alcance dos Magos, com gnolls de uniforme nas esquinas.",
+   "dados": {
+    "Governo": "Hezass Nymar, governador (tharchion) de Lapendrar",
+    "População": "cerca de 29 mil",
+    "Raças": "82% humanos, 5% gnolls, 5% meio-elfos, 5% meio-orcs, 2% halflings, 1% outras",
+    "Conhecida por": "o templo de Bane, o comércio e os impostos"
+   },
+   "texto": [
+    "A muralha antiga está caindo, e a cidade cresceu tanto para fora dela que já ninguém sabe de que lado mora. É o segundo porto de Thay, atrás só de [[Bezantur]].",
+    "Thay tomou, perdeu e retomou a cidade ao longo de mais de três séculos. Desde 1357 não largou mais. O governo deixa todo mundo viver como quiser, contanto que pague. Quem não paga conhece os quartéis de **gnolls**, cem em cada um, que servem de exemplo e de polícia.",
+    "O governador parece bondoso, e muita gente acredita."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Nymar arruína quem o atrapalha e depois aparece para consolar. A vítima costuma agradecer.",
+    "- Um gnoll da guarda quer desertar e procura quem ensine a ele um ofício. Prefere confeiteiro."
+   ]
+  },
+  {
+   "nome": "Floresta Yuir",
+   "outros": [
+    "Yuirwood"
+   ],
+   "tipo": "area",
+   "regiao": "Aglarond",
+   "link": "https://forgottenrealms.fandom.com/wiki/Yuirwood",
+   "pos": [
+    0.7109,
+    0.3116
+   ],
+   "resumo": "Mata funda e antiga, coração dos meio-elfos e porta de um reino que não está no mapa.",
+   "dados": {
+    "Moradores": "meio-elfos, elfos selvagens, dragões da canção",
+    "Viagem": "com guia, ou para o lugar errado"
+   },
+   "texto": [
+    "Já cobriu quase a península inteira. Hoje ocupa o meio dela, e a guerra que a salvou do machado terminou num acordo: humanos e meio-elfos fizeram um reino só.",
+    "Espalhados pela mata há **círculos de pedras**. Alguns só marcam estações. Outros levam quem sabe entrar de um canto a outro da floresta, num passo. O mais importante fica na Clareira do Sol.",
+    "Os velhos contam que os elfos das estrelas levaram a parte deles do bosque para fora do mundo, com cidades de vidro e tudo. Quem ri dessa história costuma ser de fora."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O reino existe: chama-se Sildëyuir, é sempre noite nele, e o tempo corre pela metade. Alguém de lá veio pedir ajuda.",
+    "- Um círculo de pedras devolveu uma patrulha que entrou há oitenta anos. Eles perguntam pelo rei."
+   ]
+  },
+  {
+   "nome": "Montanha Mandíbula do Dragão",
+   "outros": [
+    "Dragonjaw Mountains",
+    "Montanhas Mandíbula do Dragão"
+   ],
+   "tipo": "area",
+   "regiao": "Entre Aglarond e Thesk",
+   "link": "https://forgottenrealms.fandom.com/wiki/Dragonjaw_Mountains",
+   "pos": [
+    0.7198,
+    0.2696
+   ],
+   "resumo": "Serra íngreme entre dois mares, com gnomos nos vales altos e dragões de cobre na ponta.",
+   "dados": {
+    "Moradores": "gnomos das rochas, cabras e uma família de dragões",
+    "Conhecida por": "pedras preciosas e o Dente do Dragão"
+   },
+   "texto": [
+    "Do norte ela sobe devagar; para o sul, despenca no mar. Os **gnomos** plantam em degraus estreitos e cavam atrás de diamante, rubi e esmeralda. São tímidos com gente grande e nada tímidos com careca tatuado de vermelho: nesse eles atiram.",
+    "A ponta oeste avança pelo Mar das Estrelas Cadentes e acaba no **Dente do Dragão**, um pico arroxeado que se vê a cento e sessenta quilômetros. Ali mora um velho dragão de cobre com filhas e netos, que descem para espantar pirata. Dizem que ele canta.",
+    "Na encosta sul, espremida entre a serra e o mar, fica **Milvarune**, um principado de humanos e gnomos."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os gnomos acharam um túnel que não cavaram, com degraus do tamanho deles.",
+    "- Um dos netos do dragão fugiu para virar pirata. O avô quer que seja trazido de volta sem ninguém comentar."
+   ]
+  },
+  {
+   "nome": "Montanhas Tannath",
+   "outros": [
+    "Tannath Mountains",
+    "Umbergoth"
+   ],
+   "tipo": "area",
+   "regiao": "Aglarond",
+   "link": "https://forgottenrealms.fandom.com/wiki/Tannath_Mountains",
+   "pos": [
+    0.732,
+    0.2976
+   ],
+   "resumo": "Paredes de pedra nua que guardam Aglarond melhor do que qualquer exército.",
+   "dados": {
+    "Moradores": "grifos e um dragão",
+    "Passagens": "o Vão Tannath, largo, e o Passo Shyvar, estreito"
+   },
+   "texto": [
+    "Ninguém escala, quase ninguém mora. Nos picos fazem ninho os **grifos** que Aglarond aprendeu a montar. De um lado fica um vale manso cortado pelo rio Umber; do outro, um passo tão torto que uma companhia segura um exército.",
+    "A montanha mais alta é a **Umbergoth**, branca de neve até no verão, na ponta da [[Muralha Vigilante]]. Os grifos voavam em volta dela. Pararam quando um dragão velho se instalou lá em cima e passou a atacar caravanas."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O dragão só ataca caravanas que levam itens mágicos, e guarda tudo sem usar. Ele está montando alguma coisa.",
+    "- Um ovo de grifo rolou até a estrada, inteiro. A mãe vem atrás."
+   ]
+  },
+  {
+   "nome": "Mil Espadas",
+   "outros": [
+    "The Thousand Swords",
+    "Arquipélago das Mil Espadas"
+   ],
+   "tipo": "area",
+   "regiao": "Altumbel",
+   "link": "https://forgottenrealms.fandom.com/wiki/The_Thousand_Swords",
+   "pos": [
+    0.6398,
+    0.3429
+   ],
+   "resumo": "Labirinto de ilhas peladas na ponta de Aglarond, onde o vizinho é o pirata.",
+   "dados": {
+    "Moradores": "um terço do povo de Altumbel",
+    "Perigo": "recifes, neblina e parentes",
+    "Ilha maior": "Ghevden, com quase cinquenta quilômetros de largura"
+   },
+   "texto": [
+    "Pedra, líquen, arbusto baixo e vento. Em algumas ilhas cabe uma vila; na maioria, só um naufrágio. Quem nasce aqui aprende o caminho entre os recifes antes de aprender a ler, quando aprende.",
+    "Roubar a ilha do lado é tradição, com data, prazo e etiqueta. Leva-se cabra, rede e barco. Levar gente é falta de educação.",
+    "Do lado norte o fundo do mar some numa fossa. Em certas épocas a água fria sobe dali e os peixes vêm junto, tantos que o barco baixa."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma ilha que não estava lá na semana passada já tem dono, bandeira e queixa contra o vizinho.",
+    "- As redes do lado da fossa voltaram cheias e com nós que ninguém daqui sabe dar."
+   ]
+  },
+  {
+   "nome": "Pântano Avermelhado",
+   "outros": [
+    "Umber Marshes",
+    "Pântanos Umber"
+   ],
+   "tipo": "area",
+   "regiao": "Entre Aglarond e Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Umber_Marshes",
+   "pos": [
+    0.7559,
+    0.3094
+   ],
+   "resumo": "Lamaçal cor de ferrugem que dois países reivindicam e nenhum quer.",
+   "dados": {
+    "Perigo": "trolls, hidras, doença e nuvens de mosquito",
+    "Viagem": "quase impossível"
+   },
+   "texto": [
+    "A cor vem do ferro. Todo anão que passa suspira e diz que, se secassem aquilo, daria uma bela mina. Ninguém secou.",
+    "Batalhas inteiras afundaram aqui. Thay mandava zumbis, que apodreciam depressa, e o que não apodreceu ainda anda por aí, procurando a guerra. O pior, dizem os soldados velhos, continua sendo o mosquito.",
+    "Ultimamente os **montes de folhagem** do pântano formam fila. Uma olha para o rio, a outra para a [[Muralha Vigilante]]."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Três druidas mortos-vivos, o Conselho Umber, juntam esse exército de plantas. A líder obedece a um bastão de ferro enferrujado que achou na lama.",
+    "- Um oficial de Thay acha que os montes são seus soldados mortos, e quer chamá-los de volta pelo nome."
+   ]
+  },
+  {
+   "nome": "Uthmere",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "O Grande Vale",
+   "link": "https://forgottenrealms.fandom.com/wiki/Uthmere",
+   "pos": [
+    0.6664,
+    0.1578
+   ],
+   "resumo": "O único lugar do Grande Vale que se diz civilizado, e o vale não perdoa isso.",
+   "dados": {
+    "Governo": "Lorde Uthlain, título que vem de Impiltur",
+    "População": "cerca de 8.800",
+    "Raças": "82% humanos, 7% meio-elfos, 4% elfos, 3% halflings, 2% anões, 1% gnomos, 1% meio-orcs",
+    "Conhecida por": "o quebra-mar, a estrada para o leste e a disputa com os druidas"
+   },
+   "texto": [
+    "Aqui termina o rio e começa a **Grande Estrada**, que atravessa o vale inteiro até [[Kront]]. Um quebra-mar de pedra protege um porto pequeno e barulhento.",
+    "A maioria dos moradores veio de Impiltur, Damara e Thesk, e muitos passam a vida sem entrar no vale. Do outro lado pensam igual. O ditado é que de Uthmere a Kront é longe, e não falam de distância.",
+    "O lorde sonha com um grande entreposto de madeira e peles. Os druidas da [[Floresta de Lethyr]] têm outros planos para a madeira, e para as peles, que ainda estão em uso."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um carregamento de toras brotou no porão do navio. O navio agora tem raízes.",
+    "- Há um templo de Mask na cidade, ramo dos ladrões de [[Telflamm]]. O lorde sabe, e finge que é uma loja de velas."
+   ]
+  },
+  {
+   "nome": "Bezentil",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "O Grande Vale",
+   "link": "https://forgottenrealms.fandom.com/wiki/Bezentil",
+   "pos": [
+    0.719,
+    0.1308
+   ],
+   "resumo": "Dez pedras à beira da estrada, uma estalagem, uma loja cara e mais nada por cento e sessenta quilômetros.",
+   "dados": {
+    "Governo": "o que o xerife e a taverneira combinarem",
+    "População": "cerca de 120",
+    "Raças": "96% humanos, 3% meio-elfos, 1% elfos",
+    "Conhecida por": "as pedras, a loja do Strick e um licor chamado folha-de-ouro"
+   },
+   "texto": [
+    "Quarenta anos atrás só havia as pedras: dez, da altura de um anão, em fila ao lado da estrada. As caravanas paravam ali sem saber por quê, e alguém teve a ideia de vender sopa.",
+    "O **Strick** vende de tudo pelo dobro do preço, porque é a única loja e ele sabe disso. A estalagem **Cabra Levada pelo Vento** tem chão de terra, comida boa e o licor da casa. Numa noite de inverno, é um palácio."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Segredo dos druidas: nos dois equinócios, quem tocar as dez pedras em ordem vai parar em Kara-Tur, com bagagem e tudo.",
+    "- Uma criança contou onze pedras hoje de manhã."
+   ]
+  },
+  {
+   "nome": "Kront",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "O Grande Vale",
+   "link": "https://forgottenrealms.fandom.com/wiki/Kront",
+   "resumo": "Encruzilhada sem imposto que nenhum país quis para si.",
+   "dados": {
+    "Governo": "Lorde Chinilvur, o mais rico da vila",
+    "População": "cerca de 270",
+    "Raças": "96% humanos, 3% meio-elfos, 1% elfos",
+    "Conhecida por": "peixe defumado, porões contra tornado e comércio sem taxa"
+   },
+   "texto": [
+    "A Grande Estrada, a Estrada Fria e a que vem de [[Tammar]] se encontram aqui. Thesk, Rashemen e Narfell garantem que a vila não é deles, então ficou com o Grande Vale, por falta de quem reclamasse.",
+    "Isso é ótimo para negócio: ninguém cobra imposto nem pergunta de que lado se está. Os pescadores do [[Lago Ashane]] chegam todo dia com peixe fresco.",
+    "Toda casa tem porão, e não é para guardar vinho. Ao sul começa a planície de **Ashanath**, onde passam tornados o ano inteiro."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O último tornado deixou no meio da praça uma porta fechada, em pé, com batente e tudo.",
+    "- A um dia de viagem ficam as ruínas de Shandaular, a cidade dos fantasmas que choram. Um deles anda até Kront para comprar pão."
+   ]
+  },
+  {
+   "nome": "Torre de Clymph",
+   "outros": [
+    "Clymph Tower"
+   ],
+   "tipo": "ruina",
+   "regiao": "[[Floresta Rawlin]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Clymph_Tower",
+   "pos": [
+    0.7147,
+    0.1204
+   ],
+   "resumo": "Ruína que brilha em brasa no meio da mata, e da qual ninguém traz notícia.",
+   "dados": {
+    "Estado": "abandonada há quase quinhentos anos",
+    "Perigo": "um incêndio que não consome nada"
+   },
+   "texto": [
+    "Foi uma fortaleza murada, obra de um feiticeiro de nome **Clymph**, que sumiu junto com os criados. O povo do vale acha que ele ofendeu algum deus.",
+    "Quem chegou perto conta que as pedras são quentes e que se ouve fogo estalando lá embaixo, sem fumaça. Os bichos dão a volta. A neve também."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Clymph prendeu ali dezenas de demônios e foi morto por eles. A construção é uma jaula, e a única saída dá na [[Torre dos Três Pináculos]].",
+    "- Alguém vende por aí tijolos que aquecem a casa o inverno inteiro."
+   ]
+  },
+  {
+   "nome": "Torre dos Três Pináculos",
+   "outros": [
+    "Tower Threespires"
+   ],
+   "tipo": "forte",
+   "regiao": "[[Floresta Rawlin]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Tower_Threespires",
+   "resumo": "Uma mão de pedra de três dedos, segurada em pé por trepadeiras.",
+   "dados": {
+    "Moradores": "um punhado de druidas desconfiados",
+    "Costume": "ninguém entra, por motivo nenhum"
+   },
+   "texto": [
+    "Três torres saem da mesma base, tortas, e já teriam caído se não fosse a trepadeira. De longe parece alguém pedindo ajuda.",
+    "Os **druidas** que moram ali herdaram dos avós uma tarefa: toda Festa da Lua, fazer um certo ritual no alto da torre norte. São educados o bastante para mandar embora sem insultar. Nevasca, ferimento, choro de criança: nada abre aquela porta."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- No alto há um portal que dá no meio da [[Torre de Clymph]]. O ritual o mantém trancado, e os próprios druidas já não têm certeza se a história é verdadeira.",
+    "- Um deles quer parar de fazer o ritual, só para ver."
+   ]
+  },
+  {
+   "nome": "Torre do Falcão Noturno",
+   "outros": [
+    "Nighthawk Tower"
+   ],
+   "tipo": "forte",
+   "regiao": "[[Floresta Rawlin]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Nighthawk_Tower",
+   "resumo": "Um carvalho cheio de plataformas, onde mora o druida menos antipático da região.",
+   "dados": {
+    "Morador": "Hensoi, druida de Silvanus, e muitas aves",
+    "Conhecida por": "dar abrigo, com reclamação"
+   },
+   "texto": [
+    "Muita gente passa direto procurando uma torre. É a **árvore**: trinta metros de carvalho, com pisos de madeira tosca, cordas e ninhos.",
+    "**Hensoi** não foge de visita, o que por aqui já é simpatia. Ajuda quem precisa e resmunga do começo ao fim. As aves dele veem tudo num raio de quilômetros, e quando gritam juntas os druidas vizinhos vêm correndo."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Hoje nenhuma ave voltou.",
+    "- Hensoi pede um favor, coisa inédita: que alguém leve uma coruja ferida a [[Uthmere]] e não faça perguntas a ela."
+   ]
+  },
+  {
+   "nome": "Pedras do Adubo",
+   "outros": [
+    "The Mucklestones",
+    "Mucklestones"
+   ],
+   "tipo": "local",
+   "regiao": "[[Floresta de Lethyr]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/The_Mucklestones",
+   "resumo": "Clareira de pedras escritas que, de vez em quando, muda de lugar.",
+   "dados": {
+    "Guardião": "o druida Briartan e amigos",
+    "Conhecida por": "portas para o mundo inteiro, se alguém souber ler"
+   },
+   "texto": [
+    "Chamam-se **Mucklestones**, e o nome não tem nada a ver com estrume, apesar do mapa. São lajes da altura de um homem, cobertas de runas gastas, numa clareira que as copas fecham por cima.",
+    "As pedras trocam de posição entre si quando ninguém olha. Às vezes a clareira inteira anda um pouco pela mata. Os druidas saem atrás, sem pressa, e sempre a encontram."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Cada pedra é um portal para um lugar diferente de Faerûn, escrito num druídico tão velho que se erra fácil. Uma delas leva à [[Floresta Yuir]].",
+    "- A clareira andou mais do que de costume e agora está em cima da estrada."
+   ]
+  },
+  {
+   "nome": "O Carvalho de Mauberg",
+   "outros": [
+    "Mauberg's Oak"
+   ],
+   "tipo": "local",
+   "regiao": "[[Floresta de Lethyr]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Mauberg%27s_Oak",
+   "resumo": "Uma árvore de noventa metros, verde no pior inverno, com uma escola dentro.",
+   "dados": {
+    "Diretora": "Oakandra, druida de Thesk",
+    "Conhecida por": "a escola de druidas e os guardas com asas"
+   },
+   "texto": [
+    "O druida **Mauberg** escavou o carvalho sem matá-lo. São quase doze andares para cima e três para baixo da terra, e a árvore continua dando folha como se nada fosse. Ele morreu há mais de cem anos; a escola ficou.",
+    "Para entrar é preciso provar amor à natureza, em exames de que ninguém fala. Quem não passa pode dormir debaixo dos galhos, se tiver boa intenção. Os entes que moram em volta costumam saber se tem."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um aluno reprovou de propósito e agora mora num galho, dando aulas melhores que as de dentro.",
+    "- A árvore deixou cair uma folha seca. Uma só. A diretora fechou a escola no mesmo dia."
+   ]
+  },
+  {
+   "nome": "Floresta de Lethyr",
+   "outros": [
+    "Forest of Lethyr"
+   ],
+   "tipo": "area",
+   "regiao": "O Grande Vale",
+   "link": "https://forgottenrealms.fandom.com/wiki/Forest_of_Lethyr",
+   "pos": [
+    0.7098,
+    0.1714
+   ],
+   "resumo": "Floresta viva e bem defendida, com um conselho de druidas no exílio.",
+   "dados": {
+    "Moradores": "druidas, entes, elfos da floresta",
+    "Governo": "o Nentyarch, chefe do Círculo de Leth"
+   },
+   "texto": [
+    "Separa o Grande Vale de Thesk. A beirada sul já conheceu muito machado; para dentro, cortar uma árvore é assunto que se discute com quem mora nela.",
+    "O **Nentyarch** é o druida mais poderoso do nordeste. Mandava nas duas florestas do vale, até perder a do norte em 1371. Hoje governa de **Yeshelmaar**, uma fortaleza de elfos cavada num rochedo, com um lago limpo ao pé. O povo do vale confia nele mais do que em qualquer lorde."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- No meio da mata, as ruínas do Forte Narder envenenam a água. Os druidas querem isolar o lugar e não contar a ninguém. O isolamento está falhando.",
+    "- Um vale ao sul tem por lei que o mago mais forte governa. O atual é um tirano, e a aldeia procura um mago."
+   ]
+  },
+  {
+   "nome": "Floresta Rawlin",
+   "outros": [
+    "Rawlinswood"
+   ],
+   "tipo": "area",
+   "regiao": "O Grande Vale",
+   "link": "https://forgottenrealms.fandom.com/wiki/Rawlinswood",
+   "pos": [
+    0.6709,
+    0.1131
+   ],
+   "resumo": "Pinheiros, brejo gelado e uma doença que anda.",
+   "dados": {
+    "Senhor": "o Homem Podre, escolhido de Talona",
+    "Perigo": "plantas doentes, druidas corrompidos e o que eles soltam"
+   },
+   "texto": [
+    "Era irmã da [[Floresta de Lethyr]]. Agora as árvores do meio dela estão mortas e continuam de pé, e algumas se mexem. Quem corta caminho faz isso pela parte mais estreita, com guia, e não acende fogo.",
+    "No coração ficam as ruínas de **Dun-Tharos**, capital do império de Narfell, que tratava demônio como vizinho. Os druidas passaram seiscentos anos curando o lugar e fizeram ali um castelo de árvores vivas. No inverno de 1371 o **Homem Podre** o tomou.",
+    "Pouco depois, Denderdale, uma aldeia do lado norte, foi destruída numa noite. Escaparam umas dezenas."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um druida infectado conseguiu fugir e ainda pensa por si, durante umas três horas por dia.",
+    "- O castelo morto dá uma única flor por ano. Dizem que cura a praga; o Homem Podre também ouviu dizer."
+   ]
+  },
+  {
+   "nome": "Montanhas do Pináculo do Gigante",
+   "outros": [
+    "Giantspire Mountains",
+    "Giantspires"
+   ],
+   "tipo": "area",
+   "regiao": "Entre Impiltur e Narfell",
+   "link": "https://forgottenrealms.fandom.com/wiki/Giantspire_Mountains",
+   "pos": [
+    0.6698,
+    0.0851
+   ],
+   "resumo": "Serra nevada cortada por uma estrada só, e a estrada tem dono.",
+   "dados": {
+    "Moradores": "hobgoblins, gigantes, ogros",
+    "Viagem": "pela Estrada Longa, pagando"
+   },
+   "texto": [
+    "Os picos separam Impiltur e Damara das planícies de Narfell. A **Estrada Longa** passa por uma garganta no meio, a única que serve para carroça.",
+    "Os **hobgoblins** daqui têm rei, exército e tabela de preços. Caravana que paga passa. De tempos em tempos o rei resolve que prefere a guerra, e quem fica sabendo primeiro é Impiltur."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O pedágio dobrou, e os guardas pedem desculpas. Estão juntando dinheiro com urgência.",
+    "- Um gigante de pedra vende mapas esculpidos da serra. São perfeitos, e pesam duzentos quilos."
+   ]
+  },
+  {
+   "nome": "Immilmar",
+   "outros": [],
+   "tipo": "capital",
+   "regiao": "Rashemen",
+   "link": "https://forgottenrealms.fandom.com/wiki/Immilmar",
+   "resumo": "Capital de lenhadores e ferreiros, aos pés de um castelo de ferro que as Bruxas ergueram.",
+   "dados": {
+    "Governo": "Volas Dyervolk, o Senhor de Ferro, com o aval das Bruxas",
+    "População": "cerca de 21 mil",
+    "Raças": "93% humanos, 6% povo-espírito, 1% outras",
+    "Conhecida por": "o castelo, o couro, os entalhes e as espadas"
+   },
+   "texto": [
+    "As casas são de tora, com telhado que desce até quase o chão, e olham para um lago onde ninguém nada. No meio, a **cidadela de ferro e pedra**, com mais de quinhentos anos. Foi feita por magia e aguenta magia.",
+    "O Senhor de Ferro comanda os guerreiros; as **Bruxas** mandam no Senhor de Ferro. O atual, chamado de o Urso, discute com elas, e elas o respeitam por isso, até certo ponto.",
+    "É dos poucos lugares do país onde estrangeiro pode dormir tranquilo. Forja e curtume ficam fora da cidade, por ordem de um senhor antigo que tinha nariz sensível.",
+    "Há uma casa branca e comprida com vigas em forma de dragão e unicórnio. É das Bruxas. Não se entra, não se espia, não se pergunta."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Fingir ser Bruxa de Rashemen dá pena de morte. Uma máscara verdadeira apareceu na mala de um personagem.",
+    "- Um assassino de Thay matou o senhor anterior. O arco usado está à venda, com certificado."
+   ]
+  },
+  {
+   "nome": "Mulptan",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Rashemen",
+   "link": "https://forgottenrealms.fandom.com/wiki/Mulptan",
+   "resumo": "Cidade de feira e vento, dividida entre dois clãs que competem em tudo.",
+   "dados": {
+    "Governo": "o Senhor do Leste, nomeado pelo Senhor de Ferro",
+    "População": "cerca de 39 mil",
+    "Raças": "99% humanos, 1% outras (média da região)",
+    "Conhecida por": "a feira do lado de fora dos muros, renas e cabras peludas"
+   },
+   "texto": [
+    "Damaranos, nars e até tuiganos acampam num campo enorme junto à muralha, que é do tempo dos impérios mortos. Lá se vende cavalo, seda, pele, espada e informação.",
+    "É a cidade mais misturada do país. Os shou moram no sul, e os ocidentais no Bairro Oeste, que fica no nordeste. Ninguém corrigiu a placa.",
+    "Os **Ydrass** e os **Vrul** disputam corrida, luta, bebida, canto e caça há gerações. Ganhar é importante; ter uma boa história para contar, mais. No inverno a cidade se esvazia, porque a estrada mata."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os dois clãs querem contratar o grupo para o mesmo torneio, um contra o outro.",
+    "- Um casal, um de cada clã, vai fugir hoje. Os dois chefes sabem, apostaram no resultado e estão ajudando."
+   ]
+  },
+  {
+   "nome": "Mulsantir",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Rashemen",
+   "link": "https://forgottenrealms.fandom.com/wiki/Mulsantir",
+   "resumo": "A travessia do Caminho Dourado: balsa no verão, gelo no inverno, fila na primavera.",
+   "dados": {
+    "Governo": "Urphong Brak Keldurr",
+    "População": "cerca de 4.800",
+    "Raças": "92% humanos, 7% povo-espírito, 1% outras",
+    "Conhecida por": "as balsas, o esturjão e nunca ter caído"
+   },
+   "texto": [
+    "A estrada que vem de [[Telflamm]] para na margem, e do outro lado continua até Kara-Tur. No meio há água, e Mulsantir vive dela.",
+    "No inverno o canal congela e as caravanas passam a pé. Quando o gelo começa a quebrar, por várias semanas não passa nada: nem barco, nem bota. A cidade enche, o preço sobe, e nascem amizades e brigas que duram anos.",
+    "Thay a cercou ao menos cinco vezes. Os muros têm as marcas, e os velhos contam qual é de quando."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Alguém está atravessando o gelo fino, à noite, com carga pesada, e não afunda.",
+    "- Um barco sem remador encosta toda madrugada, espera um pouco e volta. É das Bruxas, e está esperando por alguém do grupo."
+   ]
+  },
+  {
+   "nome": "Cidadela Rashemen",
+   "outros": [
+    "Citadel Rashemar",
+    "Cidadela Rashemar"
+   ],
+   "tipo": "ruina",
+   "regiao": "Rashemen",
+   "link": "https://forgottenrealms.fandom.com/wiki/Citadel_Rashemar",
+   "resumo": "Fortaleza que resistiu três meses à Horda, e hoje é um ninho de goblins com boa pontaria.",
+   "dados": {
+    "Governo": "alguém lá embaixo, que ninguém viu e voltou",
+    "População": "cerca de 760",
+    "Raças": "77% goblins, 14% hobgoblins, 8% ogros, 1% outras",
+    "Perigo": "goblins, aranhas gigantes, ogros e mortos que servem a eles"
+   },
+   "texto": [
+    "Em 1359 a horda tuigana deixou cinco mil cavaleiros para trás só para cuidar deste lugar. Os defensores eram pouco mais de dois mil, e seguraram por três meses. Os bardos ainda cantam; quem é daqui sai da sala antes do fim.",
+    "Os vencedores puxaram as muralhas com cavalos. Restou a torre central e uma confusão de pedra, que os **goblins** arrumaram em torreões, com passagens cobertas entre eles. São organizados, falam por trombetas e não têm medo de morrer, o que é estranho em goblin."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Quem manda é Chaul, uma bruxa annis feiticeira. Os goblins não têm medo porque a sacerdotisa dela os traz de volta. O estoque de diamantes está no fim.",
+    "- Um velho quer entrar para achar o corpo do irmão. O irmão está de sentinela no portão de dentro."
+   ]
+  },
+  {
+   "nome": "Lago Ashane",
+   "outros": [
+    "Lake Ashane",
+    "Lago das Lágrimas",
+    "Lake of Tears"
+   ],
+   "tipo": "area",
+   "regiao": "Rashemen",
+   "link": "https://forgottenrealms.fandom.com/wiki/Lake_Ashane",
+   "pos": [
+    0.7703,
+    0.0959
+   ],
+   "resumo": "Água azul, linda e gelada até no auge do verão, com espíritos no fundo.",
+   "dados": {
+    "Moradores": "ninfas, espíritos da água e poucos peixes",
+    "Viagem": "por feluca, com respeito"
+   },
+   "texto": [
+    "Também se chama **Lago das Lágrimas**, pelas batalhas antigas travadas nas margens. Tem mais de um quilômetro de fundo, e ninguém sabe por onde a água sai.",
+    "Do lado de Rashemen há vilas de pescadores a cada curva. Do outro quase não há ninguém: a margem oeste tem o pior tempo do mundo.",
+    "Joga-se uma oferenda antes de entrar no barco. Pode ser pouco. Esquecer é que não pode."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um pescador puxou um peixe que falou, pediu desculpas e recitou um endereço.",
+    "- O nível do lago baixou um palmo em uma noite. Lá embaixo, alguém abriu alguma coisa."
+   ]
+  },
+  {
+   "nome": "Lago Mulsantir",
+   "outros": [
+    "Lake Mulsantir"
+   ],
+   "tipo": "area",
+   "regiao": "Entre Rashemen e Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Lake_Mulsantir",
+   "pos": [
+    0.802,
+    0.1598
+   ],
+   "resumo": "Água turva de fronteira, onde barcos sem ninguém fazem a ronda.",
+   "dados": {
+    "Perigo": "correntes traiçoeiras e sobras de experiências mágicas",
+    "Patrulha": "os barcos encantados das Bruxas"
+   },
+   "texto": [
+    "Três rios despejam barro e força aqui dentro. A corrente vira um barco sem aviso, e mesmo assim se pesca muito, porque é menos frio que o [[Lago Ashane]].",
+    "Rashemen vigia com **barcos-bruxa**, que navegam sozinhos. Os pescadores abrem caminho e olham para o outro lado. Os Magos Vermelhos tentaram povoar o lago com monstros feitos por eles. Os monstros não gostaram do frio e foram morar na margem de Thay."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um barco-bruxa parou no meio do lago. As Bruxas negam, o que assusta mais.",
+    "- O último monstro que sobrou é inteligente, está sozinho e aprendeu a escrever em cascas de árvore."
+   ]
+  },
+  {
+   "nome": "Lago Tirulag",
+   "outros": [
+    "Lake Tirulag"
+   ],
+   "tipo": "area",
+   "regiao": "Rashemen",
+   "link": "https://forgottenrealms.fandom.com/wiki/Lake_Tirulag",
+   "pos": [
+    0.7987,
+    0.1326
+   ],
+   "resumo": "Lago de trutas onde os rashemi tiram a roupa para provar coragem.",
+   "dados": {
+    "Morador": "um dragão que quase ninguém vê",
+    "Conhecido por": "as provas de frio e o tesouro no fundo"
+   },
+   "texto": [
+    "Fica no meio da parte mais povoada do país e alimenta boa parte dela. A água não é tão mortal quanto a do [[Lago Ashane]], e isso virou esporte: entra-se sem nada, e ganha quem sair por último. Depois há fogueira, comida e bebida forte. De vez em quando há enterro.",
+    "Dizem que há um tesouro lá embaixo. Dizem também que há placas de gelo no verão, com um estrangeiro dentro."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O dragão tem escamas transparentes e obedece às Bruxas, ou as tolera. Rashemi ele deixa em paz.",
+    "- A campeã invicta das provas não sente frio desde que caiu no lago, aos seis anos. Ela não lembra de ter saído."
+   ]
+  },
+  {
+   "nome": "Floresta das Cinzas",
+   "outros": [
+    "Ashenwood",
+    "Floresta dos Freixos"
+   ],
+   "tipo": "area",
+   "regiao": "Rashemen",
+   "link": "https://forgottenrealms.fandom.com/wiki/Ashenwood",
+   "pos": [
+    0.7826,
+    0.1068
+   ],
+   "resumo": "Mata sagrada e sem moradores, onde se pede licença antes de caçar.",
+   "dados": {
+    "Moradores": "espíritos, trolls, ursos-coruja e um ente que dorme décadas",
+    "Costume": "oferenda antes de entrar"
+   },
+   "texto": [
+    "O nome vem dos **freixos**, não de incêndio, embora Thay já tenha posto fogo nela uma vez. Ninguém constrói aqui. O acordo com os espíritos é antigo, e nenhum dos lados quer reler as cláusulas.",
+    "Quem entra faz uma fogueirinha dentro de um círculo de pedras e queima um pouco de comida para o cheiro chegar a quem importa. Depois da caçada, agradece ao bicho.",
+    "Contam de **Garra-de-Chifre**, um urso-coruja do tamanho de um gigante, e de um javali de barba vermelha que leva para casa quem se perde."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O javali apareceu na vila, sozinho, e quer que alguém o siga.",
+    "- Um nobre estrangeiro caçou sem pedir. Voltou bem. Os filhos dele é que passaram a uivar."
+   ]
+  },
+  {
+   "nome": "Floresta Urling",
+   "outros": [
+    "Urlingwood"
+   ],
+   "tipo": "area",
+   "regiao": "Rashemen",
+   "link": "https://forgottenrealms.fandom.com/wiki/Urlingwood",
+   "pos": [
+    0.8092,
+    0.1037
+   ],
+   "resumo": "A floresta das Bruxas. Quem não é uma delas morre se entrar.",
+   "dados": {
+    "Moradores": "as Bruxas de Rashemen",
+    "Lei": "morte ao invasor, sem julgamento"
+   },
+   "texto": [
+    "Não há cerca, porque não precisa. Há marcas em algumas árvores, e todo rashemi de cinco anos sabe o que elas querem dizer.",
+    "Aqui as **hathran**, as Bruxas mascaradas, ensinam as mais novas e guardam o que o país tem de mais sagrado. Na beirada fica uma aldeia pequena, Urling, onde se deixa recado e se espera. Às vezes a resposta vem no mesmo dia. Às vezes vem antes da pergunta."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma criança que o grupo escoltava entrou correndo atrás de um cachorro. Do lado de dentro, alguém riu.",
+    "- As Bruxas chamaram um homem, o que nunca fazem. O convite tem o nome de um personagem."
+   ]
+  },
+  {
+   "nome": "País Norte",
+   "outros": [
+    "The North Country"
+   ],
+   "tipo": "area",
+   "regiao": "Rashemen",
+   "link": "https://forgottenrealms.fandom.com/wiki/The_North_Country",
+   "pos": [
+    0.8098,
+    0.0586
+   ],
+   "resumo": "Dois terços de Rashemen, quase sem gente e cheios de ruínas de dois impérios.",
+   "dados": {
+    "Moradores": "poucas famílias, longe umas das outras",
+    "Perigo": "torres de guerra, demônios presos e o inverno"
+   },
+   "texto": [
+    "**Narfell** invocava demônios; **Raumathar** fazia magia de batalha. Destruíram um ao outro mil e quinhentos anos atrás, boa parte disso aqui. Sobraram torres caídas, armadilhas que não sabem que a guerra acabou e um rancor que entra pelo chão.",
+    "O lugar mais falado é o **Anel das Chamas Cinzentas**: cinco torres estreitas com um fogo sem calor no topo. Perto dele, prece não funciona direito.",
+    "Os jovens nobres vêm provar valor. Os colonos daqui contam essas histórias em voz baixa, e quase nenhuma termina com o nobre voltando."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Magias soltas andam em volta do Anel como bichos. Uma delas adotou o grupo.",
+    "- Um portão de ferro com cara de demônio aceita visitas. Paga-se com um segredo, na saída."
+   ]
+  },
+  {
+   "nome": "Montanhas Firward",
+   "outros": [
+    "Firward Mountains"
+   ],
+   "tipo": "area",
+   "regiao": "Entre Narfell e Rashemen",
+   "link": "https://forgottenrealms.fandom.com/wiki/Firward_Mountains",
+   "pos": [
+    0.7548,
+    0.0803
+   ],
+   "resumo": "Montes baixos, cobertos de mata e neve, que três países dispensam.",
+   "dados": {
+    "Moradores": "bugbears da tribo Caveira Chifruda, gigantes do gelo, poucos anões",
+    "Viagem": "pelas bordas"
+   },
+   "texto": [
+    "Não são altos, mas são frios, e a floresta sobe até o cume. Ficam na parte mais vazia de três terras, e por isso ninguém nunca brigou por eles.",
+    "Os magos de Narfell gostavam do isolamento e fizeram fortalezas aqui, com ajuda de demônios. Embaixo da neve ainda há salões, e alguns clãs de anões do escudo que preferem não ser achados."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os anões mandaram fechar o último poço, e um deles saiu para avisar os países vizinhos. Os três disseram que não era com eles.",
+    "- Os bugbears descem para trocar pele por pregos. Muitos pregos."
+   ]
+  },
+  {
+   "nome": "Montanhas do Alvorecer",
+   "outros": [
+    "Sunrise Mountains",
+    "High Country",
+    "Thazar Pass"
+   ],
+   "tipo": "area",
+   "regiao": "Fronteira leste de Faerûn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Sunrise_Mountains",
+   "pos": [
+    0.8514,
+    0.1878
+   ],
+   "resumo": "A muralha do fim de Faerûn: do outro lado começa a Vastidão Sem Fim.",
+   "dados": {
+    "Moradores": "goblins, kobolds, dragões, fantasmas da Horda",
+    "Passagens": "Dente-de-Adaga e Thazar, no lado de Thay"
+   },
+   "texto": [
+    "Vão de Rashemen até depois de Thay, com picos de mais de quatro mil metros. Do lado de Rashemen chamam de **Terra Alta** e povoam de histórias: monólitos que ninguém toca, caçadores que não dizem o nome, ravinas cobertas por uma casca de neve.",
+    "Alguns monólitos são prisões de demônio, e as Bruxas passam todo ano para ver se racharam. Também aqui ficam as **minas de Tethkel**, de onde sai o ferro do país, com mineiros que cumprimentam a socos.",
+    "Do lado de Thay, escravos fugidos se escondem nas encostas, e nobres os caçam por esporte."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um monólito rachou. As Bruxas querem gente de fora para vigiá-lo, e não dizem por que não pode ser gente de dentro.",
+    "- Há séculos se procura um túnel que atravesse a serra. Os anões cinzentos acharam, do lado de lá."
+   ]
+  },
+  {
+   "nome": "Eltabbar",
+   "outros": [],
+   "tipo": "capital",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Eltabbar",
+   "resumo": "Capital de canais e leilões, onde é proibido ter um mapa.",
+   "dados": {
+    "Governo": "Dmitra Flass, governadora, e acima dela os oito zulkirs, com Szass Tam à frente",
+    "População": "cerca de 123 mil",
+    "Raças": "83% humanos, 8% gnolls, 7% orcs, 1% meio-orcs, 1% outras",
+    "Conhecida por": "o mercado de escravos, os canais e a proibição de mapas"
+   },
+   "texto": [
+    "Só um Mago Vermelho pode ter a planta da cidade. A lei é do tempo em que as ruas formavam um enorme **símbolo de prisão**, com um demônio embaixo. Há alguns anos um terremoto quebrou o símbolo. A lei continua valendo, o que faz pensar.",
+    "Os canais do rio Eltar cortam tudo antes de cair no [[Lago Thaylambar]]. Estrangeiro contrata guia, e o guia conta a alguém aonde foi.",
+    "O maior mercado de escravos do país funciona a céu aberto, em blocos de pedra manchada. Quem governa a cidade é das pessoas mais educadas de Thay, e isso não muda nada para quem está em cima do bloco."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Há de novo alguém preso debaixo da cidade. Os zulkirs discordam sobre quem é.",
+    "- Um cartógrafo cego desenha a cidade de memória. O mapa está certo, e tem uma rua a mais."
+   ]
+  },
+  {
+   "nome": "Tyraturos",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Tyraturos",
+   "resumo": "A encruzilhada de Thay, onde quase tudo tem preço e quase nada é limpo.",
+   "dados": {
+    "Governo": "Dimon, governador e sacerdote de Bane",
+    "População": "cerca de 68 mil, o dobro na época de comércio",
+    "Raças": "62% humanos, 10% gnolls, 10% orcs, 8% anões, 5% goblins, 4% halflings, 1% outras (média da região)",
+    "Conhecida por": "o mercado de escravos, a sujeira e a lei nova"
+   },
+   "texto": [
+    "A Estrada Alta e o Caminho Oriental se cruzam aqui. Na época de comércio a população dobra, e o cheiro também.",
+    "Vende-se de tudo no mercado, inclusive gente e criaturas que em outro lugar seriam reis de alguma lenda. Visitante distraído pode ser vendido a poucas quadras da própria estalagem.",
+    "Até outro dia, tudo se resolvia com suborno. O governador se converteu a **Bane** e passou a executar quem dá e quem recebe. Os mercadores agora pagam imposto de verdade, e muitos nem sabiam quanto era."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um centauro à venda diz que é príncipe. Três compradores acreditam, por motivos diferentes.",
+    "- Os fiscais honestos estão morrendo um por um. O governador quer alguém de fora, sem parente na cidade."
+   ]
+  },
+  {
+   "nome": "Pyarados",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Pyarados",
+   "resumo": "Cidade de mineiros e aventureiros, com preço triplo para quem é de fora.",
+   "dados": {
+    "Governo": "Nymia Focar, governadora",
+    "População": "cerca de 55 mil",
+    "Raças": "62% humanos, 10% gnolls, 10% orcs, 8% anões, 5% goblins, 4% halflings, 1% outras (média da região)",
+    "Conhecida por": "licença para explorar as montanhas e lojas caríssimas"
+   },
+   "texto": [
+    "Termina aqui o **Caminho Oriental**, na margem do Thazarim, com as [[Montanhas do Alvorecer]] fechando o horizonte.",
+    "A governadora descobriu que aventureiro é uma espécie de mina: deixa todos entrarem nas montanhas sem perguntas, manda as lojas cobrarem o triplo de estrangeiro e fica com a maior parte. Quem volta rico deixa metade na cidade. Quem não volta já tinha comprado a corda.",
+    "De quem tem mina, ela só quer o imposto. Quem tenta enganá-la encontra outro dono na porta."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um velho aluga equipamento de aventureiros que não voltaram. Ele sabe o nome de cada um e cobra menos se alguém trouxer notícia.",
+    "- A governadora vende o mesmo mapa a dez grupos por semana. Desta vez, por engano, vendeu o verdadeiro."
+   ]
+  },
+  {
+   "nome": "Amruthar",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Amruthar",
+   "resumo": "Cidade livre no meio de Thay, por causa de um acordo que ninguém rasgou.",
+   "dados": {
+    "Governo": "Numos Thal, no papel",
+    "População": "cerca de 41 mil",
+    "Raças": "80% humanos, 8% meio-elfos, 6% halflings, 4% meio-orcs, 1% gnomos, 1% elfos",
+    "Conhecida por": "uma independência de quatrocentos anos"
+   },
+   "texto": [
+    "Quando os Magos Vermelhos se rebelaram contra Mulhorand, o governante daqui ajudou, e pediu em troca que o deixassem em paz. A família dele acabou faz tempo. O acordo, não.",
+    "Os moradores têm orgulho disso e gostam de lembrar aos visitantes que não são de Thay. Dizem mais baixo quando passa uma patrulha."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Numos Thal é um boneco dos zulkirs, e os mais espertos da cidade já desconfiam.",
+    "- O documento original do acordo sumiu. Sem ele, a liberdade vence no fim do mês."
+   ]
+  },
+  {
+   "nome": "Bezantur",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Bezantur",
+   "resumo": "O maior porto de Thay: muralha preta, mil templos e nenhuma árvore.",
+   "dados": {
+    "Governo": "Aznar Thrul, zulkir da evocação e governador do Priador",
+    "População": "cerca de 137 mil",
+    "Raças": "81% humanos, 8% gnolls, 6% orcs, 3% meio-orcs, 1% halflings, 1% outras",
+    "Conhecida por": "a Guilda do Comércio Exterior e os templos de deuses malignos, abertos ao público"
+   },
+   "texto": [
+    "Chegam navios de doze terras, e por aqui saem, em barcos de vela amarela, os **itens mágicos** que Thay vende ao mundo com desconto. A guilda que cuida disso ocupa uma cidade dentro da cidade, com muros mais altos que os de fora.",
+    "Chamam-na de Cidade dos Mil Templos. Só faltam os de Mystra e Azuth, proibidos. O maior é o de **Umberlee**, de mármore verde. O de **Mask** é também a sede dos ladrões, e todos sabem.",
+    "Encostado à muralha, do lado de fora, cresce um mar de barracos. É lá que mora quem carrega tudo isso."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A governadora anterior, dada como morta, vive presa na cidadela de Thrul. Ela conseguiu jogar um bilhete pela janela.",
+    "- Os ladrões de [[Telflamm]] estão tomando a guilda local, um batedor de carteira por vez."
+   ]
+  },
+  {
+   "nome": "Surthay",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Surthay",
+   "resumo": "Cidade-quartel no frio do norte, onde os carregadores são zumbis.",
+   "dados": {
+    "Governo": "Homen Odesseiron, governador",
+    "População": "cerca de 18 mil",
+    "Raças": "62% humanos, 10% gnolls, 10% orcs, 8% anões, 5% goblins, 4% halflings, 1% outras (média da região)",
+    "Conhecida por": "a guerra com Rashemen e o Longo Carreto"
+   },
+   "texto": [
+    "Foi feita para segurar os rashemi e hoje serve para atacá-los. O pântano ao lado manda uma febre nova a cada estação.",
+    "Para levar um barco até o planalto é preciso subi-lo pela encosta, coisa que se chama **o Longo Carreto**. Havia uma guilda de carregadores que cobrava muito caro. Os Magos Vermelhos resolveram isso há trezentos anos: mataram todos e os puseram de volta no trabalho. São desajeitados, mas não fazem greve."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos zumbis parou no meio da subida e está apontando para o lago.",
+    "- O governador recebe a oferta de uma tartaruga-dragão domada para soltar no [[Lago Mulsantir]]. Alguém precisa acompanhar a entrega."
+   ]
+  },
+  {
+   "nome": "Nethjet",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Nethjet",
+   "resumo": "Cidadezinha de lago que acordou rica e ainda não se acostumou.",
+   "dados": {
+    "Governo": "enviados do governador de Lapendrar",
+    "População": "cerca de 4 mil",
+    "Raças": "62% humanos, 10% gnolls, 10% orcs, 8% anões, 5% goblins, 4% halflings, 1% outras (média da região)",
+    "Conhecida por": "o porto cheio, as filas e os cobradores"
+   },
+   "texto": [
+    "Era o lugar onde a estrada acabava, e às vezes o começo de uma invasão. Com a paz, tudo o que Thay manda para o norte desce o **rio Umber**, e tudo passa por aqui.",
+    "O cais é pequeno para tanto barco. Há fila de algodão, fila de trigo e fila para reclamar da fila. O governador tem um palacete na praça e aparece quando é dia de contar o dinheiro."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um barco de grãos está na fila há onze dias e não quer passar na frente, nem que paguem.",
+    "- Os velhos moradores querem o sossego de volta e contrataram um mau agouro profissional."
+   ]
+  },
+  {
+   "nome": "Nethentir",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Nethentir",
+   "resumo": "A irmã esquecida, do outro lado do lago.",
+   "dados": {
+    "Governo": "o autarca Prindentle Carh, Mago Vermelho",
+    "População": "cerca de 1.900",
+    "Raças": "82% humanos, 8% gnolls, 6% orcs, 2% meio-orcs, 2% halflings",
+    "Conhecida por": "balsas, inveja e caçadores de escravos"
+   },
+   "texto": [
+    "[[Nethjet]] tem estrada; Nethentir, não. A riqueza passa do outro lado da água, com as luzes acesas até tarde, e daqui se vê tudo.",
+    "Mercadores de Thesk chegam por trilhas que eles mesmos abriram, e os barqueiros vivem de levar carga de uma margem à outra. Há quem prefira assim: menos dinheiro, menos Magos Vermelhos."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma caçadora de escravos usa a cidade como base e sai para o oeste toda lua nova. Desta vez trouxe alguém importante, sem saber.",
+    "- Um barqueiro atravessa toda noite um passageiro que paga adiantado e nunca desembarca."
+   ]
+  },
+  {
+   "nome": "Vale Úmido",
+   "outros": [
+    "Delhumide",
+    "Ruins of Delhumide"
+   ],
+   "tipo": "ruina",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Delhumide",
+   "resumo": "A capital que os rebeldes mandaram demônios derrubar. Nenhuma parede passa de um andar.",
+   "dados": {
+    "Estado": "arrasada em 922",
+    "Perigo": "demônios que ninguém mandou embora"
+   },
+   "texto": [
+    "O nome certo é **Delhumide**, e o lugar é bem seco. Era a sede de Mulhorand nesta terra. Quando os magos se rebelaram, chamaram ajuda do Abismo, e a ajuda não parou no que foi pedido.",
+    "Em cima há só entulho. Embaixo, os túneis da cidade velha estão inteiros, e o ouro também. Aventureiros vêm de longe por causa dele.",
+    "Nas terras em volta não mora quase ninguém: há gado, mato e feitiços adormecidos em fazendas vazias."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- As patrulhas deixam entrar, cercam a saída e tomam tudo de quem volta. Os que voltam de mãos vazias são mandados para dentro outra vez.",
+    "- Um demônio esquecido lá embaixo quer voltar para casa e oferece pagar a passagem."
+   ]
+  },
+  {
+   "nome": "Alaor",
+   "outros": [
+    "The Alaor"
+   ],
+   "tipo": "area",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/The_Alaor",
+   "pos": [
+    0.7987,
+    0.367
+   ],
+   "resumo": "Duas ilhas de pedra que escondem a marinha de Thay.",
+   "dados": {
+    "Governo": "a almirante Thessaloni Canos",
+    "Conhecida por": "navios de guerra, estaleiros e cavernas onde cabe uma frota"
+   },
+   "texto": [
+    "Só há um lugar para desembarcar: uma enseada atrás de um arco de pedra. As cavernas em volta guardam navios que não aparecem em lista nenhuma.",
+    "Moram aqui quinze mil pessoas, e todas trabalham para a frota: marinheiros, carpinteiros, cordoeiros, escravos nos remos. O maior navio é o **Flagelo Vermelho**, de velas carmesim. Os piratas costumam vê-lo uma vez."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um navio velho demais para ser de Thay foi achado no fundo da maior caverna, com a tinta fresca.",
+    "- Os remadores combinaram um dia e uma canção. Falta alguém que leve a canção para as outras galés."
+   ]
+  },
+  {
+   "nome": "Pântano Sur",
+   "outros": [
+    "The Surmarsh",
+    "Surmarsh"
+   ],
+   "tipo": "area",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/The_Surmarsh",
+   "pos": [
+    0.7903,
+    0.1832
+   ],
+   "resumo": "Chuva sem fim, homens-lagarto e a caça mais perigosa que um nobre pode pagar.",
+   "dados": {
+    "Moradores": "tribos de homens-lagarto e um clã de dragões negros",
+    "Clima": "tempestade o ano inteiro"
+   },
+   "texto": [
+    "A magia que dá sol às fazendas de Thay empurra o mau tempo para as bordas, e boa parte dele cai aqui. Troveja até no inverno.",
+    "Os **homens-lagarto** brigam entre si e têm um trato com os Magos Vermelhos: não mexem com thayano, e os thayanos não os exterminam. Estrangeiro não está no trato. Vale dez peças de ouro em comida, vivo ou não.",
+    "Nobres vêm atrás de uma cabeça de dragão negro para pôr na parede. A maioria das paredes continua vazia."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os homens-lagarto podem descender do povo que cavou uma fortaleza no [[Monte Thay]]. Um filhote nasceu sabendo ler aquilo.",
+    "- Uma tribo quer trocar um prisioneiro por um livro. Qualquer livro."
+   ]
+  },
+  {
+   "nome": "Monte Thay",
+   "outros": [
+    "Thaymount",
+    "High Thay"
+   ],
+   "tipo": "area",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Thaymount",
+   "pos": [
+    0.8014,
+    0.2431
+   ],
+   "resumo": "Vulcões cobertos de gelo sujo, com as fortalezas dos Magos Vermelhos na encosta.",
+   "dados": {
+    "Governo": "os zulkirs",
+    "Lei": "quem entra sem licença é morto na hora"
+   },
+   "texto": [
+    "Não é um monte, é uma cadeia inteira, fumegando no centro do país. As geleiras são pretas de fuligem, e à noite as forjas parecem uma cidade pendurada.",
+    "Aqui estão as oficinas, as minas de ouro e os quartéis de criaturas que os magos fizeram ou estragaram. Em volta fica a **Alta Thay**, fresca, com pinheiros e pomares, onde os poderosos passam o verão. Estrangeiro só entra escoltado, e quase nunca.",
+    "De uns anos para cá a terra treme mais, e as torres estão ganhando muros novos."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Num dos picos existe uma fortaleza muito anterior aos humanos, com túneis cheios de coisas piores que magos. Falar dela a um estrangeiro é crime.",
+    "- Os muros novos estão sendo feitos com as portas viradas para dentro."
+   ]
+  },
+  {
+   "nome": "Lago Thaylambar",
+   "outros": [
+    "Lake Thaylambar"
+   ],
+   "tipo": "area",
+   "regiao": "Thay",
+   "link": "https://forgottenrealms.fandom.com/wiki/Lake_Thaylambar",
+   "pos": [
+    0.8292,
+    0.2384
+   ],
+   "resumo": "Lago fundo e frio, bom de peixe e de tartaruga-dragão.",
+   "dados": {
+    "Moradores": "peixes, pescadores e tartarugas-dragão, nesta ordem de tamanho",
+    "Conhecido por": "abastecer a mesa do país"
+   },
+   "texto": [
+    "[[Eltabbar]] fica numa ponta, e as ruínas de [[Vale Úmido]] perto da outra. Entre as duas passa quase todo o comércio do planalto, em barcaças puxadas da margem por escravos.",
+    "As **tartarugas-dragão** comem um barco de vez em quando. Os zulkirs mandam caçadores; o lago devolve os chapéus."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um encantador domou uma tartaruga-dragão e a exibe, por ingresso. Ela conta os espectadores.",
+    "- Do lado das ruínas a pesca é ótima, e os pescadores que vão até lá voltam falando mulhorandi antigo."
+   ]
+  },
+  {
+   "nome": "Telflamm",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Thesk",
+   "link": "https://forgottenrealms.fandom.com/wiki/Telflamm",
+   "resumo": "A ponta ocidental de Kara-Tur: seda, pimenta, pólvora e ladrões bem organizados.",
+   "dados": {
+    "Governo": "Príncipe Wendren Balindre, com o Conselho dos Mercadores",
+    "População": "cerca de 23 mil",
+    "Raças": "84% humanos, 5% orcs, 4% meio-elfos, 3% meio-orcs, 1% anões, 1% elfos, 1% gnomos, 1% halflings",
+    "Conhecida por": "o começo do Caminho Dourado, o bairro shou e os Mestres das Sombras"
+   },
+   "texto": [
+    "Quem sai daqui para o leste, sem errar a estrada, chega a Kara-Tur. O fundador teve essa ideia há quatro séculos e meio, gastou a fortuna nela e acertou.",
+    "O **bairro shou** tem telhados curvos, a melhor cozinha da região e gente que fugiu da guerra ou ficou sem dinheiro para voltar. Numa colina ao norte, atrás de um muro, Thay mantém uma loja de magia.",
+    "O templo de Mask não tem uma fechadura sequer. É a sede dos **Mestres das Sombras**, e quem mora na cidade sabe que não se rouba nada de lá."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O príncipe é pago pelos ladrões para fingir que os combate. Se o povo souber, a cidade explode.",
+    "- A nova sacerdotisa de Tyr já escapou de três atentados. Ela procura alguém que não esteja à venda e desconfia de quem se apresenta."
+   ]
+  },
+  {
+   "nome": "Nyth",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Thesk",
+   "link": "https://forgottenrealms.fandom.com/wiki/Nyth",
+   "resumo": "A irmã pequena de Telflamm, com medo de uma luzinha na floresta.",
+   "dados": {
+    "Governo": "conselho da cidade, no papel",
+    "População": "cerca de 11 mil",
+    "Raças": "85% humanos, 8% gnomos, 6% orcs, 1% outras (média da região)",
+    "Conhecida por": "os nyths, luzes vivas que lhe deram o nome"
+   },
+   "texto": [
+    "Fica sozinha do lado norte do rio, separada do resto de Thesk pela [[Floresta de Lethyr]]. Queria ser um grande porto. [[Telflamm]] foi.",
+    "Muito tempo atrás a beira da mata era cheia de **nyths**, bolas de luz que matam. Um príncipe mandou magos resolverem. Resolveram, e morreram quase todos. Desde então a cidade trata mago com carinho e com pena, porque acha que eles também vão acabar assim. A exceção é o Mago Vermelho, que não ganha nem um nem outro."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Alguém pendura na janela, toda noite, uma lanterna que não foi acesa por ninguém.",
+    "- Quem manda de fato são os ladrões de Telflamm, e a chefe local quer independência."
+   ]
+  },
+  {
+   "nome": "Phent",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Thesk",
+   "link": "https://forgottenrealms.fandom.com/wiki/Phent",
+   "resumo": "Encruzilhada para Thay, tomada por mineiros orcs a cada dez dias.",
+   "dados": {
+    "Governo": "Lady Feneitia Glantari, com o sargento Kraansh, um orc, na guarda",
+    "População": "cerca de 4.700",
+    "Raças": "79% humanos, 10% orcs, 5% meio-orcs, 2% gnomos, 2% meio-elfos, 1% anões, 1% halflings",
+    "Conhecida por": "as minas, a cerveja e a paz mantida no grito"
+   },
+   "texto": [
+    "Na guerra contra a Horda, o Forte Zhentil mandou mil **orcs** para ajudar e não quis buscá-los de volta. Lutaram bem, e Thesk deixou que ficassem. Muitos cavam ferro nas [[Montanhas Thesk]].",
+    "No fim de cada dezena de dias eles descem para vender o minério, beber e quebrar alguma coisa. A cidade já sabe quando empurrar de volta e quando sair da frente. O sargento foi comandante deles e resolve quase tudo com um berro."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um pregador de Gruumsh chegou para lembrar aos orcs quem eles eram. Eles o estão achando antiquado.",
+    "- O sargento perdeu a voz."
+   ]
+  },
+  {
+   "nome": "Phsant",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Thesk",
+   "link": "https://forgottenrealms.fandom.com/wiki/Phsant",
+   "pos": [
+    0.7179,
+    0.2097
+   ],
+   "resumo": "A cidade onde a Horda parou, e onde meio mundo resolveu morar depois.",
+   "dados": {
+    "Governo": "Lorde Bartan Helfer e os príncipes mercadores",
+    "População": "cerca de 22 mil",
+    "Raças": "74% humanos, 12% orcs, 6% meio-orcs, 2% anões, 2% gnomos, 2% meio-elfos, 2% halflings",
+    "Conhecida por": "a vitória de 1360, o maior bairro shou de Faerûn e os veteranos orcs"
+   },
+   "texto": [
+    "Se Thesk tivesse capital, seria esta. As caravanas descansam aqui no meio do caminho, e em volta há mais fazendas do que em qualquer outra parte do país.",
+    "Exércitos do oeste inteiro se juntaram em Thesk para deter os **tuiganos**, e a guerra deixou de lembrança dois povos novos: shou que fugiram das aldeias queimadas e orcs que ninguém veio buscar. Os dois provaram valor, e hoje a padaria é de um, e o açougue é do outro."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A sociedade das Nove Espadas Douradas cobra proteção dos comerciantes shou. Uma avó resolveu não pagar mais.",
+    "- No campo de batalha, um agricultor desenterra uma sela por ano, sempre no mesmo dia. Este ano ela veio com o cavalo."
+   ]
+  },
+  {
+   "nome": "Tammar",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Thesk",
+   "link": "https://forgottenrealms.fandom.com/wiki/Tammar",
+   "resumo": "Cidade refeita por moradores e orcs, juntos, depois de duas desgraças.",
+   "dados": {
+    "Governo": "um conselheiro eleito, do conselho dos mercadores",
+    "População": "cerca de 3.600",
+    "Raças": "85% humanos, 8% orcs, 3% meio-orcs, 2% halflings, 2% gnomos",
+    "Conhecida por": "a reconstrução e a guarda de orcs"
+   },
+   "texto": [
+    "A Horda queimou quase tudo. Sobraram as casas de pedra, e dentro delas se instalou um bando de assaltantes que cobrava de quem passasse. Fez tanto sucesso que veio bandido de longe para entrar na sociedade.",
+    "[[Phsant]] contratou **orcs** veteranos para acabar com aquilo. Boa parte dos bandidos fugiu só de vê-los. Os moradores voltaram, chamaram os orcs de heróis e pediram que ficassem. Levantaram a cidade juntos, e por isso as portas são bem altas."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O tesouro dos bandidos nunca apareceu. O açougueiro sabe onde está e acha que é melhor assim.",
+    "- Chegou uma cobrança do Forte Zhentil: querem os orcs de volta, com juros."
+   ]
+  },
+  {
+   "nome": "Duas Estrelas",
+   "outros": [
+    "Two Stars"
+   ],
+   "tipo": "cidade",
+   "regiao": "Thesk",
+   "link": "https://forgottenrealms.fandom.com/wiki/Two_Stars",
+   "resumo": "Cidade dentro de um castelo, com as duas maiores estradas do leste cruzando o pátio.",
+   "dados": {
+    "Governo": "Lady Yolatir Gallidy",
+    "População": "cerca de 4.900",
+    "Raças": "84% humanos, 5% orcs, 3% meio-orcs, 3% anões, 2% meio-elfos, 2% gnomos, 1% halflings",
+    "Conhecida por": "pedágio justo, muros grossos e a estalagem da Encruzilhada"
+   },
+   "texto": [
+    "O **Caminho Dourado** e a Estrada Fria entram pelos portões e se cruzam no pátio do castelo. Os Gallidy cobram cerca de um por cento da carga, só de quem tem carroça, e quase ninguém reclama. Por isso são riquíssimos.",
+    "Os muros já seguraram tornado, assaltante e a própria Horda, que olhou e seguiu viagem. Do lado de fora há uma loja de Thay com o melhor preço em magia fora de Thay. Pediram para ficar dentro. A senhora riu.",
+    "Todo mundo passa no templo de **Shaundakul**, o maior do leste, antes de encarar a estrada. No **Olho do Vidente**, magos aposentados dizem se a caravana chega."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os videntes deram a mesma resposta a três caravanas diferentes: não saiam no quinto dia. Não disseram de qual mês.",
+    "- Os ladrões de [[Telflamm]] querem a cidade. A senhora do castelo está sozinha nessa briga e é teimosa demais para dizer."
+   ]
+  },
+  {
+   "nome": "Montanhas Thesk",
+   "outros": [
+    "Thesk Mountains",
+    "Thesk Mountain"
+   ],
+   "tipo": "area",
+   "regiao": "Thesk",
+   "link": "https://forgottenrealms.fandom.com/wiki/Thesk_Mountains",
+   "pos": [
+    0.7309,
+    0.229
+   ],
+   "resumo": "Serra branca ao sul do Caminho Dourado, com minas pequenas e donos grandes.",
+   "dados": {
+    "Moradores": "mineiros orcs, cabras e gente que evita a estrada",
+    "Viagem": "pela trilha de [[Phent]] a [[Nethentir]]"
+   },
+   "texto": [
+    "Entre esta serra e a [[Montanha Mandíbula do Dragão]] corre um vale de trinta quilômetros de largura, com neve dos dois lados mesmo no verão. É das vistas mais bonitas do leste, e quase não há quem more para ver.",
+    "A trilha que passa ali vai para Thay. Thesk nunca quis transformá-la em estrada, para não facilitar uma visita do exército do vizinho.",
+    "Os **orcs** veteranos cavam ferro nas encostas do norte, em minas de meia dúzia de pessoas cada uma."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma das minas parou de mandar minério e começou a mandar cartas, muito bem escritas.",
+    "- Alguém está alargando a trilha à noite, dois palmos por vez."
+   ]
+  }
+ ]
+}

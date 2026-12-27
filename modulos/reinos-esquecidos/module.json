@@ -86,6 +86,7 @@
         "dados/lugares-costa.json",
         "dados/lugares-interior.json",
         "dados/lugares-sul.json",
+        "dados/lugares-leste.json",
         "dados/lugares-terras.json"
       ]
     }

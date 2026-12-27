@@ -11,3 +11,7 @@ test("terras: todo pino novo tem lugar no mapa, e nenhum fica em cima de outro",
   const l = js.find(j => /matas, serras/.test(j.mapa)).lugares; assert.ok(l.length > 90); for (const x of l) assert.ok(x.pos?.length === 2 && x.pos.every(v => v > 0 && v < 1), x.nome);
   for (let i = 0; i < l.length; i++) for (let k = i + 1; k < l.length; k++) assert.ok(Math.hypot((l[i].pos[0] - l[k].pos[0]) * 10000, (l[i].pos[1] - l[k].pos[1]) * 7134) > 35, `${l[i].nome} e ${l[k].nome}`);
 });
+test("lugares com posição não ficam em cima uns dos outros, entre arquivos", () => {
+  const l = js.flatMap(j => j.lugares).filter(x => x.pos); assert.ok(l.length > 115);
+  for (let i = 0; i < l.length; i++) for (let k = i + 1; k < l.length; k++) assert.ok(Math.hypot((l[i].pos[0] - l[k].pos[0]) * 10000, (l[i].pos[1] - l[k].pos[1]) * 7134) > 35, `${l[i].nome} e ${l[k].nome}`);
+});
