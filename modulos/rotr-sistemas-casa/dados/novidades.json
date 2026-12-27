@@ -2,6 +2,15 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.7.1",
+      "data": "27/12/2026",
+      "itens": [
+        "**Reinos Esquecidos**: mais 64 lugares com descrição, de Cormyr e do Mar da Lua até Tethyr e Calimshan. Agora são 137.",
+        "**População e raças**: toda cidade mostra quantos moram nela e a porcentagem de cada raça. Quando o número é da região ou estimado, está escrito.",
+        "**Guia para a IA**: o texto de lugares agora pede população e raças."
+      ]
+    },
+    {
       "versao": "1.7.0",
       "data": "27/12/2026",
       "itens": [
