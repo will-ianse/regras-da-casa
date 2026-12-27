@@ -23,11 +23,11 @@ export function calcular({ nivel = 1, adicionais = 0, niveis = [], int = 0, dobr
   const anotados = linhas.filter(l => l.k).length;
   return { livres, escolhidas, usadas, faltamTreinar: livres - usadas, alem, aumentos: abertos.length, gastos, faltamAumentar: Math.max(0, abertos.length - gastos), passou: Math.max(0, gastos - abertos.length), linhas, semNivel: Math.max(0, gastos - anotados), proximo: niveis.filter(n => n > nivel).sort((a, b) => a - b)[0] ?? null };
 }
-/** Os aumentos comprados que ainda não têm nível: [{ k, grau, min }], cada perícia em ordem de grau. */
-export function semAnotar(d) {
+/** Os aumentos comprados que ainda não têm nível (preferida: a treinada que acabou de subir): [{ k, grau, min }], cada perícia em ordem de grau. */
+export function semAnotar(d, preferida = null) {
   const c = calcular(d), tem = {}; for (const l of c.linhas) if (l.k) tem[l.k] = (tem[l.k] ?? 0) + 1; const out = [];
   let alem = c.alem; for (const p of d.pericias) { const n = degraus(p), t = tem[p.k] ?? 0; if (t > n) { alem--; continue; } for (let i = t; i < n; i++) out.push({ k: p.k, grau: base(p) + i + 1, min: MINIMO[base(p) + i + 1] ?? 0 }); }
-  if (alem > 0) for (const p of d.pericias.filter(x => escolhida(x) && !degraus(x) && !tem[x.k]).slice(-alem)) out.push({ k: p.k, grau: 1, min: 0 });
+  if (alem > 0) for (const p of d.pericias.filter(x => escolhida(x) && !degraus(x) && !tem[x.k]).sort((a, b) => (a.k === preferida) - (b.k === preferida)).slice(-alem)) out.push({ k: p.k, grau: 1, min: 0 });
   return out;
 }
 /** Um palpite de quando cada um foi gasto: os graus altos primeiro, sem furar o nível mínimo. Só preenche os vazios. */
@@ -37,7 +37,7 @@ export function palpite(d) {
   return out;
 }
 /** A perícia k acabou de subir: em que nível anotar (null = era treinamento livre, ou não sobrou nível). */
-export function nivelPara(d, k) { const s = semAnotar(d).find(x => x.k === k); if (!s) return null; const c = calcular(d), v = c.linhas.filter(l => !l.k).map(l => l.nivel); return v.find(n => n >= s.min) ?? null; }
+export function nivelPara(d, k) { const s = semAnotar(d, k).find(x => x.k === k); if (!s) return null; const c = calcular(d), v = c.linhas.filter(l => !l.k).map(l => l.nivel); return v.find(n => n >= s.min) ?? null; }
 /** Perícias dadas duas vezes (classe e antecedente, por exemplo): cada repetição vale outra à escolha. */
 export const repetidas = (listas) => { const l = listas.flatMap(x => [...new Set(x)]); return l.length - new Set(l).size; };
 /** O texto dá uma perícia à escolha? (só para avisar o jogador de onde pode vir uma a mais) */
