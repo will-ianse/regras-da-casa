@@ -233,7 +233,9 @@ eidolon = eidolon
 familiar = familiar
 animal companion = companheiro animal
 rage = fúria
-stance = postura`;
+stance = postura
+dagger = adaga
+clan dagger = adaga do clã`;
 export const lerGlossario = (t) => String(t ?? "").split("\n").map(l => l.split("=").map(x => x.trim())).filter(([a, b]) => a && b);
 
 /** Corpo do pedido ao generateContent. itens: [{ id, tipo: "texto" | "nome", texto }] já protegidos. */
@@ -288,3 +290,14 @@ export function escolherModelo(nomes) { const bons = nomes.filter(n => serve(n) 
 export function termosDoLote(lote, nomeDe) { const o = new Map(); for (const x of lote) if (x.tipo === "texto") for (const m of x.texto.matchAll(/<x\d+>([^<]{3,60})<\/x\d+>/g)) { const t = nomeDe(m[1].trim()); if (t) o.set(m[1].trim(), t); } return [...o].slice(0, 250).map(([a, b]) => `${a} = ${b}`).join("\n"); }
 /** Segundos até a cota grátis do Google zerar (meia-noite no horário do Pacífico), com folga de 3 minutos. */
 export function ateRenovar(agora = new Date()) { const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hourCycle: "h23", hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(agora).map(x => [x.type, Number(x.value)])); return 86400 - (p.hour * 3600 + p.minute * 60 + p.second) + 180; }
+
+/** "Daga" é português antigo; na mesa é adaga. Conserta traduções já guardadas, com o que vem antes. */
+export function semDaga(t) { return typeof t === "string" && /daga/i.test(t) ? t.replace(/(^|[^\p{L}])(d)(agas?)(?!\p{L})/giu, (_, a, d, r) => `${a}${d === "D" ? "Ad" : "ad"}${r}`).replace(/Adaga de Clã/g, "Adaga do Clã") : typeof t === "string" ? t.replace(/Adaga de Clã/g, "Adaga do Clã") : t; }
+/** Os textos de um arquivo de idioma, com a chave inteira. */
+export function planas(o, p = "", r = {}) { for (const [k, v] of Object.entries(o ?? {})) if (v && typeof v === "object") planas(v, `${p}${k}.`, r); else if (typeof v === "string") r[p + k] = v; return r; }
+const lacunas = (t) => [...new Set(t.match(/\{\w+\}/g) ?? [])].sort().join();
+/** Rótulos da interface que ainda estão em inglês. Starfinder e os nomes de Saberes ficam de fora: um não se usa aqui, os outros viram nome de perícia na ficha. */
+export function rotulosFaltando(en, pt) { return Object.entries(en).filter(([k, v]) => !pt[k] && !/^SF2E\./.test(k) && !/ Lore$/.test(v) && /[a-z]{3}/i.test(v.replace(/\{\w+\}/g, ""))); }
+export const ehRotuloCurto = (v) => v.length <= 60 && !/[<@[{]/.test(v);
+/** Só vale a tradução que manteve as lacunas ({nome}, {valor}). */
+export const rotuloBom = (en, pt) => typeof pt === "string" && !!pt.trim() && lacunas(en) === lacunas(pt);

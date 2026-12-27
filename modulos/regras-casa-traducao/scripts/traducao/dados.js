@@ -1,6 +1,6 @@
 // Tradução — o arquivo de traduções do mundo, o que há para traduzir em cada documento e a troca na tela.
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { chave, ehIngles, naTela, TAMANHOS } from "./regras.js";
+import { chave, ehIngles, naTela, TAMANHOS, semDaga, planas, rotulosFaltando, ehRotuloCurto, rotuloBom } from "./regras.js";
 const FP = () => foundry.applications.apps.FilePicker.implementation, PASTA = () => `worlds/${game.world.id}/traducoes`, ARQ = "pt-br.json";
 let mapa = { t: new Map(), n: new Map() };
 export const quantas = () => ({ textos: mapa.t.size, nomes: mapa.n.size });
@@ -10,14 +10,16 @@ export const textoDe = (k) => mapa.t.get(k) ?? null;
 
 async function ler() { try { const r = await fetch(foundry.utils.getRoute(`${PASTA()}/${ARQ}?v=${Date.now()}`)); return r.ok ? await r.json() : null; } catch { return null; } }
 /** Só busca o arquivo se este mundo já tem traduções. */
-export async function carregar() { if (!game.settings.get(MODULO, "traducaoVersao")) return; const d = await ler(); if (d) mapa = { t: new Map(Object.entries(d.t ?? {})), n: new Map(Object.entries(d.n ?? {})) }; }
+export async function carregar() { if (!game.settings.get(MODULO, "traducaoVersao")) return; const d = await ler(); if (d) por(d); }
+const limpos = (o) => new Map(Object.entries(o ?? {}).map(([k, v]) => [k, semDaga(v)]));
+function por(d) { mapa = { t: limpos(d.t), n: limpos(d.n) }; aplicarInterface(); zerarNavegador(); }
 /** Junta traduções novas às do arquivo (que outro Mestre pode ter mudado) e avisa todo mundo. */
 export async function guardar(novas) {
   if (!game.user.isGM) return; const d = (await ler()) ?? { v: 1, t: {}, n: {} }; Object.assign(d.t ??= {}, novas.t ?? {}); Object.assign(d.n ??= {}, novas.n ?? {});
   for (const k of ["t", "n"]) for (const [c, v] of Object.entries(d[k])) if (!v) delete d[k][c]; // vazio = voltar ao original
   try { await FP().browse("data", PASTA()); } catch { try { await FP().createDirectory("data", PASTA()); } catch { /* já existe */ } }
   const r = await FP().upload("data", PASTA(), new File([JSON.stringify(d)], ARQ, { type: "application/json" }), {}, { notify: false }); if (!r?.path) throw new Error("o Foundry não gravou o arquivo de traduções.");
-  mapa = { t: new Map(Object.entries(d.t)), n: new Map(Object.entries(d.n)) }; await game.settings.set(MODULO, "traducaoVersao", Date.now());
+  por(d); await game.settings.set(MODULO, "traducaoVersao", Date.now());
 }
 export const arquivo = () => ({ v: 1, t: Object.fromEntries(mapa.t), n: Object.fromEntries(mapa.n) });
 
@@ -76,13 +78,48 @@ export function trocarNomes(raiz) {
   for (const [no, t, x] of l) { no.nodeValue = no.nodeValue.replace(t, () => x); if (!no.parentElement.title && !no.parentElement.dataset.tooltip) no.parentElement.title = t; }
 }
 export function ligarTela() {
-  const T = foundry.applications.ux.TextEditor.implementation, antes = T.enrichHTML; if (T._rotrTraducao) return; T._rotrTraducao = true;
+  const T = foundry.applications.ux.TextEditor.implementation, antes = T.enrichHTML; if (T._rotrTraducao) return; T._rotrTraducao = true; ligarNavegador(); ligarBuscaListas();
   const emPt = (html) => { try { return mostrando() ? traduzir(html) ?? html : html; } catch (e) { console.warn("rotr | tradução", e); return html; } };
   // Com o libWrapper, entra na fila dele (mesmo alvo do Toolbelt); sem ele, troca direto
   let pelaFila = false; try { if (game.modules.get("lib-wrapper")?.active && globalThis.libWrapper) { libWrapper.register("regras-casa-traducao", "CONFIG.ux.TextEditor.enrichHTML", function (original, html, ...resto) { return original(emPt(html), ...resto); }, "WRAPPER"); pelaFila = true; } } catch (e) { console.warn("rotr | tradução", e); }
   if (!pelaFila) T.enrichHTML = function (html, op) { return antes.call(this, emPt(html), op); };
   const no = (h) => h instanceof HTMLElement ? h : h?.[0]; for (const h of ["renderActorSheet", "renderItemSheet", "renderChatMessageHTML"]) Hooks.on(h, (a, html) => { if (a?.item?.type !== "deity") trocarNomes(no(html)); }); Hooks.on("renderApplicationV2", (a, html) => { if (!/^rotr-traducao/.test(a.id)) trocarNomes(no(html)); });
 }
+
+// ---- a interface (rótulos do Foundry e do PF2e) --------------------------------------------------
+export const emPortugues = () => /^pt/i.test(game.i18n.lang);
+const faltando = () => emPortugues() ? rotulosFaltando(planas(game.i18n._fallback), planas(game.i18n.translations)) : [];
+/** O que o tradutor ainda pode fazer pela interface. */
+export function rotulos() { const vistos = new Set(), o = []; for (const [, v] of faltando()) { const x = v.trim(), tipo = ehRotuloCurto(x) ? "nome" : "texto"; if (vistos.has(x) || jaTem({ tipo, texto: x })) continue; vistos.add(x); o.push({ tipo, texto: x }); } return o; }
+/** Põe nos rótulos em inglês o que o Gemini já traduziu. */
+export function aplicarInterface() {
+  if (!emPortugues() || !(mapa.n.size + mapa.t.size)) return 0; let n = 0;
+  for (const [k, v] of faltando()) { const x = mapa.t.get(chave(v.trim())) ?? (ehRotuloCurto(v.trim()) ? mapa.n.get(v.trim()) : null); if (!rotuloBom(v, x)) continue; try { foundry.utils.setProperty(game.i18n.translations, k, x); n++; } catch { /* chave que também é grupo */ } } return n;
+}
+
+// ---- compêndios: lista e busca nos dois idiomas ---------------------------------------------------
+/** O navegador de compêndios do PF2e já guarda "nome" e "nome original" e procura nos dois. */
+function ligarNavegador() {
+  const abas = game.pf2e?.compendiumBrowser?.tabs; if (!abas) return;
+  for (const a of Object.values(abas)) {
+    if (typeof a?.loadData !== "function" || Object.hasOwn(a, "loadData")) continue; const antes = a.loadData;
+    a.loadData = async function (...x) { const r = await antes.apply(this, x); if (mostrando()) for (const d of this.indexData ?? []) { const pt = mapa.n.get(d.name); if (pt && pt !== d.name) { d.originalName = d.name; d.name = pt; } } return r; };
+  }
+}
+/** Mudou o idioma ou chegou tradução: a próxima abertura monta a lista de novo. */
+export function zerarNavegador() { const b = game.pf2e?.compendiumBrowser; for (const a of Object.values(b?.tabs ?? {})) if (a?.isInitialized) a.isInitialized = false; }
+/** Busca das listas (compêndio aberto, itens, atores): acha também pelo nome em português. */
+function ligarBuscaListas() {
+  const P = foundry.applications.sidebar.DocumentDirectory.prototype, antes = P._matchSearchEntries; if (!antes || antes._rotr) return; const limpa = foundry.applications.ux.SearchFilter.cleanQuery;
+  P._matchSearchEntries = function (q, entradas, pastas, abrir, op) {
+    const r = antes.call(this, q, entradas, pastas, abrir, op); if (!mostrando() || !mapa.n.size) return r;
+    for (const e of this.collection?.index ?? this.collection?.contents ?? []) {
+      if (entradas.has(e._id)) continue; const pt = mapa.n.get(e.name); if (!pt || !q.test(limpa(pt))) continue; entradas.add(e._id);
+      for (let f = e.folder; f;) { const id = f._id ?? f; abrir.add(id); f = (this.collection.folders ?? game.folders)?.get(id)?.folder; }
+    } return r;
+  }; P._matchSearchEntries._rotr = true;
+}
 export function redesenharTudo() {
+  zerarNavegador();
   for (const a of Object.values(ui.windows ?? {})) if (a.actor || a.item || a.document) a.render(false); for (const a of foundry.applications.instances.values()) if (a.document && a.rendered) a.render(); ui.chat?.render?.({ force: true });
 }

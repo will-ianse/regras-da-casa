@@ -1,7 +1,7 @@
 // Tradução: a janela do Mestre (chave, o que traduzir, andamento, glossário, levar para outra mesa).
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { GLOSSARIO, chave } from "./regras.js";
-import { quantas, faltam, partes, guardar, arquivo, nomeDe, textoDe, redesenharTudo } from "./dados.js";
+import { quantas, faltam, partes, guardar, arquivo, nomeDe, textoDe, redesenharTudo, rotulos, emPortugues } from "./dados.js";
 import { temChave, modelos, traduzirLista } from "./gemini.js";
 const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api, ler = (k) => game.settings.get(MODULO, k), esc = (t) => foundry.utils.escapeHTML(String(t ?? ""));
 let lista = null;
@@ -18,7 +18,9 @@ class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
       grupo() { return this.fila((game.actors.party?.members ?? []).filter(a => a.type === "character"), "fichas do grupo"); },
       pacote() { const p = game.packs.get(this.element.querySelector("[name=pacote]").value); return p && this.pacote(p); },
       parar() { this.freio?.abort(); }, ver() { return game.settings.set(MODULO, "traducaoVer", !ler("traducaoVer")); },
-      tudo() { this.tudo(); },
+      tudo() { this.tudo(); }, outros() { this.outros(); },
+      interface() { const l = rotulos(); return l.length ? this.trabalhar((sinal, avisar) => traduzirLista(l, { sinal, avisar, grande: true, contexto: "rótulos e textos da interface do Foundry e da ficha de Pathfinder 2e; o que está entre chaves, como {name}, fica igual" })) : ui.notifications.info("A interface já está toda em português."); },
+      async idioma() { await game.settings.set("core", "language", "pt-BR"); foundry.utils.debouncedReload?.() ?? location.reload(); },
       async glossario() { const v = await DialogV2.prompt({ window: { title: "Termos da mesa" }, position: { width: 520 }, rejectClose: false, content: `<p>Um por linha: inglês = português. Vale para as próximas traduções.</p><textarea name="g" rows="18" style="font-family:monospace">${esc(ler("traducaoGlossario"))}</textarea>`, ok: { label: "Guardar", callback: (e, b) => b.form.elements.g.value } }); if (v !== null && v !== undefined) await game.settings.set(MODULO, "traducaoGlossario", v.trim() || GLOSSARIO); },
       baixar() { foundry.utils.saveDataToFile(JSON.stringify(arquivo()), "application/json", "traducoes-pt-br.json"); },
       async juntar() {
@@ -34,7 +36,7 @@ class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
   async _prepareContext() {
     const q = quantas(), pre = ["pf2e.pathfinder-monster-core", "pf2e.pathfinder-monster-core-2", "pf2e.spells-srd", "pf2e.feats-srd", "pf2e.equipment-srd", "pf2e.actionspf2e", "pf2e.conditionitems", "pf2e.classfeatures", "pf2e.backgrounds", "pf2e.ancestries", "pf2e.heritages"];
     const ps = game.packs.filter(p => ["Actor", "Item", "JournalEntry"].includes(p.metadata.type)).map(p => ({ id: p.collection, nome: `${pronto(p, "texto") && pronto(p, "nome") ? "✓ " : pronto(p, "nome") ? "½ " : ""}${p.title} (${p.index.size})`, o: pre.indexOf(p.collection) })).sort((a, b) => (a.o < 0) - (b.o < 0) || a.o - b.o || a.nome.localeCompare(b.nome));
-    return { ...q, tem: temChave(), msg: this.msg, modelos: lista ? Object.fromEntries(lista.map(m => [m, m])) : ler("geminiModelo") ? { [ler("geminiModelo")]: ler("geminiModelo") } : null, modelo: ler("geminiModelo"), ver: ler("traducaoVer"), pacotes: ps, est: this.estado, pct: this.estado?.total ? Math.round(100 * this.estado.feitos / this.estado.total) : 0 };
+    return { ...q, tem: temChave(), msg: this.msg, modelos: lista ? Object.fromEntries(lista.map(m => [m, m])) : ler("geminiModelo") ? { [ler("geminiModelo")]: ler("geminiModelo") } : null, modelo: ler("geminiModelo"), ver: ler("traducaoVer"), pacotes: ps, ...andamento(), pt: emPortugues(), rotulos: emPortugues() ? rotulos().length : 0, est: this.estado, pct: this.estado?.total ? Math.round(100 * this.estado.feitos / this.estado.total) : 0 };
   }
   async _onRender(c, o) {
     await super._onRender?.(c, o); this.element.querySelector("[name=modelo]")?.addEventListener("change", (ev) => game.settings.set(MODULO, "geminiModelo", ev.target.value));
@@ -66,6 +68,11 @@ class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
   }
   /** A fila toda, do ponto em que parou; acabou o limite do dia, espera e segue. */
   tudo() { return this.compendios(FILA.map(i => game.packs.get(i)).filter(Boolean), { esperar: true, pular: true }); }
+  /** Aventuras, bestiários antigos, efeitos, diários: tudo do PF2e que não está na fila das regras. */
+  async outros() {
+    const l = restantes().filter(p => !pronto(p, "texto") || !pronto(p, "nome")); if (!l.length) return ui.notifications.info("Todos os compêndios do PF2e já foram traduzidos.");
+    const ok = await DialogV2.confirm({ window: { title: "Os outros compêndios" }, content: `<p>Faltam <b>${l.length}</b> compêndios que não são de regras: efeitos, bestiários de aventuras, bestiários antigos, deuses e diários.</p><p>São muitos textos: no uso grátis leva vários dias, com esta página aberta. Dá para parar e continuar depois.</p>` }); return ok && this.compendios(l, { esperar: true, pular: true });
+  }
   async fila(docs, nome) {
     const l = faltam(docs.filter(Boolean)); if (!l.length) return ui.notifications.info(docs.length ? "Tudo isso já está traduzido (ou não está em inglês)." : "Não achei nada para traduzir.");
     return this.trabalhar((sinal, avisar) => traduzirLista(l, { sinal, avisar, contexto: nome }));
@@ -80,6 +87,9 @@ class Tradutor extends HandlebarsApplicationMixin(ApplicationV2) {
 let janela = null;
 /** A fila do "Continuar tudo": o que um jogador vê primeiro vai antes. */
 const FILA = ["actionspf2e", "conditionitems", "ancestries", "heritages", "ancestryfeatures", "classes", "familiar-abilities", "spells-srd", "classfeatures", "feats-srd", "equipment-srd", "pathfinder-monster-core", "pathfinder-monster-core-2", "backgrounds", "pathfinder-npc-core", "spell-effects", "hazards"].map(x => `pf2e.${x}`);
+/** Os que não são da fila, dos mais úteis na mesa aos menos: efeitos, veículos, bestiários, diários. */
+const restantes = () => { const o = (i) => /effects|boons/.test(i) ? 0 : /deities|critical|vehicles|specific|features/.test(i) ? 1 : /bestiary/.test(i) ? 2 : 3; return game.packs.filter(p => p.metadata.packageType === "system" && ["Actor", "Item", "JournalEntry"].includes(p.metadata.type) && !FILA.includes(p.collection)).sort((a, b) => o(a.collection) - o(b.collection) || a.index.size - b.index.size); };
+const andamento = () => { const f = FILA.map(i => game.packs.get(i)).filter(Boolean), r = restantes(), ok = (p) => pronto(p, "nome") && pronto(p, "texto"); return { regrasOk: f.filter(ok).length, regras: f.length, outrosOk: r.filter(ok).length, outros: r.length }; };
 const prontos = () => ler("traducaoProntos") ?? {};
 /** Já terminado (nomes ou textos) e sem entradas novas desde então? */
 const pronto = (p, so) => prontos()[p.collection]?.[so] === p.index.size;

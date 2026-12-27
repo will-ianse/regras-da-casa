@@ -7,8 +7,14 @@
     {{#if msg}}<p class="rm-ajuda">{{msg}}</p>{{/if}}
   </fieldset>
   {{#if est}}<fieldset><legend>Traduzindo</legend><div class="rt-barra"><i style="width:{{pct}}%"></i></div><small>{{est.feitos}} de {{est.total}}. {{est.msg}}</small><div class="rm-linha"><button type="button" data-action="parar"><i class="fa-solid fa-hand"></i> Parar</button></div></fieldset>
-  {{else}}{{#if tem}}<fieldset><legend>Regras do PF2e</legend><div class="rm-linha"><button type="button" data-action="tudo"><i class="fa-solid fa-forward"></i> Continuar tudo</button></div>
-    <small>Segue de onde parou e pula o que já está traduzido: ações, magias, talentos, equipamento, monstros… Acabou o limite do dia, espera e continua sozinho com esta página aberta.</small></fieldset>
+  {{else}}{{#if tem}}<fieldset><legend>Compêndios do PF2e</legend>
+    <p><b>Regras:</b> {{regrasOk}} de {{regras}} prontos. <b>Outros:</b> {{outrosOk}} de {{outros}} prontos.</p>
+    <div class="rm-linha"><button type="button" data-action="tudo" data-tooltip="Ações, magias, talentos, equipamento, livros de monstros novos"><i class="fa-solid fa-forward"></i> Regras</button><button type="button" data-action="outros" data-tooltip="Efeitos, bestiários de aventuras e antigos, deuses, diários"><i class="fa-solid fa-layer-group"></i> Outros</button></div>
+    <small>Segue de onde parou e pula o que já está traduzido. Acabou o limite do dia, espera e continua sozinho com esta página aberta.</small></fieldset>
+  <fieldset><legend>Ficha, traços e botões</legend>
+    {{#if pt}}{{#if rotulos}}<div class="rm-linha"><button type="button" data-action="interface"><i class="fa-solid fa-font"></i> Traduzir {{rotulos}} rótulos que faltam</button></div><small>A maior parte já vem pronta no módulo. Para os menus do próprio Foundry, vale instalar "Tradução para Português Brasileiro" [Core].</small>{{else}}<p>Tudo em português.</p>{{/if}}
+    {{else}}<div class="rm-linha"><button type="button" data-action="idioma"><i class="fa-solid fa-flag"></i> Usar em português neste navegador</button></div>{{/if}}
+  </fieldset>
   <fieldset><legend>Só uma parte</legend>
     <div class="rt-solte">Solte aqui uma ficha, item, diário, pasta ou compêndio</div>
     <div class="rm-linha"><button type="button" data-action="cena">Monstros da cena</button><button type="button" data-action="combate">Combate</button><button type="button" data-action="grupo">Fichas do grupo</button></div>

@@ -32,3 +32,18 @@ test("Medium: tamanho é Médio, arquétipo é Médium", () => {
   assert.equal(naTela("Medium", n), "Médio"); assert.equal(naTela("Medium", n, { titulo: true }), "Médium"); assert.equal(naTela("Medium", n, { tamanho: true }), "Médio");
   assert.equal(naTela("Large", n), null); assert.equal(naTela("Large", n, { tamanho: true }), "Grande"); assert.equal(naTela("Fire", n), "Fogo");
 });
+
+test("daga vira adaga, sem mexer em outras palavras", async () => {
+  const { semDaga } = await import("../../modulos/regras-casa-traducao/scripts/traducao/regras.js");
+  assert.equal(semDaga("Daga do Clã"), "Adaga do Clã"); assert.equal(semDaga("duas dagas e uma adaga"), "duas adagas e uma adaga"); assert.equal(semDaga("Adaga de Clã"), "Adaga do Clã"); assert.equal(semDaga("Bodagar"), "Bodagar");
+});
+test("rótulos: acha o que falta e só aceita tradução com as mesmas lacunas", async () => {
+  const { planas, rotulosFaltando, rotuloBom, ehRotuloCurto } = await import("../../modulos/regras-casa-traducao/scripts/traducao/regras.js");
+  const en = planas({ A: { B: "Level {n}", C: "Hello" }, SF2E: { X: "Laser" }, L: "Hag Lore" });
+  assert.deepEqual(rotulosFaltando(en, { "A.C": "Oi" }).map(x => x[0]), ["A.B"]); assert.ok(rotuloBom("Level {n}", "Nível {n}")); assert.ok(!rotuloBom("Level {n}", "Nível")); assert.ok(!ehRotuloCurto("Level {n}"));
+});
+test("arquivo de idioma: comandos e ligações iguais aos do inglês", async () => {
+  const fs = await import("node:fs"); const { planas } = await import("../../modulos/regras-casa-traducao/scripts/traducao/regras.js");
+  const pt = planas(JSON.parse(fs.readFileSync(new URL("../../modulos/regras-casa-traducao/idioma/pt-BR.json", import.meta.url))));
+  assert.equal(pt["PF2E.TraitHumanoid"], "Humanoide"); assert.equal(pt["PF2E.TraitDeadlyD10"], "Mortal d10"); assert.equal(pt["PF2E.Nationality"], "Nacionalidade"); assert.ok(Object.keys(pt).length > 7500); assert.ok(!Object.values(pt).some(v => /<script|javascript:/i.test(v)));
+});
