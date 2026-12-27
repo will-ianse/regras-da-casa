@@ -3,7 +3,7 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { abrirViagem, painelAberto, cenaMudou, tempoDe } from "./janela.js";
 import { pintar, apagarDesenho } from "./desenho.js";
 import { temMapa, rotaDe } from "./dados.js";
-import { pintarPinos, escalarPinos, apagarPinos, verNoMapa, importarLugares, abrirLugar, lerApelidos } from "./pinos.js";
+import { pintarPinos, escalarPinos, apagarPinos, verNoMapa, importarLugares, abrirLugar, lerApelidos, nomesDaPagina } from "./pinos.js";
 
 /** Nas réguas do Foundry, ao lado da distância, quanto tempo leva. Só nos mapas de viagem. */
 function tempoNasReguas() {
@@ -32,4 +32,4 @@ export function registrarViagemInit() {
     pintarPinos(); const p = painelAberto(); pintar(p); if (!p) { ui.controls?.render?.({ reset: true }); return; } if (!p.ocupado) p.render();
   });
 }
-export const registrarViagemReady = () => ({ abrir: abrirViagem, verNoMapa, importarLugares, abrirLugar });
+export const registrarViagemReady = () => ({ abrir: abrirViagem, verNoMapa, importarLugares, abrirLugar, outrosNomes: nomesDaPagina });

@@ -5,7 +5,8 @@
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 import { registrarDadosCidades, cadernos, acharLocal } from "./dados.js";
-import { abrirCidades, redesenharCidades } from "./janela.js";
+import { norma } from "../../../rotr-sistemas-casa/scripts/viagem/lugares.js";
+import { abrirCidades, abrirCaderno, redesenharCidades } from "./janela.js";
 import { conhece } from "./regras.js";
 
 export function registrarCidadesInit() {
@@ -40,7 +41,9 @@ export function registrarCidadesReady() {
   });
   // Pessoas e lojas mudaram: o painel aberto mostra o novo
   Hooks.on("updateJournalEntryPage", () => redesenharCidades());
-  return { abrir: abrirCidades };
+  return { abrir: abrirCidades, abrirCaderno,
+    /** O caderno que tem um destes nomes, se este usuário já conhece algo dele. */
+    doLugar: (nomes) => { const n = new Set(nomes.map(norma)), c = cadernos().find(x => n.has(norma(x.nome))); return c && (game.user.isGM || (c.locais ?? []).some(l => conhece(l, game.user.id))) ? { id: c.id, nome: c.nome } : null; } };
 }
 
 /** O usuário conhece algum local? (para mostrar o botão na barra) */

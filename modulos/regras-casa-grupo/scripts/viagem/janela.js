@@ -14,7 +14,7 @@ import { pintar } from "./desenho.js";
 import { verCores, montarGrade, verEstradas, verCidades, verEscala, verPantanos, corEm, corDoRio, semSobras, colarGrade, alisar, palpitePelaGrade } from "./reconhecimento.js";
 import { semDestino, pintarCaixas, trocarMancha } from "../../../rotr-sistemas-casa/scripts/viagem/reconhecer.js";
 import { PINOS, SETAS, OPOSTA, setaDoLado, tipoDoPino, norma } from "../../../rotr-sistemas-casa/scripts/viagem/lugares.js";
-import { filtro, pintarPinos, calarPinos, janelaImportar, abrirLugar, escreverLugar, lerPagina, fontes, pinosLigados, buscaDe, outrosNomes, desviarClique, levarPino } from "./pinos.js";
+import { filtro, pintarPinos, calarPinos, janelaImportar, escreverLugar, lerPagina, fontes, pinosLigados, irAoLugar, destinos, buscaDe, outrosNomes, desviarClique, levarPino } from "./pinos.js";
 import { temChave } from "../pontes/traducao-gemini.js";
 const { HandlebarsApplicationMixin, ApplicationV2, DialogV2 } = foundry.applications.api;
 const kmTxt = (v) => (v >= 20 ? Math.round(v) : Math.round(v * 10) / 10).toLocaleString("pt-BR");
@@ -40,14 +40,15 @@ async function perguntar(titulo, campos, valores = {}) {
 
 const TIPOS_LUGAR = { "": "Pelo nome", ...Object.fromEntries(Object.entries(PINOS).filter(([, t]) => !t.interno).map(([k, t]) => [k, t.nome])) };
 const CAMPOS_LUGAR = [["nome", "Nome"], ["outros", "Outros nomes", "", "Em inglês, antigo… separe com vírgula"], ["tipo", "Tipo", TIPOS_LUGAR], ["oculto", "Escondido dos jogadores", "checkbox"]];
-const doLugar = (r) => ({ nome: r.nome, oculto: r.oculto, outros: r.outros.split(",").map(x => x.trim()).filter(Boolean), tipo: r.tipo || undefined });
+const camposLugar = () => [...CAMPOS_LUGAR.slice(0, 3), ["mapa", "Mapa da cidade (cena)", { "": "Nenhum", ...Object.fromEntries(game.scenes.filter(c => c.id !== canvas.scene.id).sort((a, b) => a.name.localeCompare(b.name)).map(c => [c.id, c.name])) }], ...CAMPOS_LUGAR.slice(3)];
+const doLugar = (r) => ({ nome: r.nome, oculto: r.oculto, outros: r.outros.split(",").map(x => x.trim()).filter(Boolean), tipo: r.tipo || undefined, mapa: r.mapa || undefined });
 
 class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "rotr-viagem", classes: ["rotr-mapas", "rotr-viagem"], position: { width: 350, height: "auto", left: 130, top: 80 }, window: { title: "Mapa de viagem", icon: "fa-solid fa-route", resizable: false },
     actions: {
       aba(ev, el) { this.aba = el.dataset.aba; this.f.usar(this.aba === "rota" ? "rota" : null); return this.render(); },
-      pinos() { return this.mudar(d => { d.pinos = !d.pinos; }); }, trazer() { return janelaImportar(canvas.scene).then(() => this.render()); }, tipoPino(ev, el) { filtro[filtro.has(el.dataset.id) ? "delete" : "add"](el.dataset.id); pintarPinos(); return this.render(); }, abrirLugar(ev, el) { return abrirLugar(canvas.scene, el.dataset.id); },
+      pinos() { return this.mudar(d => { d.pinos = !d.pinos; }); }, trazer() { return janelaImportar(canvas.scene).then(() => this.render()); }, tipoPino(ev, el) { filtro[filtro.has(el.dataset.id) ? "delete" : "add"](el.dataset.id); pintarPinos(); return this.render(); }, abrirLugar(ev, el) { return irAoLugar(canvas.scene, el.dataset.id); },
       async comecar() { const p = canvas.stage.pivot, z = canvas.stage.scale.x; await canvas.scene.update({ initial: { x: Math.round(p.x), y: Math.round(p.y), scale: Math.round(z * 1000) / 1000 } }); ui.notifications.info("Pronto: quem abrir este mapa começa nesta vista."); this.render(); },
       irComeco() { const i = canvas.scene.initial; return canvas.animatePan({ x: i.x, y: i.y, scale: i.scale ?? undefined, duration: 400 }); }, async semComeco() { await canvas.scene.update({ initial: { x: null, y: null, scale: null } }); this.render(); },
       modo(ev, el) { this.f.usar(this.f.modo === el.dataset.modo ? null : el.dataset.modo); return this.render(); },
@@ -79,7 +80,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     op: this.op, pintar: () => pintar(this), saiu: () => { this.f.usar(null); this.render(); },
     ponto: (p, nome) => { this.pontos.push({ p, nome }); this.calcular(); this.render(); }, voltarPonto: () => { this.pontos.pop(); this.calcular(); this.render(); },
     lugar: async (p) => {
-      const novo = this.aba === "lugares", r = await perguntar(novo ? "Lugar novo" : "Lugar", [...CAMPOS_LUGAR, ...(novo ? [["texto", "Escrever a descrição agora", "checkbox"]] : [])], { texto: true }); if (!r?.nome) return;
+      const novo = this.aba === "lugares", r = await perguntar(novo ? "Lugar novo" : "Lugar", [...camposLugar(), ...(novo ? [["texto", "Escrever a descrição agora", "checkbox"]] : [])], { texto: true }); if (!r?.nome) return;
       const id = foundry.utils.randomID(8); await this.mudar(d => { if (novo) d.pinos = true; d.lugares.push({ id, ...doLugar(r), x: Math.round(p[0]), y: Math.round(p[1]) }); }); if (novo) { this.f.usar(null); this.render(); if (r.texto) escreverLugar(canvas.scene, id); }
     },
     passagem: async (p) => { this.f.usar(null); await this.passagem(null, p); this.render(); }, levar: levarPino, porPino: (id, p) => this.mudar(d => { const l = d.lugares.find(x => x.id === id); if (l) [l.x, l.y] = p.map(Math.round); }),
@@ -137,7 +138,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     return {
       temPinos: pinosLigados(s), verPinos: game.settings.get(MODULO, "viagemPinos"), buscaLugar: this.buscaLugar, comeco: s.initial?.x != null || s.initial?.scale != null, temFonte: fontes().length > 0, semTexto: vistos.filter(l => !l.cena && !lerPagina(l)).length,
       tiposPino: Object.entries(PINOS).map(([id, t]) => ({ id, ...t, n: vistos.filter(l => tipoDoPino(l) === id).length, apagado: filtro.has(id) })).filter(t => t.n),
-      achados: vistos.filter(l => !filtro.has(tipoDoPino(l))).map(l => { const t = PINOS[tipoDoPino(l)], pg = lerPagina(l); return { id: l.id, nome: l.nome, busca: buscaDe(l), outros: outrosNomes(l).join(", "), icone: t.icone, cor: t.cor, texto: !!pg, passa: !!l.cena, oculto: l.oculto }; }).sort((a, b) => b.texto - a.texto || a.nome.localeCompare(b.nome)), q,
+      achados: vistos.filter(l => !filtro.has(tipoDoPino(l))).map(l => { const t = PINOS[tipoDoPino(l)], pg = lerPagina(l); return { id: l.id, nome: l.nome, busca: buscaDe(l), outros: outrosNomes(l).join(", "), icone: t.icone, cor: t.cor, texto: !!pg || destinos(s, l).length > 0, passa: !!l.cena, oculto: l.oculto }; }).sort((a, b) => b.texto - a.texto || a.nome.localeCompare(b.nome)), q,
       deBarco: c.via === "agua", correntes: Object.fromEntries(Object.entries(CORRENTES).map(([k, [n]]) => [k, n])), podeAtracar: c.horasDia > 12, vendoTabela: this.vendoTabela, corrigindoCorrente: m === "corrente", temRios: d.caminhos.some(k => k.tipo === "rio"),
       tabela: tabelaDeTerrenos(c.via, c.mph, c.horasDia, this.rio(c)).map(t => ({ ...t, kmh: kmTxt(t.kmh), kmDia: Math.round(t.kmDia).toLocaleString("pt-BR"), cem: t.cem < Infinity ? this.tempo(t.cem, c.horasDia) : "", trilha: t.trilha ? kmTxt(t.trilha) : "" })), passoTxt: `${c.meio.nome}, ${c.pes} pés, ${c.horasDia} h por dia`,
       gm, cena: s.name, aba: gm || this.aba !== "marcar" ? this.aba : "rota", semMapa: !temMapa(s) && !e, op: this.op, modo: m, ajuda: AJUDA[m] ?? "", podeDesfazer: this.feitos.length > 0, calc: c, tracando: m === "rota", erro: this.erro, naMesa: andando,
@@ -190,7 +191,7 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
     if (r.abrir && (alvo.ownership?.default ?? 0) < 1) await alvo.update({ "ownership.default": 1 }); ui.notifications.info(`Passagem para "${alvo.name}" pronta.${r.volta ? " A de volta está na beirada do outro mapa; use Mover para acertar." : ""}`);
   }
   async tirarLugar(id) { const l = dadosDe(canvas.scene).lugares.find(x => x.id === id); if (l && await DialogV2.confirm({ window: { title: "Tirar do mapa" }, rejectClose: false, content: `<p>Tirar <b>${esc(l.nome)}</b> do mapa? ${l.cena ? "A outra cena continua, com a passagem de volta dela." : "A descrição continua no diário."} Ctrl + Z desfaz.</p>` })) return this.mudar(d => { d.lugares = d.lugares.filter(x => x.id !== id); }); }
-  async editar(tipo, id) { const x = dadosDe(canvas.scene)[tipo].find(y => y.id === id); if (!x) return; if (x.cena) return this.passagem(x); const lugar = tipo === "lugares", r = await perguntar(lugar ? "Lugar" : "Caminho", lugar ? CAMPOS_LUGAR : [["nome", "Nome"], ["oculto", "Escondido dos jogadores", "checkbox"]], lugar ? { ...x, outros: (x.outros ?? []).join(", ") } : x); if (r) return this.trocar(tipo, id, () => lugar ? doLugar(r) : r); }
+  async editar(tipo, id) { const x = dadosDe(canvas.scene)[tipo].find(y => y.id === id); if (!x) return; if (x.cena) return this.passagem(x); const lugar = tipo === "lugares", r = await perguntar(lugar ? "Lugar" : "Caminho", lugar ? camposLugar() : [["nome", "Nome"], ["oculto", "Escondido dos jogadores", "checkbox"]], lugar ? { ...x, outros: (x.outros ?? []).join(", ") } : x); if (r) return this.trocar(tipo, id, () => lugar ? doLugar(r) : r); }
 
   // ---- reconhecer o desenho -----------------------------------------------------------------
   cores = null;

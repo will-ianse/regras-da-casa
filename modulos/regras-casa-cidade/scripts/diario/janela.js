@@ -17,6 +17,9 @@ let unico = null;
 /** O diário existe e este usuário pode ler. */
 const podeVer = (u) => { const d = fromUuidSync(u); return !!d && (game.user.isGM || !!d.pack || d.testUserPermission?.(game.user, "OBSERVER")); };
 
+/** Lugar do mapa: os outros nomes dele (o inglês, o antigo). */
+const outrosDe = (p) => p.getFlag(MODULO, "lugar") ? game.modules.get(MODULO).api?.viagem?.outrosNomes?.(p) ?? [] : [];
+
 export class JanelaDiario extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "rotr-diario",
@@ -167,12 +170,12 @@ export class JanelaDiario extends HandlebarsApplicationMixin(ApplicationV2) {
         ? { nome: this.editando.nome, mostrar: this.editando.mostrar } : null,
       paginas: paginas.map((p, i) => {
         const feita = !!p.getFlag(MODULO, "feita");
-        return { id: p.id, nome: p.name, n: i + 1, atual: p.id === page?.id, feita, oculta: feita && this.esconderFeitas && p.id !== page?.id };
+        return { id: p.id, nome: p.name, outros: outrosDe(p).join(", "), n: i + 1, atual: p.id === page?.id, feita, oculta: feita && this.esconderFeitas && p.id !== page?.id };
       }),
       esconderFeitas: this.esconderFeitas,
       nFeitas: paginas.filter(p => p.getFlag(MODULO, "feita")).length,
       paginaFeita: !!page?.getFlag(MODULO, "feita"),
-      conteudo: page ? await htmlDaPagina(page) : ""
+      outros: page ? outrosDe(page).join(", ") : "", conteudo: page ? await htmlDaPagina(page) : ""
     });
     return ctx;
   }
@@ -390,7 +393,7 @@ export class JanelaDiario extends HandlebarsApplicationMixin(ApplicationV2) {
     const termo = this.busca ?? "";
     for (const li of this.element.querySelectorAll(".rd-paginas li")) {
       const p = entry?.pages.get(li.dataset.id);
-      const alvo = `${p?.name ?? ""} ${p?.type === "text" ? textoPlano(p.text?.content) : ""}`;
+      const alvo = `${p?.name ?? ""} ${p ? outrosDe(p).join(" ") : ""} ${p?.type === "text" ? textoPlano(p.text?.content) : ""}`;
       li.hidden = li.classList.contains("rd-oculta") || (!!termo.trim() && !combinaPalavras(alvo, termo));
     }
     this.#destacar();

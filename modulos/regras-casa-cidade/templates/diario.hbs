@@ -65,7 +65,7 @@
   <div class="rd-corpo">
     <ol class="rd-paginas">
       {{#each paginas}}
-      <li data-action="pagina" data-id="{{id}}" class="{{#if atual}}atual{{/if}} {{#if feita}}rd-feita{{/if}} {{#if oculta}}rd-oculta{{/if}}" {{#if oculta}}hidden{{/if}} {{#if ../podeOrdenar}}draggable="true"{{/if}} title="Ctrl+clique abre em outra aba"><span class="rd-n">{{n}}</span><span class="rd-pnome">{{nome}}</span>{{#if ../editavel}}<a class="rd-check" data-action="marcarFeita" data-id="{{id}}" data-tooltip="{{#if feita}}Feita — clique para desmarcar{{else}}Marcar como feita{{/if}}"><i class="{{#if feita}}fa-solid fa-square-check{{else}}fa-regular fa-square{{/if}}"></i></a>{{/if}}</li>
+      <li data-action="pagina" data-id="{{id}}" class="{{#if atual}}atual{{/if}} {{#if feita}}rd-feita{{/if}} {{#if oculta}}rd-oculta{{/if}}" {{#if oculta}}hidden{{/if}} {{#if ../podeOrdenar}}draggable="true"{{/if}} title="Ctrl+clique abre em outra aba"><span class="rd-n">{{n}}</span><span class="rd-pnome">{{nome}}{{#if outros}} <small>{{outros}}</small>{{/if}}</span>{{#if ../editavel}}<a class="rd-check" data-action="marcarFeita" data-id="{{id}}" data-tooltip="{{#if feita}}Feita — clique para desmarcar{{else}}Marcar como feita{{/if}}"><i class="{{#if feita}}fa-solid fa-square-check{{else}}fa-regular fa-square{{/if}}"></i></a>{{/if}}</li>
       {{/each}}
     </ol>
     <div class="rd-conteudo">
@@ -88,6 +88,7 @@
       </div>
       {{else}}
       {{#if paginaFeita}}<div class="rd-feita-faixa"><i class="fa-solid fa-square-check"></i> Página marcada como feita</div>{{/if}}
+      {{#if outros}}<p class="rd-outros" data-tooltip="Outros nomes deste lugar"><i class="fa-solid fa-language"></i> {{outros}}</p>{{/if}}
       {{{conteudo}}}
       {{/if}}
     </div>

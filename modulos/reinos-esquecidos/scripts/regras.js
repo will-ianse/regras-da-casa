@@ -97,3 +97,6 @@ export function htmlDoCapitulo(sec) {
   return h;
 }
 export const primeiraMaiuscula = maiuscula;
+const ESCRITAS = { thorass: "Thorass", dethek: "Dethek", espruar: "Espruar", draconica: "Iokharic", celestial: "Celestial", infernal: "Infernal", abissal: "Barazhad", aquana: "Reanaarian", "tir'su": "Meroitic Demotic", "so com as maos": "Finger Alphabet", imaskari: "Olde Thorass", hamarfae: "Olde Espruar", elfica: "Espruar", aboleth: "Ar Ciela", necril: "High Drowic", druidica: "Jungle Slang", modron: "Maras Eye" };
+/** A letra do módulo Polyglot que faz as vezes da escrita de Faerûn. null: língua sem escrita própria. */
+export const fonteDaEscrita = (e) => ESCRITAS[String(e ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s*\(.*$/, "").trim()] ?? null;

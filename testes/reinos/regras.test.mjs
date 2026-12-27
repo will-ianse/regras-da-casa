@@ -35,3 +35,4 @@ test("povos: completos, com busca e texto", () => {
   for (const p of P) { assert.ok(R.GRUPOS_POVOS[p.grupo], p.id); assert.match(p.slug, /^[a-z-]+$/); assert.ok(R.descricaoPovo(p).length > 200, p.id); if (p.grupo === "humanos") assert.equal(p.tipo, "n"); }
   assert.ok(R.combinaPovo(P.find(p => p.id === "duergar"), "subterraneo")); assert.ok(!R.combinaPovo(P.find(p => p.id === "gnoll"), "elfo"));
 });
+test("cada escrita de Faerûn tem uma letra no Polyglot", () => { const l = JSON.parse(fs.readFileSync(new URL("../../modulos/reinos-esquecidos/dados/linguas.json", import.meta.url))); const sem = [...Object.values(l.novas), ...Object.values(l.nomes)].filter(x => !R.fonteDaEscrita(x[3])).map(x => x[3]); assert.deepEqual([...new Set(sem)], sem.length ? ["Nenhuma"] : []); });

@@ -4,6 +4,7 @@
 import { ID } from "./regras.js";
 import { registrarAjustes, carregado, ajuste, guardar, D } from "./dados.js";
 import { porNomesDasLinguas } from "./linguas.js";
+import { ensinarPolyglot } from "./conversa.js";
 import { sincronizarExtras } from "./extras.js";
 import { trocarMagias, sincronizarDivindades, esconderGolarion, limparAba, marcarMexidas } from "./divindades.js";
 import { sincronizarPovos } from "./povos.js";
@@ -22,6 +23,8 @@ Hooks.once("init", () => {
 });
 // Os nomes entram assim que os arquivos chegam; se o jogo já abriu, as janelas abertas pegam na próxima vez que desenharem
 Hooks.once("i18nInit", () => { carregado.then(porNomesDasLinguas).catch(e => console.error("reinos | línguas", e)); });
+// Com o Polyglot ligado: nomes e escritas de Faerûn na conversa em idiomas
+Hooks.once("ready", () => { carregado.then(ensinarPolyglot).catch(e => console.error("reinos | polyglot", e)); });
 
 // Ícone na barra da esquerda, junto das ferramentas de Tokens, e o atalho Shift+G
 Hooks.on("getSceneControlButtons", (controles) => {

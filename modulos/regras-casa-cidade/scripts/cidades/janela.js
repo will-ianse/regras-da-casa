@@ -584,4 +584,7 @@ export async function abrirCidades(localId = null) {
   return j;
 }
 
+/** Abre direto numa cidade. */
+export async function abrirCaderno(id) { const j = obterJanela(); j.cadernoId = id; j.localId = null; return abrirCidades(); }
+
 export function redesenharCidades() { if (unico?.rendered) unico.render(); }

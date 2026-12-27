@@ -17,6 +17,8 @@ const apelidos = new Map();
 export async function lerApelidos() { for (const f of fontes()) try { const j = await (await fetch(foundry.utils.getRoute(f.src))).json(); for (const l of j.lugares ?? []) if (l.outros?.length) juntarApelido(l.nome, l.outros); for (const [n, o] of Object.entries(j.nomes ?? {})) juntarApelido(n, o); } catch (e) { console.warn("rotr | nomes de lugares", e); } }
 function juntarApelido(nome, outros) { const todos = [nome, ...outros]; for (const n of todos) apelidos.set(norma(n), [...new Set([...(apelidos.get(norma(n)) ?? []), ...todos])]); }
 export const outrosNomes = (l) => [...new Set([...(l.outros ?? []), ...(apelidos.get(norma(l.nome)) ?? [])])].filter(n => norma(n) !== norma(l.nome));
+/** Os outros nomes a partir da página do diário. */
+export function nomesDaPagina(p) { const f = p.getFlag(MODULO, "lugar"), l = f && dadosDe(game.scenes.get(f.cena)).lugares.find(x => x.id === f.id); return outrosNomes(l ?? { nome: p.name }); }
 /** O texto em que a busca procura. */
 export const buscaDe = (l) => norma([l.nome, ...outrosNomes(l)].join(" "));
 /** Com o painel traçando uma rota, o clique no pino escolhe o lugar em vez de abrir a descrição. fn(lugar) → true se usou. */
@@ -54,7 +56,7 @@ let sobre = null; const noMapa = (ev) => !ev?.target || ev.target === canvas.app
 window.addEventListener("pointermove", (ev) => { if (sobre && !noMapa(ev)) some(); }, { capture: true, passive: true });
 function mostra(l, sp) {
   if (l.cena) { const b = balao(), r = sp.getBounds(), q = canvas.app.view.getBoundingClientRect(), s = game.scenes.get(l.cena); b.innerHTML = `<b>${esc(l.nome)}</b><small>${s ? `Abre o mapa ${esc(game.user.isGM ? s.name : s.navName || s.name)}` : "O mapa foi apagado"}${l.oculto ? ", escondida dos jogadores" : ""}</small>${podeIr(s) ? `<em>Clique para ir${game.user.isGM ? ". Shift + clique leva todos" : ""}</em>` : ""}`; b.style.display = "block"; b.style.left = `${Math.max(6, Math.min(innerWidth - b.offsetWidth - 6, q.left + r.x + r.width / 2 - b.offsetWidth / 2))}px`; const c = q.top + r.y - b.offsetHeight - 8; b.style.top = `${c > 6 ? c : q.top + r.bottom + 8}px`; return; }
-  const b = balao(), p = lerPagina(l), r = sp.getBounds(), resumo = p?.getFlag(MODULO, "lugar")?.resumo; b.innerHTML = `<b>${esc(l.nome)}</b>${outrosNomes(l).length ? `<small>${esc(outrosNomes(l).join(", "))}</small>` : ""}<small>${esc(PINOS[tipoDoPino(l)].nome)}${l.oculto ? ", escondido dos jogadores" : ""}</small>${resumo ? `<p>${esc(resumo)}</p>` : ""}${p ? "<em>Clique para ler</em>" : game.user.isGM ? "<em>Sem descrição. Clique para escrever</em>" : ""}`;
+  const b = balao(), p = lerPagina(l), r = sp.getBounds(), resumo = p?.getFlag(MODULO, "lugar")?.resumo; b.innerHTML = `<b>${esc(l.nome)}</b>${outrosNomes(l).length ? `<small>${esc(outrosNomes(l).join(", "))}</small>` : ""}<small>${esc(PINOS[tipoDoPino(l)].nome)}${l.oculto ? ", escondido dos jogadores" : ""}</small>${resumo ? `<p>${esc(resumo)}</p>` : ""}${p || destinos(canvas.scene, l).length ? `<em>${destinos(canvas.scene, l).length > 1 ? `Clique: ${destinos(canvas.scene, l).map(x => x.nome.toLowerCase()).join(", ")}` : p ? "Clique para ler" : "Clique para abrir"}</em>` : game.user.isGM ? "<em>Sem descrição. Clique para escrever</em>" : ""}`;
   b.style.display = "block"; const q = canvas.app.view.getBoundingClientRect(), L = b.offsetWidth, A = b.offsetHeight; b.style.left = `${Math.max(6, Math.min(innerWidth - L - 6, q.left + r.x + r.width / 2 - L / 2))}px`; const cima = q.top + r.y - A - 8; b.style.top = `${cima > 6 ? cima : q.top + r.bottom + 8}px`;
 }
 const tamanho = () => { const z = canvas.stage.scale.x; return (z < 0.2 ? 24 : z < 0.35 ? 30 : 36) / 72 / z; };
@@ -68,10 +70,24 @@ export function pintarPinos() {
     sp.anchor.set(0.5, l.cena ? 0.5 : 68 / 72); sp.position.set(l.x, l.y); sp.scale.set(k / 2); sp.zIndex = l.y; sp.eventMode = "static"; sp.cursor = "pointer"; sp.lugar = l.id; let baixou = null;
     const larga = () => { if (sp.destroyed) return; sp.zIndex = l.y; sp.tint = 0xffffff; }, entra = (e) => { if (sobre === larga || !noMapa(e.nativeEvent)) return; some(); sobre = larga; sp.zIndex = 1e7; sp.tint = 0xffe9b0; mostra(l, sp); };
     sp.on("pointerover", entra); sp.on("pointermove", entra); sp.on("pointerout", () => { if (sobre === larga) some(); });
-    sp.on("pointerdown", (e) => { if (e.button) return; e.stopPropagation(); baixou = [e.global.x, e.global.y]; }); sp.on("pointerup", (e) => { if (!baixou) return; e.stopPropagation(); const d = Math.hypot(e.global.x - baixou[0], e.global.y - baixou[1]); baixou = null; if (d < 6) { some(); if (desvio?.(l)) return; if (l.cena) atravessar(l, e.shiftKey).catch(x => console.error("rotr | passagem", x)); else abrirLugar(s, l.id); } });
+    sp.on("pointerdown", (e) => { if (e.button) return; e.stopPropagation(); baixou = [e.global.x, e.global.y]; }); sp.on("pointerup", (e) => { if (!baixou) return; e.stopPropagation(); const d = Math.hypot(e.global.x - baixou[0], e.global.y - baixou[1]); baixou = null; if (d < 6) { some(); if (desvio?.(l)) return; if (l.cena) atravessar(l, e.shiftKey).catch(x => console.error("rotr | passagem", x)); else irAoLugar(s, l.id); } });
   }
 }
 export function escalarPinos() { if (!c) return; some(); const k = tamanho() / 2; for (const sp of c.children) sp.scale.set(k); }
+// ---- para onde um lugar leva: descrição, Caderno da Cidade, mapa em outra cena -----------------
+const cadernoDe = (l) => { try { return game.modules.get(MODULO).api?.cidades?.doLugar?.([l.nome, ...outrosNomes(l)]) ?? null; } catch { return null; } };
+export function destinos(s, l) {
+  const o = [], c = cadernoDe(l), m = l.mapa ? game.scenes.get(l.mapa) : null; if (lerPagina(l)) o.push({ nome: "Ler a descrição", icone: "fa-book-open", fazer: () => abrirPagina(lerPagina(l)) });
+  if (c) o.push({ nome: `Caderno da Cidade${norma(c.nome) === norma(l.nome) ? "" : `: ${c.nome}`}`, icone: "fa-city", fazer: () => game.modules.get(MODULO).api.cidades.abrirCaderno(c.id) }); if (podeIr(m)) o.push({ nome: "Ir para o mapa da cidade", icone: "fa-diamond-turn-right", fazer: (ev) => atravessar({ id: l.id, cena: l.mapa }, ev?.shiftKey) }); return o;
+}
+let menu = null; const fechaMenu = () => { menu?.remove(); menu = null; };
+/** Um destino só: abre direto. Mais de um: pergunta num menu ao lado do pino. */
+export function irAoLugar(s, id) {
+  fechaMenu(); const l = dadosDe(s).lugares.find(x => x.id === id); if (!l) return; if (l.cena) return atravessar(l); const o = destinos(s, l); if (o.length < 2) return o.length ? o[0].fazer() : abrirLugar(s, id);
+  const c = canvas.clientCoordinatesFromCanvas({ x: l.x, y: l.y }); menu = document.createElement("div"); menu.id = "rotr-pino-menu"; menu.innerHTML = `<b>${esc(l.nome)}</b>${o.map((x, i) => `<button type="button" data-i="${i}"><i class="fa-solid ${x.icone}"></i> ${esc(x.nome)}</button>`).join("")}`; document.body.append(menu);
+  menu.style.left = `${Math.max(6, Math.min(innerWidth - menu.offsetWidth - 6, c.x + 16))}px`; menu.style.top = `${Math.max(6, Math.min(innerHeight - menu.offsetHeight - 6, c.y - 40))}px`;
+  menu.addEventListener("click", (e) => { const b = e.target.closest("[data-i]"); if (!b) return; fechaMenu(); o[b.dataset.i].fazer(e); }); setTimeout(() => document.addEventListener("pointerdown", (e) => { if (!menu?.contains(e.target)) fechaMenu(); }, { once: true, capture: true }));
+}
 /** Leva o pino junto com o mouse enquanto ele é arrastado (só na tela). */
 export function levarPino(id, x, y) { const sp = c?.children.find(k => k.lugar === id); if (sp) sp.position.set(x, y); }
 /** Enquanto se marca o mapa ou traça rota, os pinos não atrapalham o clique. */
