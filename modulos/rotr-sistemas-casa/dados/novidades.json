@@ -2,6 +2,18 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.8.0",
+      "data": "27/12/2026",
+      "itens": [
+        "**Ficha em português**: traços, perícias, ações e botões do Pathfinder. Escolha Português (Brasil) no idioma do Foundry.",
+        "**Compêndio em português**: os nomes aparecem traduzidos, e a busca funciona em português e em inglês.",
+        "**Total de perícias**: a ficha mostra quantas são, quais são fixas e quais foram escolhidas.",
+        "**Nível do grupo**: ao passar de 1000 XP, o Mestre sobe todos de nível pelo chat, e dá para voltar.",
+        "**Cópia completa**: o Mestre baixa o mundo inteiro num arquivo e traz de volta só o que escolher.",
+        "**Reinos Esquecidos**: mais 97 lugares, entre florestas, serras, pântanos, lagos, ilhas e quatro cidades."
+      ]
+    },
+    {
       "versao": "1.7.1",
       "data": "27/12/2026",
       "itens": [
