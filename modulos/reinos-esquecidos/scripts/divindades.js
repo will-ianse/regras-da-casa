@@ -34,17 +34,19 @@ export async function sincronizarDivindades({ forcar = false } = {}) {
   }
   if (criar.length) await Item_.createDocuments(criar, op);
   if (mudar.length) await Item_.updateDocuments(mudar, op);
-  await guardar("versaoDivindades", D.versaoDivindades);
+  await guardar("versaoDivindades", D.versaoDivindades); await magiasNasFichas();
   ui.notifications.info(`Reinos Esquecidos: ${criar.length + mudar.length} divindades no compêndio "Divindades de Faerûn".`);
   return criar.length + mudar.length;
 }
 const igual = (a, b) => { const k = Object.keys(a ?? {}).filter(x => a[x]), z = Object.keys(b); return k.length === z.length && z.every(x => a[x] === b[x]); };
 /** Trocou entre três e nove magias: refaz o compêndio e as divindades que já estão nas fichas. O que foi mudado à mão fica. */
-export async function trocarMagias() {
-  await carregado; if (!game.users.activeGM?.isSelf) return; await sincronizarDivindades({ forcar: true }); let n = 0;
+export async function trocarMagias() { await carregado; if (!game.users.activeGM?.isSelf) return; await sincronizarDivindades({ forcar: true }); }
+/** Põe em dia as divindades das fichas que ainda têm uma lista nossa (de três, de nove ou de uma versão anterior). */
+async function magiasNasFichas() {
+  let n = 0;
   for (const a of game.actors) for (const i of a.itemTypes?.deity ?? []) {
     const d = D.divindades.find(x => x.id === deus(i)); if (!d) continue; const quer = magiasDe(d, nove()), tem = i._source.system.spells;
-    if (igual(tem, quer) || !(igual(tem, magiasDe(d)) || igual(tem, magiasDe(d, D.nove)))) continue;
+    if (igual(tem, quer) || !(igual(tem, magiasDe(d)) || igual(tem, magiasDe(d, D.nove)) || (d.antigas ?? []).some(x => igual(tem, x)))) continue;
     await i.update({ "system.spells": foundry.data.operators.ForcedReplacement.create(quer) }); n++;
   }
   if (n) ui.notifications.info(`Reinos Esquecidos: ${n} ${n === 1 ? "ficha atualizada" : "fichas atualizadas"} com as magias da divindade.`);

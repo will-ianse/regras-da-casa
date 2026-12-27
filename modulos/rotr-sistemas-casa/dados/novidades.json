@@ -2,6 +2,21 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.4.0",
+      "data": "27/12/2026",
+      "itens": [
+        "**Contagem de perícias**: na ficha, o quadro mostra quantas perícias treinadas e quantos aumentos o personagem tem direito, e quais já foram gastos.",
+        "**Ajudar (Aid)**: botão direito na rolagem do chat para ajudar um colega, antes ou depois do teste, com vários ajudantes se o Mestre permitir.",
+        "**Painel da casa**: abra com Shift+H ou arraste a casinha para a barra de atalhos. Todos os botões ficam num lugar só.",
+        "**Pedir uma ação** também abre pela ficha do personagem.",
+        "**Recordar Conhecimento**: o Mestre pode escolher entre sugestões do que revelar ou sortear.",
+        "**Partes dos módulos**: a janela separa tudo por módulo, tem busca e mais opções para ligar e desligar.",
+        "**Guia para a IA**: o Mestre copia as instruções prontas para pedir lojas, missões e outros conteúdos a uma IA.",
+        "**Reinos Esquecidos**: opção de nove magias por divindade, uma para cada círculo.",
+        "**Tokens**: corrigido o erro ao terminar o token de uma criatura pequena."
+      ]
+    },
+    {
       "versao": "1.3.0",
       "data": "25/12/2026",
       "itens": [

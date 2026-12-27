@@ -25,7 +25,10 @@ function textura(tipo, cheio, oculto) {
   const t = PIXI.Texture.from(cv); texturas.set(k, t); return t;
 }
 function balao() { if (dica?.isConnected) return dica; dica = document.createElement("div"); dica.id = "rotr-pino-dica"; document.body.append(dica); return dica; }
-const some = () => { if (dica) dica.style.display = "none"; };
+const some = () => { sobre?.(); sobre = null; if (dica) dica.style.display = "none"; };
+/** O mapa ouve o mouse também por baixo das janelas: só vale quando o ponteiro está no mapa mesmo. */
+let sobre = null; const noMapa = (ev) => !ev?.target || ev.target === canvas.app?.view;
+window.addEventListener("pointermove", (ev) => { if (sobre && !noMapa(ev)) some(); }, { capture: true, passive: true });
 function mostra(l, sp) {
   const b = balao(), p = lerPagina(l), r = sp.getBounds(), resumo = p?.getFlag(MODULO, "lugar")?.resumo; b.innerHTML = `<b>${esc(l.nome)}</b><small>${esc(PINOS[tipoDoPino(l)].nome)}${l.oculto ? ", escondido dos jogadores" : ""}</small>${resumo ? `<p>${esc(resumo)}</p>` : ""}${p ? "<em>Clique para ler</em>" : game.user.isGM ? "<em>Sem descrição. Clique para escrever</em>" : ""}`;
   b.style.display = "block"; const q = canvas.app.view.getBoundingClientRect(), L = b.offsetWidth, A = b.offsetHeight; b.style.left = `${Math.max(6, Math.min(innerWidth - L - 6, q.left + r.x + r.width / 2 - L / 2))}px`; const cima = q.top + r.y - A - 8; b.style.top = `${cima > 6 ? cima : q.top + r.bottom + 8}px`;
@@ -39,7 +42,8 @@ export function pintarPinos() {
   for (const l of visiveis(dadosDe(s).lugares)) {
     const tipo = tipoDoPino(l); if (filtro.has(tipo)) continue; const sp = c.addChild(new PIXI.Sprite(textura(tipo, !!lerPagina(l), !!l.oculto)));
     sp.anchor.set(0.5, 68 / 72); sp.position.set(l.x, l.y); sp.scale.set(k / 2); sp.zIndex = l.y; sp.eventMode = "static"; sp.cursor = "pointer"; sp.lugar = l.id; let baixou = null;
-    sp.on("pointerover", () => { sp.zIndex = 1e7; sp.tint = 0xffe9b0; mostra(l, sp); }); sp.on("pointerout", () => { sp.zIndex = l.y; sp.tint = 0xffffff; some(); });
+    const larga = () => { if (sp.destroyed) return; sp.zIndex = l.y; sp.tint = 0xffffff; }, entra = (e) => { if (sobre === larga || !noMapa(e.nativeEvent)) return; some(); sobre = larga; sp.zIndex = 1e7; sp.tint = 0xffe9b0; mostra(l, sp); };
+    sp.on("pointerover", entra); sp.on("pointermove", entra); sp.on("pointerout", () => { if (sobre === larga) some(); });
     sp.on("pointerdown", (e) => { if (e.button) return; e.stopPropagation(); baixou = [e.global.x, e.global.y]; }); sp.on("pointerup", (e) => { if (!baixou) return; e.stopPropagation(); const d = Math.hypot(e.global.x - baixou[0], e.global.y - baixou[1]); baixou = null; if (d < 6) { some(); abrirLugar(s, l.id); } });
   }
 }
