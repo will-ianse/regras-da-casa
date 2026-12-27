@@ -2,6 +2,21 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.5.0",
+      "data": "27/12/2026",
+      "itens": [
+        "**Data e hora no alto da tela**, com os nomes do mundo da campanha. Clique para abrir o calendário; arraste para mudar de lugar.",
+        "**Mapa de viagem**: monte a rota escrevendo o nome do lugar ou clicando no pino. Com uma viagem em andamento, \"Ver a rota\" mostra o caminho e onde o grupo está.",
+        "**Busca de lugares** também pelo nome em inglês, que agora aparece no diário.",
+        "**Passagens entre mapas**: setas no mapa que abrem outra cena, com a de volta.",
+        "**Pinos de cidades** abrem o Caderno da Cidade e o mapa da cidade, quando existem.",
+        "**Lugares do Mestre**: botões para criar, mover, mudar e tirar pinos.",
+        "**Contagem de perícias**: uma caixinha para cada talento que dá perícia, inclusive os que dão duas.",
+        "**Oficina de mapas**: desenhe e ajuste um retângulo antes de criar a cena com um pedaço do mapa.",
+        "**Conversa em idiomas**: com o módulo Polyglot, as línguas dos Reinos têm nome e escrita próprios."
+      ]
+    },
+    {
       "versao": "1.4.0",
       "data": "27/12/2026",
       "itens": [
