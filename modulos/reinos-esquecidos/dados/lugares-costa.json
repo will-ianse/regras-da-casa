@@ -1,0 +1,914 @@
+{
+ "tipo": "rotr-lugares",
+ "versao": 1,
+ "mapa": "Faerûn, da Costa da Espada a Amn",
+ "lugares": [
+  {
+   "nome": "Portal de Baldur",
+   "outros": [
+    "Baldur's Gate",
+    "Portão de Baldur"
+   ],
+   "tipo": "porto",
+   "regiao": "Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Baldur%27s_Gate",
+   "resumo": "O maior porto entre Águas Profundas e Amn: neblina, mercenários e negócio para todo mundo.",
+   "dados": {
+    "Governo": "quatro Grão-Duques, o Conselho dos Quatro",
+    "Povo": "quase todas as raças, cerca de 42 mil",
+    "Conhecida por": "o porto no Chionthar, o Punho Flamejante e a tolerância"
+   },
+   "texto": [
+    "A cidade sobe em meia-lua da margem do Chionthar, com telhados molhados o ano inteiro. Uma muralha velha separa a parte alta, dos ricos e do governo, da parte baixa, onde ficam as docas, as tavernas e quase tudo o que interessa.",
+    "O nome vem de Balduran, um navegador que voltou rico de além-mar, pagou a muralha e partiu de novo. Nunca mais foi visto. Aqui ninguém pergunta de onde você veio, desde que pague a taxa do portão.",
+    "Quem cuida da ordem é o **Punho Flamejante**, uma companhia de mercenários com mais de mil soldados. O chefe dela costuma ser também um dos duques, e ninguém acha isso estranho.",
+    "## Tempos recentes",
+    "Há pouco mais de dez anos a cidade quase entrou em guerra com Amn por causa de uma falta de ferro que alguém tinha fabricado de propósito. A história tem filhos de um deus morto no meio, e cada taverna conta de um jeito."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um navio velho encalhou na neblina com o emblema de Balduran na vela, e a madeira ainda está fresca.",
+    "- Dois sargentos do Punho cobram proteção em nome de um duque que não sabe de nada. Ou diz que não."
+   ]
+  },
+  {
+   "nome": "Forte da Vela",
+   "outros": [
+    "Candlekeep"
+   ],
+   "tipo": "forte",
+   "regiao": "Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Candlekeep",
+   "resumo": "Uma fortaleza de livros num penhasco sobre o mar. Para entrar, traga um que eles não tenham.",
+   "dados": {
+    "Governo": "o Guardião dos Tomos e o Primeiro Leitor",
+    "Povo": "monges estudiosos, os Declarados",
+    "Conhecida por": "a maior biblioteca aberta de Faerûn e as profecias de Alaundo"
+   },
+   "texto": [
+    "Muitas torres juntas dentro de um muro só, com o mar batendo dos três lados. Lá dentro há silêncio, cheiro de cera e regras: quem estraga um livro nunca mais entra, e quem começa uma briga sai mais depressa do que chegou.",
+    "O preço da entrada é um livro de valor que ainda falte na coleção. Em troca, o visitante lê o que os monges deixarem, com um deles por perto. Cópias são vendidas, menos as dos volumes de magia.",
+    "Dia e noite um grupo de monges anda pelos pátios cantando as profecias de **Alaundo**, o sábio que viveu aqui. Quando uma se cumpre, ela sai do canto."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O canto ficou um verso mais curto esta semana, e nenhum monge admite ter ouvido a profecia se cumprir.",
+    "- Um livro doado pelo grupo já existia na coleção, com a mesma letra e a mesma mancha de vinho."
+   ]
+  },
+  {
+   "nome": "Beregost",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Beregost",
+   "resumo": "Vila de estrada, com mais camas para alugar do que moradores para dormir nelas.",
+   "dados": {
+    "Governo": "Keldath Ormlyr, sacerdote de Lathander",
+    "Povo": "humanos, cerca de 3 mil",
+    "Conhecida por": "estalagens, ferreiros e o templo Canção da Manhã"
+   },
+   "texto": [
+    "Beregost fica no meio do caminho entre [[Portal de Baldur]] e Amn, e vive disso. São meia dúzia de estalagens boas, estábulos grandes e gente que já viu de tudo passar pela janela.",
+    "Quem manda é o sacerdote do **Canção da Manhã**, o templo de Lathander a leste da vila. A guarda usa as cores do templo e trata bem quem chega de dia. De noite faz mais perguntas.",
+    "A leste ficam as ruínas de Ulcaster, uma escola de magos destruída por rivais há mais de trezentos anos. As crianças são proibidas de brincar lá, e por isso todas já foram."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Pastores ouviram uma aula sendo dada nas ruínas de Ulcaster, com alunos respondendo.",
+    "- Um hóspede pagou um ano adiantado por um quarto e nunca apareceu. Ontem alguém dormiu na cama."
+   ]
+  },
+  {
+   "nome": "Nashkel",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Fronteira de Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Nashkel",
+   "resumo": "A primeira vila de Amn para quem vem do norte, com uma mina, uma guarnição e poucas risadas.",
+   "dados": {
+    "Governo": "um prefeito escolhido pelos moradores",
+    "Povo": "humanos, cerca de 3 mil",
+    "Conhecida por": "as minas de ferro e o posto do exército amniano"
+   },
+   "texto": [
+    "A estrada aperta antes de subir para os Picos das Nuvens, e é ali que Nashkel fica. O povo é de mineiros e pastores, desconfiado de magia e de quem gasta demais.",
+    "O ferro das minas ao sul alimenta forjas até [[Portal de Baldur]]. Há mais de dez anos alguém estragou o minério de propósito, a mina encheu de criaturas e a vila quase morreu. Desde então cada carga é batida com martelo antes de sair.",
+    "Os soldados do posto usam as cores de Amn e cobram a entrada no país. Eles preferem moeda de [[Athkatla]]."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma carga de ferro passou no teste do martelo e se desfez em pó dois dias depois, na mão de um comprador importante.",
+    "- Os mineiros mais velhos se recusam a descer no turno da noite e não dizem por quê."
+   ]
+  },
+  {
+   "nome": "Torre de Durlag",
+   "outros": [
+    "Durlag's Tower"
+   ],
+   "tipo": "ruina",
+   "regiao": "Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Durlag%27s_Tower",
+   "resumo": "O túmulo mais bem guardado da Costa, construído por um anão que não confiava em mais ninguém.",
+   "dados": {
+    "Construída por": "Durlag Mata-Trolls",
+    "Povo": "nenhum que se queira encontrar",
+    "Perigo": "armadilhas feitas para matar um exército"
+   },
+   "texto": [
+    "De longe é uma torre redonda de pedra cinza num morro pelado. O que importa está embaixo: salas e mais salas escavadas para guardar o tesouro de um herói e a família dele.",
+    "Durlag voltou rico das aventuras e chamou o clã para morar ali. Criaturas que trocam de rosto entraram entre eles, uma a uma, até que ele não soube mais quem era quem. Matou todas. Depois encheu a casa de armadilhas e ficou sozinho lá dentro até morrer.",
+    "Muita gente desceu atrás do ouro. Alguns voltaram com uma peça só, e nenhum quis descer de novo."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma família anã contrata o grupo para recuperar um brinquedo de criança, e só isso.",
+    "- Alguém que saiu da torre no mês passado está se esforçando muito para lembrar o nome dos próprios filhos."
+   ]
+  },
+  {
+   "nome": "Boareskyr",
+   "outros": [
+    "Boareskyr Bridge",
+    "Ponte Boareskyr"
+   ],
+   "tipo": "local",
+   "regiao": "Terras Centrais do Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Boareskyr_Bridge",
+   "resumo": "Uma ponte de pedra negra, um acampamento que muda todo dia e um rio onde um deus morreu.",
+   "dados": {
+    "Governo": "os aventureiros que estiverem dispostos a manter a ordem",
+    "Povo": "viajantes, em tendas",
+    "Conhecida por": "a morte de Bhaal"
+   },
+   "texto": [
+    "Não há outra travessia segura do Rio Sinuoso em muitos dias de marcha, então todas as caravanas da Rota do Comércio passam por aqui. Em volta da ponte cresceu uma cidade de lona: ferreiros, taverneiros e ladrões que desmontam tudo quando o tempo fecha.",
+    "Durante o Tempo das Perturbações, Cyric matou Bhaal, o Senhor do Assassinato, em cima desta ponte. Daqui para baixo a água corre escura e fede, e quem bebe adoece.",
+    "Os tendeiros vendem vidrinhos de \"sangue de deus\". É água do rio com fuligem. Quase sempre."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos vidrinhos era verdadeiro, e quem comprou começou a sonhar com nomes de pessoas que morrem no dia seguinte.",
+    "- Peregrinos de roupa simples passam a noite ajoelhados na ponte. Um guarda reconheceu o hino que cantavam."
+   ]
+  },
+  {
+   "nome": "Soubar",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Terras Centrais do Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Soubar",
+   "resumo": "Uma parada murada no meio do nada, onde se dorme com um olho aberto.",
+   "dados": {
+    "Governo": "quem tiver mais espadas na semana",
+    "Povo": "humanos, menos de mil",
+    "Conhecida por": "ser a única cama entre a Ponte Boareskyr e Triel"
+   },
+   "texto": [
+    "Os viajantes não escolhem Soubar: chegam porque o próximo teto fica a dias dali. A vila sabe disso, e cobra. O muro é baixo, mas ninguém dorme do lado de fora.",
+    "Por muito tempo houve aqui um templo de Bane que mandava em tudo sem precisar aparecer. O deus morreu, o templo mudou de mãos, o deus voltou, e os moradores aprenderam a não comentar o assunto com estranhos.",
+    "O poço da praça é bom, a cerveja é ruim, e o ferreiro conserta uma roda melhor do que muita gente de cidade grande."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Todas as portas da vila têm a mesma marca pequena de giz, menos uma.",
+    "- O estalajadeiro implora para uma caravana ficar mais uma noite e não consegue explicar por que tem medo de que ela vá."
+   ]
+  },
+  {
+   "nome": "Triel",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Terras Centrais do Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Triel",
+   "resumo": "Vila de paliçada onde a Estrada do Crepúsculo encontra a Rota do Comércio.",
+   "dados": {
+    "Governo": "um senhor local e a guarda dele",
+    "Povo": "humanos e halflings, algumas centenas",
+    "Conhecida por": "feno, cavalos descansados e o entroncamento"
+   },
+   "texto": [
+    "Triel é um forte de madeira que virou vila sem que ninguém decidisse. Tem um celeiro enorme, um armazém e um curral, e tudo o que se vende cabe dentro deles.",
+    "A estrada que vem de [[Elturel]] termina aqui, na rota grande que leva a [[Scornubel]] e a [[Águas Profundas]]. Quem precisa trocar de cavalo troca em Triel, e o preço depende da pressa.",
+    "Nas colinas a nordeste há aldeias de gnomos e halflings que quase nenhum mapa mostra. Eles descem para a feira, compram o que falta e somem antes do pôr do sol."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O senhor de Triel quer que o grupo conte quantos cavaleiros passam por uma trilha, sem dizer de quem são.",
+    "- Os gnomos não vieram à última feira. Nem à anterior."
+   ]
+  },
+  {
+   "nome": "Scornubel",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Terras Centrais do Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Scornubel",
+   "resumo": "A Cidade das Caravanas: doze mil pessoas no inverno, seis vezes isso no verão.",
+   "dados": {
+    "Governo": "os Altos Senhores da cidade e os Mantos Vermelhos",
+    "Povo": "de toda parte, e sempre de passagem",
+    "Conhecida por": "caravanas, balsas e mercadoria sem nome"
+   },
+   "texto": [
+    "Quase não há prédio alto nem muro. Há galpões, currais, barracas e carroças até onde a vista alcança, dos dois lados do Chionthar. Tudo o que vai de [[Águas Profundas]] para o leste troca de dono pelo menos uma vez aqui.",
+    "A guarda usa mantos vermelhos e se preocupa com três coisas: incêndio, briga de caravana e calote. O resto é problema de quem se meteu nele.",
+    "Aqui se contrata guarda, guia e cozinheiro em meia hora. Também se compra o que foi roubado de você na semana passada.",
+    "## O que se comenta",
+    "Há alguns anos correu a notícia de que elfos negros disfarçados tinham tomado o lugar de moradores para vender escravos. A guarda diz que acabou. As pessoas ainda reparam em quem evita o sol do meio-dia."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma caravana chegou inteira, com carga e animais, e sem ninguém. O dono paga para saber, desde que os outros mercadores não saibam.",
+    "- Um velho amigo do grupo mora aqui há um mês e não reconhece uma piada antiga."
+   ]
+  },
+  {
+   "nome": "Elturel",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Terras Centrais do Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Elturel",
+   "resumo": "Cidade no alto de um penhasco, limpa, séria e guardada pela melhor cavalaria da região.",
+   "dados": {
+    "Governo": "Alto Cavaleiro Lorde Dhelt, paladino de Helm",
+    "Povo": "humanos na maioria, cerca de 22 mil",
+    "Conhecida por": "os Cavaleiros do Inferno e as fazendas em volta"
+   },
+   "texto": [
+    "Elturel tem uma parte embaixo, no cais do Chionthar, e outra em cima do penhasco, com o Alto Salão, os jardins e um canal que atravessa a cidade e cai em cascata. As ruas são varridas e as leis são cumpridas.",
+    "Os **Cavaleiros do Inferno** são dois mil homens e mulheres a cavalo. O nome vem de uma lenda: um dia eles teriam descido aos infernos atrás do seu líder. Ninguém daqui acha que é só lenda.",
+    "As fazendas em volta, nos Campos dos Mortos, são ricas. O arado ainda desenterra elmos de batalhas antigas.",
+    "A rivalidade com [[Scornubel]] é antiga. Elturel acha que lá falta lei; Scornubel acha que aqui falta graça."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um fazendeiro desenterrou um elmo que dá ordens, numa língua que só um dos cavaleiros mais velhos entende.",
+    "- Lorde Dhelt precisa de gente de fora para investigar um capitão querido por todos."
+   ]
+  },
+  {
+   "nome": "Berdusk",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Vale do Poente",
+   "link": "https://forgottenrealms.fandom.com/wiki/Berdusk",
+   "resumo": "A Joia do Vale: rio bravo, boa música e harpistas que todo mundo finge não ver.",
+   "dados": {
+    "Governo": "Alta Dama Cylyria Dragonbreast",
+    "Povo": "humanos e meio-elfos, cerca de 20 mil",
+    "Conhecida por": "o Salão do Crepúsculo, os mercados e a tranquilidade"
+   },
+   "texto": [
+    "Dois rios se encontram aqui e viram o Chionthar que desce até o mar. A cidade é bonita sem se esforçar: casas claras, pátios, músicos em quase toda esquina. Os mercadores gostam porque a guarda funciona e o vinho é decente.",
+    "O **Salão do Crepúsculo** parece um templo velho ligado a um casarão. É a casa principal dos Harpistas no Oeste. Cylyria, que governa a cidade, é barda e uma deles, e isso é o segredo mais mal guardado do vale.",
+    "Por causa deles, os espiões de [[Forte Negro]] também gostam de Berdusk."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um músico de rua toca sempre a mesma canção errada, no mesmo ponto. É um código, e a resposta está atrasada.",
+    "- Um harpista novato pede ajuda para devolver uma coisa que não devia ter pegado do Salão."
+   ]
+  },
+  {
+   "nome": "Iriaebor",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Vale do Poente",
+   "link": "https://forgottenrealms.fandom.com/wiki/Iriaebor",
+   "resumo": "A Cidade das Mil Torres, construída para cima porque não coube para os lados.",
+   "dados": {
+    "Governo": "Lorde Bron",
+    "Povo": "humanos na maioria, cerca de 16 mil",
+    "Conhecida por": "torres, pontes e casas de comércio que se odeiam"
+   },
+   "texto": [
+    "Iriaebor ocupa um espigão de pedra sobre o rio. Quando o espaço acabou, as famílias ricas começaram a subir, e hoje as torres são tantas que se atravessa meia cidade por pontes sem ver a rua.",
+    "Embaixo do penhasco ficam as docas: é o último ponto onde os barcos chegam pelo Chionthar. Daqui a carga segue por terra para o leste, até Cormyr e a Costa do Dragão.",
+    "As casas de comércio brigam por tudo: altura da torre, cor de telha, casamento. De vez em quando alguém cai de uma ponte, e há sempre três versões.",
+    "Em 1363 os Zhentarim puseram aqui um governante deles por um tempo. O povo se livrou dele e não esqueceu quem ajudou."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma torre amanheceu um andar mais alta, e o andar novo está trancado por dentro.",
+    "- Duas casas inimigas contratam o grupo na mesma noite para proteger o mesmo casal."
+   ]
+  },
+  {
+   "nome": "Asbravn",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Vale do Poente",
+   "link": "https://forgottenrealms.fandom.com/wiki/Asbravn",
+   "resumo": "Vila de fazendeiros com cavaleiros de manto vermelho e túneis que ninguém abre.",
+   "dados": {
+    "Governo": "conselho dos fazendeiros",
+    "Povo": "humanos, cerca de 5 mil",
+    "Conhecida por": "a feira, os Cavaleiros de Manto Vermelho e o que há embaixo"
+   },
+   "texto": [
+    "O Vale do Poente come do que Asbravn planta. A feira junta gente de [[Berdusk]] a [[Easting]], e o dinheiro das vendas paga uma patrulha própria: cavaleiros voluntários de manto vermelho, filhos e filhas das fazendas.",
+    "Sob as ruas existe uma rede de salas e corredores muito mais velha que a vila. Uns dizem catacumbas de um povo antigo, outros dizem mina. As entradas conhecidas foram seladas com pedra e bênção."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um porão afundou durante a noite. O buraco tem degraus, e estão gastos no meio.",
+    "- Os mantos vermelhos perderam três pessoas em um mês, sempre na estrada que vai para [[Forte Negro]]."
+   ]
+  },
+  {
+   "nome": "Hluthvar",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Vale do Poente",
+   "link": "https://forgottenrealms.fandom.com/wiki/Hluthvar",
+   "resumo": "Uma vila de muros altos que olha todos os dias para a fortaleza dos inimigos.",
+   "dados": {
+    "Governo": "o conselho da vila e o alto sacerdote de Helm",
+    "Povo": "humanos, algumas centenas a poucos milhares",
+    "Conhecida por": "o templo de Helm e a teimosia diante de Forte Negro"
+   },
+   "texto": [
+    "O nome é de um guerreiro que morreu defendendo este lugar. O muro é desproporcional para uma vila deste tamanho, e os moradores o reforçam todo verão, como quem conserta o telhado.",
+    "[[Forte Negro]] fica nas montanhas a leste, perto demais. Os Zhentarim poderiam tomar a vila; até hoje acharam que o preço não compensava, em boa parte por causa do **templo de Helm** e dos sacerdotes armados que treinam no pátio.",
+    "Quem passa pela Estrada do Crepúsculo é revistado, alimentado e avisado, nessa ordem."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma família de Hluthvar recebe dinheiro todo mês de alguém dentro de Forte Negro. É do filho.",
+    "- O sacerdote quer que o grupo ataque uma caravana. Ele jura que ela é Zhentarim e não tem provas."
+   ]
+  },
+  {
+   "nome": "Corm Orp",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Vale do Poente",
+   "link": "https://forgottenrealms.fandom.com/wiki/Corm_Orp",
+   "resumo": "Quinze casas humanas, um morro cheio de tocas e muito mais facas do que parece.",
+   "dados": {
+    "Governo": "Lorde Dundast Hultel, um humano",
+    "Povo": "halflings na maioria, quase todos nas colinas",
+    "Conhecida por": "cerâmica de barro vermelho e o encontro de Shieldmeet"
+   },
+   "texto": [
+    "Quem passa a cavalo vê um punhado de casas e acha que acabou. As tocas ficam nas colinas atrás, com portinhas redondas, hortas e um templo de **Sheela Peryroyl** meio enterrado no mato.",
+    "As panelas de Corm Orp são pesadas, feias e eternas; há uma em quase toda cozinha do Oeste. A cada quatro anos, na festa de Shieldmeet, halflings de toda parte vêm vender, contar histórias e arrumar casamento.",
+    "Trinta milicianos humanos usam uma fita verde para serem reconhecidos. Os milicianos halflings não usam nada, e ninguém de fora sabe quantos são. [[Forte Negro]] fica a poucos dias e nunca atacou."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Alguém da vila tem um acordo com os Zhentarim, e é por isso que ela continua de pé. Quem descobrir vai ter de decidir se conta.",
+    "- Um lote de panelas foi vendido por engano com cartas dentro do barro."
+   ]
+  },
+  {
+   "nome": "Forte Negro",
+   "outros": [
+    "Darkhold"
+   ],
+   "tipo": "forte",
+   "regiao": "Montanhas do Poente",
+   "link": "https://forgottenrealms.fandom.com/wiki/Darkhold",
+   "resumo": "O castelo de pedra preta de onde os Zhentarim vigiam todas as estradas do Oeste.",
+   "dados": {
+    "Governo": "o comandante Zhentarim do momento",
+    "Povo": "cerca de mil soldados, magos e sacerdotes de Bane",
+    "Perigo": "todos os itens anteriores"
+   },
+   "texto": [
+    "A fortaleza sai da encosta de um vale fechado, com torres altas demais para gente. Dizem que foi feita por gigantes, ou para eles: os degraus são grandes, e os tetos se perdem no escuro.",
+    "Daqui saem caravanas, espiões e cobradores. A Rede Negra protege quem paga, assalta quem não paga e faz as duas coisas com quem atrasa. Os que mandam disputam o posto entre si, e uma troca de comando costuma deixar mais mortos que uma batalha.",
+    "Entrar como mercador é possível. Eles compram de qualquer um."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um oficial quer desertar com a família e com o livro de pagamentos. Pode ser verdade.",
+    "- As masmorras mais fundas foram fechadas por dentro, e a guarnição leva comida até a porta mesmo assim."
+   ]
+  },
+  {
+   "nome": "Poço dos Dragões",
+   "outros": [
+    "Well of Dragons"
+   ],
+   "tipo": "ruina",
+   "regiao": "Terras Centrais do Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Well_of_Dragons",
+   "resumo": "Um vulcão morto cheio de ossos, para onde os dragões iam quando sabiam que era o fim.",
+   "dados": {
+    "Governo": "o Culto do Dragão",
+    "Povo": "cultistas, mercenários e coisas mortas",
+    "Perigo": "dragões que não terminaram de morrer"
+   },
+   "texto": [
+    "Por fora é uma montanha oca no meio de terras secas. Por dentro, camadas e camadas de esqueletos de dragão, alguns maiores que navios, empilhados por milhares de anos.",
+    "O **Culto do Dragão** acredita que os dragões mortos vão governar o mundo e está aqui para ajudar. Construíram paliçadas, depois muros, e o lugar já parece uma cidade pequena. Os pastores das redondezas foram embora.",
+    "Um dragão velho o bastante ainda ouve o chamado do cemitério. Quando chega, encontra gente esperando com uma proposta."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dragão antigo e cansado pede uma escolta para morrer em outro lugar.",
+    "- O Culto procura um osso que foi roubado daqui e vendido como cabo de espada. O grupo já viu essa espada."
+   ]
+  },
+  {
+   "nome": "Cripta do Bruxo",
+   "outros": [
+    "Warlock's Crypt"
+   ],
+   "tipo": "ruina",
+   "regiao": "Costa da Espada",
+   "link": "https://forgottenrealms.fandom.com/wiki/Warlock%27s_Crypt",
+   "resumo": "Torres partidas junto ao mar, governadas por um dos magos mais velhos ainda acordados.",
+   "dados": {
+    "Governo": "Larloch, o Rei das Sombras",
+    "Povo": "mortos-vivos, inclusive outros magos",
+    "Perigo": "não vá"
+   },
+   "texto": [
+    "Ao redor destas ruínas a terra é cinza e o vento não faz barulho. Os barcos que costeiam o litoral dão a volta larga e apagam as lanternas.",
+    "Larloch foi rei de uma cidade voadora de Netheril. O império caiu há mais de mil e setecentos anos, e ele não. Vive aqui com dezenas de magos mortos-vivos que o servem, estudando coisas que não conta a ninguém.",
+    "Ele não conquista nada nem faz ameaças. Os sábios acham isso a parte mais assustadora."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um servo de Larloch entrega um convite educado, com o nome completo de um personagem e a data de nascimento certa.",
+    "- Um navio encalhou na praia. A tripulação está viva, bem tratada e não quer ir embora."
+   ]
+  },
+  {
+   "nome": "Ninho Verde",
+   "outros": [
+    "Greenest"
+   ],
+   "tipo": "cidade",
+   "regiao": "Campos Verdes",
+   "link": "https://forgottenrealms.fandom.com/wiki/Greenest",
+   "resumo": "Vila de pasto e pomar em volta de um forte pequeno, longe de qualquer reino.",
+   "dados": {
+    "Governo": "um governador escolhido na vila",
+    "Povo": "halflings e humanos, cerca de mil",
+    "Conhecida por": "cavalos, maçãs e o riacho que nunca seca"
+   },
+   "texto": [
+    "Os Campos Verdes são uma planície de capim alto entre as Terras Centrais e Amn, e Ninho Verde é quase tudo o que há neles. As caravanas da Estrada Uldoon param aqui para beber água e contar as novidades.",
+    "O forte fica num morrinho no meio das casas e serve de mercado, de salão e de esconderijo, conforme o dia. Os moradores treinam a corrida até lá desde crianças. Nenhum rei cobra imposto da vila, e nenhum exército vem se ela chamar."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Há um túnel do forte até o riacho. Todos os moradores conhecem, e algum deles contou.",
+    "- Os cavalos se recusam a pastar numa parte do campo onde o capim está mais verde."
+   ]
+  },
+  {
+   "nome": "Easting",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Vale do Poente",
+   "link": "https://forgottenrealms.fandom.com/wiki/Easting",
+   "resumo": "Vila tranquila a leste de Iriaebor, onde a estrada decide para que lado vai.",
+   "dados": {
+    "Governo": "conselho de proprietários",
+    "Povo": "humanos, cerca de 2 mil",
+    "Conhecida por": "estábulos, flores nas fachadas e boa conversa"
+   },
+   "texto": [
+    "Quem sai de [[Iriaebor]] para o leste dorme a primeira ou a segunda noite em Easting. A partir daqui um caminho sobe para [[Proskur]] e Cormyr, e outro segue para a Costa do Dragão.",
+    "As casas são baixas, de fachada pintada, com roseiras na frente. A estalagem maior tem um quadro na parede com o estado de cada estrada, atualizado por quem chega. Mentir no quadro é a pior falta de educação que existe aqui."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Alguém está mentindo no quadro para mandar caravanas pelo caminho errado.",
+    "- O governo, as fachadas e o quadro da estalagem foram inventados para a mesa; pouco se publicou sobre esta vila."
+   ]
+  },
+  {
+   "nome": "Priapurl",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Terras Centrais do Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Priapurl",
+   "resumo": "Vila de lavoura e rebanho que só acorda nos dias de mercado.",
+   "dados": {
+    "Governo": "um senhor local",
+    "Povo": "humanos, cerca de 2 mil",
+    "Conhecida por": "lã, queijo e um cerco de que ainda se fala"
+   },
+   "texto": [
+    "Priapurl fica num vale raso na Rota dos Mercadores. Tem um mercado dentro dos muros, para os da vila, e outro do lado de fora do portão norte, para quem está de passagem.",
+    "Um cerco de orcs quase acabou com ela. Uma companhia de mercenários quebrou o cerco e foi tão dura na vitória que os avós ainda abaixam a voz ao contar. A vila paga até hoje uma pequena pensão à companhia, por gratidão ou por medo."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O cobrador da pensão veio fora de época e pediu o dobro.",
+    "- Num campo que ninguém ara, as pedras formam filas certas demais. É onde enterraram os orcs, e alguns não eram orcs.",
+    "- O senhor local, a pensão e os produtos foram inventados para a mesa."
+   ]
+  },
+  {
+   "nome": "Proskur",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Terras Centrais do Oeste",
+   "link": "https://forgottenrealms.fandom.com/wiki/Proskur",
+   "resumo": "Cidade de comércio entre Cormyr e a Costa do Dragão, com fama de ter os dedos leves.",
+   "dados": {
+    "Governo": "conselho de mercadores",
+    "Povo": "humanos na maioria, cerca de 10 mil",
+    "Conhecida por": "preço bom, mercadoria estranha e o nabo vermelho"
+   },
+   "texto": [
+    "Proskur nunca pertenceu a reino nenhum e se orgulha disso. Cormyr já pensou em ficar com a cidade mais de uma vez, e os mercadores sempre acharam um jeito de fazer a conta não fechar.",
+    "Nas lojas aparecem coisas que não se veem em outros lugares: partes de monstros dos pântanos para alquimia, peles raras, objetos de Thay vendidos numa casa dos próprios **Magos Vermelhos**. Ninguém pergunta a origem, e a resposta não seria verdadeira.",
+    "O nabo vermelho daqui é famoso até em Suzail. Os moradores não entendem a graça e vendem mesmo assim."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um conselheiro teve a própria bolsa roubada e oferece uma recompensa maior do que havia nela.",
+    "- A casa dos thayanos vende barato demais um tipo de anel, e só para quem vai para Cormyr."
+   ]
+  },
+  {
+   "nome": "Athkatla",
+   "outros": [],
+   "tipo": "capital",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Athkatla",
+   "resumo": "A Cidade da Moeda: aqui tudo tem preço, inclusive a resposta para quanto custa.",
+   "dados": {
+    "Governo": "o Conselho dos Seis, de identidade secreta",
+    "Povo": "humanos na maioria, cerca de 120 mil",
+    "Conhecida por": "o Passeio de Waukeen, os Magos Encapuzados e os Ladrões das Sombras"
+   },
+   "texto": [
+    "A capital de Amn desce em degraus até a baía, de um lado a outro do rio Alandor. As casas dos ricos têm cúpulas douradas, as dos pobres têm vista para elas. O **Passeio de Waukeen** é um mercado do tamanho de um bairro, em forma de arena, onde se compra seda, elefante ou dívida dos outros.",
+    "Seis pessoas governam o país, e ninguém deveria saber quem são. Os nomes delas são um dos segredos mais caros do mercado.",
+    "Fazer magia na rua sem licença é crime. Os **Magos Encapuzados** aparecem, avisam uma vez e levam na segunda. A licença existe, e naturalmente é cara.",
+    "## Tempos recentes",
+    "A guerra contra o império dos ogros custou caro, e a colônia do outro lado do mar pagou parte da conta em ouro. Falar mal dos negócios em Maztica é malvisto em jantares."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos Seis morreu. Os outros cinco ainda não sabem qual deles é.",
+    "- Alguém vende licenças de magia falsas tão boas que os Encapuzados querem contratar o falsificador."
+   ]
+  },
+  {
+   "nome": "Crimmor",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Crimmor",
+   "resumo": "Cidade murada das caravanas, onde toda carga de Amn é contada pelo menos duas vezes.",
+   "dados": {
+    "Governo": "representantes do Conselho dos Seis",
+    "Povo": "humanos na maioria, perto de 40 mil",
+    "Conhecida por": "currais, armazéns e os Ladrões das Sombras"
+   },
+   "texto": [
+    "Tudo o que desce dos Picos das Nuvens passa por Crimmor antes de chegar a [[Athkatla]]. A cidade foi feita para isso: ruas largas o bastante para duas carroças, pátios enormes e portões que nunca param.",
+    "Nenhum animal de carga entra no centro. As mercadorias trocam de carroça nos currais do lado de fora, e o centro é limpo e silencioso, coisa de que os moradores falam muito.",
+    "Os **Ladrões das Sombras** trabalham aqui quase às claras. Quem paga a taxa deles não é roubado, e alguns mercadores já lançam o valor nos livros como despesa de viagem."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma carga registrada na entrada e na saída nunca existiu. Alguém está pagando imposto sobre nada, e com gosto.",
+    "- A taxa dos Ladrões das Sombras dobrou, e quem cobra não é ladrão."
+   ]
+  },
+  {
+   "nome": "Purskul",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Purskul",
+   "resumo": "O celeiro de Amn: silos, poeira de trigo e carregadores que levantam um boi.",
+   "dados": {
+    "Governo": "famílias donas dos silos, sob o Conselho dos Seis",
+    "Povo": "humanos e muitos meio-orcs, cerca de 27 mil",
+    "Conhecida por": "grãos, silos e caravanas"
+   },
+   "texto": [
+    "Os silos de Purskul se veem de muito longe, brancos e redondos. Boa parte do pão de [[Athkatla]] passa por eles, e o preço do trigo no país inteiro é decidido numa sala daqui.",
+    "A cidade tem mais meio-orcs que qualquer outra de Amn. Vieram para o trabalho pesado, ficaram, abriram lojas e têm ruas próprias. O respeito que recebem costuma depender da colheita.",
+    "Acender fogo perto dos silos dá prisão. A poeira do trigo explode, e cada família conhece alguém que descobriu isso."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um silo está cheio nos papéis e vazio por dentro. A colheita só chega daqui a quatro meses.",
+    "- Um capataz meio-orc quer contratar gente de fora para provar que um incêndio não foi acidente."
+   ]
+  },
+  {
+   "nome": "Torres Gêmeas",
+   "outros": [
+    "Twin Towers of the Eternal Eclipse",
+    "Twin Towers"
+   ],
+   "tipo": "templo",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Twin_Towers_of_the_Eternal_Eclipse",
+   "resumo": "Duas torres escondidas entre os picos, uma de cada lado da estrada, ligadas por baixo da terra.",
+   "dados": {
+    "Governo": "um alto sacerdote de Cyric",
+    "Povo": "sacerdotes, cultistas e prisioneiros",
+    "Perigo": "Cyric e quem o ouve"
+   },
+   "texto": [
+    "Da estrada não se vê nada. Os guias mais velhos sabem em que curva não se deve acampar, e só isso. As duas torres ficam a uns oito quilômetros uma da outra, com cinco andares cada, no alto das montanhas e quase sempre dentro das nuvens.",
+    "Eram templos de Bane. Em 1362 os seguidores de **Cyric** tomaram as duas e trocaram os símbolos. Um corredor torto por dentro da pedra liga uma à outra, e nem todos os que entram por um lado saem pelo outro.",
+    "Na guerra de 1370, os sacerdotes daqui ajudaram o exército dos ogros contra Amn. O Conselho dos Seis pôs um preço alto nelas e ainda não pagou a ninguém."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um prisioneiro escapou pelo corredor e jura que lá dentro há uma terceira torre.",
+    "- Sacerdotes de Bane querem as torres de volta e procuram gente que não pergunte muito."
+   ]
+  },
+  {
+   "nome": "Imnescar",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Imnescar",
+   "resumo": "Vila de estrada, saqueada na guerra e reerguida em volta de um templo da lua.",
+   "dados": {
+    "Governo": "um prefeito e os sacerdotes de Selûne",
+    "Povo": "humanos, alguns milhares",
+    "Conhecida por": "a velha vitória contra os ogros e a nova derrota"
+   },
+   "texto": [
+    "O nome quer dizer mais ou menos \"a cicatriz de Imnel\": foi aqui que o príncipe de Amn venceu os ogros das montanhas há quase mil anos. Por séculos a data foi festa.",
+    "Em 1370 os ogros voltaram. Um exército de goblins e kobolds, com cultistas de Cyric à frente, saqueou a vila. Cruzados de **Selûne** a retomaram depois e ficaram. A lua crescente aparece agora em quase toda porta.",
+    "Metade das casas é nova, e as pessoas ainda param de falar quando ouvem um tambor."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma patrulha achou nas montanhas a armadura do príncipe Imnel. Os ogros também estão procurando por ela.",
+    "- Cartas de resgate chegam de tempos em tempos, assinadas por moradores que todos enterraram."
+   ]
+  },
+  {
+   "nome": "Esmeltaran",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Esmeltaran",
+   "resumo": "Cidade de descanso à beira do Lago Esmel, com termas, varandas e cicatrizes de guerra.",
+   "dados": {
+    "Governo": "famílias nobres, sob o Conselho dos Seis",
+    "Povo": "humanos e halflings, cerca de 35 mil",
+    "Conhecida por": "o lago, as termas e as casas de verão"
+   },
+   "texto": [
+    "Foi capital de Amn por um tempo, quando o país tinha reis. Hoje os ricos de [[Athkatla]] mantêm casas aqui, para as águas quentes e para serem vistos descansando.",
+    "O lago tem uma ponta de água morna que cheira a enxofre e outra funda e fria, onde os pescadores não jogam rede. Eles dizem que mora ali um dragão velho. As estalagens cobram mais pelos quartos com vista.",
+    "Os ogros tomaram a cidade em 1370 e deixaram gigantes de guarda nos salões. A reconstrução foi rápida e cara, e certas famílias preferem não explicar como suas casas ficaram inteiras."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um salão de termas foi reaberto, e os hóspedes acordam com o mesmo sonho sobre o fundo do lago.",
+    "- Um nobre contrata o grupo para sumir com um retrato em que o pai aparece brindando com um gigante."
+   ]
+  },
+  {
+   "nome": "Keczulla",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Keczulla",
+   "resumo": "Cidade de mineiros que já ficou pobre uma vez e enriqueceu de novo com pedras preciosas.",
+   "dados": {
+    "Governo": "famílias de mineradores, sob o Conselho dos Seis",
+    "Povo": "humanos, com anões e gnomos, cerca de 47 mil",
+    "Conhecida por": "gemas, joalheiros e fortunas repentinas"
+   },
+   "texto": [
+    "Os de fora erram o nome: os moradores dizem algo como \"Zula\", e corrigem.",
+    "Primeiro foram ouro e ferro. Quando os veios secaram, Keczulla quase virou ruína, até que alguém achou gemas nas colinas. A cidade voltou maior do que antes, e todo ano há a história de um pobre que ficou rico numa tarde. Ninguém conta as outras.",
+    "A Estrada das Gemas, terminada em 1366, leva direto a [[Esmeltaran]]. As tropas da cidade patrulham o caminho até a metade do trajeto para [[Eshpurta]]; dali em diante o problema é dos outros."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma pedra bonita e barata está em todas as vitrines. Quem a usa não tem mais sonhos.",
+    "- Um mineiro vende o mapa do seu veio para seis compradores diferentes. O grupo é o sétimo."
+   ]
+  },
+  {
+   "nome": "Eshpurta",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Eshpurta",
+   "resumo": "A Cidade Escudo: a maior guarnição de Amn, com trolls de um lado e prejuízo do outro.",
+   "dados": {
+    "Governo": "os generais, em nome do Conselho dos Seis",
+    "Povo": "humanos, cerca de 24 mil, bem menos que antes da guerra",
+    "Conhecida por": "o exército, armas e as Montanhas dos Trolls"
+   },
+   "texto": [
+    "Em Eshpurta há mais soldados do que em qualquer outro lugar do país. O toque das cornetas marca a hora de comer, de abrir as lojas e de fechar as tavernas.",
+    "Antes de 1370 viviam aqui umas setenta mil pessoas, e mais ainda na época das caravanas. A guerra levou muita gente, e o que sobrou ocupa uma cidade grande demais. Há bairros inteiros de janela fechada.",
+    "As pequenas minas nas Montanhas dos Trolls contratam escolta aqui. Paga-se metade antes e metade para quem voltar."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um bairro vazio tem luz acesa à noite, e as sentinelas receberam ordem de não ver.",
+    "- Um general quer que o grupo prove que seus próprios relatórios são falsos."
+   ]
+  },
+  {
+   "nome": "Murann",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Muranndin",
+   "link": "https://forgottenrealms.fandom.com/wiki/Murann",
+   "resumo": "Era o segundo porto de Amn. Hoje é a capital de um reino de monstros.",
+   "dados": {
+    "Governo": "os ogros magos Sothillis e Cyrvisnea",
+    "Povo": "ogros, goblins, kobolds e humanos escravizados",
+    "Perigo": "ser humano"
+   },
+   "texto": [
+    "A Cidade dos Marinheiros vivia do mar: estaleiros, baleeiros e os navios de ouro que vinham de Maztica. Em 1370 um exército de ogros e gigantes desceu das montanhas, cercou o porto por um inverno inteiro e entrou na primavera seguinte.",
+    "Os dois chefes ficaram. Chamam o lugar de capital de **Muranndin**, um reino onde os monstros têm lei, moeda e taxa de porto. Certos navios continuam atracando, e certos mercadores juram que foram obrigados.",
+    "A guerra terminou em 1374, sem que Amn conseguisse a cidade de volta. Os que ficaram lá dentro trabalham com correntes."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os dois ogros magos começaram a guerra atrás de um arsenal de gigantes que nunca acharam. O mapa certo está com um pescador.",
+    "- Uma rede tira escravos da cidade em barris. Alguém dentro dela escolhe quem não chega."
+   ]
+  },
+  {
+   "nome": "Brost",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Amn",
+   "link": "https://forgottenrealms.fandom.com/wiki/Brost",
+   "resumo": "Vila pequena entre as colinas e a floresta, acostumada a apagar as luzes cedo.",
+   "dados": {
+    "Governo": "uma prefeita e três velhos que discordam dela",
+    "Povo": "humanos, menos de mil",
+    "Conhecida por": "madeira, couro e silêncio"
+   },
+   "texto": [
+    "Brost fica no sul de Amn, na estrada que beira a grande floresta de Tethir. A vila corta só as árvores que caem sozinhas, por um acordo com os elfos mais velho que qualquer parede daqui.",
+    "Na guerra, os batalhões dos ogros passaram a um dia de distância. A vila apagou os fogos, amordaçou os cães e esperou. Funcionou, e virou costume: até hoje ninguém acende lareira na lua nova."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um mercador comprou uma carga grande de madeira verde de Brost. Alguém quebrou o acordo.",
+    "- Quase tudo sobre esta vila foi inventado para a mesa; pouco se publicou sobre ela."
+   ]
+  },
+  {
+   "nome": "Riatavin",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Fronteira de Amn e Tethyr",
+   "link": "https://forgottenrealms.fandom.com/wiki/Riatavin",
+   "resumo": "Cidade rica que trocou de país sem sair do lugar.",
+   "dados": {
+    "Governo": "conselho de mercadores, agora fiel a Tethyr",
+    "Povo": "humanos na maioria, dezenas de milhares",
+    "Conhecida por": "a separação de 1370, cavalos e o escritório dos Arautos"
+   },
+   "texto": [
+    "Por séculos Riatavin mandou impostos para [[Athkatla]] e recebeu pouco em troca. Em 1370, com Amn ocupada pela guerra, a cidade fechou os portões aos cobradores e jurou lealdade à coroa de Tethyr. Quase houve outra guerra por isso.",
+    "Hoje há duas Riatavins na mesma rua: a que festeja a data e a que fecha a janela. Os Ladrões das Sombras têm casa aqui e fazem negócio com as duas.",
+    "Nos últimos anos abriu uma escola discreta, o **Colégio do Eclipse**, para quem faz coisas com a mente que não são bem magia."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O arauto da cidade sumiu na véspera da cerimônia que confirmaria a separação. Há quem ainda procure o que ele levou.",
+    "- Um aluno do Colégio ouve os pensamentos de alguém que não está na cidade."
+   ]
+  },
+  {
+   "nome": "Caer Calidyrr",
+   "outros": [
+    "Caer Callidyrr"
+   ],
+   "tipo": "capital",
+   "regiao": "Ilhas Moonshae",
+   "link": "https://forgottenrealms.fandom.com/wiki/Caer_Callidyrr",
+   "resumo": "A capital branca das Ilhas Moonshae, onde uma rainha tenta fazer dois povos velhos virarem um só.",
+   "dados": {
+    "Governo": "Alta Rainha Alicia Kendrick",
+    "Povo": "os Ffolk, com cada vez mais nortistas",
+    "Conhecida por": "o castelo sobre a baía e a paz de 1371"
+   },
+   "texto": [
+    "O castelo fica num morro acima da cidade e aparece no mar antes da terra. É muito maior do que a cidade precisa: foi feito num tempo de reis mais ambiciosos, e boa parte dos salões vive fechada.",
+    "As ilhas são de dois povos. Os **Ffolk** chegaram primeiro e seguem a Mãe Terra e os druidas. Os nortistas vieram do gelo em navios compridos, saquearam por séculos e foram ficando. Em 1371 os reis das ilhas reconheceram Alicia como rainha de todos.",
+    "A paz é nova e se mede em casamentos. Na feira do porto, os dois lados já reclamam juntos do preço do peixe."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um salão fechado do castelo foi aberto para uma festa, e a mesa já estava posta.",
+    "- Um jarl aceita jurar lealdade se alguém vencer o campeão dele, que ele não chama pelo nome."
+   ]
+  },
+  {
+   "nome": "Caer Corwell",
+   "outros": [
+    "Corwell"
+   ],
+   "tipo": "cidade",
+   "regiao": "Ilhas Moonshae",
+   "link": "https://forgottenrealms.fandom.com/wiki/Corwell",
+   "resumo": "Castelo de madeira e pedra num rochedo, casa antiga da família que hoje reina nas ilhas.",
+   "dados": {
+    "Governo": "a família Kendrick",
+    "Povo": "os Ffolk, cerca de 11 mil",
+    "Conhecida por": "o castelo no rochedo e a batalha de 1345"
+   },
+   "texto": [
+    "O castelo olha o porto e os campos do alto de uma pedra, e de lá se vê quem chega com horas de antecedência. A bandeira é um urso prateado em fundo preto.",
+    "Em 1345 os nortistas vieram pelo mar e por terra ao mesmo tempo, levados por uma criatura que usava o rosto de um rei. O rei Bryon Kendrick morreu, mas o castelo resistiu, e o filho dele acabou coroado rei de todos os Ffolk.",
+    "Para dentro da ilha de Gwynneth ficam o vale de Myrloch e as pedras dos druidas. Há elfos lá, dos que não gostam de visitas."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um círculo de pedras tem uma a mais desde a última lua cheia.",
+    "- Um pescador trouxe na rede um elmo nortista de 1345, com a tira do queixo ainda molhada de suor."
+   ]
+  },
+  {
+   "nome": "Llewellyn",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Ilhas Moonshae",
+   "link": "https://forgottenrealms.fandom.com/wiki/Llewellyn",
+   "resumo": "Porto de casas baixas no sul de Alaron, com cheiro de peixe e pão.",
+   "dados": {
+    "Governo": "um lorde que responde à rainha",
+    "Povo": "os Ffolk, alguns milhares",
+    "Conhecida por": "pesca, barcos e a Estrada do Alto Rei"
+   },
+   "texto": [
+    "São centenas de chalés de pedra em volta de um porto calmo, e duas ou três construções maiores que os moradores chamam de \"a cidade\". A **Estrada do Alto Rei** começa aqui e vai até [[Caer Calidyrr]].",
+    "Muita gente do continente desembarca em Llewellyn sem querer, quando o vento não deixa subir a costa. É bem recebida, alimentada e convidada a remendar rede.",
+    "As noites de tempestade têm um costume: uma pessoa de cada rua fica acordada, com uma lanterna na janela do lado do mar."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Na última tempestade, uma lanterna respondeu do mar, no lugar onde não há rochedo.",
+    "- O lorde esconde um náufrago importante e procura alguém para levá-lo embora sem que a rainha saiba.",
+    "- O costume das lanternas foi inventado para a mesa."
+   ]
+  },
+  {
+   "nome": "Forte de Ferro",
+   "outros": [
+    "Iron Keep"
+   ],
+   "tipo": "forte",
+   "regiao": "Ilhas Moonshae",
+   "link": "https://forgottenrealms.fandom.com/wiki/Iron_Keep",
+   "resumo": "A fortaleza dos nortistas na Ilha de Oman, que já foi o nome mais temido do arquipélago.",
+   "dados": {
+    "Governo": "um rei nortista, ligado por juramento à Alta Rainha",
+    "Povo": "nortistas, cerca de 6 mil",
+    "Conhecida por": "navios compridos, muralhas e memória longa"
+   },
+   "texto": [
+    "O forte fica na costa norte da ilha, agarrado à pedra, com os navios puxados para dentro de uma enseada que gela no inverno. Daqui partiam os saques que esvaziavam vilas inteiras dos Ffolk.",
+    "Hoje os navios saem para pescar, caçar baleia e escoltar mercador. Os velhos aceitaram a paz com a rainha de [[Caer Calidyrr]] porque deram a palavra, e palavra aqui vale mais que tratado. Os novos nunca viram um saque e cantam sobre eles.",
+    "No salão, o lugar à mesa mostra quem você é. Estrangeiro senta perto da porta até contar uma boa história."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um jovem capitão quer fazer \"só um\" saque e convida o grupo como se fosse para uma pescaria.",
+    "- Uma das caveiras do salão, troféu de um lorde Ffolk, começou a responder às canções."
+   ]
+  },
+  {
+   "nome": "Irphong",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Ilhas Nelanther",
+   "link": "https://forgottenrealms.fandom.com/wiki/Irphong",
+   "resumo": "Um dos poucos portos fixos das ilhas piratas, onde ninguém confia no cais.",
+   "dados": {
+    "Governo": "o capitão mais forte que estiver ancorado",
+    "Povo": "orcs, ogros, homens-lagarto, minotauros e alguns humanos",
+    "Perigo": "todos os vizinhos"
+   },
+   "texto": [
+    "As Nelanther são quase mil ilhas a oeste de Amn e Tethyr, e mais da metade não tem água para beber. Quase ninguém mora em terra: os piratas vivem nos navios ou em cabanas que se abandonam em minutos. Irphong é uma das exceções.",
+    "O porto conserta casco, vende água e compra carga sem perguntar. Os preços são escritos numa tábua, e a tábua muda quando muda o capitão.",
+    "Aqui não há irmandade de piratas nem código. As tripulações se atacam entre si tanto quanto atacam os navios de [[Athkatla]], e envelhecer é raro o bastante para dar respeito."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma velha minotaura, a pessoa mais antiga do porto, vende rotas seguras. Ela quer sair de lá antes do inverno.",
+    "- Um navio de Amn roubado foi posto à venda com o dono ainda a bordo, dando palpite no preço.",
+    "- A tábua de preços e o dia a dia do porto foram inventados para a mesa."
+   ]
+  }
+ ]
+}

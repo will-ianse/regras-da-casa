@@ -82,7 +82,8 @@
         "textos": "dados/livros-lore.json"
       },
       "lugares": [
-        "dados/lugares-norte.json"
+        "dados/lugares-norte.json",
+        "dados/lugares-costa.json"
       ]
     }
   }
