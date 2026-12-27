@@ -34,7 +34,7 @@ export function dadosDe(a) {
   return { nivel: nv, adicionais: Number(t.additional) || 0, niveis: c.system.skillIncreaseLevels?.value ?? [], int: a.abilities?.int?.mod ?? 0, dobradas: repetidas([[...(t.value ?? []), ...escolhas], bg.value ?? [], fe]), extras: extrasDe(a).total, registro: f.aumentos, pericias };
 }
 /** Talentos, heranças e afins da ficha. sugere = o texto dá perícia à escolha e o sistema não marca sozinho. */
-const candidatos = (a) => a.items.filter(i => ["feat", "heritage", "ancestry", "background"].includes(i.type)).map(i => { const t = i.system.description?.value; return { id: i.id, nome: i.name, uuid: i.uuid, sugere: daPericia(t) && i.type !== "background" && !(i.system.rules ?? []).some(r => /system\.skills/.test(r.path ?? "")), n: quantasDa(t) }; });
+const candidatos = (a) => a.items.filter(i => ["feat", "heritage", "ancestry", "background"].includes(i.type)).map(i => { const t = i.system.description?.value; return { id: i.id, nome: emPt(i.name), uuid: i.uuid, sugere: daPericia(t) && i.type !== "background" && !(i.system.rules ?? []).some(r => /system\.skills/.test(r.path ?? "")), n: quantasDa(t) }; });
 function extrasDe(a) { const f = guardado(a), l = candidatos(a); return { ...fontesExtras(l, f.dar, f.extras), lista: l }; }
 
 // ---- gravar ------------------------------------------------------------------------------------
