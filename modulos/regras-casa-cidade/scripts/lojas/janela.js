@@ -7,7 +7,7 @@ import {
   loja, todasLojas, lojaAberta, abrirFecharLoja, salvarLoja, restaurarLoja, lojaPadrao,
   formatarPC, saldoPC, resolverItem, personagensDoGrupo, fundoDoGrupo, meuPersonagem, itensAlvo
 } from "./dados.js";
-import { precoEntrada, prazosDoPedido, enviarPedido, encomendasDaLoja, entregarEncomenda, cancelarEncomenda, ajustarPrazo } from "./pedidos.js";
+import { precoEntrada, prazosDoPedido, esperaDaOficina, enviarPedido, encomendasDaLoja, entregarEncomenda, cancelarEncomenda, ajustarPrazo } from "./pedidos.js";
 import { artesaoDaLoja, tempoDoDoc } from "./forja.js";
 import { ehRuna } from "./runas.js";
 import { favoritasDoUsuario, alternarFavoritaDoUsuario, ehFavorita, ordenarLojas } from "./favoritos.js";
@@ -115,7 +115,7 @@ export class JanelaLoja extends HandlebarsApplicationMixin(ApplicationV2) {
     const restam = new Map();
     // Encomenda com material: plano do carrinho inteiro (a loja fornece, o que faltar sai da ficha de quem recebe)
     const planos = this.carrinho.some(l => l.material) ? await planoDoPedido(cat, this.carrinho) : [];
-    const prazos = await prazosDoPedido(cat, this.carrinho);
+    const prazos = await prazosDoPedido(cat, this.carrinho), espera = esperaDaOficina(cat);
     let lojaMat = null;
     const vol = (d) => d === Infinity ? "à vontade" : `${(d / 10).toLocaleString("pt-BR")} Vol.`;
     for (const [i, l] of this.carrinho.entries()) {
@@ -160,7 +160,7 @@ export class JanelaLoja extends HandlebarsApplicationMixin(ApplicationV2) {
         if (eo?.tipo === "item" && eo.item) alvos.push({ id: `linha:${k}`, nome: `${eo.nome} (deste pedido)`, sel: l.alvo === `linha:${k}` });
       }
       carrinho.push({
-        prazo: this.#contextoPrazo(prazos[i]),
+        prazo: this.#contextoPrazo(prazos[i], espera),
         i, nome: e.nome, qtd: l.qtd, podeLevar: podeLevar(e) && !e.levarSempre, levarSempre: !!e.levarSempre, levar: !!l.levar, multiplo: !e.alvo && e.tipo !== "formula", preco: formatarPC(Math.max(0, unit * l.qtd - desconto)), material,
         para: opcoesPara.map(o => ({ ...o, sel: o.id === l.para })),
         alvos, semAlvo: !!e.alvo && !l.alvo, dias: e.estoque != null ? 0 : (material?.dias ?? e.dias ?? 0),
@@ -199,11 +199,11 @@ export class JanelaLoja extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /** Escolhas de prazo de uma linha: quem ajuda na oficina e quantos dias cortar pagando urgência. */
-  #contextoPrazo(p) {
+  #contextoPrazo(p, espera = 0) {
     if (!p) return null;
     const pct = (n) => `${Math.round(n)}%`, pcs = personagensDoGrupo();
     return {
-      dias: p.dias, mudou: p.dias !== p.normal, usado: p.quem.length > 0 || p.corte > 0, temEscolha: p.vagas > 0 || p.folga > 0, normal: p.normal,
+      dias: p.dias, mudou: p.dias !== p.normal, espera, usado: p.quem.length > 0 || p.corte > 0, temEscolha: p.vagas > 0 || p.folga > 0, normal: p.normal,
       custo: p.taxa + p.salario ? formatarPC(p.taxa + p.salario) : "",
       vagas: Array.from({ length: p.vagas }, (_, k) => ({ k, vazia: !p.quem[k], opcoes: [
         { id: "contratar", nome: `Contratar ajudante (${formatarPC(p.diaria)} por dia)`, sel: p.quem[k] === "contratar" },

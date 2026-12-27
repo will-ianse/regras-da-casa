@@ -645,6 +645,9 @@ async function diasDeOficina(cat, e, l, diasExtra = 0) {
   return { lotes, dias: lotes * porLote + diasExtra };
 }
 
+/** Dias que uma encomenda nova espera até a oficina terminar o que já está fazendo. */
+export const esperaDaOficina = (cat) => cat?.artesao?.usar && cat.artesao.fila !== false ? Math.max(0, Math.ceil((oficinaLivre(cat.id, lerEncomendas()) - game.time.worldTime) / DIA - 1e-6)) : 0;
+
 /**
  * Cria a encomenda. Fabricada (prazo da oficina): conta por lote (8 consumíveis = 2 lotes = 2× o prazo)
  * e, se a loja tem artesão com fila, começa quando a oficina terminar o que já está fazendo.
