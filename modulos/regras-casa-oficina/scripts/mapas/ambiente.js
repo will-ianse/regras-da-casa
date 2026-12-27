@@ -13,8 +13,9 @@ export async function porTipo(s, tipo) {
   if (!game.user.isGM || !(tipo in TIPOS)) return; const velho = tipoDe(s), antes = s.getFlag(MODULO, "luzAntes"), e = s._source.environment;
   const capas = s.regions.filter(r => marca(r)?.tudo).map(r => r.id); if (capas.length) await s.deleteEmbeddedDocuments("Region", capas);
   if (tipo === "nada") { if (antes) await s.update({ "flags.pf2e.syncDarkness": antes.segue, "environment.darknessLock": antes.trava, "environment.globalLight.enabled": antes.global, "environment.darknessLevel": antes.nivel }); await s.unsetFlag(MODULO, "ambiente"); return s.unsetFlag(MODULO, "luzAntes"); }
-  await s.update({ ...mudancas(tipo), [`flags.${MODULO}.ambiente`]: tipo, ...(velho === "nada" ? { [`flags.${MODULO}.luzAntes`]: { segue: s._source.flags?.pf2e?.syncDarkness ?? "default", trava: e.darknessLock, global: e.globalLight.enabled, nivel: e.darknessLevel } } : {}) });
+  // a região vem antes: tirar a chuva redesenha a cena, e uma região criada no meio disso dá erro
   if (TIPOS[tipo].cobre) { const d = s.dimensions, a = [d.sceneX, d.sceneY], b = [d.sceneX + d.sceneWidth, d.sceneY + d.sceneHeight]; await s.createEmbeddedDocuments("Region", [regiao("Construção com janelas", [a, [b[0], a[1]], b, [a[0], b[1]]], "janelas", true)]); }
+  await s.update({ ...mudancas(tipo), [`flags.${MODULO}.ambiente`]: tipo, ...(velho === "nada" ? { [`flags.${MODULO}.luzAntes`]: { segue: s._source.flags?.pf2e?.syncDarkness ?? "default", trava: e.darknessLock, global: e.globalLight.enabled, nivel: e.darknessLevel } } : {}) });
   if (TIPOS[tipo].segue) await game.pf2e.worldClock.syncDarkness?.(s, { animate: false });
 }
 export async function novoInterior(s, pts, luz = "escuro") { const n = interioresDe(s).length + 1; return s.createEmbeddedDocuments("Region", [regiao(`Interior ${n}`, pts, luz)]); }
