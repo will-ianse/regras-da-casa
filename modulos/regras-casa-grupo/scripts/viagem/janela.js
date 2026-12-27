@@ -33,12 +33,12 @@ const AJUDA = {
 AJUDA.trilha = AJUDA.rio = AJUDA.estrada;
 
 async function perguntar(titulo, campos, valores = {}) {
-  return DialogV2.prompt({ window: { title: titulo }, rejectClose: false, content: campos.map(([n, r, t]) => t && typeof t === "object" ? `<div class="form-group"><label>${r}</label><select name="${n}">${Object.entries(t).map(([k, v]) => `<option value="${k}" ${k === (valores[n] ?? "") ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></div>` : t === "checkbox" ? `<div class="form-group"><label>${r}</label><input type="checkbox" name="${n}" ${valores[n] ? "checked" : ""}></div>` : `<div class="form-group"><label>${r}</label><input type="text" name="${n}" value="${esc(valores[n])}" autofocus></div>`).join(""),
+  return DialogV2.prompt({ window: { title: titulo }, rejectClose: false, content: campos.map(([n, r, t, dica = ""]) => t && typeof t === "object" ? `<div class="form-group"><label>${r}</label><select name="${n}">${Object.entries(t).map(([k, v]) => `<option value="${k}" ${k === (valores[n] ?? "") ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></div>` : t === "checkbox" ? `<div class="form-group"><label>${r}</label><input type="checkbox" name="${n}" ${valores[n] ? "checked" : ""}></div>` : `<div class="form-group"><label>${r}</label><input type="text" name="${n}" value="${esc(valores[n])}" placeholder="${esc(dica)}" ${n === campos[0][0] ? "autofocus" : ""}></div>`).join(""),
     ok: { label: "Pronto", callback: (ev, b) => Object.fromEntries(campos.map(([n, , t]) => [n, t === "checkbox" ? b.form.elements[n].checked : b.form.elements[n].value.trim()])) } });
 }
 
 const TIPOS_LUGAR = { "": "Pelo nome", ...Object.fromEntries(Object.entries(PINOS).map(([k, t]) => [k, t.nome])) };
-const CAMPOS_LUGAR = [["nome", "Nome"], ["outros", "Outros nomes (inglês, antigo), com vírgula"], ["tipo", "Tipo", TIPOS_LUGAR], ["oculto", "Escondido dos jogadores", "checkbox"]];
+const CAMPOS_LUGAR = [["nome", "Nome"], ["outros", "Outros nomes", "", "Em inglês, antigo… separe com vírgula"], ["tipo", "Tipo", TIPOS_LUGAR], ["oculto", "Escondido dos jogadores", "checkbox"]];
 const doLugar = (r) => ({ nome: r.nome, oculto: r.oculto, outros: r.outros.split(",").map(x => x.trim()).filter(Boolean), tipo: r.tipo || undefined });
 
 class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
