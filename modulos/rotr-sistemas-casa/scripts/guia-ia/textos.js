@@ -133,7 +133,7 @@ ${F}json
       "tipo": "cidade",
       "regiao": "Vale do Rio Frio",
       "resumo": "Uma frase que aparece ao passar o mouse no pino.",
-      "dados": { "Governo": "conselho de seis", "Povo": "humanos", "Conhecida por": "a ponte" },
+      "dados": { "Governo": "conselho de seis", "População": "cerca de 1.200 na vila", "Raças": "87% humanos, 5% anões, 3% gnomos, 2% halflings, 2% meio-elfos, 1% outras (estimativa)", "Conhecida por": "a ponte" },
       "texto": ["O que se vê ao chegar.", "## Hoje", "O que está acontecendo agora."],
       "mestre": ["**Ideias para o Mestre**", "- Um segredo que pode virar aventura."]
     }
@@ -142,6 +142,7 @@ ${F}json
 ${F}
 - nome: igual ao escrito no mapa. outros: nome em inglês e apelidos, que ajudam a achar o pino.
 - tipo: capital, cidade, porto, forte, templo, ruina, local (ponto de interesse) ou area (floresta, montanha, reino).
+- dados: em cidade, vila e porto, sempre População e Raças, nessa ordem. As porcentagens somam 100, da maior para a menor. No fim, diga de onde vêm: (média da região) ou (estimativa).
 - resumo: até 120 letras, sem segredo. texto: 100 a 200 palavras. mestre: só o Mestre vê.
 - pos, opcional: [x, y] de 0 a 1, da esquerda para a direita e de cima para baixo. Só se o Mestre der a posição.
 - Mandar o mesmo nome de novo troca o texto daquele lugar.` },
