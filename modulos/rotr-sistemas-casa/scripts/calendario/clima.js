@@ -41,7 +41,7 @@ export const FAIXAS = [[-Infinity, -62, "Frio inacreditável", "viagem cansa em 
 export const faixa = (t) => FAIXAS.find(([a, b]) => t > a && t <= b);
 /** O que o tempo faz na mesa, em frases curtas. */
 export function efeitosDe(c) {
-  if (c.subterraneo) return []; const l = [], frio = faixa(c.min), calor = faixa(c.max), pior = c.max > 34 ? calor : c.min <= 0 ? frio : null; if (pior && pior[3]) l.push(`${pior[2]}: ${pior[3]}.${/dano de frio/.test(pior[3]) ? " Roupa de inverno evita ou diminui o dano." : ""}`);
+  if (c.subterraneo) return []; const l = [], frio = faixa(c.min), calor = faixa(c.max), pior = c.max > 34 ? calor : c.min <= 0 ? frio : null; if (pior && pior[3]) l.push(`${pior[2]}${/dano/.test(pior[3]) && faixa((c.min + c.max) / 2) !== pior ? (pior === frio ? " de madrugada" : " nas horas mais quentes") : ""}: ${pior[3]}.${/dano de frio/.test(pior[3]) ? " Roupa de inverno evita ou diminui o dano." : ""}`);
   if (["chuva", "temporal", "neve", "nevasca"].includes(c.ceu)) l.push("Viagem cansa em 4 horas."); if (["chuva", "temporal"].includes(c.ceu)) l.push(`Apaga chamas desprotegidas.${c.max <= 8 ? " Quem fica encharcado sente um grau a mais de frio." : ""}`);
   if (["temporal", "nevasca", "areia"].includes(c.ceu)) l.push("De longe, tudo fica Encoberto."); if (c.ceu === "neblina") l.push("Neblina: o que está longe fica Encoberto."); if (["neve", "nevasca"].includes(c.ceu)) l.push("Neve funda é terreno difícil.");
   if (c.vento === 2) l.push("Vento: atrapalha ouvir e apaga tochas."); if (c.vento === 3) l.push("Ventania: atrapalha ouvir e atirar, apaga tochas; voar contra ela é terreno difícil."); return [...new Set(l)];
@@ -51,8 +51,8 @@ export const naCena = (c) => ({ garoa: "rain", chuva: "rain", temporal: "rainSto
 
 /** Quanto o tempo atrapalha: 0 normal, 1 ruim (cansa mais cedo ou atrapalha), 2 severo (machuca ou é perigoso). */
 export function gravidade(c) {
-  if (!c || c.subterraneo) return 0; const danos = [faixa(c.min), faixa(c.max)].some(x => /dano/.test(x?.[3] ?? "")); if (danos || ["temporal", "nevasca", "areia"].includes(c.ceu) || c.vento === 3) return 2;
-  return ["chuva", "neve", "neblina"].includes(c.ceu) || c.max > 34 || c.min <= -4 || c.vento === 2 ? 1 : 0;
+  if (!c || c.subterraneo) return 0; const t = (c.min + c.max) / 2, danos = /dano/.test(faixa(t)?.[3] ?? ""); // vale o meio do dia, que é quando se viaja if (danos || ["temporal", "nevasca", "areia"].includes(c.ceu) || c.vento === 3) return 2;
+  return ["chuva", "neve", "neblina"].includes(c.ceu) || c.max > 34 || t <= 0 || c.vento === 2 ? 1 : 0;
 }
 /** As três propostas de semana. Cada dia escolhe entre algumas rolagens: a melhor, a primeira ou a pior. */
 export const PROPOSTAS = { calma: ["Tranquila", (k) => k ? "melhor" : "primeira", 4], comum: ["Comum", () => "primeira", 1], dura: ["Severa", (k) => k < .28 ? "primeira" : "pior", 5] };
