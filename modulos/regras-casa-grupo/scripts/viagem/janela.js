@@ -120,7 +120,9 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
   /** Aproxima o mapa para a rota mostrada caber inteira. */
   verRota() {
     const r = this.rota ?? rotaDe(canvas.scene); if (!r?.pts?.length) return; const xs = r.pts.map(p => p[0]), ys = r.pts.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), t = canvas.app.renderer.screen;
-    return canvas.animatePan({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, scale: Math.min(1.5, Math.max(canvas.dimensions.scale?.min ?? 0.02, Math.min((t.width - 760) / Math.max(1, x1 - x0), (t.height - 260) / Math.max(1, y1 - y0)))), duration: 500 });
+    // no espaço livre entre o painel e a barra lateral
+    let L = 0, R = t.width; const a = this.element?.getBoundingClientRect(), b = document.getElementById("sidebar")?.getBoundingClientRect(); if (b?.left > t.width / 2) R = b.left; if (a?.width && a.left < t.width / 2) L = a.right; if (R - L < 260) { L = 0; R = t.width; }
+    const scale = Math.min(1.5, Math.max(canvas.dimensions.scale?.min ?? 0.02, Math.min((R - L - 90) / Math.max(1, x1 - x0), (t.height - 240) / Math.max(1, y1 - y0)))); return canvas.animatePan({ x: (x0 + x1) / 2 - ((L + R) / 2 - t.width / 2) / scale, y: (y0 + y1) / 2, scale, duration: 500 });
   }
   tempo(h, hd) { const d = Math.floor(h / hd + 1e-6), r = h - d * hd; return [d ? `${d} dia${d > 1 ? "s" : ""}` : "", r > 0.05 || !d ? duracaoTxt(Math.max(1, r * 60)) : ""].filter(Boolean).join(" e "); }
 
