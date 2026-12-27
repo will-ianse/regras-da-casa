@@ -5,7 +5,7 @@
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { dadosDe, visiveis, areaDa, temMapa } from "./dados.js";
-import { PINOS, tipoDoPino, casar, conferir, pagina, norma } from "../../../rotr-sistemas-casa/scripts/viagem/lugares.js";
+import { PINOS, SETAS, tipoDoPino, casar, conferir, pagina, norma } from "../../../rotr-sistemas-casa/scripts/viagem/lugares.js";
 const { DialogV2 } = foundry.applications.api, esc = (t) => foundry.utils.escapeHTML(String(t ?? ""));
 
 export const pinosLigados = (s) => !!dadosDe(s).pinos;
@@ -33,12 +33,27 @@ function textura(tipo, cheio, oculto) {
   const q = glifo(p.icone); g.font = q.f.replace("25px", "20px"); g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = cheio ? (oculto ? "#50545e" : p.cor) : "#fff8e6"; g.fillText(q.t, 28, 28);
   const t = PIXI.Texture.from(cv); texturas.set(k, t); return t;
 }
+/** A seta de uma passagem: disco com a flecha virada para onde se vai. */
+function texturaSeta(dir, oculto) {
+  const k = `seta|${dir}|${oculto}`; if (texturas.has(k)) return texturas.get(k); const e = 2, cv = document.createElement("canvas"); cv.width = cv.height = 72 * e; const g = cv.getContext("2d"); g.scale(e, e); g.translate(36, 36);
+  g.beginPath(); g.arc(0, 0, 31, 0, 7); g.fillStyle = oculto ? "#6d717b" : PINOS.passagem.cor; g.fill(); g.lineWidth = 4; g.strokeStyle = "#17130d"; g.stroke(); g.rotate((SETAS[dir]?.[1] ?? 0) * Math.PI / 180);
+  g.beginPath(); g.moveTo(0, -22); g.lineTo(17, -2); g.lineTo(7, -2); g.lineTo(7, 19); g.lineTo(-7, 19); g.lineTo(-7, -2); g.lineTo(-17, -2); g.closePath(); g.fillStyle = "#fff8e6"; g.fill(); g.lineWidth = 2; g.stroke();
+  const t = PIXI.Texture.from(cv); texturas.set(k, t); return t;
+}
+const podeIr = (s) => !!s && (game.user.isGM || s.testUserPermission(game.user, "LIMITED"));
+/** Atravessa a passagem: abre o outro mapa na passagem de volta (ou no começo dele). todos: o Mestre leva a mesa inteira. */
+export async function atravessar(l, todos = false) {
+  const de = canvas.scene, s = game.scenes.get(l.cena); if (!s) return ui.notifications.warn(game.user.isGM ? "A cena desta passagem foi apagada. Mude o destino dela no Mapa de viagem." : "Esta passagem não leva a lugar nenhum agora."); if (!podeIr(s)) return ui.notifications.info("O Mestre ainda não abriu esse mapa para você.");
+  if (todos && game.user.isGM) await s.activate(); if (canvas.scene?.id !== s.id) await s.view(); for (let i = 0; i < 100 && !(canvas.ready && canvas.scene?.id === s.id); i++) await new Promise(r => setTimeout(r, 100));
+  const v = visiveis(dadosDe(s).lugares).filter(x => x.cena === de.id), volta = v.find(x => x.par === l.id) ?? v[0]; if (volta && canvas.scene?.id === s.id) await canvas.animatePan({ x: volta.x, y: volta.y, duration: 250 });
+}
 function balao() { if (dica?.isConnected) return dica; dica = document.createElement("div"); dica.id = "rotr-pino-dica"; document.body.append(dica); return dica; }
 const some = () => { sobre?.(); sobre = null; if (dica) dica.style.display = "none"; };
 /** O mapa ouve o mouse também por baixo das janelas: só vale quando o ponteiro está no mapa mesmo. */
 let sobre = null; const noMapa = (ev) => !ev?.target || ev.target === canvas.app?.view;
 window.addEventListener("pointermove", (ev) => { if (sobre && !noMapa(ev)) some(); }, { capture: true, passive: true });
 function mostra(l, sp) {
+  if (l.cena) { const b = balao(), r = sp.getBounds(), q = canvas.app.view.getBoundingClientRect(), s = game.scenes.get(l.cena); b.innerHTML = `<b>${esc(l.nome)}</b><small>${s ? `Abre o mapa ${esc(game.user.isGM ? s.name : s.navName || s.name)}` : "O mapa foi apagado"}${l.oculto ? ", escondida dos jogadores" : ""}</small>${podeIr(s) ? `<em>Clique para ir${game.user.isGM ? ". Shift + clique leva todos" : ""}</em>` : ""}`; b.style.display = "block"; b.style.left = `${Math.max(6, Math.min(innerWidth - b.offsetWidth - 6, q.left + r.x + r.width / 2 - b.offsetWidth / 2))}px`; const c = q.top + r.y - b.offsetHeight - 8; b.style.top = `${c > 6 ? c : q.top + r.bottom + 8}px`; return; }
   const b = balao(), p = lerPagina(l), r = sp.getBounds(), resumo = p?.getFlag(MODULO, "lugar")?.resumo; b.innerHTML = `<b>${esc(l.nome)}</b>${outrosNomes(l).length ? `<small>${esc(outrosNomes(l).join(", "))}</small>` : ""}<small>${esc(PINOS[tipoDoPino(l)].nome)}${l.oculto ? ", escondido dos jogadores" : ""}</small>${resumo ? `<p>${esc(resumo)}</p>` : ""}${p ? "<em>Clique para ler</em>" : game.user.isGM ? "<em>Sem descrição. Clique para escrever</em>" : ""}`;
   b.style.display = "block"; const q = canvas.app.view.getBoundingClientRect(), L = b.offsetWidth, A = b.offsetHeight; b.style.left = `${Math.max(6, Math.min(innerWidth - L - 6, q.left + r.x + r.width / 2 - L / 2))}px`; const cima = q.top + r.y - A - 8; b.style.top = `${cima > 6 ? cima : q.top + r.bottom + 8}px`;
 }
@@ -49,14 +64,16 @@ export function pintarPinos() {
   apagarPinos(); const s = canvas.scene; if (!canvas.ready || !s || !pinosLigados(s) || !euVejo()) return;
   c = canvas.interface.addChild(new PIXI.Container()); c.zIndex = 9990; c.eventMode = mudo ? "none" : "passive"; c.sortableChildren = true; const k = tamanho();
   for (const l of visiveis(dadosDe(s).lugares)) {
-    const tipo = tipoDoPino(l); if (filtro.has(tipo)) continue; const sp = c.addChild(new PIXI.Sprite(textura(tipo, !!lerPagina(l), !!l.oculto)));
-    sp.anchor.set(0.5, 68 / 72); sp.position.set(l.x, l.y); sp.scale.set(k / 2); sp.zIndex = l.y; sp.eventMode = "static"; sp.cursor = "pointer"; sp.lugar = l.id; let baixou = null;
+    const tipo = tipoDoPino(l); if (filtro.has(tipo)) continue; const sp = c.addChild(new PIXI.Sprite(l.cena ? texturaSeta(l.seta, !!l.oculto) : textura(tipo, !!lerPagina(l), !!l.oculto)));
+    sp.anchor.set(0.5, l.cena ? 0.5 : 68 / 72); sp.position.set(l.x, l.y); sp.scale.set(k / 2); sp.zIndex = l.y; sp.eventMode = "static"; sp.cursor = "pointer"; sp.lugar = l.id; let baixou = null;
     const larga = () => { if (sp.destroyed) return; sp.zIndex = l.y; sp.tint = 0xffffff; }, entra = (e) => { if (sobre === larga || !noMapa(e.nativeEvent)) return; some(); sobre = larga; sp.zIndex = 1e7; sp.tint = 0xffe9b0; mostra(l, sp); };
     sp.on("pointerover", entra); sp.on("pointermove", entra); sp.on("pointerout", () => { if (sobre === larga) some(); });
-    sp.on("pointerdown", (e) => { if (e.button) return; e.stopPropagation(); baixou = [e.global.x, e.global.y]; }); sp.on("pointerup", (e) => { if (!baixou) return; e.stopPropagation(); const d = Math.hypot(e.global.x - baixou[0], e.global.y - baixou[1]); baixou = null; if (d < 6) { some(); if (!desvio?.(l)) abrirLugar(s, l.id); } });
+    sp.on("pointerdown", (e) => { if (e.button) return; e.stopPropagation(); baixou = [e.global.x, e.global.y]; }); sp.on("pointerup", (e) => { if (!baixou) return; e.stopPropagation(); const d = Math.hypot(e.global.x - baixou[0], e.global.y - baixou[1]); baixou = null; if (d < 6) { some(); if (desvio?.(l)) return; if (l.cena) atravessar(l, e.shiftKey).catch(x => console.error("rotr | passagem", x)); else abrirLugar(s, l.id); } });
   }
 }
 export function escalarPinos() { if (!c) return; some(); const k = tamanho() / 2; for (const sp of c.children) sp.scale.set(k); }
+/** Leva o pino junto com o mouse enquanto ele é arrastado (só na tela). */
+export function levarPino(id, x, y) { const sp = c?.children.find(k => k.lugar === id); if (sp) sp.position.set(x, y); }
 /** Enquanto se marca o mapa ou traça rota, os pinos não atrapalham o clique. */
 export function calarPinos(sim) { mudo = sim; if (c) c.eventMode = sim ? "none" : "passive"; if (sim) some(); }
 
@@ -75,7 +92,7 @@ export async function escreverLugar(s, id) {
   await ligar(s, id, n.uuid); await abrirPagina(n); return game.modules.get(MODULO).api?.diario?.janela?.()?.editarPagina?.(n);
 }
 export async function abrirLugar(s, id) {
-  const l = dadosDe(s).lugares.find(x => x.id === id); if (!l) return; const p = lerPagina(l); if (p) return abrirPagina(p); if (!game.user.isGM) return ui.notifications.info(`Você ainda não sabe nada sobre ${l.nome}.`);
+  const l = dadosDe(s).lugares.find(x => x.id === id); if (!l) return; if (l.cena) return atravessar(l); const p = lerPagina(l); if (p) return abrirPagina(p); if (!game.user.isGM) return ui.notifications.info(`Você ainda não sabe nada sobre ${l.nome}.`);
   const r = await DialogV2.wait({ window: { title: l.nome, icon: "fa-solid fa-map-pin" }, rejectClose: false, content: `<p>Este lugar ainda não tem descrição.</p><div class="form-group"><label>Página que já existe</label><input name="u" placeholder="Solte aqui a página ou o diário"></div>`,
     buttons: [{ action: "nova", label: "Escrever uma", icon: "fa-solid fa-pen", default: true }, { action: "ligar", label: "Usar a página", icon: "fa-solid fa-link", callback: (e, b) => b.form.elements.u.value.trim() || "vazio" }, { action: "nao", label: "Cancelar" }],
     render: (ev, d) => { const i = (d.element ?? ev.target.element).querySelector("[name=u]"); i.addEventListener("drop", (e) => { e.preventDefault(); try { const x = JSON.parse(e.dataTransfer.getData("text/plain")); if (/^JournalEntry/.test(x.type)) i.value = x.uuid; } catch { /* não era um diário */ } }); } });

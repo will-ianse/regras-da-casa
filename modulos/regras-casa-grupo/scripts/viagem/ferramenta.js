@@ -47,7 +47,7 @@ export class Ferramenta {
   #evento(ev) {
     if (ev.target !== canvas.app.view && !(this.de && ev.type !== "pointerdown")) return;
     const q = canvas.canvasCoordinatesFromClient({ x: ev.clientX, y: ev.clientY }), p = [q.x, q.y], parar = () => { ev.preventDefault(); ev.stopImmediatePropagation(); };
-    if (ev.type === "pointermove") { this.ate = p; if (["apagar", "ajustar", "corrente"].includes(this.modo) && !this.de) this.alvo = this.#perto(p); if (this.modo === "rota") { const l = this.#noPino(p); this.alvo = l ? { tipo: "lugares", id: l.id } : null; } if (this.de) parar(); return this.ao.pintar(); }
+    if (ev.type === "pointermove") { this.ate = p; if (["apagar", "ajustar", "corrente"].includes(this.modo) && !this.de) this.alvo = this.#perto(p); if (this.modo === "mover" && this.de) { const { l } = this.alvo; this.ao.levar(l.id, l.x + p[0] - this.de[0], l.y + p[1] - this.de[1]); } if (this.modo === "rota" || this.modo === "mover" && !this.de) { const l = this.#noPino(p); this.alvo = l ? { tipo: "lugares", id: l.id } : null; } if (this.de) parar(); return this.ao.pintar(); }
     if (ev.button === 2) { // clique direito parado cancela o desenho; arrastar com ele continua movendo o mapa
       if (ev.type === "pointerdown") this.#direito = [ev.clientX, ev.clientY];
       else if (ev.type === "pointerup" && this.#direito) { const [x, y] = this.#direito; this.#direito = null; if (Math.hypot(ev.clientX - x, ev.clientY - y) < 6 && this.pontos.length) { this.#largar(); ui.notifications.info("Desenho cancelado."); } }
@@ -58,12 +58,14 @@ export class Ferramenta {
     if (ev.type === "pointerdown") return this.#desce(p, ev);
     const { de } = this; this.de = null; if (!de) return; const andou = Math.hypot(p[0] - de[0], p[1] - de[1]) * canvas.stage.scale.x > 5;
     if (this.modo === "escala" && andou) this.ao.escala(Math.hypot(p[0] - de[0], p[1] - de[1]));
+    if (this.modo === "mover" && this.alvo?.l) { const { l } = this.alvo; this.alvo = null; if (andou) this.ao.porPino(l.id, [l.x + p[0] - de[0], l.y + p[1] - de[1]]); else this.ao.levar(l.id, l.x, l.y); return this.ao.pintar(); }
     if (this.modo === "ajustar" && this.alvo && andou) this.ao.mover(this.alvo, p); this.ao.pintar();
   }
   #desce(p, ev) {
     const e = 1 / canvas.stage.scale.x;
     if (this.modo === "rota") { const l = this.#noPino(p); return this.ao.ponto(l ? [l.x, l.y] : p, l?.nome); }
-    if (this.modo === "lugar") return this.ao.lugar(p);
+    if (this.modo === "lugar") return this.ao.lugar(p); if (this.modo === "passagem") return this.ao.passagem(p);
+    if (this.modo === "mover") { const l = this.#noPino(p); if (l) { this.alvo = { tipo: "lugares", id: l.id, l }; this.de = p; } return; }
     if (this.modo === "apagar") { const a = this.#perto(p); return a && this.ao.apagar(a); }
     if (this.modo === "corrente") { const a = this.#perto(p); return a && this.ao.corrente(a.id); }
     if (this.modo === "amostra") return this.ao.amostra(p); if (this.modo === "amostraRio") return this.ao.amostraRio(p);
@@ -83,7 +85,7 @@ export class Ferramenta {
   #borda(l) { const b = acharBorda(l); if (!b) ui.notifications.info("Não achei uma borda clara aí; ficou o contorno como você desenhou."); return b ?? l; }
   #lugar(p, r = 16) { return visiveis(dadosDe(canvas.scene).lugares).map(l => ({ l, d: Math.hypot(l.x - p[0], l.y - p[1]) * canvas.stage.scale.x })).filter(x => x.d < r).sort((a, b) => a.d - b.d)[0]?.l; }
   /** O lugar no ponto ou na cabeça do pino, que fica acima dele. */
-  #noPino(p) { return this.#lugar(p) ?? this.#lugar([p[0], p[1] + 24 / canvas.stage.scale.x], 16); }
+  #noPino(p) { const z = canvas.stage.scale.x, seta = visiveis(dadosDe(canvas.scene).lugares).find(l => l.cena && Math.hypot(l.x - p[0], l.y - p[1]) * z < 19); return seta ?? this.#lugar(p) ?? this.#lugar([p[0], p[1] + 24 / canvas.stage.scale.x], 16); }
   /** Gruda num lugar ou num ponto/linha de caminho que já existe (encruzilhada). */
   #gruda(p) {
     const l = this.#lugar(p, 12); if (l) return [l.x, l.y]; const e = 1 / canvas.stage.scale.x; let m = null;
@@ -118,6 +120,7 @@ export class Ferramenta {
     const cor = Number(`0x${(CAMINHOS[this.modo]?.cor ?? TERRENOS[this.ao.op.terreno].cor).slice(1)}`);
     if (this.pontos.length) { const pts = this.ate ? [...this.pontos, this.ate] : this.pontos; if (this.#area && pts.length > 2) l.lineStyle(0).beginFill(cor, 0.35).drawPolygon(pts.flat()).endFill(); if (pts.length > 1) { tracado(l, pts, 6, 0x14110a, e); tracado(l, pts, 3.5, cor, e); } }
     if (this.modo === "escala" && this.de && this.ate) { tracado(l, [this.de, this.ate], 6, 0x14110a, e); tracado(l, [this.de, this.ate], 3, 0xffffff, e); }
+    if (this.modo === "mover" && this.de && this.ate && this.alvo?.l) { const { l: k } = this.alvo; tracado(l, [[k.x, k.y], [k.x + this.ate[0] - this.de[0], k.y + this.ate[1] - this.de[1]]], 3, 0xffffff, e, 6); }
     if (this.modo === "ajustar") { for (const c of dadosDe(canvas.scene).caminhos) for (const [i, q] of c.pts.entries()) if (naVista.ponto(q)) l.lineStyle(1.5 * e, 0x14110a, 1).beginFill(this.alvo?.id === c.id && this.alvo.i === i ? 0x35d0ba : 0xffffff).drawCircle(...q, 4 * e).endFill(); if (this.de && this.ate) l.lineStyle(2 * e, 0x14110a, 1).beginFill(0x35d0ba).drawCircle(...this.ate, 7 * e).endFill(); }
   }
 }

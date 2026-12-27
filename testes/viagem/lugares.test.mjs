@@ -3,3 +3,8 @@ test("casa pelos nomes, com acento e em inglês", () => { const p = [{ id: "a", 
 test("confere o arquivo e avisa", () => { const r = L.conferir({ lugares: [{ nome: "A", tipo: "xx" }, { nome: "a" }, {}, { nome: "B", pos: [2, 0] }] }); assert.equal(r.ok, true); assert.equal(r.lugares.length, 2); assert.equal(r.erros.length, 4); assert.equal(L.conferir({}).ok, false); });
 test("texto vira página, sem deixar passar HTML", () => { const h = L.pagina({ resumo: "Olá", dados: { Povo: "elfos" }, texto: "## Hoje\nVá a [[Sundabar]] e **corra**.\n- um\n- dois\n<script>x</script>", mestre: "segredo", link: "javascript:x" }, { link: n => n === "Sundabar" ? "J.1" : null }); assert.match(h, /<h3>Hoje<\/h3>/); assert.match(h, /@UUID\[J\.1\]\{Sundabar\}/); assert.match(h, /<ul><li>um<\/li><li>dois<\/li><\/ul>/); assert.ok(!h.includes("<script") && !h.includes("javascript:")); assert.match(h, /class="secret"/); });
 test("tipo pelo nome", () => { assert.equal(L.tipoDoNome("Floresta Alta"), "area"); assert.equal(L.tipoDoNome("Cidadela Adbar"), "forte"); assert.equal(L.tipoDoNome("Triboar"), "cidade"); });
+test("passagem: tipo pelo destino, lado do mapa e seta de volta", async () => {
+  const { setaDoLado, OPOSTA, SETAS, tipoDoPino: tipo, conferir: conf } = await import("../../modulos/rotr-sistemas-casa/scripts/viagem/lugares.js");
+  assert.equal(tipo({ nome: "Vale do Vento Gélido", cena: "x" }), "passagem"); assert.deepEqual([setaDoLado(.4, .02), setaDoLado(.98, .5), setaDoLado(.5, .9), setaDoLado(.01, .6)], ["n", "l", "s", "o"]);
+  for (const k of Object.keys(SETAS)) { assert.equal(OPOSTA[OPOSTA[k]], k); assert.equal((SETAS[k][1] + 180) % 360, SETAS[OPOSTA[k]][1]); } assert.equal(conf([{ nome: "A", tipo: "passagem" }]).lugares[0].tipo, undefined);
+});
