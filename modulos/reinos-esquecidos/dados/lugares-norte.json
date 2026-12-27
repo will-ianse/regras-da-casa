@@ -15,7 +15,7 @@
    "dados": {
     "Governo": "Alto Mago Taern Hornblade",
     "População": "cerca de 37 mil",
-    "Raças": "45% humanos, 20% elfos, 15% meio-elfos, 8% anões, 6% halflings, 4% gnomos, 1% meio-orcs, 1% outras (estimativa)",
+    "Raças": "41% humanos, 29% elfos, 12% meio-elfos, 10% anões, 5% halflings, 2% gnomos, 1% outras",
     "Conhecida por": "Ponte da Lua, Cofre dos Sábios, Cavaleiros de Prata"
    },
    "texto": [
@@ -40,7 +40,7 @@
    "dados": {
     "Governo": "Helm Amigo-dos-Anões, mestre da cidade",
     "População": "cerca de 14 mil",
-    "Raças": "62% humanos, 30% anões, 3% halflings, 2% meio-elfos, 2% gnomos, 1% outras (estimativa)",
+    "Raças": "54% humanos, 33% anões, 8% gnomos, 3% halflings, 1% meio-elfos, 1% outras",
     "Conhecida por": "forjas, muralhas e as Forjas do Fogo Eterno"
    },
    "texto": [
@@ -66,7 +66,7 @@
    "dados": {
     "Governo": "conselho de seis anciãos, com Kayl Moorwalker à frente",
     "População": "cerca de 21 mil",
-    "Raças": "60% humanos, 14% meio-elfos, 12% elfos, 7% halflings, 4% anões, 2% gnomos, 1% outras (estimativa)",
+    "Raças": "48% humanos, 21% elfos, 14% meio-elfos, 9% halflings, 7% anões, 1% outras",
     "Conhecida por": "mercado, caravanas e a Torre Brilho da Lua"
    },
    "texto": [
@@ -92,7 +92,7 @@
    "dados": {
     "Governo": "Rei Harbromm",
     "População": "cerca de 20 mil",
-    "Raças": "97% anões, 2% gnomos, 1% outras (estimativa)",
+    "Raças": "84% anões do escudo, 6% anões dourados, 5% humanos, 3% anões urdunnir, 1% gnomos das profundezas, 1% genasi da terra",
     "Conhecida por": "aço, túneis de guerra e nunca ter caído"
    },
    "texto": [
@@ -118,7 +118,7 @@
    "dados": {
     "Governo": "Rei Emerus Warcrown",
     "População": "cerca de 7 mil",
-    "Raças": "96% anões, 2% humanos, 1% gnomos, 1% outras (estimativa)",
+    "Raças": "81% anões do escudo, 6% anões dourados, 5% anões urdunnir, 5% humanos, 2% gnomos das profundezas, 1% outras",
     "Antigo nome orc": "Cidadela das Muitas Flechas"
    },
    "texto": [
@@ -144,7 +144,7 @@
    "dados": {
     "Governo": "Rei Bruenor Martelo de Batalha",
     "População": "cerca de 5 mil",
-    "Raças": "95% anões, 3% gnomos, 1% humanos, 1% outras (estimativa)",
+    "Raças": "89% anões, 7% gnomos das profundezas, 4% outras",
     "Conhecida por": "mitral, a Garganta de Garumn e seus heróis"
    },
    "texto": [
