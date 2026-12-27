@@ -1,0 +1,15 @@
+import test from "node:test"; import assert from "node:assert/strict";
+import { calcular, palpite, nivelPara, repetidas, semAnotar, daPericia } from "../../modulos/regras-casa-combate/scripts/ficha/pericias-regras.js";
+const N = [3, 5, 7, 9, 11, 13, 15, 17, 19], p = (k, grau, auto = 0) => ({ k, nome: k, grau, auto });
+const guerreiro = { nivel: 7, adicionais: 3, int: 1, niveis: N, pericias: [p("ath", 3, 1), p("int", 2, 2), p("acr", 1), p("cra", 1), p("dip", 1), p("occ", 1)] };
+test("treinadas livres, aumentos e o que falta", () => { const c = calcular(guerreiro); assert.deepEqual([c.livres, c.usadas, c.faltamTreinar, c.aumentos, c.gastos, c.faltamAumentar, c.semNivel, c.proximo], [4, 4, 0, 3, 2, 1, 2, 9]); });
+test("treinada a mais gasta aumento; no nível 1 aparece como excesso", () => { const d = { nivel: 1, adicionais: 1, niveis: N, pericias: [p("a", 1), p("b", 1)] }; assert.equal(calcular(d).passou, 1); const e = calcular({ ...d, nivel: 3 }); assert.deepEqual([e.passou, e.gastos, e.faltamAumentar], [0, 1, 0]); });
+test("inteligência negativa não tira perícia", () => assert.equal(calcular({ adicionais: 2, int: -1 }).livres, 2));
+test("palpite respeita Mestre no 7", () => { const r = palpite(guerreiro), c = calcular({ ...guerreiro, registro: r }); assert.equal(c.semNivel, 0); assert.equal(r[7], "ath"); assert.ok(!c.linhas.some(l => l.cedo)); });
+test("registro velho de perícia que desceu deixa de valer", () => { const c = calcular({ ...guerreiro, registro: { 3: "acr", 5: "ath" } }); assert.deepEqual(c.linhas.map(l => l.k), [null, "ath", null]); assert.equal(c.linhas[1].grau, 2); });
+test("avisa Mestre antes do 7", () => { const c = calcular({ ...guerreiro, registro: { 3: "ath", 5: "ath" } }); assert.equal(c.linhas[1].cedo, true); });
+test("onde anotar a que subiu", () => { assert.equal(nivelPara({ ...guerreiro, pericias: guerreiro.pericias.map(x => x.k === "ath" ? p("ath", 2, 1) : x) }, "ath"), 3); assert.equal(nivelPara({ ...guerreiro, registro: { 3: "ath" } }, "ath"), 7); assert.equal(nivelPara(guerreiro, "acr"), null); });
+test("treinada comprada com aumento é anotada", () => { const d = { nivel: 3, adicionais: 1, niveis: N, pericias: [p("a", 1), p("b", 1)] }; assert.equal(nivelPara(d, "b"), 3); const c = calcular({ ...d, registro: { 3: "b" } }); assert.deepEqual([c.linhas[0].k, c.linhas[0].grau, c.semNivel], ["b", 1, 0]); assert.equal(semAnotar({ ...d, registro: { 3: "a" } }).length, 0); });
+test("ladino aumenta todo nível", () => assert.equal(calcular({ nivel: 4, niveis: Array.from({ length: 19 }, (_, i) => i + 2) }).aumentos, 3));
+test("repetidas valem outra à escolha", () => { assert.equal(repetidas([["occultism", "performance"], ["performance"]]), 1); assert.equal(repetidas([["a"], ["b"]]), 0); });
+test("textos que dão perícia", () => { assert.ok(daPericia("<p>You become trained in the skill of your choice.</p>")); assert.ok(daPericia("if you were already trained, you instead become trained in another skill")); assert.ok(!daPericia("You gain a +1 bonus to Athletics.")); });
