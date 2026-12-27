@@ -191,6 +191,7 @@
             {{#each prazo.vagas}}<select data-ajuda-linha="{{../i}}" data-tooltip="Quem ajuda na oficina até o fim encurta o prazo, sem taxa. O contratado cobra diária; o personagem fica ocupado."><option value="" {{#if vazia}}selected{{/if}}>Sem ajudante</option>{{#each opcoes}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>{{/each}}
             {{#if prazo.urgencia}}<select data-urgencia-linha="{{i}}" data-tooltip="Com pressa? O artesão larga o trabalho extra e cobra a parte do lucro que deixa de fazer">{{#each prazo.urgencia}}<option value="{{corte}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>{{/if}}
           </div></details>
+          {{#if prazo.sobram}}<div class="lj-dica">Trabalho curto: esse ajudante não encurta o prazo, então não cobra.</div>{{/if}}
           {{#if prazo.custo}}<div class="lj-dica">ajudantes e urgência: <b>+{{prazo.custo}}</b></div>{{/if}}{{/if}}
         </div>
         {{else}}<p class="lj-vazio">Clique em <i class="fa-solid fa-plus"></i> para pedir.</p>{{/each}}

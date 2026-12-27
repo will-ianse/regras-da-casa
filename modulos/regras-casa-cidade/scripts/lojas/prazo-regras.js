@@ -34,6 +34,13 @@ export function calcularPrazo({ dias, daCasa = 0, deFora = 0, corte = 0, urgenci
     opcoes: Array.from({ length: folga + 1 }, (_, c) => ({ corte: c, dias: comAjuda - c, pct: taxa(c), sel: c === cortado })) };
 }
 
+/** Dos ajudantes contratados, quantos encurtam mesmo o prazo (num trabalho curto o arredondamento come o ganho; esses não cobram). */
+export function contratadosUteis(base, contratados) {
+  let n = Math.min(contratados, base.deFora ?? 0);
+  while (n > 0 && calcularPrazo({ ...base, deFora: base.deFora - contratados + n - 1 }).comAjuda === calcularPrazo(base).comAjuda) n--;
+  return n;
+}
+
 /** Limpa a escolha de ajudantes do pedido: sem repetir personagem e sem passar das vagas. */
 export function limparAjudantes(lista, vagas) {
   const vistos = new Set();

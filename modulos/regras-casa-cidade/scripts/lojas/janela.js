@@ -203,7 +203,7 @@ export class JanelaLoja extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!p) return null;
     const pct = (n) => `${Math.round(n)}%`, pcs = personagensDoGrupo();
     return {
-      dias: p.dias, mudou: p.dias !== p.normal, espera, usado: p.quem.length > 0 || p.corte > 0, temEscolha: p.vagas > 0 || p.folga > 0, normal: p.normal,
+      dias: p.dias, mudou: p.dias !== p.normal, espera, sobram: p.sobram > 0, usado: p.quem.length > 0 || p.corte > 0, temEscolha: p.vagas > 0 || p.folga > 0, normal: p.normal,
       custo: p.taxa + p.salario ? formatarPC(p.taxa + p.salario) : "",
       vagas: Array.from({ length: p.vagas }, (_, k) => ({ k, vazia: !p.quem[k], opcoes: [
         { id: "contratar", nome: `Contratar ajudante (${formatarPC(p.diaria)} por dia)`, sel: p.quem[k] === "contratar" },

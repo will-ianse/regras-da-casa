@@ -13,7 +13,7 @@ import { dadosDeMagia } from "./magias.js";
 import { creditoDe, gastarCredito, criarCarta } from "./compras.js";
 import { negociacaoDeHoje } from "./negociacao.js";
 import { podeLevar, criarParaLevar } from "./levar.js";
-import { calcularPrazo, diariaDoNivel, limparAjudantes, urgenciaDaLoja, vagasDaOficina } from "./prazo-regras.js";
+import { calcularPrazo, contratadosUteis, diariaDoNivel, limparAjudantes, urgenciaDaLoja, vagasDaOficina } from "./prazo-regras.js";
 import { apiForja } from "./forja.js";
 import { extraMaterialPC, planoDoPedido, textoPlano, textoFalta, consumirDoJogador, aplicarMaterialNoItem, nomeDoMaterial, docDaEntrada, aceitaMaterial, infoMaterial } from "./material.js";
 
@@ -95,12 +95,12 @@ export async function prazosDoPedido(cat, linhas) {
     for (const o of juntos) valor += (await precoEntrada(o.e, o.x)) * (o.x.qtd || 1);
     const { dias } = await diasDeOficina(cat, e, { ...l, qtd: unidades }, juntos.reduce((s, o) => s + (o.e.dias ?? 0), 0));
     const vagas = vagasDaOficina(art), quem = limparAjudantes(l.ajudantes, vagas).filter(a => a === "contratar" || game.actors.get(a));
-    const p = calcularPrazo({ dias, daCasa: art?.usar ? Number(art.ajudantes) || 0 : 0, deFora: quem.length, corte: l.corte, urgencia: urgenciaDaLoja(cat.urgencia),
-      porAjudante: R.porAjudante, limite: R.limiteGrupo, extra: R.janela });
-    const contratados = quem.filter(a => a === "contratar").length;
+    const base = { dias, daCasa: art?.usar ? Number(art.ajudantes) || 0 : 0, deFora: quem.length, corte: l.corte, urgencia: urgenciaDaLoja(cat.urgencia),
+      porAjudante: R.porAjudante, limite: R.limiteGrupo, extra: R.janela }, p = calcularPrazo(base);
+    const pedidos = quem.filter(a => a === "contratar").length, contratados = contratadosUteis(base, pedidos);
     const nivel = e.item ? (await resolverItem(e.item))?.nivel ?? art?.nivel : art?.nivel;
     const diaria = Number(art?.diaria) > 0 ? Math.round(Number(art.diaria) * 100) : diariaDoNivel(nivel);
-    saida[i] = { ...p, valor, vagas, quem, contratados, diaria, nomes: quem.filter(a => a !== "contratar").map(a => game.actors.get(a).name),
+    saida[i] = { ...p, valor, vagas, quem, contratados, sobram: pedidos - contratados, diaria, nomes: quem.filter(a => a !== "contratar").map(a => game.actors.get(a).name),
       taxa: Math.round(valor * p.pct / 100), salario: contratados * diaria * p.dias };
   }
   return saida;
