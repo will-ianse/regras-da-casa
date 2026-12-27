@@ -18,7 +18,7 @@ export const testar = (n) => caiHoje(cfg("viagemImprevistos"), n);
 export function rolarDia({ terreno, caminho }) { const cd = cdDe(terreno, caminho, cfg("viagemPerigo")), d20 = d(20); return { cd, d20, n: quantos(d20, cd), tipo: tipoDoDado(d(10)) }; }
 
 class Imprevistos extends ApplicationV2 {
-  static DEFAULT_OPTIONS = { id: "rotr-imprevistos", classes: ["rotr-imprevistos"], position: { width: 640, height: "auto" }, window: { title: "Imprevistos de estrada", icon: "fa-solid fa-road-barrier", resizable: true } };
+  static DEFAULT_OPTIONS = { id: "rotr-imprevistos", classes: ["rotr-imprevistos"], position: { width: 740, height: "auto" }, window: { title: "Imprevistos de estrada", icon: "fa-solid fa-road-barrier", resizable: true } };
   /** onde: { terreno, caminho, clima, dia }; teste: o que já foi rolado, ou null (o Mestre pediu). */
   constructor(onde, teste) { super(); this.onde = { terreno: "planicie", caminho: "fora", ...onde }; this.teste = teste; this.tipo = teste?.tipo ?? tipoDoDado(d(10)); this.qual = null; }
   async sortear() { this.l = opcoes(await lista(), { ...this.onde, tempo: tempoDe(this.onde.clima) }, this.tipo, { evitar: vistos, dado: CONFIG.Dice.randomUniform }); for (const x of this.l) vistos.push(x.id); vistos.splice(0, Math.max(0, vistos.length - 24)); this.qual = null; }
