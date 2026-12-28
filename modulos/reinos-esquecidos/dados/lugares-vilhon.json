@@ -1,0 +1,1139 @@
+{
+ "tipo": "rotr-lugares",
+ "versao": 1,
+ "mapa": "Faerûn, Turmish e Vilhon",
+ "lugares": [
+  {
+   "nome": "Orla de Vilhon",
+   "outros": [
+    "The Vilhon Reach",
+    "Vilhon Reach",
+    "Vilhon",
+    "Braço de Vilhon"
+   ],
+   "tipo": "area",
+   "regiao": "Mar das Estrelas Cadentes",
+   "link": "https://forgottenrealms.fandom.com/wiki/The_Vilhon_Reach",
+   "pos": [
+    0.5447,
+    0.4731
+   ],
+   "resumo": "Braço de mar quente e fundo, com gente demais nas duas margens e nenhuma paciência com magos.",
+   "dados": {
+    "Moradores": "humanos quase todos, que emigram por falta de espaço",
+    "Costume": "mago discreto vive mais",
+    "Clima": "verão de derreter e inverno de chuva"
+   },
+   "texto": [
+    "Daqui saiu metade de Faerûn. A terra é tão boa que sempre nasce mais gente do que a colheita alimenta, e o que sobra vira colono, mercador ou soldado de aluguel. A Sembia começou assim, e a Vastidão também.",
+    "Em 902, magos de [[Arrabar]] e de [[Hlath]] quiseram encurtar uma guerra e soltaram uma **praga**. Dois terços do vale do Nun morreram. Desde então, quem faz um truque com fogo na praça vê a praça esvaziar, e depois encher de novo, com paus.",
+    "Os druidas do **Enclave Esmeralda**, na ilha de [[Sapra]], dizem às cidades quanto podem crescer. As cidades reclamam e obedecem."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- No fundo do braço há doze cidades de um império afundado de uma vez por um feitiço élfico. Em maré muito baixa aparece uma torre, e nela uma luz.",
+    "- Alguém está comprando roupas velhas de casas onde houve peste."
+   ]
+  },
+  {
+   "nome": "Alaghon",
+   "outros": [
+    "Alaghôn"
+   ],
+   "tipo": "capital",
+   "regiao": "Turmish",
+   "link": "https://forgottenrealms.fandom.com/wiki/Alagh%C3%B4n",
+   "resumo": "Cidade toda de pedra, com paredes dentro das paredes e crianças que nunca perdem no esconde-esconde.",
+   "dados": {
+    "Governo": "o Conselho Livre, eleito, um voto por morador",
+    "População": "cerca de 89 mil",
+    "Raças": "78% humanos, 9% anões, 5% halflings, 3% elfos, 2% gnomos, 1% meio-elfos, 1% meio-orcs, 1% outras (média da região)",
+    "Conhecida por": "o porto, as armaduras enfeitadas e as barbas quadradas"
+   },
+   "texto": [
+    "Pegou fogo inteira em 352, e a lei proibiu casa de madeira. Os prédios foram crescendo uns por cima dos outros, e entre a fachada nova e a parede velha ficaram milhares de **vãos**. Cabem neles uma criança, um gato, um contrabandista.",
+    "Aqui todo mundo vota: rico, pobre, anão, meio-orc. O orador do conselho tem poucos deveres e muita gente explicando quais são.",
+    "Um mercador turmita apara a barba em esquadro. Quando se diz que um serviço ficou quadrado como a barba dele, é o maior elogio que há. E quem visita uma casa leva um prato de comida. De preferência, caramujo."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Embaixo do palácio mora uma rainha lich de Unther, que se instalou no tempo em que um dragão azul governava disfarçado. O dragão morreu. O contrato dela, não.",
+    "- Os sacerdotes de Eldath guardavam um morto-vivo terrível, Borran Klosk, embaixo de um templo. Ele já saiu uma vez. Ninguém conferiu se voltou inteiro.",
+    "- Uma cantora meio-elfa, a Ave Canora, lota os teatros. A cada noite some alguém da plateia."
+   ]
+  },
+  {
+   "nome": "Clareira Gilden",
+   "outros": [
+    "Gildenglade"
+   ],
+   "tipo": "cidade",
+   "regiao": "Turmish",
+   "link": "https://forgottenrealms.fandom.com/wiki/Gildenglade",
+   "resumo": "Elfos em cima, cortando madeira com licença; anões embaixo, cavando ouro sem pedir.",
+   "dados": {
+    "Governo": "os elfos, com anões e meio-elfos no conselho",
+    "População": "cerca de 48 mil",
+    "Raças": "35% elfos, 30% anões, 20% meio-elfos, 10% halflings, 5% humanos (estimativa)",
+    "Conhecida por": "madeira bem trabalhada e veios de ouro muito puro"
+   },
+   "texto": [
+    "Prova que elfo e anão conseguem morar juntos, desde que em andares diferentes. Os elfos cuidam da mata e tratam com os druidas do Enclave, que gostam mais deste povo que de qualquer outro da região. Os anões seguem os **veios de ouro** por baixo das casas, e avisam antes de passar pela sala de alguém.",
+    "Os meio-elfos fazem quase todo o corte da lenha e são tratados como iguais, o que, para muitos deles, é a primeira vez.",
+    "De vez em quando a montanha de trás solta fumaça. É o [[Monte Kolimnis]]. Há uma década ele quase acabou com tudo e mudou de ideia."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um veio de ouro sobe por dentro de um carvalho vivo. Os anões e os elfos ainda não contaram um ao outro.",
+    "- Os troncos cortados na lua nova amanhecem virados para a montanha."
+   ]
+  },
+  {
+   "nome": "Nonthal",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Turmish",
+   "link": "https://forgottenrealms.fandom.com/wiki/Nonthal",
+   "resumo": "Cheira a curtume, a gado e a segredo de mago.",
+   "dados": {
+    "Governo": "um conselho eleito",
+    "População": "cerca de 13 mil",
+    "Raças": "78% humanos, 9% anões, 5% halflings, 3% elfos, 2% gnomos, 1% meio-elfos, 1% meio-orcs, 1% outras (média da região)",
+    "Conhecida por": "matadouros, couro e a casa de um homem que não queria visita"
+   },
+   "texto": [
+    "O visitante chega, respira e entende por que as estalagens daqui queimam ervas. O gado de meia Turmish acaba nesta cidade.",
+    "O nome é de um **mago**, Nonthal, que se instalou atrás de uma estalagem há mais de cem anos, encheu o quintal de placas mandando não incomodar e desapareceu. Quando deram o homem por morto, reviraram a casa e acharam o caminho para uma ruína, o **Refúgio de Nonthal**, que teria portais para muito longe. A cidade vive bem dos curiosos. Vende mapas. Vende placas."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- As placas do quintal mudaram esta semana. Uma diz \"obrigado pela paciência, volto já\".",
+    "- Um boi entrou por um portal e voltou magro, com um chocalho de Kara-Tur."
+   ]
+  },
+  {
+   "nome": "Xorhun",
+   "outros": [
+    "Corellon's Cradle"
+   ],
+   "tipo": "cidade",
+   "regiao": "Turmish",
+   "link": "https://forgottenrealms.fandom.com/wiki/Corellon%27s_Cradle",
+   "resumo": "Cidade-jardim onde nascem mais elfos e gnomos do que em qualquer outro lugar.",
+   "dados": {
+    "Governo": "um conselho de elfos e gnomos",
+    "População": "cerca de 10 mil",
+    "Raças": "50% elfos, 28% gnomos, 15% humanos, 4% halflings, 3% anões (estimativa)",
+    "Conhecida por": "a quantidade de crianças e a boa vontade com quem não é humano"
+   },
+   "texto": [
+    "Os moradores a chamam de **Berço de Corellon**. Um casal de elfos espera às vezes um século por um filho. Depois de uns cinco anos morando em Xorhun, espera bem menos. Com os gnomos acontece o mesmo. Ninguém sabe o motivo, e todos têm um palpite.",
+    "Fica na beira do vale, a meio caminho entre [[Alaghon]] e [[Hlondeth]], e recebe caravana o ano todo. É a única cidade élfica onde se precisa olhar para baixo ao andar."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um grupo de elfos que odeia humanos quer a cidade só para os seus. Escreve cartas gentis.",
+    "- As crianças nascidas aqui têm todas o mesmo amigo imaginário."
+   ]
+  },
+  {
+   "nome": "Covil da Maça-Estela",
+   "outros": [
+    "Morningstar Hollows"
+   ],
+   "tipo": "ruina",
+   "regiao": "Turmish",
+   "link": "https://forgottenrealms.fandom.com/wiki/Morningstar_Hollows",
+   "resumo": "Cidadezinha que afundou no brejo por causa de uma vitória.",
+   "dados": {
+    "Estado": "abandonada, meio debaixo d'água",
+    "Moradores": "umas três dúzias de homens-lagarto"
+   },
+   "texto": [
+    "Em 1150 um exército de mortos subia o vale para tomar [[Alaghon]]. Os druidas fizeram o rio **Alaoreum** transbordar, e o exército foi embora com a correnteza. O rio gostou da ideia. Voltou a subir tantas vezes que os moradores desistiram e se mudaram.",
+    "Ficaram os telhados, o sino e uma família grande de **homens-lagarto**, que pesca pela janela da antiga prefeitura e não incomoda quem não incomoda."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Com a seca, o lodo racha, e embaixo dele aparecem capacetes. Ainda ocupados.",
+    "- Os homens-lagarto tocam o sino em certas noites. É para avisar que algo passou, e em que direção."
+   ]
+  },
+  {
+   "nome": "Fenda da Presa de Ferro",
+   "outros": [
+    "Ironfang Deep"
+   ],
+   "tipo": "forte",
+   "regiao": "[[Montanhas do Alaoreum]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Ironfang_Deep",
+   "resumo": "Reino anão de porta estreita que faz metade das armaduras de Turmish.",
+   "dados": {
+    "Governo": "os chefes dos clãs",
+    "Conhecida por": "ferro excelente, gemas e ouro"
+   },
+   "texto": [
+    "O ferro de Turmish vem quase todo daqui. Os **anões** vendem o minério, criticam o que os humanos fazem com ele e compram de volta as armaduras mais bonitas, para mostrar aos filhos como não se deve gastar metal.",
+    "Em 1150 desceram a serra para ajudar os druidas contra os mortos. Ainda cantam sobre isso. A canção tem quarenta estrofes, e trinta são sobre a caminhada."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A galeria mais funda ficou quente demais. Vai na direção do vulcão, e alguém cava do outro lado.",
+    "- Um machado novo saiu da forja já com sangue seco e um nome gravado: o do ferreiro."
+   ]
+  },
+  {
+   "nome": "Montanhas do Alaoreum",
+   "outros": [
+    "Mountains of the Alaoreum",
+    "Alaoreum"
+   ],
+   "tipo": "area",
+   "regiao": "Turmish",
+   "link": "https://forgottenrealms.fandom.com/wiki/Mountains_of_the_Alaoreum",
+   "pos": [
+    0.53,
+    0.3869
+   ],
+   "resumo": "Ponta norte da grande serra, com anões de um lado e adoradores de vulcão do outro.",
+   "dados": {
+    "Moradores": "anões, gigantes amigos dos viajantes, sacerdotes de Talos",
+    "Perigo": "o Monte Andrus"
+   },
+   "texto": [
+    "O **Passo da Árvore Caída** separa estes picos do resto das [[Montanhas de Orsraun]]. O vulcão, o **Monte Andrus**, dorme de olho entreaberto, e os devotos de Talos, deus das tempestades, sobem até lá para rezar por estrago.",
+    "Perto da [[Floresta Gulthmere]] vive uma família de gigantes que acompanha viajantes perdidos até a estrada. Assusta um pouco no começo."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Alguma coisa mora no coração do Andrus e responde às preces. Os sacerdotes acham que é Talos. Ela não corrigiu.",
+    "- A gigante mais nova quer conhecer o mar e precisa de quem a esconda no caminho."
+   ]
+  },
+  {
+   "nome": "Montanhas de Orsraun",
+   "outros": [
+    "Orsraun Mountains",
+    "Orsraun"
+   ],
+   "tipo": "area",
+   "regiao": "Oeste de Turmish",
+   "link": "https://forgottenrealms.fandom.com/wiki/Orsraun_Mountains",
+   "pos": [
+    0.5062,
+    0.4159
+   ],
+   "resumo": "A serra mais alta ao sul da Espinha do Mundo, e quase toda de quem morde.",
+   "dados": {
+    "Moradores": "kobolds, orcs, goblins e dragões vermelhos",
+    "Conhecida por": "o mármore verde de [[Hlondeth]]"
+   },
+   "texto": [
+    "Nenhuma cidade tentou de verdade ficar com ela. Os orcs descem de tempos em tempos, as companhias de mercenários de Turmish os mandam de volta, e os dois lados chamam isso de estação.",
+    "Os pedreiros de Hlondeth entram pelo sul e cortam o mármore com pressa e guarda. O bloco sai com um nome de cobra riscado, para dar sorte."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dragão vermelho contratou um pedreiro para fazer a estátua dele. Gostou, e quer uma maior, no meio da estrada.",
+    "- Os kobolds têm uma lenda sobre o ano em que quase tomaram Hlondeth. Na versão deles, foi por engano."
+   ]
+  },
+  {
+   "nome": "Montanhas Aphrunn",
+   "outros": [
+    "Aphrunn Mountains",
+    "Aphrunns"
+   ],
+   "tipo": "area",
+   "regiao": "Turmish",
+   "link": "https://forgottenrealms.fandom.com/wiki/Aphrunn_Mountains",
+   "pos": [
+    0.5678,
+    0.4256
+   ],
+   "resumo": "Muro de pedra que Turmish não precisou construir.",
+   "dados": {
+    "Moradores": "anões, salamandras-anãs perto do fogo",
+    "Conhecidas por": "separar Turmish dos vizinhos"
+   },
+   "texto": [
+    "De um lado ficam os trigais; do outro, o mar e as cidades que gostam de guerra. Os turmitas olham para as montanhas de manhã com a gratidão de quem dorme atrás de uma porta grossa.",
+    "Os caminhos de cima são de pastor. Os de baixo são quentes, e quem os fez tem escamas e não usa lampião."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um pastor vende lã que não queima. Não diz do que é o rebanho.",
+    "- Uma trilha antiga atravessa a serra em um dia. Um general de Chondath acaba de descobrir isso."
+   ]
+  },
+  {
+   "nome": "Monte Kolimnis",
+   "outros": [
+    "Mount Kolimnis",
+    "Eversmoke",
+    "Fumaça Eterna"
+   ],
+   "tipo": "local",
+   "regiao": "[[Montanhas Aphrunn]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Mount_Kolimnis",
+   "pos": [
+    0.5812,
+    0.4137
+   ],
+   "resumo": "Vulcão que solta fumaça sem parar e, até agora, só fumaça.",
+   "dados": {
+    "Apelido": "Fumaça Eterna",
+    "Perigo": "o dia em que ela parar"
+   },
+   "texto": [
+    "Os marinheiros se guiam por ele. A coluna cinzenta se vê do meio do mar, de dia, e à noite tem uma brasa no pé.",
+    "Há pouco mais de dez anos roncou por uma dezena inteira, e a [[Clareira Gilden]] fez as malas. Depois sossegou. Os druidas foram agradecer. Não disseram a quem."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A erupção não parou sozinha. Alguém prometeu alguma coisa em troca, com prazo de doze anos.",
+    "- Ontem a fumaça parou por uma hora. Os pássaros pararam junto."
+   ]
+  },
+  {
+   "nome": "Hlondeth",
+   "outros": [
+    "City of Serpents",
+    "Cidade das Serpentes"
+   ],
+   "tipo": "porto",
+   "regiao": "Orla de Vilhon",
+   "link": "https://forgottenrealms.fandom.com/wiki/City_of_Serpents",
+   "resumo": "Metrópole de mármore verde, governada por uma senhora que não tem pernas.",
+   "dados": {
+    "Governo": "Dediana Extaminos, metade mulher e metade serpente",
+    "População": "cerca de 45 mil",
+    "Raças": "95% humanos, 2% anões, 1% elfos, 1% homens-lagarto, 1% outras (média da região)",
+    "Conhecida por": "o mármore verde, as esculturas de cobra e a estrada para o oeste"
+   },
+   "texto": [
+    "Em 27, os kobolds desceram da serra e quase tomaram a cidade. Um nobre recluso, **Shevron Extaminos**, abriu os portões da mansão e saiu à frente de um rio de cobras. Morreu na luta, e a família dele governa desde então.",
+    "Com o tempo os Extaminos foram ficando parecidos com as salvadoras. Hoje isso nem se disfarça mais. A senhora Dediana desliza até a sala de audiências, ouve todos com calma e quase nunca pisca.",
+    "A cidade dá lucro, os impostos são justos, e as serpentes de mármore em cada esquina são lindas. O viajante só não deve perguntar quais são de mármore."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Em 1373 uma doença vai atacar só os humanos da cidade. Hoje alguém está testando a dose.",
+    "- Dmetiro, filho de Dediana, corteja a filha do barão de [[Ormpetarr]]. Nem a moça nem o pai querem, e nenhum dos dois pode dizer.",
+    "- Um culto a dragões tem um covil debaixo da cidade há quatro séculos. As cobras o deixam em paz, o que intriga até o culto."
+   ]
+  },
+  {
+   "nome": "Sapra",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Ilha de Ilighon",
+   "link": "https://forgottenrealms.fandom.com/wiki/Sapra",
+   "resumo": "Refúgio apertado numa ilha de druidas, sem permissão para crescer nem um palmo.",
+   "dados": {
+    "Governo": "conselho de seis anciãos, com o ferreiro Thomas Flagceairn à frente",
+    "População": "cerca de 3.200",
+    "Raças": "95% humanos, 2% anões, 1% elfos, 1% homens-lagarto, 1% outras (média da região)",
+    "Conhecida por": "o Enclave Esmeralda, na mesma ilha"
+   },
+   "texto": [
+    "Quem foge de mago vem para cá. Os druidas do **Enclave Esmeralda** cederam um pedaço de chão medido, com marcos nos cantos, e disseram que era aquele. A cidade encheu, e agora cresce para cima, para o lado de dentro e para o convés dos barcos.",
+    "O resto da ilha é do Enclave. São druidas, patrulheiros e gente de todo ofício que concorda numa coisa: o mundo dos homens deve andar num passo que a natureza aguente. Não são bons nem maus. São pontuais.",
+    "Em 724 dois magos poderosos atacaram a ilha. As magias deles não funcionaram. As dos druidas, sim."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos marcos amanheceu dois passos mais para fora. Os druidas querem saber quem foi. Os marcos pesam uma tonelada.",
+    "- Uma moradora antiga, que todos adoram, é maga. Está cansada de esconder."
+   ]
+  },
+  {
+   "nome": "Olhos de Silvanus",
+   "outros": [
+    "Eyes of Silvanus",
+    "Ilighon",
+    "Ixinos",
+    "Wavecrest",
+    "Crista da Onda"
+   ],
+   "tipo": "area",
+   "regiao": "Boca do Vilhon",
+   "link": "https://forgottenrealms.fandom.com/wiki/Eyes_of_Silvanus",
+   "pos": [
+    0.6201,
+    0.3771
+   ],
+   "resumo": "Ilhas na entrada do Vilhon onde a bússola enlouquece e o recife espera.",
+   "dados": {
+    "Perigo": "recifes em volta de todas e bússola que não funciona",
+    "Moradores": "druidas a oeste, monstros a leste"
+   },
+   "texto": [
+    "A de oeste, **Ilighon**, é do Enclave Esmeralda e tem a cidadezinha de [[Sapra]]. A de leste, a **Crista da Onda**, é mata fechada onde ninguém mora de propósito. Entre elas há um só caminho seguro, o Estreito de Silvanus, que se faz de dia, devagar, jogando o prumo.",
+    "A agulha da bússola gira à toa. Dizem que é natural. Os pilotos daqui olham para a água e cobram caro por isso."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Certa noite por ano as agulhas param, todas, apontando o mesmo ponto no fundo.",
+    "- Um navio afundado na Crista da Onda está sendo consertado. Por macacos."
+   ]
+  },
+  {
+   "nome": "Assam",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "[[Planícies Brilhantes]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Assam",
+   "resumo": "Cidade sem muro, com dois donos e um prefeito que nunca dorme de lado.",
+   "dados": {
+    "Governo": "o prefeito Honlinar Tempest, em nome de Lheshayl e Ormath",
+    "População": "cerca de 6.500",
+    "Raças": "95% humanos, 2% anões, 1% elfos, 1% homens-lagarto, 1% outras (média da região)",
+    "Conhecida por": "o vau, as caravanas e o gado acampado em volta"
+   },
+   "texto": [
+    "Fica no vau do Rio Molhado, no ponto em que toda caravana para. As duas cidades do sul brigariam por ela, então ficaram com metade cada uma. **Honlinar** agrada às duas, o que é trabalho de equilibrista, e resolve qualquer coisa que atrapalhe o comércio antes que ela tenha nome.",
+    "Visto de longe, o acampamento em volta parece um cerco. É só dia de feira, dizem os moradores, e todo dia é."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Ao sul do rio, algo ataca os pastores à noite. As duas cidades querem descobrir. Sozinhas, e primeiro.",
+    "- Os dois donos mandaram, no mesmo dia, ordens para o prefeito. São iguais, e isso nunca aconteceu."
+   ]
+  },
+  {
+   "nome": "Lheshayl",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "[[Planícies Brilhantes]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Lheshayl",
+   "resumo": "Os melhores cavaleiros do Vilhon e, segundo eles, de qualquer outro lugar.",
+   "dados": {
+    "Governo": "o chefe Entawanata",
+    "População": "cerca de 7.200",
+    "Raças": "95% humanos, 2% anões, 1% elfos, 1% homens-lagarto, 1% outras (média da região)",
+    "Conhecida por": "cavalos, mais e melhores que os das vizinhas juntas"
+   },
+   "texto": [
+    "Aqui se aprende a montar antes de aprender a discutir. O **chefe** vem de uma longa fila de chefes e julga um visitante primeiro pelo cavalo, depois pela maneira de tratá-lo, e depois, se der tempo, pela conversa.",
+    "Com [[Ormath]] a relação é de primos: juntos mandam em [[Assam]], e nenhum deixaria o outro mandar sozinho."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O potro mais rápido da história nasceu ontem. Fala. Só o tratador sabe, e o potro pediu segredo.",
+    "- Um chefe centauro propõe uma corrida. O prêmio é a planície do norte."
+   ]
+  },
+  {
+   "nome": "Ormath",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "[[Planícies Brilhantes]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Ormath",
+   "resumo": "Cidade que pega em armas primeiro e pergunta o que foi que disseram depois.",
+   "dados": {
+    "Governo": "Lorde Quwen, guerreiro enorme",
+    "População": "cerca de 6.500",
+    "Raças": "95% humanos, 2% anões, 1% elfos, 1% homens-lagarto, 1% outras (média da região)",
+    "Conhecida por": "a encruzilhada das estradas e o pavio curto"
+   },
+   "texto": [
+    "**Quwen** patrulha a estrada em pessoa, e os bandidos preferem ser pegos por qualquer outro. A cidade vigia o cruzamento da rota de [[Hlondeth]] com a do norte. A rota se chama Loucura do Lanceiro. Não se conta a história a quem está de passagem, por causa das lanças.",
+    "Os moradores são orgulhosos, leais e se ofendem com facilidade e com método. Há uma lista."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Quwen recebeu notícias de homens-lagarto hostis nas [[Florestas Úmidas]]. Os homens-lagarto receberam notícias dele.",
+    "- Alguém escreveu um insulto novo no portão. É tão bom que ninguém tem coragem de apagar."
+   ]
+  },
+  {
+   "nome": "Planícies Brilhantes",
+   "outros": [
+    "Shining Plains"
+   ],
+   "tipo": "area",
+   "regiao": "Orla de Vilhon",
+   "link": "https://forgottenrealms.fandom.com/wiki/Shining_Plains",
+   "pos": [
+    0.43,
+    0.4387
+   ],
+   "resumo": "Mar de capim seco que treme no calor como água.",
+   "dados": {
+    "Moradores": "cavaleiros humanos, centauros e wemics, meio homens, meio leões",
+    "Perigo": "sede, fogo e chegar sem ser convidado"
+   },
+   "texto": [
+    "De longe parece um lago, e muito viajante já apressou o passo por causa dele. É ar quente. O brilho dura quase o ano todo.",
+    "Os **wemics** da tribo Tenpaw são os mais conhecidos: caçam em bando, contam histórias muito bem e consideram falta de educação passar por perto sem dizer nada."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma vez por geração a miragem é um lago de verdade, com barcos. O último que embarcou mandou lembranças.",
+    "- Um leãozinho wemic foi vendido em [[Nimpeth]]. A tribo inteira está a caminho, em silêncio."
+   ]
+  },
+  {
+   "nome": "Florestas Úmidas",
+   "outros": [
+    "Wetwoods",
+    "Wet Woods"
+   ],
+   "tipo": "area",
+   "regiao": "[[Planícies Brilhantes]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Wetwoods",
+   "pos": [
+    0.4678,
+    0.4375
+   ],
+   "resumo": "Charco comprido, sempre com névoa, de onde às vezes sai um bandido e às vezes um pedido de desculpas.",
+   "dados": {
+    "Moradores": "homens-lagarto, halflings e outros que não querem ser achados",
+    "Perigo": "bandidos e buracos"
+   },
+   "texto": [
+    "Dentro da névoa há aldeias inteiras. Vivem de pesca, criam patos e não têm opinião nenhuma sobre os reis do Vilhon. Se alguém pergunta o caminho, elas o ensinam direitinho, para fora."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um halfling cobra pedágio numa ponte. A ponte muda de lugar, e ele também não sabe como.",
+    "- A névoa recuou meia légua, e uma aldeia ficou à vista. Está apavorada."
+   ]
+  },
+  {
+   "nome": "Surkh",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "[[Lago Profundo]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Surkh",
+   "resumo": "Cidade de homens-lagarto onde o crime grave termina na mesa do rei.",
+   "dados": {
+    "Governo": "o rei Griss'tok, que só fala dracônico",
+    "População": "cerca de 9.800",
+    "Raças": "100% homens-lagarto",
+    "Conhecida por": "a arena, a pesca e a pena de morte com molho"
+   },
+   "texto": [
+    "São quase dez mil, todos **homens-lagarto**, e o que querem é pescar em paz. Dão-se bem com os druidas do Enclave, com [[Nimpeth]] e com [[Lheshayl]].",
+    "Os outros povos têm medo da cidade, por um motivo só: o condenado por crime sério é executado e servido ao rei. Os moradores acham um costume prático. Também não veem graça em desperdiçar peixe.",
+    "Gladiador ganha mais aqui que em [[Reth]]. O contrato explica por quê, na última linha."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma tartaruga-dragão antiga vive no lago, e morrer na boca dela é honra. Este ano ela recusou três candidatos.",
+    "- Um cozinheiro humano foi contratado pelo rei e escreve para a família pedindo receitas. E ajuda."
+   ]
+  },
+  {
+   "nome": "Lago Profundo",
+   "outros": [
+    "Deepwash"
+   ],
+   "tipo": "area",
+   "regiao": "Orla de Vilhon",
+   "link": "https://forgottenrealms.fandom.com/wiki/Deepwash",
+   "pos": [
+    0.4431,
+    0.4892
+   ],
+   "resumo": "O maior lago de água doce da região, claro até onde a vista alcança, e a vista não alcança a tartaruga.",
+   "dados": {
+    "Moradores": "peixe à vontade, homens-lagarto na margem norte e uma tartaruga-dragão no fundo",
+    "Saída": "o Rio Manto do Inverno"
+   },
+   "texto": [
+    "Desce gelado das duas serras vizinhas. Pesca-se de sobra perto das margens. No meio, ninguém joga rede desde que uma foi devolvida, dobrada."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A tartaruga-dragão está de mudança. Quer descer o rio, e há três cidades no caminho.",
+    "- Um barco parado no meio do lago acende a lanterna toda noite. Fica exatamente em cima de onde ela dorme."
+   ]
+  },
+  {
+   "nome": "Montanhas da Asa Profunda",
+   "outros": [
+    "Deepwing Mountains"
+   ],
+   "tipo": "area",
+   "regiao": "Orla de Vilhon",
+   "link": "https://forgottenrealms.fandom.com/wiki/Deepwing_Mountains",
+   "pos": [
+    0.4724,
+    0.472
+   ],
+   "resumo": "Serra onde o perigo vem de cima e faz sombra.",
+   "dados": {
+    "Moradores": "grifos, hipogrifos, mantícoras, wyverns e dragões vermelhos",
+    "Conhecidas por": "não dar para dormir ao relento"
+   },
+   "texto": [
+    "Tudo o que voa e come carne parece ter escolhido os mesmos picos. Os tropeiros de [[Ormath]] passam ao pé dela com um espelho amarrado no chapéu, para ver atrás e acima.",
+    "Há quem suba para roubar ovos de grifo. Pagam uma fortuna por um. A família do ladrão costuma receber."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um criador de [[Lheshayl]] cruzou grifo com cavalo, deu certo, e a mãe veio visitar.",
+    "- Os dragões foram embora todos no mesmo dia, e os outros bichos também parecem estar arrumando as coisas."
+   ]
+  },
+  {
+   "nome": "Montanhas Lascadas",
+   "outros": [
+    "Cloven Mountains"
+   ],
+   "tipo": "area",
+   "regiao": "Orla de Vilhon",
+   "link": "https://forgottenrealms.fandom.com/wiki/Cloven_Mountains",
+   "pos": [
+    0.4678,
+    0.5156
+   ],
+   "resumo": "Serra partida ao meio por um rio, com goblins dos dois lados gritando um com o outro.",
+   "dados": {
+    "Moradores": "tribos de goblins, orcs e bugbears em guerra entre si",
+    "Perigo": "um grande felino que ninguém viu direito"
+   },
+   "texto": [
+    "O **Rio Manto do Inverno** abriu um corte largo, reto como de machado, e deu nome às montanhas. As tribos brigam por cima dele há tanto tempo que já se cumprimentam.",
+    "Uma **fera** parecida com gato, e muito maior, caça nos vales altos. Prefere goblin. Não é exigente."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- As tribos fizeram uma trégua para caçar a fera e precisam de um chefe que não seja de nenhuma delas.",
+    "- A fera tem coleira."
+   ]
+  },
+  {
+   "nome": "Nimpeth",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Orla de Vilhon",
+   "link": "https://forgottenrealms.fandom.com/wiki/Nimpeth",
+   "resumo": "Vinho excelente, enguia da moda e o maior mercado de escravos da região.",
+   "dados": {
+    "Governo": "Lorde Woren, mago, dono do maior vinhedo e do maior mercado",
+    "População": "cerca de 12 mil",
+    "Raças": "95% humanos, 2% anões, 1% elfos, 1% homens-lagarto, 1% outras (média da região)",
+    "Conhecida por": "vinho, mercenários e a venda de gente"
+   },
+   "texto": [
+    "Os vinhedos estão entre os melhores de Faerûn, e a cidade foi fundada para vender pessoas. O morador vê o visitante torcer o nariz para uma coisa enquanto estende a taça para a outra, e sorri.",
+    "É bom não falar mal da cidade em voz alta. Aqui se desafia para duelo por menos, e quem mais aceita desafio é quem vive disso. De [[Arrabar]], então, melhor nem dizer que se vem."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O prato da moda é enguia do rio, e dentro delas têm aparecido ouro, gemas e anéis. Ninguém sabe de onde vêm. Um dos anéis tinha dedo.",
+    "- Uma vinhateira esconde fugitivos em barris e precisa mandar dezoito para fora até a próxima lua."
+   ]
+  },
+  {
+   "nome": "Arrabar",
+   "outros": [],
+   "tipo": "capital",
+   "regiao": "Chondath",
+   "link": "https://forgottenrealms.fandom.com/wiki/Arrabar",
+   "resumo": "Capital limpa e dourada de um império que já acabou, com um senhor que discorda.",
+   "dados": {
+    "Governo": "Eles Wianar, mago, o Senhor Brilhante de Arrabar",
+    "População": "cerca de 61 mil",
+    "Raças": "96% humanos, 2% elfos, 1% anões, 1% outras (média da região)",
+    "Conhecida por": "o palácio do Generon, exércitos particulares e o fim de duas estradas"
+   },
+   "texto": [
+    "O **Generon** tem uma cúpula de ouro e prata e, em volta, quartéis. Ao longo das muralhas, cada família nobre tem sua casa e seu próprio exército, e elas se atacam fora da cidade com autorização do Senhor, que acha saudável.",
+    "Chondath já foi dona do Vilhon e de um pedaço da Sembia. Perdeu para os elfos, depois para si mesma, na guerra da praga. **Wianar** quer tudo de volta. É frio, sabe o que cada nobre almoçou, e deixou os Magos Vermelhos abrirem loja.",
+    "O povo daqui treina a voz e o rosto para mostrar só o que quer. Um arrabarense que se irrita à vista de todos está fazendo isso de propósito."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Wianar prepara a invasão do Sespech: por mar contra [[Mimph]], por terra contra [[Elbulder]]. Falta-lhe um motivo, e ele está encomendando um.",
+    "- Ele contrata aventureiros para visitar torres antigas na [[Floresta de Chondal]], cheias de ouro, onde magos enlouquecem e pessoas pegam fogo.",
+    "- Uma dragoa de cobre ladra mora numa mansão em ruínas ao sul da cidade. Gosta de queijo caro e imita qualquer voz."
+   ]
+  },
+  {
+   "nome": "Hlath",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Chondath",
+   "link": "https://forgottenrealms.fandom.com/wiki/Hlath",
+   "resumo": "Porto de lenhadores em guerra de preços, com emprego para quem guarda caravana e para quem assalta.",
+   "dados": {
+    "Governo": "Lorde Darvis Shennelm",
+    "População": "cerca de 24 mil",
+    "Raças": "96% humanos, 2% elfos, 1% anões, 1% outras (média da região)",
+    "Conhecida por": "a madeira da [[Floresta Nun]] e a briga com Iljak"
+   },
+   "texto": [
+    "Os druidas contam cada árvore que Hlath derruba. Os madeireiros sabem o número de cor.",
+    "A cidade disputa com [[Iljak]] a mercadoria que sobe pela Estrada Velha. A disputa é \"comercial\", o que quer dizer que os mortos são lançados como perda de carga. Muito mercenário já trabalhou para os dois lados na mesma dezena. Alguns, na mesma caravana."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Alguém replanta à noite. As árvores novas crescem em três dias, em volta da serraria, em círculo.",
+    "- Foi um mago daqui que ajudou a soltar a praga. A casa dele continua lacrada e, este mês, com luz."
+   ]
+  },
+  {
+   "nome": "Iljak",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Chondath",
+   "link": "https://forgottenrealms.fandom.com/wiki/Iljak",
+   "resumo": "Cidade que já queimou uma vez e gosta de mostrar a muralha nova.",
+   "dados": {
+    "Governo": "o governador Anton Yinoran",
+    "População": "cerca de 17 mil",
+    "Raças": "96% humanos, 2% elfos, 1% anões, 1% outras (média da região)",
+    "Conhecida por": "trigo, peixe e muros recém-terminados"
+   },
+   "texto": [
+    "Há trinta anos uma guerra de comércio acabou com a cidade numa noite. Reergueram tudo, e desta vez começaram pelo muro.",
+    "Os campos em volta alimentam boa parte de Chondath. O governador jura que não recebe ordens de [[Arrabar]]. Jura com frequência, mesmo quando se perguntou outra coisa."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O muro tem um trecho feito às pressas, com mapa e tudo. O mapa está em leilão, em Hlath.",
+    "- O incendiário de trinta anos atrás voltou e abriu uma padaria. Ótima."
+   ]
+  },
+  {
+   "nome": "Samra",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Chondath",
+   "link": "https://forgottenrealms.fandom.com/wiki/Samra",
+   "resumo": "Vila de pescadores sem muro, espremida entre duas cidades que se vigiam por cima dela.",
+   "dados": {
+    "Governo": "os donos dos barcos",
+    "População": "cerca de 2 mil",
+    "Raças": "96% humanos, 2% elfos, 1% anões, 1% outras (média da região)",
+    "Conhecida por": "peixe, cais raso e um rancor de treze séculos"
+   },
+   "texto": [
+    "Um dia Samra saqueou [[Iljak]] e vendeu os sobreviventes. Foi há mais de mil e duzentos anos. Iljak cresceu, cercou-se de muralha e nunca esqueceu; Samra encolheu e finge que não sabe do que estão falando.",
+    "O cais é raso demais para navio grande. No fundo do mar em frente vive um povo de sereias e tritões, que faz bom negócio com os pescadores."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- As sereias avisaram que o cais precisa mudar de lugar até o verão. Não quiseram explicar.",
+    "- Em Iljak apareceu a conta do saque, com juros. Alguém a levou a sério."
+   ]
+  },
+  {
+   "nome": "Shamph",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Chondath",
+   "link": "https://forgottenrealms.fandom.com/wiki/Shamph",
+   "resumo": "A Encruzilhada: vende para os dois lados e reza para a briga nunca acabar.",
+   "dados": {
+    "Governo": "o prefeito Tian Redown",
+    "População": "cerca de 33 mil",
+    "Raças": "96% humanos, 2% elfos, 1% anões, 1% outras (média da região)",
+    "Conhecida por": "preço bom para quem compra com medo"
+   },
+   "texto": [
+    "Aqui a Estrada Velha encontra o [[Caminho Esmeralda]]. O mercador que vem do sul ouve falar da guerra entre [[Iljak]] e [[Hlath]] e prefere largar tudo por menos. Shamph compra. Depois vende aos dois inimigos, pelo dobro.",
+    "**Redown** já foi várias coisas antes de prefeito, nenhuma delas boba. Lamenta a guerra em todos os discursos. São discursos muito bonitos."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Iljak e Hlath estão cansadas e marcaram um encontro de paz. O prefeito contrata gente discreta para que ninguém chegue.",
+    "- Uma caravana trouxe do sul uma jaula coberta. Os três compradores que olharam desistiram da profissão."
+   ]
+  },
+  {
+   "nome": "Caminho Esmeralda",
+   "outros": [
+    "Emerald Way",
+    "Emerald Corridor"
+   ],
+   "tipo": "local",
+   "regiao": "Chondath",
+   "link": "https://forgottenrealms.fandom.com/wiki/Emerald_Way",
+   "pos": [
+    0.5985,
+    0.4451
+   ],
+   "resumo": "A estrada que fez Chondath, de Arrabar a Hlath, com pedágio, poeira e história.",
+   "dados": {
+    "Vai de": "[[Arrabar]] a [[Hlath]], passando por [[Shamph]]",
+    "Perigo": "mercenários sem contrato"
+   },
+   "texto": [
+    "Os senhores de Arrabar a calçaram para o comércio e, por ela, engoliram uma cidade depois da outra. Hoje as cidades mandam em si mesmas, e a estrada é de quem estiver armado naquele trecho.",
+    "Os marcos de pedra têm um olho verde pintado. Os cocheiros tocam nele ao passar. Ninguém lembra por quê, e ninguém deixa de tocar."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos olhos verdes pisca.",
+    "- Há um marco a mais este ano, entre o sétimo e o oitavo."
+   ]
+  },
+  {
+   "nome": "Mussum",
+   "outros": [],
+   "tipo": "ruina",
+   "regiao": "Chondath",
+   "link": "https://forgottenrealms.fandom.com/wiki/Mussum",
+   "resumo": "Cidade abandonada numa tarde, há novecentos anos, com a mesa posta e a peste dentro.",
+   "dados": {
+    "Estado": "morta desde 472, com quase tudo no lugar",
+    "Perigo": "a praga ainda pega, e há monstros"
+   },
+   "texto": [
+    "A **peste** foi tão rápida que ninguém fez mala. Roupas, moedas, panelas: ficou tudo, com os donos.",
+    "De vez em quando um grupo pula o muro atrás do ouro. Quem vai atrás do grupo encontra os corpos na rua, de pele verde-clara e cheia de feridas. As caravanas passam ao largo, com pano no rosto, e apressam os cavalos sem que ninguém mande."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Objetos de Mussum estão à venda em [[Shamph]], limpinhos. O vendedor não adoeceu. Os compradores, ainda não.",
+    "- Alguém varre a praça."
+   ]
+  },
+  {
+   "nome": "Reth",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Orla de Vilhon",
+   "link": "https://forgottenrealms.fandom.com/wiki/Reth",
+   "resumo": "Cidade livre com uma grande arena, onde o gladiador assina contrato e dá autógrafo.",
+   "dados": {
+    "Governo": "um prefeito eleito e os Sete Senadores, que mandam de verdade",
+    "População": "cerca de 63 mil",
+    "Raças": "96% humanos, 2% elfos, 1% anões, 1% outras (média da região)",
+    "Conhecida por": "as lutas, duas vezes por dezena"
+   },
+   "texto": [
+    "Nasceu como escola de **gladiadores**, separou-se de Chondath durante a guerra da praga e não quis mais conversa. Quase todos os lutadores são livres, vêm atrás de fama, e vários encontram. A cidade para para assistir. Depois discute até a luta seguinte.",
+    "Cada senador cuida de uma parte do governo e não gosta de palpite na sua. A madeira está sendo largada aos poucos: a mata é longe, e os druidas são perto."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os zhentarim cortejam os senadores, com ajuda do Templo dos Olhos Escuros, dedicado a Bane. Um dos sete já aceitou.",
+    "- A campeã da arena quer perder. Ninguém consegue ajudá-la, e já tentaram."
+   ]
+  },
+  {
+   "nome": "Floresta Nun",
+   "outros": [
+    "Nunwood"
+   ],
+   "tipo": "area",
+   "regiao": "Chondath",
+   "link": "https://forgottenrealms.fandom.com/wiki/Nunwood",
+   "pos": [
+    0.6193,
+    0.418
+   ],
+   "resumo": "Mata pequena entre Hlath e Reth, com um druida para cada machado.",
+   "dados": {
+    "Moradores": "lenhadores de dia, quem conta os tocos à noite",
+    "Vigia": "o Enclave Esmeralda"
+   },
+   "texto": [
+    "Meio Chondath foi construído com ela. O que sobrou é cortado com licença, árvore por árvore, e a licença vem escrita numa folha. Folha mesmo."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um lenhador cortou uma árvore a mais. No dia seguinte faltava um lenhador.",
+    "- No centro da mata há um toco enorme, muito antigo, liso como mesa. Tem sete cadeiras em volta."
+   ]
+  },
+  {
+   "nome": "Campos de Nun",
+   "outros": [
+    "Fields of Nun"
+   ],
+   "tipo": "local",
+   "regiao": "Chondath",
+   "link": "https://forgottenrealms.fandom.com/wiki/Fields_of_Nun",
+   "pos": [
+    0.6093,
+    0.4612
+   ],
+   "resumo": "Terra sem lei onde uma guerra acabou da pior forma, em 902.",
+   "dados": {
+    "Moradores": "lobos, leucrotas e senhores de três cabanas",
+    "Conhecidos por": "a batalha da praga"
+   },
+   "texto": [
+    "Aqui os melhores guerreiros de Chondath se encontraram, e os magos soltaram a **morte** em cima dos dois exércitos. O império acabou naquele dia.",
+    "A leste do rio, umas quarenta vilas estão em ruínas ou na mão de aventureiros que se dizem lordes. Vivem de caça e de assalto, e cospem quando ouvem o nome de [[Arrabar]]."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um \"lorde\" oferece terras e título a quem limpar uma vila. O dono anterior da vila também aceitou essa oferta.",
+    "- O trigo cresce em duas fileiras compridas, no formato de um exército."
+   ]
+  },
+  {
+   "nome": "Floresta de Chondal",
+   "outros": [
+    "Chondalwood"
+   ],
+   "tipo": "area",
+   "regiao": "Sul de Chondath",
+   "link": "https://forgottenrealms.fandom.com/wiki/Chondalwood",
+   "pos": [
+    0.607,
+    0.5362
+   ],
+   "resumo": "Floresta enorme que cresce em direção às cidades, e não por acaso.",
+   "dados": {
+    "Moradores": "elfos selvagens, halflings fantasmas, sátiros, centauros e plantas que andam",
+    "Perigo": "os druidas, mais do que os bichos"
+   },
+   "texto": [
+    "As outras matas de Faerûn encolhem. Esta avança, todo ano um pouco, quase sempre para o norte. Há marcos de pedra de Chondath que hoje estão dois dias mata adentro.",
+    "Os **druidas** do coração da floresta não são os do Enclave. São furiosos, dançam antes de lutar e não separam paladino de orc quando se trata de quem pisa. Os **elfos selvagens** nunca pensaram em ir embora. E os halflings fantasmas, que falam sem abrir a boca, estão ali há mais tempo do que a conversa.",
+    "A Estrada Velha atravessa um pedaço. Usa-se de dia."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Torres de pedra tombadas guardam porões de ouro e uma magia que enlouquece magos. Um dos loucos voltou, lúcido e muito simpático.",
+    "- A floresta parou de crescer há um mês. Os druidas estão mais assustados que as cidades."
+   ]
+  },
+  {
+   "nome": "Mimph",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Sespech",
+   "link": "https://forgottenrealms.fandom.com/wiki/Mimph",
+   "resumo": "Porto de guerra a poucas milhas do inimigo, com lunetas nos dois lados.",
+   "dados": {
+    "Governo": "a almirante Kalisa Tauno, meio-elfa e patrulheira",
+    "População": "cerca de 28 mil",
+    "Raças": "96% humanos, 2% anões, 1% elfos, 1% outras (média da região)",
+    "Conhecida por": "a marinha do barão e o templo novo de Helm"
+   },
+   "texto": [
+    "De um cais dá para ver o outro. Navios de [[Arrabar]] param os de Mimph \"para inspeção\" e ficam com a carga. O barão respondeu construindo uma **frota**, e pôs no comando uma das poucas pessoas do governo que não é amiga dele do tempo de aventuras.",
+    "Quem negocia numa das duas cidades não negocia na outra. Quem negocia nas duas tem dois nomes."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A almirante tem um espião no estaleiro. Sabe quem é, e lhe dá plantas erradas há um ano. O navio que Arrabar fez com elas é melhor que os dela.",
+    "- Numa noite sem lua, os dois faróis piscaram um para o outro."
+   ]
+  },
+  {
+   "nome": "Ormpetarr",
+   "outros": [],
+   "tipo": "capital",
+   "regiao": "Sespech",
+   "link": "https://forgottenrealms.fandom.com/wiki/Ormpetarr",
+   "resumo": "Capital murada à beira do lago, com um barão que já foi aventureiro e dorme pouco.",
+   "dados": {
+    "Governo": "o barão Aldorn Thuragar, o Esmagador",
+    "População": "cerca de 55 mil",
+    "Raças": "96% humanos, 2% anões, 1% elfos, 1% outras (média da região)",
+    "Conhecida por": "cavalos, bancos, peixe e assembleias duas vezes por mês"
+   },
+   "texto": [
+    "**Thuragar** chegou ao poder depois de uma onda de assassinatos de que não gosta de falar e pôs velhos companheiros do Bando de Ferro nos cargos. Funcionou. Os impostos são baixos, a justiça é rápida, e os soldados usam uma pena roxa no elmo.",
+    "Todo rapaz serve seis anos. Duas vezes por mês a cidade se junta para discutir política em voz alta, e um ministro anota.",
+    "Usar magia para ferir alguém dá morte, e o julgamento cabe numa tarde."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Haskar Corintis, chefe dos ladrões, recebe dinheiro de Chondath e odeia o barão de graça.",
+    "- Um homem muito calmo procura alguém para ser barão por um dia. Paga bem. Não explica o que está marcado para esse dia."
+   ]
+  },
+  {
+   "nome": "Elbulder",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Sespech",
+   "link": "https://forgottenrealms.fandom.com/wiki/Elbulder",
+   "resumo": "O único lugar do Vilhon onde um mago é bem recebido, porque salvou a cidade.",
+   "dados": {
+    "Governo": "o prefeito Gavilon Jostins, mago aposentado do Bando de Ferro",
+    "População": "cerca de 13 mil",
+    "Raças": "96% humanos, 2% anões, 1% elfos, 1% outras (média da região)",
+    "Conhecida por": "receber quem sai vivo da floresta"
+   },
+   "texto": [
+    "Foi vila de madeireiros até a praga e os druidas acabarem com o corte. Hoje é o descanso de quem atravessa a [[Floresta de Chondal]] pela Estrada Velha. O viajante conta que viu elfos selvagens, e o taverneiro diz \"é mesmo?\" sem levantar os olhos do copo.",
+    "Quando soldados de Chondath vieram tomar a cidade, **Gavilon** subiu no muro sozinho. Usou fogo e raio. Desde então os moradores admitem que ter um mago por perto tem serventia."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Vem outro ataque pela Estrada Velha, e desta vez trarão alguém que anula magia.",
+    "- O prefeito prometeu aos druidas nunca mais usar fogo. Só contou isso à esposa."
+   ]
+  },
+  {
+   "nome": "Forte Arran",
+   "outros": [],
+   "tipo": "forte",
+   "regiao": "Sespech",
+   "link": "https://forgottenrealms.fandom.com/wiki/Forte_Arran",
+   "resumo": "Mil soldados, um general anão e a certeza de que vai começar por aqui.",
+   "dados": {
+    "Comando": "o general Marcius Stonehall",
+    "Guarnição": "mil soldados de pena roxa"
+   },
+   "texto": [
+    "Se Chondath atacar por terra, passa por este portão. O trabalho do forte não é ganhar. É demorar, o bastante para os mensageiros chegarem a [[Mimph]], [[Elbulder]] e [[Ormpetarr]]. Servir aqui é uma honra disputada, coisa que diz muito sobre a gente do Sespech.",
+    "O general aventurou-se com o barão quando os dois eram jovens. Se alguém pergunta por aquela época, ele inspeciona alguma coisa."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os três velhos amigos juraram silêncio sobre a última aventura. Alguém mandou aos três, no mesmo dia, um pedaço do mesmo mapa.",
+    "- Os cavalos mais rápidos dos mensageiros amanheceram cansados."
+   ]
+  },
+  {
+   "nome": "Planícies Douradas",
+   "outros": [
+    "Golden Plains"
+   ],
+   "tipo": "area",
+   "regiao": "Sespech",
+   "link": "https://forgottenrealms.fandom.com/wiki/Golden_Plains",
+   "pos": [
+    0.5685,
+    0.5426
+   ],
+   "resumo": "Capim alto cor de ouro, bom para cavalo e para quem gosta de horizonte.",
+   "dados": {
+    "Moradores": "criadores de cavalos e lavradores",
+    "Conhecidas por": "dar a segunda melhor cavalaria do Vilhon"
+   },
+   "texto": [
+    "A terra é tão boa que os antigos de [[Arrabar]] mandaram gente para cá só para criar montaria. Os criadores gostaram, ficaram e um dia pararam de mandar os cavalos.",
+    "No fim do verão o vento faz ondas de quilômetros. Os rapazes galopam em pé na sela, e as mães fingem que não viram."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um cavalo dourado, sem dono, aparece na véspera de cada guerra. Apareceu.",
+    "- No meio do capim há um círculo onde nada cresce, do tamanho de uma cidade. Um império inteiro passou por aqui antes."
+   ]
+  },
+  {
+   "nome": "Lago Naga",
+   "outros": [
+    "Nagawater"
+   ],
+   "tipo": "area",
+   "regiao": "Sespech",
+   "link": "https://forgottenrealms.fandom.com/wiki/Nagawater",
+   "pos": [
+    0.537,
+    0.5404
+   ],
+   "resumo": "Lago dividido ao meio por uma fila de boias que brilham.",
+   "dados": {
+    "Moradores": "humanos ao norte, nagas-da-água ao sul",
+    "Regra": "ninguém passa das boias"
+   },
+   "texto": [
+    "É um acordo antigo, e funciona. As **nagas** ficam com a metade de baixo, os pescadores com a de cima, e uma linha de boias com fogo mágico marca o limite. O curioso é que as nagas, sem querer, tocam os cardumes para o norte. Os pescadores não reclamam das vizinhas.",
+    "As jovens sobem o rio e vão morar na [[Floresta de Chondal]], por independência."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma boia apagou, e a rede que passou por ali voltou com um bilhete em letra muito bonita.",
+    "- As nagas pedem a revisão do acordo. Nasceram muitas este ano."
+   ]
+  },
+  {
+   "nome": "Kagarr",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Sul do [[Lago Naga]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Kagarr",
+   "resumo": "Vila de encruzilhada, perto demais das nagas para o gosto de quem vem de fora.",
+   "dados": {
+    "Governo": "a dona da balsa",
+    "População": "cerca de mil",
+    "Raças": "96% humanos, 2% anões, 1% elfos, 1% outras (média da região)",
+    "Conhecida por": "fumeiro de peixe e boas maneiras"
+   },
+   "texto": [
+    "Fica na ponta errada do lago. Os moradores se acostumaram. Deixam um pote de mel na margem no primeiro dia do mês, e nada de mau aconteceu desde que começaram.",
+    "Três estradas se juntam aqui: a de [[Ankhapur]], a de [[Yhep]] e a que sobe para [[Ormpetarr]]."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Não achei nada publicado sobre esta vila; o texto é invenção. Mude à vontade.",
+    "- O pote apareceu devolvido, cheio, com outra coisa."
+   ]
+  },
+  {
+   "nome": "Yhep",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Lago de Vapor",
+   "link": "https://forgottenrealms.fandom.com/wiki/Yhep",
+   "resumo": "Pérolas vermelhas, casas em palafitas e barcos que andam na lama.",
+   "dados": {
+    "Governo": "nobres da cidade",
+    "População": "cerca de 5.700",
+    "Raças": "90% humanos, 5% halflings, 5% anões (estimativa)",
+    "Conhecida por": "as pérolas vermelhas e os barcos que deslizam"
+   },
+   "texto": [
+    "Metade da cidade fica em cima da água, e embaixo do assoalho criam-se **ostras**. As pérolas são de um vermelho vivo que não se acha em outro lugar.",
+    "Os estaleiros fazem uma embarcação de patins, erguida por magia, que corre sobre água, lodo e areia como passarinho em beira de praia. Os yhepanos apostam corrida nelas e perdem casas inteiras. A casa continua no lugar. Muda o dono."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Vaxall, um observador da [[Floresta dos Espinhos]], tem alguns nobres na mão, por conta dos fiéis de Bane em [[Mintar]].",
+    "- Uma ostra velha abriu e tinha dentro uma pérola preta. Todas as outras se fecharam."
+   ]
+  },
+  {
+   "nome": "Vale Perdido",
+   "outros": [
+    "Dalelost"
+   ],
+   "tipo": "ruina",
+   "regiao": "Lago de Vapor",
+   "link": "https://forgottenrealms.fandom.com/wiki/Dalelost",
+   "resumo": "Rival morta de Yhep, onde as ostras ainda dão pérola e ninguém mergulha.",
+   "dados": {
+    "Estado": "em ruínas",
+    "Moradores": "mortos, e quem reza para que continuem de pé"
+   },
+   "texto": [
+    "**Dalelost** competia com [[Yhep]] pelas pérolas. Em dez anos aconteceu uma desgraça depois da outra, e a cidade se esvaziou. Ninguém concorda sobre quais foram as desgraças, coisa estranha, porque há gente viva que era criança na época de quem contava.",
+    "Quem passa pela estrada vê fumaça nas ruínas e segue viagem."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Há um pequeno templo de Bane com alguns mortos-vivos a serviço. Os clérigos acham que mandam ali; quem os controla são os liches da Runa Torcida.",
+    "- Embaixo da cidade dorme coisa pior. Os clérigos encontraram a porta e estão orgulhosos."
+   ]
+  },
+  {
+   "nome": "Torsch",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Sul da [[Floresta de Chondal]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Torsch",
+   "resumo": "Última cama antes da floresta, primeira cama depois dela.",
+   "dados": {
+    "Governo": "o conselho dos carroceiros",
+    "População": "cerca de 2 mil",
+    "Raças": "96% humanos, 2% anões, 1% elfos, 1% outras (média da região)",
+    "Conhecida por": "guias, rodas de reserva e despedidas"
+   },
+   "texto": [
+    "A Estrada Velha sai daqui rumo a [[Elbulder]] e entra na mata. Quem vai compra corda, vela e um guia. Quem chega compra bebida.",
+    "Na parede da estalagem há duas listas, a dos que partiram e a dos que avisaram que chegaram. A dona passa o pano nas duas toda manhã."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Quase nada foi publicado sobre esta vila; o texto é invenção. Mude à vontade.",
+    "- Um nome da primeira lista é riscado e reaparece há onze anos."
+   ]
+  }
+ ]
+}
