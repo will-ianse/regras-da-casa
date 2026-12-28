@@ -2,6 +2,13 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.8.3",
+      "data": "27/12/2026",
+      "itens": [
+        "Mapa de Faerûn: 43 lugares novos com texto, de Vaasa e Damara a Narfell, Impiltur e a Vastidão, com a Grande Geleira e as Ilhas dos Piratas. Para pôr no seu mapa, importe os lugares de novo."
+      ]
+    },
+    {
       "versao": "1.8.2",
       "data": "27/12/2026",
       "itens": [
