@@ -2,6 +2,14 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.8.2",
+      "data": "27/12/2026",
+      "itens": [
+        "**Reinos Esquecidos**: mais 58 lugares em Aglarond, Grande Vale, Rashemen, Thay e Thesk.",
+        "**Forja em Dupla**: o \"No mesmo compasso\" agora pode ser desligado nas Regras de forja."
+      ]
+    },
+    {
       "versao": "1.8.1",
       "data": "27/12/2026",
       "itens": [
