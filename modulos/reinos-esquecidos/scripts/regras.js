@@ -51,10 +51,17 @@ export function descricaoDivindade(d) {
 }
 /** As magias que o deus dá: as três do PF2e ou, no jeito do 3.5, uma por círculo (as do PF2e continuam no lugar delas). */
 export const magiasDe = (d, nove = null) => ({ ...(nove?.[d.id] ?? {}), ...d.magias });
+/** O emblema do módulo. O .svg do mesmo nome é a versão lisa, que as bênçãos e as fichas antigas usam. */
+export const emblemaDe = (id) => `modules/${ID}/emblemas/${id}.webp`;
+/** Imagem que a divindade de uma ficha deve ter; null se já está certa ou se foi o Mestre que escolheu. */
+export function imagemNova(atual, d, sua) {
+  const quer = sua || d.img || emblemaDe(d.id);
+  return atual !== quer && new RegExp(`modules/${ID}/emblemas/${d.id}\\.(svg|webp)$`).test(atual ?? "") ? quer : null;
+}
 /** Item "deity" do PF2e. */
 export function dadosDivindade(d, { img, versao = 1, nove = null } = {}) {
   return {
-    name: d.nome, type: "deity", img: img || d.img || `modules/${ID}/emblemas/${d.id}.svg`,
+    name: d.nome, type: "deity", img: img || d.img || emblemaDe(d.id),
     system: {
       slug: `faerun-${d.id}`, category: "deity", description: { value: descricaoDivindade(d), gm: "" }, rules: [], traits: { otherTags: [`faerun-${d.panteao}`] },
       publication: { title: PANTEOES[d.panteao], authors: "", license: "OGL", remaster: false },
@@ -79,11 +86,12 @@ export function combina(d, { texto = "", panteao = "", dominio = "", lado = "" }
   const alvo = limpo([d.nome, d.titulo, d.areas, d.simbolo, d.busca].join(" "));
   return limpo(texto).split(/\s+/).filter(Boolean).every(p => alvo.includes(p));
 }
-/** Imagens da pasta do Mestre → { idDaDivindade: caminho }. Vale "Selûne.png", "selune.webp", "The-Red-Knight.png" não. */
+/** Imagens da pasta do Mestre → { idDaDivindade: caminho }. Vale "Selûne.png", "Moradin symbol.webp", "Garl.png", "The Red Knight.png". */
 export function simbolosDaPasta(arquivos, divindades) {
-  const chave = (s) => limpo(s).replace(/[^a-z0-9]/g, ""), por = new Map();
+  const chave = (s) => limpo(s).replace(/holy|symbols?|simbolos?|emblema|icon[e]?\b|\b(of|de|do|da|the|a|o)\b/g, " ").replace(/[^a-z]/g, ""), por = new Map();
+  const curto = (d) => { const p = d.nome.split(" ")[0]; return p.length > 3 && divindades.filter(x => x.nome.startsWith(`${p} `) || x.nome === p).length === 1 ? chave(p) : ""; };
   for (const f of arquivos ?? []) { const nome = decodeURIComponent(f.split("/").pop()); if (/\.(png|jpe?g|webp|svg|avif|gif)$/i.test(nome)) por.set(chave(nome.replace(/\.[^.]+$/, "")), f); }
-  const out = {}; for (const d of divindades) { const f = por.get(chave(d.id)) ?? por.get(chave(d.nome)); if (f) out[d.id] = f; }
+  const out = {}; for (const d of divindades) { const f = por.get(chave(d.id.replace(/-/g, " "))) ?? por.get(chave(d.nome)) ?? por.get(d.id === "cavaleira-vermelha" ? "redknight" : curto(d)); if (f) out[d.id] = f; }
   return out;
 }
 

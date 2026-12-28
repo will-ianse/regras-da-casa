@@ -1,7 +1,7 @@
 // =============================================================================
 // Reinos Esquecidos — a janela do guia: divindades, línguas e (Mestre) ajustes
 // =============================================================================
-import { ID, CASA, PANTEOES, TENDENCIAS, santificacao, fonteDivina, combina, guiaDasLinguas, GRUPOS_POVOS, combinaPovo, magiasDe } from "./regras.js";
+import { ID, emblemaDe, CASA, PANTEOES, TENDENCIAS, santificacao, fonteDivina, combina, guiaDasLinguas, GRUPOS_POVOS, combinaPovo, magiasDe } from "./regras.js";
 import { D, ajuste, guardar, nove, carregado, casa, emPortugues, nomeDominio, nomePericia, nomeAtributo, nomeArma } from "./dados.js";
 import { pack, docDa, darDivindade, sincronizarDivindades } from "./divindades.js";
 import { aplicarLinguas, desfazerLinguas, linguasAplicadas } from "./linguas.js";
@@ -27,7 +27,7 @@ export class Guia extends HandlebarsApplicationMixin(ApplicationV2) {
     ctx[`na_${this.aba}`] = true;
     if (this.aba === "divindades") {
       const idx = new Map([...(await pack()?.getIndex({ fields: ["img", `flags.${ID}.deus`] }) ?? [])].map(i => [i.flags?.[ID]?.deus, i]));
-      ctx.pronto = !!idx.size; const img = (d) => idx.get(d.id)?.img ?? d.img ?? `modules/${ID}/emblemas/${d.id}.svg`;
+      ctx.pronto = !!idx.size; const img = (d) => idx.get(d.id)?.img ?? d.img ?? emblemaDe(d.id);
       ctx.grupos = Object.entries(PANTEOES).map(([id, nome]) => ({ id, nome, deuses: D.divindades.filter(d => d.panteao === id).map(d => ({ id: d.id, nome: d.nome, titulo: d.titulo, img: img(d), sel: d.id === this.sel, fora: !combina(d, this.filtro) })) }));
       ctx.panteoes = Object.entries(PANTEOES).map(([id, nome]) => ({ id, nome, sel: id === this.filtro.panteao })); ctx.texto = this.filtro.texto;
       ctx.dominios = [...new Set(D.divindades.flatMap(d => [...d.dominios, ...d.alternativos]))].map(id => ({ id, nome: nomeDominio(id), sel: id === this.filtro.dominio })).sort((a, b) => a.nome.localeCompare(b.nome, "pt"));

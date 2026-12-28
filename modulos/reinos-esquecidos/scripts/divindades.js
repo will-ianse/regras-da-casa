@@ -2,7 +2,7 @@
 // Reinos Esquecidos — o compêndio "Divindades de Faerûn" (itens "deity" do PF2e),
 // esconder as de Golarion (só na memória: desligou o módulo, volta tudo) e escolher
 // =============================================================================
-import { ID, PANTEOES, dadosDivindade, magiasDe, simbolosDaPasta } from "./regras.js";
+import { ID, PANTEOES, dadosDivindade, imagemNova, magiasDe, simbolosDaPasta } from "./regras.js";
 import { D, ajuste, guardar, carregado, nove } from "./dados.js";
 
 const NOME = "divindades-de-faerun", raiz = (h) => (h instanceof HTMLElement ? h : h?.[0]);
@@ -34,7 +34,7 @@ export async function sincronizarDivindades({ forcar = false } = {}) {
   }
   if (criar.length) await Item_.createDocuments(criar, op);
   if (mudar.length) await Item_.updateDocuments(mudar, op);
-  await guardar("versaoDivindades", D.versaoDivindades); await magiasNasFichas();
+  await guardar("versaoDivindades", D.versaoDivindades); await magiasNasFichas(); await imagensNasFichas(imgs);
   ui.notifications.info(`Reinos Esquecidos: ${criar.length + mudar.length} divindades no compêndio "Divindades de Faerûn".`);
   return criar.length + mudar.length;
 }
@@ -50,6 +50,12 @@ async function magiasNasFichas() {
     await i.update({ "system.spells": foundry.data.operators.ForcedReplacement.create(quer) }); n++;
   }
   if (n) ui.notifications.info(`Reinos Esquecidos: ${n} ${n === 1 ? "ficha atualizada" : "fichas atualizadas"} com as magias da divindade.`);
+}
+/** Troca o emblema antigo das divindades que já estão nas fichas. Imagem que o Mestre escolheu à mão fica. */
+async function imagensNasFichas(imgs) {
+  for (const a of game.actors) for (const i of a.itemTypes?.deity ?? []) {
+    const d = D.divindades.find(x => x.id === deus(i)), img = d && imagemNova(i.img, d, imgs[d.id]); if (img) await i.update({ img });
+  }
 }
 export function marcarMexidas() {
   Hooks.on("preUpdateItem", (item, mud, op) => { if ([`world.${NOME}`, "world.povos-de-faerun"].includes(item.pack) && !op.reinos && ["name", "img", "system"].some(k => k in mud)) foundry.utils.setProperty(mud, `flags.${ID}.mexido`, true); });
