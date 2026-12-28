@@ -562,8 +562,8 @@
    "regiao": "Narfell",
    "link": "https://forgottenrealms.fandom.com/wiki/Icelace_Lake",
    "pos": [
-    0.6853,
-    0.036
+    0.692,
+    0.0453
    ],
    "resumo": "Água pura do degelo, linda, e fria a ponto de matar antes do segundo grito.",
    "dados": {
@@ -880,13 +880,13 @@
    ]
   },
   {
-   "nome": "Tsurlago",
+   "nome": "Tsurlagol",
    "outros": [
-    "Tsurlagol"
+    "Tsurlago"
    ],
    "tipo": "porto",
    "regiao": "A Vastidão",
-   "link": "https://forgottenrealms.fandom.com/wiki/Tsurlagol",
+   "link": "https://forgottenrealms.fandom.com/wiki/Tsurlago",
    "resumo": "Queimada e saqueada tantas vezes que o morro em que fica é feito dela mesma.",
    "dados": {
     "Governo": "mercadores e capitães",
@@ -1033,10 +1033,10 @@
    ]
   },
   {
-   "nome": "Forte da Geleira Presa de Ferro",
+   "nome": "Forte da Presa de Ferro",
    "outros": [
     "Ironfang Keep",
-    "Forte da Presa de Ferro"
+    "Forte da Geleira Presa de Ferro"
    ],
    "tipo": "forte",
    "regiao": "Mar da Lua",
