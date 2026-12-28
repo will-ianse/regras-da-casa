@@ -1,0 +1,1116 @@
+{
+ "tipo": "rotr-lugares",
+ "versao": 1,
+ "mapa": "Faerûn, de Vaasa à Vastidão",
+ "lugares": [
+  {
+   "nome": "Castelo dos Perigos",
+   "outros": [
+    "Castle Perilous",
+    "Castelo Perigoso"
+   ],
+   "tipo": "ruina",
+   "regiao": "Vaasa",
+   "link": "https://forgottenrealms.fandom.com/wiki/Castle_Perilous",
+   "resumo": "O castelo que apareceu numa noite, caiu num dia e continua ocupado.",
+   "dados": {
+    "Estado": "desabado desde a queda do Rei-Bruxo",
+    "Perigo": "monstros, dragões e o que come os dragões",
+    "Conhecido por": "ter sido a sede de Zhengyi"
+   },
+   "texto": [
+    "**Zhengyi**, o Rei-Bruxo, era um lich com demônios a serviço. Eles levantaram a fortaleza em 1347, de um pôr do sol a uma aurora, na beira de um lago que o povo chama de Lago das Lágrimas. Dali saíram gigantes, orcs, goblins e mortos para tomar [[Heliogabalus]] e o resto de Damara.",
+    "Um grupo de aventureiros acabou com ele, e o castelo veio abaixo junto. O líder virou rei do país vizinho, o que mostra que às vezes a profissão compensa.",
+    "As pedras são pretas, presas com ferro, e ainda há salas inteiras embaixo. Dragões gostam de dormir no alto da ruína. Não costumam ficar muito tempo."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O que come os dragões nunca foi visto inteiro. Sobram as asas, dobradas com cuidado.",
+    "- Zhengyi escrevia tudo. Um dos livros dele termina na data de amanhã."
+   ]
+  },
+  {
+   "nome": "Palischuk",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Vaasa",
+   "link": "https://forgottenrealms.fandom.com/wiki/Palischuk",
+   "resumo": "Uma ruína que meio-orcs reergueram, e que é mais honesta do que muita capital.",
+   "dados": {
+    "Governo": "conselho dos meio-orcs mais velhos",
+    "População": "cerca de 9.200",
+    "Raças": "85% meio-orcs, 8% humanos, 5% orcs, 2% anões (estimativa)",
+    "Conhecida por": "comércio limpo e muros refeitos à mão"
+   },
+   "texto": [
+    "Era uma cidade morta, sem dono, no lugar mais frio que se podia arranjar. Os **meio-orcs** chegaram, gostaram e puseram pedra sobre pedra.",
+    "Fizeram questão de ser bons vizinhos. Vendem no peso certo a [[Darmshall]], à [[Vila da Pedra Sangrenta]] e aos anões, e cumprem o que combinam. Os humanos continuam olhando torto. Os anões, que são desconfiados de nascença, já desistiram de procurar defeito.",
+    "Por aqui se fala um comum cheio de palavras orcs. Quase todas são de cozinha."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um bando de orcs acampou perto do portão e chama os moradores de primos. Alguns são mesmo.",
+    "- Debaixo do mercado apareceu a cidade antiga, com uma mesa posta para nove mil pessoas."
+   ]
+  },
+  {
+   "nome": "Darmshall",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Vaasa",
+   "link": "https://forgottenrealms.fandom.com/wiki/Darmshall",
+   "resumo": "Vila-fortaleza que sobreviveu ao Rei-Bruxo e agora procura noivas.",
+   "dados": {
+    "Governo": "Gelgar Talonguard, patrulheiro de Helm",
+    "População": "cerca de 5.300",
+    "Raças": "60% humanos, 30% anões, 9% orcs, 1% outras (média da região)",
+    "Conhecida por": "celeiros subterrâneos, quinhentos soldados e poucas mulheres"
+   },
+   "texto": [
+    "Um bando de aventureiros, os **Dez Lâminas**, ergueu os muros ao pé das [[Montanhas Galena]]. Zhengyi subiu, reinou e caiu, e Darmshall continuou de portão fechado, comendo o que tinha guardado embaixo da terra.",
+    "Hoje há fazendas e gado em volta, e a vila cresce. Falta gente. Mais exatamente, faltam mulheres, e o chefe mandou recrutadores até o Mar das Estrelas Cadentes com cartas de apresentação dos rapazes. As cartas são sinceras, o que não ajuda."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Chegou uma caravana de trinta noivas. Uma delas não está em nenhuma lista e sabe o nome de todos os soldados.",
+    "- Um dos celeiros mais fundos foi aberto por baixo."
+   ]
+  },
+  {
+   "nome": "Talagbar",
+   "outros": [],
+   "tipo": "ruina",
+   "regiao": "Vaasa",
+   "link": "https://forgottenrealms.fandom.com/wiki/Talagbar",
+   "resumo": "Mina anã que passou séculos no gelo, e que o degelo devolveu com os rubis dentro.",
+   "dados": {
+    "Estado": "aberta há poucos anos, sem dono",
+    "Conhecida por": "heliotrópio, esmeralda, rubi e ferro"
+   },
+   "texto": [
+    "A geleira recuou um pouco, e apareceu uma porta. Atrás dela, ferramentas penduradas, lampiões cheios e galerias que ainda valem uma fortuna.",
+    "A outra mina gêmea é a dos [[Salões do Vale]]. Garimpeiro, anão, bandido e nobre falido, todo mundo acha que chegou primeiro. A lei em Vaasa é a de quem dorme com um olho aberto."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os anões antigos foram embora sem pressa e trancaram por fora.",
+    "- Dois clãs têm escritura da mina. As duas são verdadeiras."
+   ]
+  },
+  {
+   "nome": "Salões do Vale",
+   "outros": [
+    "Delhalls"
+   ],
+   "tipo": "ruina",
+   "regiao": "Vaasa",
+   "link": "https://forgottenrealms.fandom.com/wiki/Delhalls",
+   "resumo": "A outra mina do gelo. Não há vale, e os salões estão alagados.",
+   "dados": {
+    "Estado": "meio inundada pelo degelo",
+    "Conhecida por": "veios de heliotrópio e um eco que demora"
+   },
+   "texto": [
+    "O nome de verdade é **Delhalls**, sem vale nenhum. Foi achada na mesma época que [[Talagbar]], do outro lado do país, quando a beira da geleira derreteu.",
+    "A água entrou pelos níveis de baixo e congela todo inverno. Quem trabalha aqui aprende a hora certa de sair. As gemas se veem através do gelo, bonitas e longe."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Alguém bate do outro lado da parede de gelo. O ritmo é o de um pedido de socorro anão, de trezentos anos atrás.",
+    "- Um mineiro vendeu uma pedra que está sempre molhada."
+   ]
+  },
+  {
+   "nome": "Grande Geleira",
+   "outros": [
+    "Great Glacier"
+   ],
+   "tipo": "area",
+   "regiao": "Ao norte de Vaasa e Damara",
+   "link": "https://forgottenrealms.fandom.com/wiki/Great_Glacier",
+   "pos": [
+    0.606,
+    0.0126
+   ],
+   "resumo": "Um continente de gelo que está indo embora devagar, contra a vontade da dona.",
+   "dados": {
+    "Moradores": "ulutianos, dragões brancos, remorhazes",
+    "Senhora": "Iyraclea, a Rainha do Gelo, serva de Auril"
+   },
+   "texto": [
+    "Dizem que nasceu do **colar de um deus** que dormiu no mar. Até trezentos anos atrás cobria Vaasa e Damara inteiras. Vem recuando, e cada pedaço que solta devolve alguma coisa.",
+    "Os **ulutianos** vivem lá dentro, em aldeias pequenas, e às vezes descem às \"terras quentes\", como chamam qualquer lugar com lama, para trocar carne por ferro. Bem no meio há uma serra com cidades perdidas onde, dizem, não há gelo.",
+    "Quem viu o castelo esculpido de **Iyraclea** não costuma ter voltado para descrever a arquitetura."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A Rainha do Gelo rouba magos jovens, arrancando-os de onde estiverem. O último tinha um irmão, que está contratando.",
+    "- Uma das cidades sem gelo mandou um convite de casamento."
+   ]
+  },
+  {
+   "nome": "Heliogabalus",
+   "outros": [],
+   "tipo": "capital",
+   "regiao": "Damara",
+   "link": "https://forgottenrealms.fandom.com/wiki/Heliogabalus",
+   "resumo": "Capital de mercadores num reino que acabou de sair da guerra.",
+   "dados": {
+    "Governo": "o rei Gareth Dragonsbane e os barões",
+    "População": "cerca de 44 mil",
+    "Raças": "87% humanos, 6% anões, 4% halflings, 2% meio-orcs, 1% outras (média da região)",
+    "Conhecida por": "as guildas, o fim da estrada e o rio que vira rua no inverno"
+   },
+   "texto": [
+    "Todo mercador que sobe para o norte acaba aqui, porque a estrada acaba aqui. As **guildas** mandavam na cidade e tinham até exército próprio, pago por hora.",
+    "O rei novo mandou dispensar os mercenários e pôs velhos paladinos de **Ilmater** para treinar recrutas. As guildas obedeceram, com um sorriso que o rei achou bom vigiar.",
+    "No inverno os rios congelam, e a carga anda de trenó por cima deles. As gemas do país, vermelhas e verdes, chegam assim. É bonito, e escorrega."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A antiga moeda do reino, uma barra de heliotrópio, tem fama de amaldiçoada. O tesouro real guarda milhares, e alguém começou a gastá-las.",
+    "- Uma das guildas ainda paga seus mercenários. Eles só mudaram de profissão, todos no mesmo dia."
+   ]
+  },
+  {
+   "nome": "Vila da Pedra Sangrenta",
+   "outros": [
+    "Bloodstone Village",
+    "Bloodstone Gate",
+    "Bloodstone"
+   ],
+   "tipo": "cidade",
+   "regiao": "Damara",
+   "link": "https://forgottenrealms.fandom.com/wiki/Bloodstone_Village",
+   "pos": [
+    0.59,
+    0.0844
+   ],
+   "resumo": "O lugar onde a guerra virou, entre duas muralhas enormes.",
+   "dados": {
+    "Governo": "o rei Gareth, que tem casa aqui",
+    "População": "cerca de 13 mil",
+    "Raças": "87% humanos, 6% anões, 4% halflings, 2% meio-orcs, 1% outras (média da região)",
+    "Conhecida por": "o heliotrópio, o lago e os aventureiros"
+   },
+   "texto": [
+    "Fica no [[Passo da Pedra Sangrenta]], com um lago de montanha, um bosque e minas anãs por perto. Era um povoado apavorado. Foi daqui que saiu a turma que derrubou o Rei-Bruxo, e hoje é uma cidade.",
+    "Metade dos hóspedes está indo a Vaasa caçar monstro, e a outra metade está voltando, com menos dedos e mais histórias. Debaixo do passo vivem **gnomos das profundezas**, que abriram uma escola de ilusão. A entrada não é onde parece ser."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um aluno da escola fez uma ilusão tão boa de si mesmo que os dois estão pedindo o diploma.",
+    "- A taverna tem uma parede com nomes de quem foi e não voltou. Um deles entrou hoje e pediu para apagarem."
+   ]
+  },
+  {
+   "nome": "Passo da Pedra Sangrenta",
+   "outros": [
+    "Bloodstone Pass"
+   ],
+   "tipo": "area",
+   "regiao": "Entre Damara e Vaasa",
+   "link": "https://forgottenrealms.fandom.com/wiki/Bloodstone_Pass",
+   "pos": [
+    0.5848,
+    0.0943
+   ],
+   "resumo": "A única passagem de verdade pelas Galenas, com um portão em cada ponta.",
+   "dados": {
+    "Portão de Damara": "cinco quilômetros de muro com balistas",
+    "Portão de Vaasa": "menor, mais alto e mais usado",
+    "Guarda": "tropas do rei"
+   },
+   "texto": [
+    "Quem segura o passo segura os dois países. Depois da guerra o rei fechou as duas pontas com **muralhas**: a do sul tem um castelo em cada extremo; a do norte tem quase vinte metros de altura e um acampamento de aventureiros dentro.",
+    "Há comida guardada para um cerco longo. Há também uma tabela, pregada no portão do norte, com o preço de cada tipo de orelha."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Alguém está entregando orelhas demais, frescas demais.",
+    "- Toda noite o portão do norte range às três horas. Ninguém o abre. Hoje rangeu às duas."
+   ]
+  },
+  {
+   "nome": "Valls",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Damara",
+   "link": "https://forgottenrealms.fandom.com/wiki/Valls",
+   "pos": [
+    0.5999,
+    0.1135
+   ],
+   "resumo": "Vila de estrada, entre a capital e o passo, que viu todos os exércitos passarem.",
+   "dados": {
+    "Governo": "um intendente do barão",
+    "População": "cerca de 1.500",
+    "Raças": "87% humanos, 6% anões, 4% halflings, 2% meio-orcs, 1% outras (média da região)",
+    "Conhecida por": "trocar cavalos e consertar rodas"
+   },
+   "texto": [
+    "A trilha faz uma curva grande aqui, e quem viaja faz uma parada. Já dormiram na mesma estalagem soldados do rei morto, soldados do Rei-Bruxo e soldados do rei novo. A dona cobrou de todos."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Quase nada foi publicado sobre esta vila; o texto é invenção. Mude à vontade.",
+    "- No celeiro da estalagem há três baús, um de cada exército, deixados \"até a volta\"."
+   ]
+  },
+  {
+   "nome": "Praka",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Damara",
+   "link": "https://forgottenrealms.fandom.com/wiki/Praka",
+   "pos": [
+    0.6188,
+    0.1012
+   ],
+   "resumo": "Cidadezinha de barqueiros, na sombra da capital.",
+   "dados": {
+    "Governo": "um conselho de barqueiros",
+    "População": "cerca de 2 mil",
+    "Raças": "87% humanos, 6% anões, 4% halflings, 2% meio-orcs, 1% outras (média da região)",
+    "Conhecida por": "balsas no verão e trenós no inverno"
+   },
+   "texto": [
+    "Fica a pouca distância de [[Heliogabalus]], e os moradores passam a vida explicando que não é a mesma coisa. Consertam barco metade do ano e trenó na outra metade; os mais espertos inventaram um que serve para os dois, e afunda nos dois."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Quase nada foi publicado sobre esta vila; o texto é invenção. Mude à vontade.",
+    "- O gelo do rio este ano está transparente demais. Dá para ver uma estrada lá embaixo, com gente."
+   ]
+  },
+  {
+   "nome": "Trilha da Mensagem",
+   "outros": [
+    "Trail's End",
+    "Trailsend",
+    "Fim da Trilha"
+   ],
+   "tipo": "cidade",
+   "regiao": "Damara",
+   "link": "https://forgottenrealms.fandom.com/wiki/Trail%27s_End",
+   "pos": [
+    0.6226,
+    0.0973
+   ],
+   "resumo": "Um castelo com uma cidade em volta, e o melhor lugar do norte para arranjar encrenca paga.",
+   "dados": {
+    "Governo": "Barão Donlevy, o Jovem",
+    "População": "cerca de 14 mil",
+    "Raças": "87% humanos, 6% anões, 4% halflings, 2% meio-orcs, 1% outras (média da região)",
+    "Conhecida por": "o castelo, a amizade com Impiltur e os empregos estranhos"
+   },
+   "texto": [
+    "O nome certo é **Fim da Trilha**; o mapa ouviu mal. É quase sempre a primeira cidade que o visitante vê em Damara, e por isso vive de receber gente.",
+    "O barão passou o reinado do Rei-Bruxo escondido e saiu do esconderijo com amigos em Impiltur e muito bom senso. Há aqui lojas que só cuidam de achar serviço para aventureiro. Têm quadro, têm fila e têm um caderno de reclamações que ninguém mostra.",
+    "Daqui se vai às ruínas da [[Floresta Rawlin]], aos hobgoblins das [[Montanhas do Pináculo do Gigante]] e a Rashemen, pela Estrada Longa."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um anúncio está no quadro há doze anos. A recompensa sobe um pouco toda semana.",
+    "- Lenhadores voltaram da floresta com folhas no lugar do cabelo e dizem que estão ótimos."
+   ]
+  },
+  {
+   "nome": "Esporão de Ferro",
+   "outros": [
+    "Ironspur"
+   ],
+   "tipo": "cidade",
+   "regiao": "Damara",
+   "link": "https://forgottenrealms.fandom.com/wiki/Ironspur",
+   "pos": [
+    0.6148,
+    0.0479
+   ],
+   "resumo": "Vila anã de porta grossa e lareira grande, no pé das Galenas.",
+   "dados": {
+    "Governo": "o chefe do clã",
+    "População": "cerca de mil",
+    "Raças": "92% anões, 5% humanos, 3% gnomos (estimativa)",
+    "Conhecida por": "ferro, prata e patrulhas bem armadas"
+   },
+   "texto": [
+    "É uma das quatro casas de **anões** que cavam as [[Montanhas Galena]]. Mil moradores, quase todos parentes, e um exército particular de tias.",
+    "As patrulhas daqui mantêm a estrada aberta até a capital. Não cobram por isso. Mencionam."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os anões dourados chegaram há pouco às montanhas e abriram um salão novo. Os antigos estão sendo muito educados, o que é alarmante.",
+    "- Uma patrulha voltou com um a mais."
+   ]
+  },
+  {
+   "nome": "Monastério da Rosa Amarela",
+   "outros": [
+    "Monastery of the Yellow Rose",
+    "Citadel of the White Worm"
+   ],
+   "tipo": "templo",
+   "regiao": "Damara",
+   "link": "https://forgottenrealms.fandom.com/wiki/Monastery_of_the_Yellow_Rose",
+   "pos": [
+    0.5911,
+    0.1369
+   ],
+   "resumo": "Monges de Ilmater, vinho de mirtilo e a memória de cinco reinos, à beira de uma geleira impossível.",
+   "dados": {
+    "Fé": "Ilmater",
+    "Conhecido por": "os arquivos, o museu e o vinho azul"
+   },
+   "texto": [
+    "É um despenhadeiro com janelas. Sacadas, torres e escadas saem da rocha, num dos picos mais altos da serra, e por dentro os corredores descem mais do que os monges já andaram.",
+    "Eles cuidam de feridos, escrevem tudo o que acontece em Damara, Vaasa, Narfell e Impiltur e guardam um museu com o trabalho dos fiéis. Quem precisa saber quando algo começou vem perguntar aqui.",
+    "O vinho é de **mirtilo**. É bom, e os monges lutam muito bem depois dele.",
+    "Em baixo está a geleira do [[Verme Branco]]. Os mais velhos rezam virados para ela, e não por devoção."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Falta um dia nos arquivos. Todos os livros pulam a mesma data.",
+    "- Nas catacumbas há degraus gastos por alguém que subia, muito antes dos monges."
+   ]
+  },
+  {
+   "nome": "Verme Branco",
+   "outros": [
+    "Glacier of the White Worm",
+    "Geleira do Verme Branco"
+   ],
+   "tipo": "area",
+   "regiao": "Entre Damara e o Mar da Lua",
+   "link": "https://forgottenrealms.fandom.com/wiki/Glacier_of_the_White_Worm",
+   "resumo": "Rio de gelo que não deveria existir, cheio de vermes que fervem.",
+   "dados": {
+    "Moradores": "remorhazes brancos, aranhas da neve",
+    "Perigo": "tudo, inclusive o silêncio"
+   },
+   "texto": [
+    "Os sábios fizeram a conta: é baixa demais e fica muito ao sul para continuar gelada. Só magia segura um gelo desses, e magia grande. Ninguém assinou.",
+    "O nome vem dos **remorhazes** brancos, que andam em bandos de doze ou mais. Contam que têm um rei, do tamanho de uma torre deitada. De um lado o gelo despenca no Mar da Lua; do outro, num lago azul e frio."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A geleira respira. Uma vez por ano.",
+    "- Um verme jovem segue o grupo há dias, de longe, como cachorro."
+   ]
+  },
+  {
+   "nome": "Floresta da Terra",
+   "outros": [
+    "Earthwood"
+   ],
+   "tipo": "area",
+   "regiao": "Damara",
+   "link": "https://forgottenrealms.fandom.com/wiki/Earthwood",
+   "pos": [
+    0.6037,
+    0.1388
+   ],
+   "resumo": "Mata pequena que cresce de volta mais rápido do que se corta.",
+   "dados": {
+    "Moradores": "bichos comuns e nenhum monstro",
+    "Conhecida por": "o feitiço de um druida teimoso"
+   },
+   "texto": [
+    "Um druida antigo brigou com a geleira e venceu. Encantou o bosque, e o gelo nunca o cobriu. Corta-se um pinheiro, e em poucos anos há outro igual, no mesmo lugar, com o mesmo galho torto.",
+    "Os monstros não entram. Os lenhadores entram, mas costumam pedir desculpas."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Uma casa feita com madeira daqui brotou. Os donos acham que o quarto novo ficou bom.",
+    "- Este ano uma árvore não voltou."
+   ]
+  },
+  {
+   "nome": "Montanhas Galena",
+   "outros": [
+    "Galena Mountains",
+    "Galenas"
+   ],
+   "tipo": "area",
+   "regiao": "Entre Vaasa, Damara e o Mar da Lua",
+   "link": "https://forgottenrealms.fandom.com/wiki/Galena_Mountains",
+   "pos": [
+    0.5492,
+    0.0726
+   ],
+   "resumo": "Picos quebrados, cheios de gelo, prata e vizinhos ruins.",
+   "dados": {
+    "Moradores": "goblins, gigantes e quatro casas de anões",
+    "Passagem": "o [[Passo da Pedra Sangrenta]]"
+   },
+   "texto": [
+    "Parecem uma serra que alguém deixou cair. Há ferro, prata e **heliotrópio**, a pedra verde de pintas vermelhas que deu nome a meia região, e há milhares de goblins morando em cima.",
+    "As casas anãs andam em patrulhas grandes. Mais para baixo cavam também drow, duergar e outros, e de vez em quando dois túneis se encontram e ninguém fica contente.",
+    "Do lado do Mar da Lua, [[Mulmaster]] e [[Melvaunt]] mantêm minas com muro."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A **Cidadela dos Assassinos**, que servia ao Rei-Bruxo, continua por aqui, e os bandidos da região lutam bem demais para bandidos.",
+    "- Um gigante está juntando sinos."
+   ]
+  },
+  {
+   "nome": "Peltarch",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Narfell",
+   "link": "https://forgottenrealms.fandom.com/wiki/Peltarch",
+   "resumo": "A única cidade de pedra dos nars, na beira de um lago que mata em dez minutos.",
+   "dados": {
+    "Governo": "um senado de famílias da cidade",
+    "População": "cerca de 10 mil",
+    "Raças": "99% humanos, 1% outras (média da região)",
+    "Conhecida por": "pesca no gelo, muralha e um porto que passa meses preso"
+   },
+   "texto": [
+    "Os nars vivem a cavalo e acham muro uma forma de medo. Peltarch discorda. Tem ruas, oficinas, barcos e gente que não sabe montar, coisa de que as tribos falam em voz baixa.",
+    "O [[Lago do Laço Gélido]] dá peixe e tira pescador. No inverno abre-se um buraco no gelo, senta-se num balde e não se cochila."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Pouco se publicou sobre a cidade; o governo e os costumes são invenção. Mude à vontade.",
+    "- Um chefe de tribo quer trocar quinhentos cavalos por uma casa com janela. Os outros chefes não podem saber.",
+    "- Os ursos da margem estão ficando mais espertos. Hoje um deles esperou o sinal do porto."
+   ]
+  },
+  {
+   "nome": "Jiyyd",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Narfell",
+   "link": "https://forgottenrealms.fandom.com/wiki/Jiyyd",
+   "pos": [
+    0.7186,
+    0.0673
+   ],
+   "resumo": "Parada de estrada com paliçada, estábulo e boa vontade.",
+   "dados": {
+    "Governo": "o morador que perder no sorteio anual",
+    "População": "cerca de mil",
+    "Raças": "99% humanos, 1% outras (média da região)",
+    "Conhecida por": "feno, sopa e notícias"
+   },
+   "texto": [
+    "Fica na **Estrada Longa**, entre as montanhas e [[Njast]]. Quem vem de Damara chega aqui assustado com os hobgoblins; quem vem do leste chega assustado com o que tem pela frente. A vila vende sopa aos dois."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Quase nada foi publicado sobre esta vila; o texto é invenção. Mude à vontade.",
+    "- O sorteio deste ano caiu num cavalo. Está governando bem."
+   ]
+  },
+  {
+   "nome": "Njast",
+   "outros": [
+    "N'Jast"
+   ],
+   "tipo": "cidade",
+   "regiao": "Narfell",
+   "link": "https://forgottenrealms.fandom.com/wiki/N%27Jast",
+   "resumo": "Duas estradas que se cruzam no meio do nada, com barracas em volta.",
+   "dados": {
+    "Governo": "a tribo que estiver acampada",
+    "População": "cerca de mil, quando há tribo acampada",
+    "Raças": "99% humanos, 1% outras (média da região)",
+    "Conhecida por": "a encruzilhada da Estrada Longa com a Estrada Fria"
+   },
+   "texto": [
+    "A cidade é mais ou menos do tamanho que quer. Há umas casas de turfa, um poço e o resto é tenda. Quando passa uma tribo grande, vira feira; quando ela vai embora, fica o vento.",
+    "Do cruzamento se vê a montanha dos antigos reis, ao pé da qual fica o campo de [[Bildoobaris]]."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- No alto do monte há uma cidade debaixo da neve que nunca derrete, e um dragão branco morto-vivo que a guarda.",
+    "- A tribo Creel, que ataca até outros nars, acampou hoje e pediu licença. Todo mundo está com medo da educação deles."
+   ]
+  },
+  {
+   "nome": "Bildoobaris",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Narfell",
+   "link": "https://forgottenrealms.fandom.com/wiki/Bildoobaris",
+   "resumo": "Uma campina vazia que, por dez dias do ano, é uma das maiores cidades do norte.",
+   "dados": {
+    "Governo": "o conselho das vinte e sete tribos, com a Harthgroth à frente",
+    "População": "cerca de 33 mil, só na feira de verão",
+    "Raças": "99% humanos, 1% outras (média da região)",
+    "Conhecida por": "a feira de verão, os cavalos e as brigas adiadas"
+   },
+   "texto": [
+    "Onze meses e pouco: capim, vento e um lugar bonito. Dez dias no verão: trinta mil **nars**, quilômetros de tendas de couro, corridas, música e cavalos, os melhores que se pode comprar.",
+    "As vinte e sete tribos guardam as rixas na entrada, como quem guarda a espada, e pegam de volta na saída. Resolvem guerra, casamento e preço. O lema deles é que vale o feito, não o sangue; nobreza de nascença não dá nem desconto.",
+    "Trazem também objetos das **ruínas**, de um império de que quase não lembram. Não sabem para que servem, e dizem isso ao comprador. Ele raramente escuta."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Alguém vende o mesmo elmo antigo todo ano. Ele sempre volta para a barraca antes da feira seguinte.",
+    "- Fora da época, há uma tenda só no meio da campina, com fogo aceso."
+   ]
+  },
+  {
+   "nome": "Lago do Laço Gélido",
+   "outros": [
+    "Icelace Lake"
+   ],
+   "tipo": "area",
+   "regiao": "Narfell",
+   "link": "https://forgottenrealms.fandom.com/wiki/Icelace_Lake",
+   "pos": [
+    0.6853,
+    0.036
+   ],
+   "resumo": "Água pura do degelo, linda, e fria a ponto de matar antes do segundo grito.",
+   "dados": {
+    "Moradores": "peixes, coisas maiores que peixes e ursos enormes na margem",
+    "Perigo": "dez minutos na água"
+   },
+   "texto": [
+    "Vem direto da [[Grande Geleira]]. Os ursos-atrozes que moram em volta pescam bem e não dividem. Os pescadores de [[Peltarch]] sabem a hora de cada um e respeitam o horário.",
+    "O rio que sai dele é tão rápido que não congela nunca, e por isso serve de muralha a Damara."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um barco volta sempre vazio, limpo e com as redes cheias.",
+    "- Embaixo do gelo, no meio do lago, há uma luz que se mexe quando alguém patina."
+   ]
+  },
+  {
+   "nome": "Lyrabar",
+   "outros": [],
+   "tipo": "capital",
+   "regiao": "Impiltur",
+   "link": "https://forgottenrealms.fandom.com/wiki/Lyrabar",
+   "resumo": "Uma cidade comprida, encostada no mar, com uma rainha que prefere viajar.",
+   "dados": {
+    "Governo": "a rainha Sambryl e os Senhores de Imphras",
+    "População": "cerca de 52 mil",
+    "Raças": "90% humanos, 5% anões, 4% halflings, 1% outras (média da região)",
+    "Conhecida por": "a frota, a escola de magia do mar e quilômetros de cais"
+   },
+   "texto": [
+    "É a maior cidade desta costa: um quilômetro e meio de porto e quase nenhuma largura. Todo mundo mora perto da água, e todo mundo reclama das gaivotas.",
+    "A rainha é viúva e acha governar enfadonho. Percorre o reino resolvendo problema de quem encontra, e é adorada por isso. Quem decide são doze **paladinos**, parentes distantes do fundador, que se reúnem com frequência e concordam com menos frequência.",
+    "Impiltur é rica, pacífica e pouco lembrada. Os vizinhos a chamam de Reino Esquecido, e os lyrabarenses fingem que não ligam."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um culto a dragões se instalou na cidade e tem gente entre os ministros da rainha.",
+    "- A rainha viajou há um mês. Hoje chegaram duas cartas dela, de lugares opostos, com letras iguais."
+   ]
+  },
+  {
+   "nome": "Hlammach",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Impiltur",
+   "link": "https://forgottenrealms.fandom.com/wiki/Hlammach",
+   "resumo": "Porto apertado entre muros, com a casa da moeda no meio e ladrões em volta.",
+   "dados": {
+    "Governo": "dois dos Senhores de Imphras",
+    "População": "cerca de 36 mil",
+    "Raças": "90% humanos, 5% anões, 4% halflings, 1% outras (média da região)",
+    "Conhecida por": "a casa da moeda, os cofres e uma pequena escola de magos"
+   },
+   "texto": [
+    "Aqui se cunha o dinheiro do reino. Isso atraiu os melhores ferreiros, os melhores magos de fechadura e os melhores ladrões, e os três ofícios melhoraram juntos ao longo dos anos.",
+    "As ruas são estreitas e limpas. Os marinheiros gostam do lugar, porque se paga em moeda nova."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Saíram da casa da moeda cem moedas a mais. Têm o rosto de um rei que ainda não nasceu.",
+    "- A escola de magos dá aula de proteção de cofres. O aluno mais aplicado é o mais procurado da cidade."
+   ]
+  },
+  {
+   "nome": "Dilpur",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Impiltur",
+   "link": "https://forgottenrealms.fandom.com/wiki/Dilpur",
+   "resumo": "Cidade prudente, com armazéns cheios para um dia ruim que ela mesma anuncia.",
+   "dados": {
+    "Governo": "mercadores e um senhor do reino",
+    "População": "cerca de 32 mil",
+    "Raças": "90% humanos, 5% anões, 4% halflings, 1% outras (média da região)",
+    "Conhecida por": "estoques enormes e uma loja de Thay"
+   },
+   "texto": [
+    "Os governantes fizeram as contas: se as minas novas derem certo, o comércio vai passar por outras cidades. Então compram e guardam de tudo, para quando faltar. Já falta espaço.",
+    "Os Magos Vermelhos têm aqui uma loja, com licença do conselho. Os paladinos acham melhor tê-los à vista."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos armazéns está trancado desde a época do avô do dono, e a despesa com ele aumentou.",
+    "- A cidade tem tanto trigo que os ratos se organizaram. Mandaram representante."
+   ]
+  },
+  {
+   "nome": "Sarshel",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "Impiltur",
+   "link": "https://forgottenrealms.fandom.com/wiki/Sarshel",
+   "resumo": "Porto que já foi o maior do norte e agora faz contrabando com ar ofendido.",
+   "dados": {
+    "Governo": "dois senhores paladinos, Rilaunyr e Silaunbrar",
+    "População": "cerca de 20 mil",
+    "Raças": "90% humanos, 5% anões, 4% halflings, 1% outras (média da região)",
+    "Conhecida por": "a decadência, a pirataria e a conversa de separação"
+   },
+   "texto": [
+    "Foi uma das quatro cidades que fundaram Impiltur. As guerras do norte secaram o comércio, e quando ele voltou, foi para a [[Vigília de Ilm]] e para as vizinhas.",
+    "As mansões do cais têm tinta descascando e adegas bem abastecidas. De onde vem o vinho, não se pergunta. Fala-se cada vez mais alto que a cidade viveria melhor sozinha."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Strengedar Hammerfist, anão e comerciante respeitado, é dono de seis navios piratas. Os paladinos jantam com ele toda dezena.",
+    "- Os ladrões de [[Telflamm]] tentaram entrar na cidade e foram postos para correr pelos comerciantes. Eles querem saber como."
+   ]
+  },
+  {
+   "nome": "Vigília de Ilm",
+   "outros": [
+    "Ilmwatch"
+   ],
+   "tipo": "porto",
+   "regiao": "Impiltur",
+   "link": "https://forgottenrealms.fandom.com/wiki/Ilmwatch",
+   "resumo": "Mais forte que cidade, na boca do braço de mar que leva a Damara.",
+   "dados": {
+    "Governo": "Lorde Heskar Brandosk",
+    "População": "cerca de 4 mil",
+    "Raças": "90% humanos, 5% anões, 4% halflings, 1% outras (média da região)",
+    "Conhecida por": "a muralha, as patrulhas e a Estrada do Arauto"
+   },
+   "texto": [
+    "Guarda o caminho entre Impiltur, Damara e o Grande Vale. Quase toda a carga sobe direto pelo rio, sem parar, e a cidade fica olhando passar, de balista armada.",
+    "Barcos menores atravessam o tempo todo para [[Uthmere]]. O lorde persegue pirata com tanto empenho que já tentaram matá-lo várias vezes. Ele guarda as adagas numa vitrine, com etiqueta."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Falta uma adaga na vitrine.",
+    "- O dublê do lorde, contratado por segurança, governa melhor e todos já perceberam, inclusive o lorde."
+   ]
+  },
+  {
+   "nome": "Laviguer",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "Impiltur",
+   "link": "https://forgottenrealms.fandom.com/wiki/Laviguer",
+   "pos": [
+    0.5992,
+    0.1752
+   ],
+   "resumo": "Vila mineira no fim da estrada, encostada na serra.",
+   "dados": {
+    "Governo": "o administrador das minas",
+    "População": "cerca de 2 mil",
+    "Raças": "90% humanos, 5% anões, 4% halflings, 1% outras (média da região)",
+    "Conhecida por": "ouro, prata e lampião aceso o dia inteiro"
+   },
+   "texto": [
+    "A estrada sobe até aqui e desiste. Para cima só há as [[Montanhas Esporão da Terra]], com veios ricos e uma lista de avisos na boca de cada galeria.",
+    "Todo mundo jura que existe uma passagem escondida até a Vastidão, do outro lado. Ninguém a mostrou ainda. Há quem venda o mapa."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Quase nada foi publicado sobre esta vila; o texto é invenção. Mude à vontade.",
+    "- Uma das minas entrou num templo de Laduguer, deus dos anões cinzentos. As velas estavam acesas."
+   ]
+  },
+  {
+   "nome": "Montanhas Esporão da Terra",
+   "outros": [
+    "Earthspur Mountains",
+    "Earthspurs"
+   ],
+   "tipo": "area",
+   "regiao": "Entre Impiltur e a Vastidão",
+   "link": "https://forgottenrealms.fandom.com/wiki/Earthspur_Mountains",
+   "pos": [
+    0.5959,
+    0.1668
+   ],
+   "resumo": "Serra alta com um vento gelado que nunca para, e ouro para quem aguentar.",
+   "dados": {
+    "Moradores": "orcs, goblins, bugbears, drow mais embaixo e mineiros teimosos",
+    "Passagem": "nenhuma que esteja em mapa"
+   },
+   "texto": [
+    "Vão do Mar da Lua ao Mar das Estrelas Cadentes. No meio delas está a geleira do [[Verme Branco]], e o vento que sai de lá assobia de um jeito que os mineiros aprendem a não ouvir.",
+    "Tem ouro, prata e heliotrópio. Tem também uma taxa de mortes que as companhias anotam numa coluna separada."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Mineiros abriram uma caverna com um lago gelado e estradas saindo para três cidades do Subterrâneo. Uma delas mandou um cobrador de pedágio.",
+    "- O vento parou por uma hora ontem. Todos acordaram."
+   ]
+  },
+  {
+   "nome": "Floresta Cinza",
+   "outros": [
+    "Gray Forest",
+    "Grey Forest"
+   ],
+   "tipo": "area",
+   "regiao": "Impiltur",
+   "link": "https://forgottenrealms.fandom.com/wiki/Gray_Forest",
+   "pos": [
+    0.6042,
+    0.2299
+   ],
+   "resumo": "Mata de árvores prateadas que já foram elfos.",
+   "dados": {
+    "Moradores": "hobgoblins e árvores que escutam",
+    "Costume": "ninguém entra"
+   },
+   "texto": [
+    "Os **elfos da lua** que viviam aqui perderam a guerra contra os hobgoblins, mas não quiseram ir embora. Juntos, transformaram-se em árvores altas, de casca cinzenta, em círculos no meio das outras.",
+    "Os impilturanos dão a volta, por respeito e por medo. Os hobgoblins ficaram com a floresta, e não parecem felizes nela."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Os hobgoblins têm um chefe novo, que só aparece à noite e comanda lobos. Vampiro ou lobisomem: há uma aposta em [[Lyrabar]].",
+    "- Uma das árvores cinzentas deu flor. Do tipo que se usa em casamento élfico."
+   ]
+  },
+  {
+   "nome": "Calaunt",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "A Vastidão",
+   "link": "https://forgottenrealms.fandom.com/wiki/Calaunt",
+   "resumo": "Dá para achar no nevoeiro pelo cheiro.",
+   "dados": {
+    "Governo": "os Duques Mercadores, aventureiros que tomaram a cidade",
+    "População": "cerca de 39 mil",
+    "Raças": "78% humanos, 9% anões, 5% halflings, 3% elfos, 2% gnomos, 1% meio-elfos, 1% meio-orcs, 1% outras (média da região)",
+    "Conhecida por": "curtumes, impostos inventados na hora e o fedor"
+   },
+   "texto": [
+    "Os **curtumes** se sentem a quilômetros. Os marinheiros usam isso para navegar e não sentem falta de farol.",
+    "A cidade é a maior da Vastidão e segura a foz do rio Vesper com mão de ferro. Quem manda é um bando de aventureiros maus que se deu títulos bonitos. O chefe se chama Cetro Supremo, e a primeira pessoa que riu disso foi a última.",
+    "O visitante sábio entra com roupa velha, bolsa magra e nada que brilhe."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um dos Duques quer se aposentar. Não existe essa opção, e ele procura quem finja a morte dele direito.",
+    "- Num curtume chegou um couro que ninguém sabe de que bicho é. Ele se arrepia."
+   ]
+  },
+  {
+   "nome": "Tantras",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "A Vastidão",
+   "link": "https://forgottenrealms.fandom.com/wiki/Tantras",
+   "resumo": "A cidade onde dois deuses se mataram, e que reconstruiu tudo em volta do buraco.",
+   "dados": {
+    "Governo": "um conselho muito ligado ao templo de Torm",
+    "População": "cerca de 22 mil",
+    "Raças": "78% humanos, 9% anões, 5% halflings, 3% elfos, 2% gnomos, 1% meio-elfos, 1% meio-orcs, 1% outras (média da região)",
+    "Conhecida por": "a batalha de Torm e Bane, em 1358, e o grande templo"
+   },
+   "texto": [
+    "Quando os deuses andaram no mundo, **Torm** morava aqui. **Bane** veio brigar, e os dois morreram ali na saída da cidade. Torm voltou; a cidade nunca duvidou.",
+    "O estrago foi consertado faz tempo. Sobrou um lugar onde a magia não funciona, muito visitado por quem deve dinheiro a magos.",
+    "O povo é devoto, trabalhador e muda de ideia com rapidez, inclusive sobre quem deve governar."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Na área sem magia vive um homem de duzentos anos que não pode dar um passo para fora.",
+    "- Um caco preto, achado na praia, sussurra promoções a quem o carrega."
+   ]
+  },
+  {
+   "nome": "Blefe do Corvo",
+   "outros": [
+    "Ravens Bluff"
+   ],
+   "tipo": "porto",
+   "regiao": "A Vastidão",
+   "link": "https://forgottenrealms.fandom.com/wiki/Ravens_Bluff",
+   "resumo": "A cidade dos aventureiros, tão acostumada com eles que elegeu a inimiga prefeita.",
+   "dados": {
+    "Governo": "o prefeito Charles O'Kane",
+    "População": "cerca de 28 mil",
+    "Raças": "78% humanos, 9% anões, 5% halflings, 3% elfos, 2% gnomos, 1% meio-elfos, 1% meio-orcs, 1% outras (média da região)",
+    "Conhecida por": "itens mágicos, tavernas cheias e serviço para todo gosto"
+   },
+   "texto": [
+    "Por aqui sai um terço do que se planta na Vastidão, e por aqui entra todo mundo que tem espada e dívida. O governo é tolerante. Precisa ser.",
+    "Em 1370 uma mulher chamada **Myrkyssa Jelan** atacou a cidade com mercenários e monstros. Perdeu por pouco. Os cidadãos ergueram tudo de novo, em tempo recorde, comandados por uma prefeita nova e admirável. Dois anos depois descobriu-se que a prefeita era Jelan.",
+    "Ela sumiu. O prefeito antigo voltou. Metade da cidade tem saudade dela e não admite."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Jelan quer uma última coisa do cofre da prefeitura e está disposta a pagar muito bem e a dizer a verdade.",
+    "- A cidade foi feita sobre um reino anão. Uma adega acabou de ganhar um andar."
+   ]
+  },
+  {
+   "nome": "Procampur",
+   "outros": [],
+   "tipo": "porto",
+   "regiao": "A Vastidão",
+   "link": "https://forgottenrealms.fandom.com/wiki/Procampur",
+   "resumo": "Cada bairro com uma cor de telhado, cada coisa no seu lugar, cada ladrão na cadeia.",
+   "dados": {
+    "Governo": "o Thultyrl, Rendeth do Sangue Real",
+    "População": "cerca de 25 mil",
+    "Raças": "78% humanos, 9% anões, 5% halflings, 3% elfos, 2% gnomos, 1% meio-elfos, 1% meio-orcs, 1% outras (média da região)",
+    "Conhecida por": "joalheiros, telhados coloridos e regras"
+   },
+   "texto": [
+    "Os bairros são murados, e a telha diz onde se está: ouro no palácio, branco nos quartéis, uma cor para cada ofício. Compra-se no bairro de comprar, dorme-se no de dormir. O guarda do portão explica as regras com paciência, uma vez.",
+    "É tida como a cidade mais rica desta costa. Não tem guilda de ladrões. Várias tentaram.",
+    "Só o porto escapa: ali cada telhado é de uma cor, e todo mundo respira."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- O conselheiro do jovem governante, o Hamayarch Alamondh, não é honesto. Quase provaram isso duas vezes.",
+    "- Amanheceu um telhado de uma cor que não existe na lei."
+   ]
+  },
+  {
+   "nome": "Tsurlago",
+   "outros": [
+    "Tsurlagol"
+   ],
+   "tipo": "porto",
+   "regiao": "A Vastidão",
+   "link": "https://forgottenrealms.fandom.com/wiki/Tsurlagol",
+   "resumo": "Queimada e saqueada tantas vezes que o morro em que fica é feito dela mesma.",
+   "dados": {
+    "Governo": "mercadores e capitães",
+    "População": "cerca de 18 mil",
+    "Raças": "78% humanos, 9% anões, 5% halflings, 3% elfos, 2% gnomos, 1% meio-elfos, 1% meio-orcs, 1% outras (média da região)",
+    "Conhecida por": "vinte cidades empilhadas e anões de passagem"
+   },
+   "texto": [
+    "Chamam-na de porta do Leste. Quem vai a Impiltur, aos Velhos Impérios ou ao Vilhon passa por aqui, e quem quer saquear alguém também.",
+    "Embaixo da cidade há outra, e embaixo dessa, outra: pelo menos vinte. Quem cava um poço acha o telhado do bisavô. Os moradores não juntam muita coisa e guardam o que importa numa bolsa perto da porta."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Na décima primeira cidade há uma lareira quente.",
+    "- Um anão vende garrafas de vinho da sétima. Está perfeito, e o rótulo prevê o próximo incêndio."
+   ]
+  },
+  {
+   "nome": "Cachoeira do Dragão",
+   "outros": [
+    "Dragon Falls"
+   ],
+   "tipo": "cidade",
+   "regiao": "A Vastidão",
+   "link": "https://forgottenrealms.fandom.com/wiki/Dragon_Falls",
+   "pos": [
+    0.581,
+    0.2079
+   ],
+   "resumo": "Vila ao pé da queda-d'água onde os barcos do rio têm de parar.",
+   "dados": {
+    "Governo": "o dono do guincho",
+    "População": "cerca de mil",
+    "Raças": "78% humanos, 9% anões, 5% halflings, 3% elfos, 2% gnomos, 1% meio-elfos, 1% meio-orcs, 1% outras (média da região)",
+    "Conhecida por": "a queda-d'água e o carreto de barcos"
+   },
+   "texto": [
+    "O **Rio de Fogo**, que é bem calmo apesar do nome, tem um só salto, e é aqui. Cento e sessenta quilômetros de rio manso acabam num barulho que se ouve da estrada.",
+    "A carga desce por um guincho e segue até [[Blefe do Corvo]]. Quem mora perto da queda fala gritando, mesmo em outras cidades."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Da cidade em si quase nada foi publicado; os costumes são invenção. Mude à vontade.",
+    "- Atrás da água há uma porta. Só se vê na seca, e este ano está seco."
+   ]
+  },
+  {
+   "nome": "Montanhas Terras Ligeira",
+   "outros": [
+    "Earthfast Mountains"
+   ],
+   "tipo": "area",
+   "regiao": "A Vastidão",
+   "link": "https://forgottenrealms.fandom.com/wiki/Earthfast_Mountains",
+   "pos": [
+    0.597,
+    0.215
+   ],
+   "resumo": "Braço de serra íngreme, com águias em cima, ogros no meio e anões mortos embaixo.",
+   "dados": {
+    "Moradores": "orcs, ogros, águias gigantes",
+    "Passagens": "o Passo do Sangue Élfico, a oeste, e o Passo Glorming, a leste"
+   },
+   "texto": [
+    "O nome original quer dizer mais ou menos \"firme na terra\"; ligeira ela não é. Os orcs lembram que tudo aqui foi deles, no reino de **Vastar**. Os anões vieram depois e chamaram de Reino das Espadas Cintilantes. Durou menos de quarenta anos.",
+    "Descobriu-se cobre, prata e ferro, e muita gente está subindo sem ler o parágrafo anterior."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um rei orc novo anda juntando as canções velhas de Vastar. Já tem quase todas.",
+    "- As águias trocaram de pico de uma semana para a outra e olham para baixo."
+   ]
+  },
+  {
+   "nome": "Reluzente",
+   "outros": [
+    "Glister"
+   ],
+   "tipo": "cidade",
+   "regiao": "[[Thar]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Glister",
+   "resumo": "O único povoado humano da charneca: uma feira com muro.",
+   "dados": {
+    "Governo": "quem os mercadores aceitarem",
+    "População": "cerca de 1.500",
+    "Raças": "85% humanos, 8% anões, 5% meio-orcs, 2% halflings (estimativa)",
+    "Conhecida por": "minério, peles e a caravana de Thar"
+   },
+   "texto": [
+    "**Glister** é o nome dela. Tribos, anões, mineiros e caravaneiros se encontram aqui, no meio de uma terra onde quase tudo que anda quer comer o que anda ao lado.",
+    "Dentro do muro vale a trégua. Já viram ogro e paladino na mesma fila do pão. Em 1352 o Forte Zhentil mandou tropas para tomar o lugar, e as tribos, que se odeiam, juntaram-se para impedir."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Um ogro anda de barraca em barraca perguntando por um martelo. Educadamente. É o do primeiro rei de Thar.",
+    "- A trégua do muro é jurada sobre uma pedra. A pedra foi vendida."
+   ]
+  },
+  {
+   "nome": "Ilinvur",
+   "outros": [],
+   "tipo": "cidade",
+   "regiao": "[[Thar]]",
+   "link": "https://forgottenrealms.fandom.com/wiki/Ilinvur",
+   "resumo": "Um punhado de casas baixas, onde a trilha do norte encontra o vento.",
+   "dados": {
+    "Governo": "o caçador mais velho",
+    "População": "cerca de 300",
+    "Raças": "95% humanos, 5% meio-orcs (estimativa)",
+    "Conhecida por": "peles e silêncio"
+   },
+   "texto": [
+    "Fica além de [[Reluzente]], a caminho de Vaasa. Vende-se pele, compra-se sal e fala-se pouco, para não esfriar a boca."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Nada foi achado nos livros sobre esta vila; o texto é invenção. Mude à vontade.",
+    "- Todos os moradores têm o mesmo sonho na mesma noite. Estão decidindo se o obedecem."
+   ]
+  },
+  {
+   "nome": "Trompa Branca",
+   "outros": [
+    "Whitehorn"
+   ],
+   "tipo": "cidade",
+   "regiao": "Ao norte do Mar da Lua",
+   "link": "https://forgottenrealms.fandom.com/wiki/Whitehorn",
+   "resumo": "Vila de fronteira ao pé da serra, com uma trompa que só tocou uma vez.",
+   "dados": {
+    "Governo": "conselho de mineiros e pastores",
+    "População": "cerca de 500",
+    "Raças": "90% humanos, 8% anões, 2% meio-orcs (estimativa)",
+    "Conhecida por": "a trompa pendurada na praça"
+   },
+   "texto": [
+    "As montanhas daqui estão cheias de minas do Forte Zhentil e de Melvaunt, e a planície ao sul é dos cavaleiros bárbaros. A vila vende para os dois e não opina.",
+    "Na praça há uma **trompa** enorme, de chifre branco. Ninguém sabe de que bicho. Tocaram uma vez, no tempo dos avós, e alguma coisa respondeu."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Quase nada foi publicado sobre esta vila; o texto e a trompa são invenção. Mude à vontade.",
+    "- Uma criança soprou a trompa. A resposta, desta vez, veio de mais perto."
+   ]
+  },
+  {
+   "nome": "Forte da Geleira Presa de Ferro",
+   "outros": [
+    "Ironfang Keep",
+    "Forte da Presa de Ferro"
+   ],
+   "tipo": "forte",
+   "regiao": "Mar da Lua",
+   "link": "https://forgottenrealms.fandom.com/wiki/Ironfang_Keep",
+   "resumo": "Um bloco preto sem janelas, com uma porta só, e ninguém sensato bate.",
+   "dados": {
+    "Moradores": "magos, segundo todos",
+    "Conhecido por": "devolver visitantes empilhados"
+   },
+   "texto": [
+    "É de basalto, fica na ponta dos penhascos e não tem ameia, seteira nem chaminé. Adivinhação não o enxerga, e teleporte não chega.",
+    "Mais ou menos a cada dez anos um nobre manda um grupo ver o que há lá dentro. Pouco depois encontra o grupo arrumado como lenha, no quarto dele. [[Mulmaster]] mandou um exército uma vez. Os gnolls das redondezas agradeceram."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- A porta está aberta há três dias.",
+    "- Uma escola de magia excelente aceita alunos por carta, sem endereço. As cartas cheiram a basalto molhado."
+   ]
+  },
+  {
+   "nome": "Floresta Inundada",
+   "outros": [
+    "Flooded Forest"
+   ],
+   "tipo": "area",
+   "regiao": "Entre o rio Lis e a serra",
+   "link": "https://forgottenrealms.fandom.com/wiki/Flooded_Forest",
+   "pos": [
+    0.5587,
+    0.1606
+   ],
+   "resumo": "Mata que afundou, morreu e ficou de pé.",
+   "dados": {
+    "Moradores": "homens-lagarto, dragões negros, plantas que comem gente",
+    "Perigo": "árvores que caem com um espirro"
+   },
+   "texto": [
+    "Era um pedaço da grande floresta élfica. A terra cedeu ao longo de um século, a água entrou, e as árvores morreram sem deitar. Um toque derruba algumas delas, e o barulho avisa quem mora ali.",
+    "Avança um pouco por ano na direção de [[Ylraphon]], cujas ruas de baixo já têm sapos com nome."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Há uma vila élfica no fundo, com as lamparinas ainda acesas dentro d'água.",
+    "- Os homens-lagarto pedem ajuda para escorar uma árvore específica. Não explicam o que há embaixo."
+   ]
+  },
+  {
+   "nome": "Ilhas dos Piratas",
+   "outros": [
+    "Pirate Isles",
+    "Dragonisle"
+   ],
+   "tipo": "area",
+   "regiao": "Mar das Estrelas Cadentes",
+   "link": "https://forgottenrealms.fandom.com/wiki/Pirate_Isles",
+   "pos": [
+    0.5792,
+    0.307
+   ],
+   "resumo": "Espinhos de pedra no meio do mar, com o maior bando de desobedientes de Faerûn.",
+   "dados": {
+    "Moradores": "piratas, quem conserta navio para eles e quem serve a bebida",
+    "Ilha maior": "a Ilha do Dragão, com dois mil habitantes"
+   },
+   "texto": [
+    "Ficam a uns cento e sessenta quilômetros da Sembia, o que para um pirata é a distância certa. A maior tem uma montanha, o **Esporão do Dragão**, e dois portos ótimos, que já foram fortificados, destruídos e fortificados de novo por gerações.",
+    "Há sempre entre vinte e sessenta navios ancorados, com um décimo deles em conserto. Fala-se toda noite em atacar a Sembia. O último que conseguiu foi **Immurk**, rei pirata há quase duzentos anos, que queimava a cidade mesmo depois de receber o resgate.",
+    "Bandeira, aqui, só a própria."
+   ],
+   "mestre": [
+    "**Ideias para o Mestre**",
+    "- Pela primeira vez em um século os capitães concordaram em alguma coisa. Estão assustados e procuram quem discorde.",
+    "- O tesouro de Immurk é real e foi todo gasto em bebida, na mesma taverna, que ainda deve o troco."
+   ]
+  }
+ ]
+}
