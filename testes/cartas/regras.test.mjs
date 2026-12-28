@@ -1,0 +1,26 @@
+import test from "node:test"; import assert from "node:assert/strict"; import * as R from "../../modulos/regras-casa-combate/scripts/cartas/regras.js";
+const C = (n) => `@UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg]{${n}}`, O = (n) => `@UUID[Compendium.pf2e.other-effects.Item.5gX3PZztMecmWxX9]{${n}}`, curto = (r) => r.acoes.map(a => `${a.se ? "?" : ""}${a.quem}:${R.descrever(a)}`);
+test("parte certa para cada ataque", () => {
+  assert.equal(R.parteDe("H", { tipos: ["slashing"] }), "Slashing"); assert.equal(R.parteDe("H", { tipos: ["slashing"], opcoes: ["item:group:bomb"] }), "Bomb or Spell"); assert.equal(R.parteDe("H", { tipo: "spell-attack-roll" }), "Bomb or Spell"); assert.equal(R.parteDe("H", { tipos: ["fire"] }), "Bomb or Spell"); assert.equal(R.parteDe("H", { tipos: ["fire", "piercing"] }), "Piercing");
+  assert.equal(R.parteDe("F", {}), "Melee"); assert.equal(R.parteDe("F", { opcoes: ["item:ranged"] }), "Ranged"); assert.equal(R.parteDe("F", { desarmado: true }), "Unarmed"); assert.equal(R.parteDe("F", { distancia: false, opcoes: ["item:ranged"] }), "Melee"); assert.equal(R.parteDe("F", { magia: true }), "Spell");
+});
+test("lê dano, condições, prazo e de quem é", () => {
+  let r = R.ler(`<p>Normal damage. <strong>Crit Effect:</strong> The target is knocked ${C("Prone")}. The target is also ${C("Clumsy 2")} until healed.</p>`, "H"); assert.equal(r.mult, 1); assert.ok(r.opcional && !r.resto); assert.deepEqual(curto(r), ["alvo:prone", "alvo:clumsy 2, até ser curado"]);
+  r = R.ler(`Triple damage. The target is ${C("Off-Guard")} until the end of its next turn.`, "H"); assert.equal(r.mult, 3); assert.deepEqual(curto(r), ["alvo:off-guard, até o fim do próximo turno do alvo"]);
+  r = R.ler(`You gain a ${O("+2 circumstance bonus to attack rolls")} until the end of your next turn.`, "H"); assert.deepEqual(curto(r), ["eu:+2 em ataques, até o fim do próximo turno do atacante"]);
+  r = R.ler("Crit Effect: 1d8 persistent bleed damage.", "H"); assert.deepEqual(curto(r), ["alvo:1d8 de dano persistente (sangramento)"]);
+  r = R.ler("The bomb deals an additional @Damage[1d8[force]] damage.", "H"); assert.deepEqual(curto(r), ["alvo:1d8 de dano (força)"]);
+});
+test("o que depende de teste ou de um se não entra no Aplicar de uma vez", () => {
+  let r = R.ler(`The target must succeed at a @Check[fortitude] or be ${C("Paralyzed")} until healed.`, "H"); assert.ok(r.acoes[0].se); assert.equal(r.teste, "fortitude");
+  r = R.ler(`Attempt a @Check[fortitude] saving throw. If you succeed, you're ${C("Stunned 1")}. If you fail, you're ${C("Stunned 2")}.`, "F"); assert.deepEqual(curto(r), ["?eu:stunned 1", "?eu:stunned 2"]);
+  r = R.ler("Triple damage to dragons. Double damage to all other creatures.", "H"); assert.equal(r.mult, 2); assert.ok(r.resto);
+  r = R.ler(`All creatures are ${C("Concealed")} to the target.`, "H"); assert.equal(r.acoes.length, 0);
+});
+test("falha crítica: age em quem errou, a não ser que fale do alvo", () => { assert.equal(R.ler(`You are ${C("Slowed 1")} until the end of your next turn.`, "F").acoes[0].quem, "eu"); assert.equal(R.ler(`The target is ${C("Quickened")} for 2 rounds.`, "F").acoes[0].quem, "alvo"); });
+test("carta em partes, CD, monte e prazo", () => {
+  const p = R.partesDaCarta("<h1>Um</h1>\n<blockquote>\n<p>a</p>\n</blockquote>\n<p><code>Melee</code></p><h1>Dois</h1><blockquote><p>b</p></blockquote><p><code>Spell</code></p>"); assert.deepEqual(p, { Melee: { titulo: "Um", html: "<p>a</p>" }, Spell: { titulo: "Dois", html: "<p>b</p>" } });
+  assert.equal(R.comCD("@Check[will] @Check[flat|dc:5]", 21), "@Check[will|dc:21] @Check[flat|dc:5]");
+  let u = []; const v = new Set(); for (let i = 0; i < 53; i++) { const t = R.tirar(53, u); u = t.usadas; v.add(t.carta); } assert.equal(v.size, 53); const t = R.tirar(53, u); assert.equal(t.usadas.length, 2); assert.notEqual(t.carta, u.at(-1));
+  assert.equal(R.duracao({ fim: "alvo" }, { vez: 20, alvo: 12 }).value, 0); assert.equal(R.duracao({ fim: "alvo" }, { vez: 12, alvo: 20 }).value, 1); assert.equal(R.duracao({ curado: true }).unit, "unlimited");
+});

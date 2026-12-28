@@ -56,7 +56,8 @@ export const emblemaDe = (id) => `modules/${ID}/emblemas/${id}.webp`;
 /** Imagem que a divindade de uma ficha deve ter; null se já está certa ou se foi o Mestre que escolheu. */
 export function imagemNova(atual, d, sua) {
   const quer = sua || d.img || emblemaDe(d.id);
-  return atual !== quer && new RegExp(`modules/${ID}/emblemas/${d.id}\\.(svg|webp)$`).test(atual ?? "") ? quer : null;
+  const nosso = new RegExp(`modules/[\\w-]+/emblemas/${d.id}\\.(svg|webp)$`); // o de outro módulo nosso também
+  return atual !== quer && nosso.test(atual ?? "") ? quer : null;
 }
 /** Item "deity" do PF2e. */
 export function dadosDivindade(d, { img, versao = 1, nove = null } = {}) {

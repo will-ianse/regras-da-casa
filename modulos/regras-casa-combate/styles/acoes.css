@@ -16,3 +16,26 @@
 .rotr-acoes.compacto { flex-wrap: nowrap; gap: 1px; margin: 0 0 3px; width: 100%; clear: both; } .rotr-acoes.compacto .ra-bola { font-size: 14px; }
 #pf2e-hud-tracker .combatant:has(.rotr-acoes) { height: auto; min-height: 66px; }
 .rotr-acoes-aviso .ra-botoes { display: flex; gap: 4px; } .rotr-acoes-aviso .ra-botoes button { flex: 1; } .rotr-acoes-aviso .ra-botoes button.ativo { outline: 2px solid #2f8f7f; }
+/* Cartas de crítico e falha crítica */
+.rotr-carta { border: 1px solid #8a6a2c; border-radius: 6px; overflow: hidden; background: #f6eed9; color: #2b1f14; font-size: 13px; }
+.rotr-carta header { display: flex; gap: 10px; align-items: center; padding: 8px 10px; color: #fff; background: #2f5d3a; }
+.rotr-carta.falha header { background: #7a2320; }
+.rotr-carta header > i { font-size: 20px; }
+.rotr-carta header h4 { margin: 0; font-size: 16px; line-height: 1.2; color: #fff; }
+.rotr-carta header small { color: #f3ead7; }
+.rotr-carta .rc-dano { margin: 8px 10px 0; }
+.rotr-carta ul { margin: 6px 10px 0; padding: 0; list-style: none; }
+.rotr-carta li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid #d8c69c; }
+.rotr-carta li.feito span { opacity: .6; text-decoration: line-through; }
+.rotr-carta li em { color: #7a4b00; }
+.rotr-carta li a { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 4px; background: #2f5d3a; color: #fff; }
+.rotr-carta li.feito a { background: #6b5a3a; }
+.rotr-carta blockquote { margin: 8px 10px; padding: 6px 8px; border-left: 3px solid #8a6a2c; background: #fffaf0; color: #2b1f14; }
+.rotr-carta blockquote p { margin: 0; }
+.rotr-carta .rc-nota { margin: 0 10px 6px; font-size: 12px; color: #5a4630; }
+.rotr-carta footer { display: flex; gap: 6px; padding: 0 10px 10px; }
+.rotr-carta footer button { width: auto; flex: 1; background: #2f5d3a; color: #fff; border: 1px solid #1e3d26; }
+.rotr-carta.falha footer button { background: #7a2320; border-color: #54140f; }
+.rotr-carta footer [data-rc=outra] { flex: 0 0 34px; }
+.rotr-carta footer select { flex: 1; min-width: 0; background: #fffaf0; color: #2b1f14; border: 1px solid #8a6a2c; }
+.rotr-carta-tirar { margin-top: 6px; width: 100%; }

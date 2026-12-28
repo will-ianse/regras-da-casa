@@ -14,6 +14,7 @@ import { registrarHarrowInit, registrarHarrowReady } from "./harrow/index.js";
 import { registrarObstaculosInit, obstaculosDe, extra } from "./mapas/obstaculos.js";
 import { registrarPericias } from "./ficha/pericias.js";
 import { registrarAjudaInit, registrarAjudaReady } from "./ajuda/index.js";
+import { registrarCartasInit, registrarCartasReady } from "./cartas/index.js";
 import { registrarAtravessar } from "./mapas/atravessar.js";
 
 Hooks.once("init", () => {
@@ -21,7 +22,7 @@ Hooks.once("init", () => {
   if (ligada("harrow")) registrarHarrowInit();
   if (ligada("obstaculos")) { registrarObstaculosInit(); registrarAtravessar(); }
   if (ligada("movimento")) { registrarReguaInit(); registrarDividirInit(); registrarGuardarInit(); registrarAcoesTurnoInit(); registrarCaminhoInit(); }
-  if (ligada("pericias")) registrarPericias(); if (ligada("ajuda")) registrarAjudaInit();
+  if (ligada("pericias")) registrarPericias(); if (ligada("ajuda")) registrarAjudaInit(); if (ligada("cartas")) registrarCartasInit();
   if (ligada("hud")) registrarHudInit(); if (ligada("acoes")) registrarAcoesInit();
 });
 Hooks.once("setup", () => { if (ligada("hud")) registrarIconesSetup(); });
@@ -33,6 +34,7 @@ Hooks.once("ready", () => {
   if (ligada("harrow")) api.harrow = registrarHarrowReady();
   if (ligada("obstaculos")) api.mapas = { ...(api.mapas ?? {}), obstaculos: () => obstaculosDe(canvas.scene), custoExtra: extra };
   if (ligada("ajuda")) api.ajuda = registrarAjudaReady();
+  if (ligada("cartas")) api.cartas = registrarCartasReady();
   if (ligada("deslocamentos")) registrarDeslocamentos();
   if (ligada("movimento")) { api.movimento = apiMovimento; registrarLembrete(); garantirAcoesTurno().catch(e => console.warn("rotr | ações da casa", e)); }
 });

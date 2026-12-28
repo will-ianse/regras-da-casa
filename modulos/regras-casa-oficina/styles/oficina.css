@@ -37,3 +37,6 @@
 .rotr-galeria-remendos figure > span a { color: #f0c96a; }
 .rotr-galeria-remendos .re-aviso { margin: 0; color: #cfc7b4; }
 .rotr-mapas .rm-remendos + .rm-linha { margin-top: 2px; }
+.rotr-webp .rm2-lista label { padding: 3px 0; border-bottom: 1px solid #8884; }
+.rotr-webp .rm2-lista span { overflow-wrap: anywhere; line-height: 1.25; }
+.rotr-webp .rm2-lista small { opacity: .8; }
