@@ -2,6 +2,13 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.8.4",
+      "data": "27/12/2026",
+      "itens": [
+        "Mapa de Faerûn: 45 lugares novos com texto em Turmish, Chondath, Sespech, nas cidades do Vilhon e no Lago de Vapor. Para pôr no seu mapa, importe os lugares de novo."
+      ]
+    },
+    {
       "versao": "1.8.3",
       "data": "27/12/2026",
       "itens": [
