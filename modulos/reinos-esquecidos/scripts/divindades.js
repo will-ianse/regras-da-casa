@@ -29,7 +29,7 @@ export async function sincronizarDivindades({ forcar = false } = {}) {
   for (const d of D.divindades) {
     const dados = dadosDivindade(d, { img: imgs[d.id], versao: D.versaoDivindades, nove: nove() }), ja = existe.get(d.id);
     if (!ja) criar.push({ ...dados, folder: pastas[d.panteao] });
-    else if (ja.getFlag(ID, "mexido")) { if (imgs[d.id] && ja.img !== imgs[d.id]) mudar.push({ _id: ja.id, img: imgs[d.id] }); }
+    else if (ja.getFlag(ID, "mexido")) { const img = imgs[d.id] && ja.img !== imgs[d.id] ? imgs[d.id] : imagemNova(ja.img, d); if (img) mudar.push({ _id: ja.id, img }); }
     else mudar.push({ _id: ja.id, ...dados, system: { ...dados.system, spells: foundry.data.operators.ForcedReplacement.create(dados.system.spells) } });
   }
   if (criar.length) await Item_.createDocuments(criar, op);
