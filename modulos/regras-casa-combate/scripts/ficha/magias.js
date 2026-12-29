@@ -45,7 +45,7 @@ export function dadosDe(a) {
   const fonte = origens.find(o => o.id === "fonte"), cls = origens.find(o => o.id === "classe"); if (fonte && !usadas.has("fonte")) { origens.splice(origens.indexOf(fonte), 1); if (soma("fonte", `Fonte divina na mesma lista: ${resumoDe(fonte.espacos, "espaço")}`, {})) cls.espacos = somar(cls.espacos, fonte.espacos); }
   return { nivel, origens, somas, avisos, fora: f.fora, classe: c, flexivel: tem.has("flexible-spell-preparation"), dedicacaoFlexivel: tem.has("flexible-spellcaster-dedication"),
     listas: listas.map(l => lista(entradas.find(e => e.id === l.id), l, origens.find(o => o.id === de[l.id]) ?? null, Object.entries(f.fora).filter(([, x]) => x.lista === l.id).map(([id, x]) => ({ id, ...x })))),
-    faltamListas: origens.filter(o => !usadas.has(o.id)) };
+    faltamListas: origens.filter(o => !usadas.has(o.id) && !listas.some(l => f.listas[l.id] === "nada" && l.tipo === o.tipo)) };
 }
 function resumoDe(v, coisa) { const l = v.map((n, r) => [r, n]).filter(([, n]) => n); return l.length > 2 && l.every(([, n]) => n === l[0][1]) ? `${l[0][1]} ${coisa} a mais por ranque, do ${l[0][0]}º ao ${l.at(-1)[0]}º` : l.map(([r, n]) => r ? `${n} ${coisa}${n > 1 ? "s" : ""} de ${r}º ranque` : `${n} ${doRanque(0, n)}`).join(" e "); }
 
