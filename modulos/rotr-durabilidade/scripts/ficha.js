@@ -31,11 +31,12 @@ function linhaRunasCritico(item, d) {
   for (const k of chavesFund) if ((runasSrc[k] ?? 0) > 0) itens.push({ tipo: "assentada", v: k, nome: NOME_FUND_CHAVE[k], on: assent.includes(k), dica: "Runa Assentada: transferir sem custo e sem teste" });
   for (const sl of runasSrc.property ?? []) if (sl) itens.push({ tipo: "perfeita", v: sl, nome: nomeRuna(item, sl), on: perf.includes(sl),
     dica: `Inscrição Perfeita: ${d.estado === "quebrado" ? "ativa mesmo com o item Quebrado" : "segue ativa se o item quebrar"}` });
-  if (!itens.length || (!gm && !itens.some(i => i.on))) return "";
+  if (!itens.length || (!gm && !item.isOwner && !itens.some(i => i.on))) return "";
   const html = itens.filter(i => gm || i.on).map(i => gm
     ? `<a class="rdp-runa-crit ${i.on ? "on" : ""}" data-rdp="${i.tipo}" data-${i.tipo === "perfeita" ? "slug" : "chave"}="${esc(i.v)}" data-tooltip="${i.on ? `${i.dica}. Clique para tirar.` : `Marcar: ${i.dica} (crítico na forja)`}"><i class="fa-${i.on ? "solid" : "regular"} fa-star"></i> ${esc(i.nome)}</a>`
     : `<span class="rdp-runa-crit on" data-tooltip="${i.dica}"><i class="fa-solid fa-star"></i> ${esc(i.nome)}</span>`).join(" ");
-  return `<div class="rdp-efeitos rdp-perfeita"><strong>Runas:</strong> ${html}</div>`;
+  const nome = gm || item.isOwner ? ` <a class="rdp-runa-crit" data-rdp="nome" data-tooltip="Mostrar as runas junto do nome próprio deste item"><i class="fa-regular fa-${item.getFlag(MOD, "nomeSimples") ? "square" : "square-check"}"></i> no nome</a>` : "";
+  return `<div class="rdp-efeitos rdp-perfeita"><strong>Runas:</strong> ${html}${nome}</div>`;
 }
 
 const NOME_FUND_CHAVE = { potency: "potência", striking: "golpe", resilient: "resiliente", reinforcing: "reforço" };
@@ -248,6 +249,7 @@ export function aoRenderizarFicha(app, html) {
       l.has(v) ? l.delete(v) : l.add(v);
       await item.setFlag(MOD, chave, [...l]);
     }
+    else if (b.dataset.rdp === "nome") item.getFlag(MOD, "nomeSimples") ? await item.unsetFlag(MOD, "nomeSimples") : await item.setFlag(MOD, "nomeSimples", true);
     else if (b.dataset.rdp === "sublime") item.getFlag(MOD, "sublime") ? await item.unsetFlag(MOD, "sublime") : await item.setFlag(MOD, "sublime", true);
   });
 

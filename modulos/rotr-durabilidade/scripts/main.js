@@ -18,6 +18,7 @@ import { CalculadoraForja, JanelaRegrasForja, calcularEtapa, etapasDoItem, regra
 import { aoRenderizarFichaAtor } from "./ficha-ator.js";
 import { BotaoDiario, atualizarTextoDoDiario, gerarDiario, registrarAutoDiario, sincronizarCompendioDiario } from "./diario.js";
 import { registrarTracos, registrarAdamante } from "./tracos.js";
+import { registrarNomes, porPalavraGolpe } from "./nomes.js";
 import { registrarChatForja } from "./forja.js";
 
 const recalcular = foundry.utils.debounce(async () => { await recalcularTudo(); await sincronizarTodosEfeitos(); }, 300);
@@ -65,6 +66,7 @@ function registrarOpcoes() {
     hint: "Na ficha de arma e armadura, a lista de runas de propriedade mostra só as runas cuja fórmula o dono do item conhece (as já gravadas sempre aparecem). A lista já vem ordenada por nível.",
     scope: "world", config: true, type: Boolean, default: false
   });
+  registrarNomes(() => recalcular());
   game.settings.register(MOD, "runasComoTracos", {
     name: "Runas de propriedade como traços",
     hint: "A arma e a armadura mostram cada runa de propriedade junto dos traços, na ficha, no inventário e no chat, com o que ela faz ao passar o mouse. Nada é gravado no item.",
@@ -184,7 +186,7 @@ Hooks.once("init", () => {
   });
 });
 
-Hooks.once("setup", () => { registrarTiposPF2e(); registrarTracos(); registrarAdamante(); });
+Hooks.once("setup", () => { porPalavraGolpe(); registrarTiposPF2e(); registrarTracos(); registrarAdamante(); });
 Hooks.once("ready", async () => {
   registrarAutoDiario();
   sincronizarCompendioDiario().catch(e => console.warn(`${MOD} | diário no compêndio`, e));
