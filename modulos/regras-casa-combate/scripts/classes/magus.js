@@ -58,7 +58,7 @@ async function golpear(a, { golpe, magia, vez }) {
 /** Grau do golpe agora: muda com ponto heroico e com a Ajuda. */
 const grauDe = (m) => { const g = ["criticalFailure", "failure", "success", "criticalSuccess"].indexOf(m.flags?.pf2e?.context?.outcome); return g < 0 ? null : g; };
 function desenhar(m, el) {
-  const d = m.getFlag(MODULO, "magus"); if (!d || m.isContentVisible === false) return; const onde = el.querySelector(".message-content"); if (!onde) return;
+  const d = m.getFlag(MODULO, "magus"); if (!d?.nomeMagia || m.isContentVisible === false) return; const onde = el.querySelector(".message-content"); if (!onde) return;
   onde.querySelectorAll("[data-action=strike-damage], [data-action=strike-critical]").forEach(b => { b.style.display = "none"; }); // os do golpe sozinho confundem: aqui só entra o que vale
   const grau = grauDe(m), fim = desfecho(grau, { ataque: d.ataque, salva: d.salva }), vs = fim.magia ? d.variam ?? [] : [], juntos = fim.golpe && vs.length > 0 && (d.ataque || d.basico), b = [], bt = (q, icone, t, x = "") => b.push(`<button type="button" data-magus="${q}"${x}><i class="fa-solid ${icone}"></i> ${t}</button>`);
   if (fim.salvamento) bt("salva", "fa-shield-halved", `${SALVA[d.salva] ?? h(d.salva)} do alvo${d.cd ? `, CD ${d.cd}` : ""}`);

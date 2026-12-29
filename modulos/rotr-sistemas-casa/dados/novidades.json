@@ -2,6 +2,13 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.9.4",
+      "data": "29/12/2026",
+      "itens": [
+        "**Magus**: o Spellstrike sai numa mensagem só, com o botão de dano certo para o resultado, e continua valendo com ponto heroico. A Arcane Cascade não pergunta mais o dano duas vezes com o PF2e Automations ligado."
+      ]
+    },
+    {
       "versao": "1.9.3",
       "data": "29/12/2026",
       "itens": [
