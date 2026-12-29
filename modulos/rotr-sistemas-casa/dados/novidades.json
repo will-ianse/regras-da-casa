@@ -2,6 +2,16 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.9.5",
+      "data": "29/12/2026",
+      "itens": [
+        "**Ações rápidas na ficha**: o Spellstrike, o Explorar Vulnerabilidade e o Comandante têm uma linha própria no começo dos ataques. O botão abre a janela, e a linha pode ser arrastada para a barra de macros.",
+        "**Crítico com mais dados**: na regra do PF2e de dobrar os dados, a magia do Spellstrike também rola os dados em dobro, e não só o resultado. A carta de triplo rola os dados que faltam na tela, uma vez só: trocar de triplo para dobro e voltar mantém os mesmos dados.",
+        "**Carta ou arma**: quando a carta de crítico concorre com a especialização da arma, o cartão tem dois botões, Carta e Arma. O Mestre clica e o efeito já entra; trocar desfaz o outro.",
+        "Atualize juntos: Base, Combate e Bestiário."
+      ]
+    },
+    {
       "versao": "1.9.4",
       "data": "29/12/2026",
       "itens": [
