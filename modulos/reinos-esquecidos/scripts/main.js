@@ -22,6 +22,7 @@ Hooks.once("init", () => {
   game.settings.registerMenu(ID, "guia", { name: "Guia dos Reinos", label: "Abrir o guia", hint: "Divindades, povos, línguas e o que ligar ou desligar nesta mesa.", icon: "fa-solid fa-compass", type: AbreAjustes, restricted: true });
   game.modules.get(ID).api = { guia: abrirGuia, divindades: () => D.divindades, refazer: () => sincronizarDivindades({ forcar: true }) };
   marcarMexidas(); vigiarFichas();
+  const depois = foundry.utils.debounce(lupas, 300); for (const g of ["createItem", "deleteItem"]) Hooks.on(g, (i) => { if (game.ready && ["world.divindades-de-faerun", "world.povos-de-faerun"].includes(i.pack)) depois(); }); // ficha nova no compêndio: a lista de escondidos é refeita
   game.keybindings.register(ID, "guia", { name: "Abrir o Guia dos Reinos", editable: [{ key: "KeyG", modifiers: ["Shift"] }], onDown: () => { abrirGuia(); return true; } });
 });
 // Os nomes entram assim que os arquivos chegam; se o jogo já abriu, as janelas abertas pegam na próxima vez que desenharem

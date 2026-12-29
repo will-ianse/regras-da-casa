@@ -21,10 +21,12 @@ export const novaDivindade = () => ({ id: `minha-${foundry.utils.randomID(8).toL
 export const rascunhoDeus = (d, img) => ({ ...foundry.utils.deepClone(d), pericias: periciasDe(d), armas: armasDe(d), magiasMinhas: magiasDe(d, nove()), img: img ?? d.img ?? emblemaDe(d.id), _antes: img });
 
 let magias = null; // índice das magias, montado na primeira busca
+/** O nome na língua da mesa, se o módulo de tradução tiver. */
+const nomeMagia = (n) => game.modules.get("rotr-sistemas-casa")?.api?.traducao?.nome?.(n) ?? n;
 const limpo = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 async function acharMagias(t, grau) {
   magias ??= [...await game.packs.get("pf2e.spells-srd").getIndex({ fields: ["system.level.value", "system.traits.value"] })].filter(i => !["cantrip", "focus"].some(x => i.system?.traits?.value?.includes(x)));
-  const q = limpo(t).split(/\s+/).filter(Boolean); return magias.filter(i => i.system.level.value <= grau && q.every(x => limpo(`${i.name} ${i.originalName ?? i.flags?.babele?.originalName ?? ""}`).includes(x))).sort((a, b) => b.system.level.value - a.system.level.value || a.name.localeCompare(b.name)).slice(0, 12);
+  const q = limpo(t).split(/\s+/).filter(Boolean); return magias.filter(i => i.system.level.value <= grau && q.every(x => limpo(`${i.name} ${nomeMagia(i.name)} ${i.originalName ?? i.flags?.babele?.originalName ?? ""}`).includes(x))).sort((a, b) => b.system.level.value - a.system.level.value || a.name.localeCompare(b.name)).slice(0, 12);
 }
 
 /** Monta o formulário dentro do painel. Devolve ler(): o rascunho com o que está na tela. */
@@ -45,11 +47,11 @@ export function montarEditor(el, d, tipo) {
   for (const s of f.querySelectorAll("[data-soma]")) s.addEventListener("change", () => { const k = s.dataset.soma; if (s.value && !d[k].includes(s.value)) d[k].push(s.value); s.value = ""; desenhar(k); });
   f.addEventListener("click", (e) => { const a = e.target.closest("[data-tira]"); if (a) { const k = a.dataset.de; d[k] = d[k].filter(v => v !== a.dataset.tira); desenhar(k); } });
   f.querySelector("[data-img]").addEventListener("click", () => new foundry.applications.apps.FilePicker.implementation({ type: "image", current: d.img, callback: (p) => { d.img = p; f.querySelector("[data-img] img").src = p; } }).render(true));
-  const cx = f.querySelector(".re-magias"), linha = async (g) => { const u = d.magiasMinhas[g], li = cx.querySelector(`[data-g="${g}"]`), i = u ? await fromUuid(u) : null; li.querySelector("b").textContent = `${g}º`; const inp = li.querySelector("input"); inp.value = i?.name ?? (u ? "magia não encontrada" : ""); li.querySelector("a").hidden = !u; };
+  const cx = f.querySelector(".re-magias"), linha = async (g) => { const u = d.magiasMinhas[g], li = cx.querySelector(`[data-g="${g}"]`), i = u ? await fromUuid(u) : null; li.querySelector("b").textContent = `${g}º`; const inp = li.querySelector("input"); inp.value = (i ? nomeMagia(i.name) : null) ?? (u ? "magia não encontrada" : ""); li.querySelector("a").hidden = !u; };
   cx.innerHTML = Array.from({ length: 9 }, (_, i) => `<div data-g="${i + 1}"><b></b><input type="search" placeholder="nenhuma"><a hidden aria-label="Tirar a magia" data-tooltip="Tirar">×</a><ul hidden></ul></div>`).join("");
   for (const li of cx.children) {
     const g = Number(li.dataset.g), inp = li.querySelector("input"), ul = li.querySelector("ul"); let vez = 0; linha(g); const pôr = (u) => { if (u) d.magiasMinhas[g] = u; else delete d.magiasMinhas[g]; ul.hidden = true; linha(g); };
-    inp.addEventListener("focus", () => inp.select()); inp.addEventListener("input", async () => { const n = ++vez, t = inp.value.trim(); if (t.length < 2) { ul.hidden = true; return; } const l = await acharMagias(t, g); if (n !== vez) return; ul.innerHTML = l.map(i => `<li data-u="${h(i.uuid)}">${h(i.name)} <small>${i.system.level.value}º</small></li>`).join("") || `<li>Nada com esse nome.</li>`; ul.hidden = false; });
+    inp.addEventListener("focus", () => inp.select()); inp.addEventListener("input", async () => { const n = ++vez, t = inp.value.trim(); if (t.length < 2) { ul.hidden = true; return; } const l = await acharMagias(t, g); if (n !== vez) return; ul.innerHTML = l.map(i => `<li data-u="${h(i.uuid)}">${h(nomeMagia(i.name))} <small>${i.system.level.value}º${nomeMagia(i.name) === i.name ? "" : ` · ${h(i.name)}`}</small></li>`).join("") || `<li>Nada com esse nome.</li>`; ul.hidden = false; });
     ul.addEventListener("pointerdown", (e) => { e.preventDefault(); const u = e.target.closest("[data-u]")?.dataset.u; if (u) pôr(u); }); inp.addEventListener("blur", () => { ul.hidden = true; vez++; linha(g); }); inp.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); const u = ul.hidden ? null : ul.querySelector("[data-u]")?.dataset.u; if (u) pôr(u); } });
     li.querySelector("a").addEventListener("click", () => pôr(null)); li.addEventListener("dragover", (e) => e.preventDefault());
     li.addEventListener("drop", async (e) => { e.preventDefault(); e.stopPropagation(); let x; try { x = await fromUuid(JSON.parse(e.dataTransfer.getData("text/plain")).uuid); } catch { /* não era um item */ } if (x?.type !== "spell") return ui.notifications.warn("Arraste uma magia."); pôr(x.uuid); });
