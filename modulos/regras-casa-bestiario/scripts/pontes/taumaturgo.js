@@ -13,7 +13,6 @@ import { anunciar } from "../bestiario/recordar.js";
 const ID = "pf2e-thaum-vuln", SLUG = "exploit-vulnerability", h = (s) => foundry.utils.escapeHTML(String(s ?? ""));
 const outro = () => !!game.modules.get(ID)?.active, GRAU = { criticalSuccess: 3, success: 2, failure: 1, criticalFailure: 0 };
 const ehExplorar = (m) => { const c = m.flags?.pf2e?.context; return !!c && !/damage|saving/.test(c.type ?? "") && (c.action === SLUG || !!c.options?.includes?.(`action:${SLUG}`)); };
-const rodada = () => (game.combat?.started ? `${game.combat.id}:${game.combat.round}` : null), feitos = new Map(); // ator → rodada em que já explorou
 
 async function aprender(m) {
   const modo = game.settings.get(MODULO, "taumaturgoEnsina"), grau = GRAU[m.flags.pf2e.context.outcome]; if (modo === "nada" || !(grau >= 2)) return;
@@ -29,25 +28,25 @@ function sabido(alvo) {
   const l = (b, t) => { const a = r.filter(i => i.bloco === b).map(i => h(i.txt)), z = a.length ? [] : est.filter(i => i.bloco === b).map(i => `${h(i.txt)} (por alto)`); return a.length || z.length ? `<li><b>${t}:</b> ${[...a, ...z].join(", ")}</li>` : ""; };
   return { nome: nomeVisivel(e), linhas: [l("fraq", "Fraquezas"), l("res", "Resistências"), l("imu", "Imunidades")].filter(Boolean) };
 }
-async function explorar(ator) {
+async function explorar(ator, item) {
   const alvos = [...game.user.targets], token = ator.getActiveTokens(true)[0]; if (!token) return ui.notifications.warn(`${ator.name} não tem token nesta cena.`); if (alvos.length !== 1) return ui.notifications.warn("Marque uma criatura como alvo.");
-  const s = sabido(alvos[0].actor), ja = rodada() && feitos.get(ator.uuid) === rodada();
+  const s = sabido(alvos[0].actor), vez = item.system.frequency, ja = vez?.value === 0 && !!game.combat?.started; // o PF2e devolve o uso no começo do turno
   const ok = await foundry.applications.api.DialogV2.wait({ window: { title: "Explorar Vulnerabilidade", icon: "fa-solid fa-eye" }, classes: ["rotr-dlg"], position: { width: 420 }, rejectClose: false,
     content: `${ja ? `<p><b>Já explorou nesta rodada.</b> A ação é uma vez por rodada.</p>` : ""}${s.linhas.length ? `<p>O que o grupo já sabe de <b>${h(s.nome)}</b>:</p><ul>${s.linhas.join("")}</ul>` : `<p>O grupo ainda não sabe nada das defesas desta criatura.</p>`}`,
     buttons: [{ action: "ok", label: ja ? "Explorar mesmo assim" : "Explorar", icon: "fa-solid fa-eye", default: true }, { action: "x", label: "Cancelar" }] });
-  if (ok !== "ok") return; token.control({ releaseOthers: true }); return game.pf2eThaumVuln.exploitVuln();
+  if (ok !== "ok") return; token.control({ releaseOthers: true }); if (vez?.value > 0) await item.update({ "system.frequency.value": vez.value - 1 }); return game.pf2eThaumVuln.exploitVuln();
 }
 
 export function registrarTaumaturgoInit() {
   game.settings.register(MODULO, "taumaturgoEnsina", { name: "Taumaturgo: Explorar Vulnerabilidade ensina ao bestiário", hint: "No sucesso, a maior fraqueza da criatura. No crítico, todas as fraquezas, resistências e imunidades.", scope: "world", config: true, type: String, choices: { grupo: "Conta ao grupo na hora", mestre: "Pergunta ao Mestre antes", nada: "Não" }, default: "grupo" });
 }
 export function registrarTaumaturgoReady() {
-  Hooks.on("createChatMessage", (m) => { if (!ehExplorar(m)) return; const a = m.actor?.uuid; if (a && rodada()) feitos.set(a, rodada()); if (souGMAtivo()) aprender(m).catch(e => console.error("rotr | taumaturgo", e)); });
+  Hooks.on("createChatMessage", (m) => { if (!ehExplorar(m)) return; if (souGMAtivo()) aprender(m).catch(e => console.error("rotr | taumaturgo", e)); });
   Hooks.on("renderChatMessageHTML", (m, el) => { el.querySelector("[data-rotr-ensinar]")?.addEventListener("click", async (ev) => { ev.preventDefault(); const x = m.flags[MODULO]?.explorou; if (!x || !game.user.isGM) return; ev.currentTarget.disabled = true; const n = await revelarItens(x.id, x.itens); if (n?.length) await anunciar(x.id, n, x.quem); else ui.notifications.info("O grupo já sabia disso."); }); });
   Hooks.on("renderCharacterSheetPF2e", (ficha, html) => {
     const a = ficha.actor, el = html instanceof HTMLElement ? html : html?.[0]; if (!outro() || !game.pf2eThaumVuln?.exploitVuln || !a?.isOwner || !el) return;
     for (const i of a.itemTypes.action.filter(i => i.slug === SLUG)) for (const li of el.querySelectorAll(`[data-item-id="${i.id}"]`)) {
-      if (li.querySelector(".rotr-explorar")) continue; const alvo = li.querySelector("h4, .item-name, .name"); if (!alvo) continue; const b = document.createElement("button"); b.type = "button"; b.className = "rotr-explorar"; b.innerHTML = `<i class="fa-solid fa-eye"></i> Explorar`; b.style.cssText = "width:auto;flex:none;height:22px;line-height:1;padding:0 8px;margin-left:8px"; b.dataset.tooltip = "Mostra o que o grupo já sabe do alvo e rola"; b.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); explorar(a).catch(e => console.error("rotr | explorar", e)); }); alvo.append(b);
+      if (li.querySelector(".rotr-explorar")) continue; const alvo = li.querySelector("h4, .item-name, .name"); if (!alvo) continue; const b = document.createElement("button"); b.type = "button"; b.className = "rotr-explorar"; b.innerHTML = `<i class="fa-solid fa-eye"></i> Explorar`; b.style.cssText = "width:auto;flex:none;height:22px;line-height:1;padding:0 8px;margin-left:8px"; b.dataset.tooltip = "Mostra o que o grupo já sabe do alvo e rola"; b.addEventListener("click", (ev) => { ev.preventDefault(); ev.stopPropagation(); explorar(a, i).catch(e => console.error("rotr | explorar", e)); }); alvo.append(b);
     }
   });
 }
