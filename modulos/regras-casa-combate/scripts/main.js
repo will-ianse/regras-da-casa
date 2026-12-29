@@ -13,6 +13,7 @@ import { registrarParagonInit, sincronizarParagon } from "./casa/paragon.js";
 import { registrarHarrowInit, registrarHarrowReady } from "./harrow/index.js";
 import { registrarObstaculosInit, obstaculosDe, extra } from "./mapas/obstaculos.js";
 import { registrarPericias } from "./ficha/pericias.js";
+import { registrarGuia, abrirGuia } from "./ficha/guia.js";
 import { registrarAjudaInit, registrarAjudaReady } from "./ajuda/index.js";
 import { registrarCartasInit, registrarCartasReady } from "./cartas/index.js";
 import { registrarAtravessar } from "./mapas/atravessar.js";
@@ -25,13 +26,14 @@ Hooks.once("init", () => {
   if (ligada("harrow")) registrarHarrowInit();
   if (ligada("obstaculos")) { registrarObstaculosInit(); registrarAtravessar(); }
   if (ligada("movimento")) { registrarReguaInit(); registrarDividirInit(); registrarGuardarInit(); registrarAcoesTurnoInit(); registrarCaminhoInit(); }
-  if (ligada("pericias")) registrarPericias(); if (ligada("ajuda")) registrarAjudaInit(); if (ligada("cartas")) registrarCartasInit();
+  if (ligada("guiaPericias")) registrarGuia(); if (ligada("pericias")) registrarPericias(); if (ligada("ajuda")) registrarAjudaInit(); if (ligada("cartas")) registrarCartasInit();
   if (ligada("hud")) registrarHudInit(); if (ligada("acoes")) registrarAcoesInit();
 });
 Hooks.once("setup", () => { if (ligada("hud")) registrarIconesSetup(); });
 Hooks.once("ready", () => {
   const api = game.modules.get(MODULO).api;
   if (ligada("classes")) { registrarBardo(); registrarMagus(); api.classes = { abrirMagus }; }
+  if (ligada("guiaPericias")) api.guiaPericias = abrirGuia;
   sincronizarParagon().catch(e => console.error("rotr | paragon", e));
   if (ligada("acoes")) api.acoes = registrarAcoesReady();
   if (ligada("hud")) api.hud = registrarHudReady();
