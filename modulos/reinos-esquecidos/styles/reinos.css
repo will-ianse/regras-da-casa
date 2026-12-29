@@ -66,3 +66,4 @@
 /* Lista de línguas da ficha */
 .reinos-linguas li.reinos-grupo { display: block; padding: 8px 6px 3px; font-weight: 700; font-size: 1.05em; border-bottom: 1px solid currentColor; opacity: .85; }
 .reinos-linguas li label.option { align-items: flex-start; min-width: 0; } .reinos-linguas li label small { display: block; font-size: 11px; line-height: 1.2; opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+.reinos-racas .form-footer button { background: #fffaf0; color: var(--re-tinta); border: 1px solid var(--re-linha); } .reinos-racas .form-footer button[data-action=ok] { background: var(--re-noite); color: #f5ecd2; border-color: var(--re-ouro); } .reinos-racas .form-footer button:hover { box-shadow: 0 0 5px var(--re-ouro); }

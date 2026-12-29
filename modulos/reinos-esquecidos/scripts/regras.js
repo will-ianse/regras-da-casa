@@ -135,7 +135,7 @@ export function racaNaLista(chave, povos, semPar, escolhas = {}) {
   return !povos.some(p => p.tipo === t && p.slug === k) && !(semPar[t] ?? []).includes(k);
 }
 /** Por que uma raça do PF2e sai da lista. */
-export const motivoDaRaca = (chave, povos, semPar) => { const [t, k] = [chave[0], chave.slice(2)], l = povos.filter(p => p.tipo === t && p.slug === k).map(p => p.nome); return l.length ? `já está como ${l.join(", ")}` : (semPar[t] ?? []).includes(k) ? "só existe em Golarion" : ""; };
+export const motivoDaRaca = (chave, povos, semPar) => { const [t, k] = [chave[0], chave.slice(2)], l = povos.filter(p => p.tipo === t && p.slug === k).map(p => p.nome); return l.length ? `já está como ${l.join(", ")}` : (semPar[t] ?? []).includes(k) ? "sem par em Faerûn" : ""; };
 
 // ---- Livros ------------------------------------------------------------------------
 /** Seção { t, a, r, n } de um capítulo em HTML, para quem não usa o módulo da casa. */
