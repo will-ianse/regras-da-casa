@@ -2,6 +2,15 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.9.1",
+      "data": "29/12/2026",
+      "itens": [
+        "**Reinos Esquecidos, raças**: a lista da ficha não repete mais e só mostra as que têm lugar em Faerûn, com nove povos novos no guia. O Mestre escolhe quais aparecem.",
+        "**Reinos Esquecidos, línguas**: a lista vem em grupos, com as mais conhecidas no topo e quem fala cada uma. O guia explica a diferença entre o Comum e as línguas de cada região.",
+        "**Reinos Esquecidos, divindades e povos**: o Mestre edita na própria página do guia, cria divindades e volta ao original quando quiser. As atualizações não apagam as mudanças."
+      ]
+    },
+    {
       "versao": "1.9.0",
       "data": "29/12/2026",
       "itens": [
