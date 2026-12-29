@@ -30,7 +30,7 @@
 .rotr-carta ul { margin: 6px 10px 0; padding: 0; list-style: none; }
 .rotr-carta li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid #d8c69c; }
 .rotr-carta li.feito span { opacity: .6; text-decoration: line-through; }
-.rotr-carta li em { color: #7a4b00; }
+.rotr-carta li em { color: #7a4b00; } .rotr-carta li.fora span { opacity: .55; text-decoration: line-through; } .rotr-carta .rc-nota + div.rc-dano { margin: 0 10px 8px; }
 .rotr-carta li a { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 4px; background: #2f5d3a; color: #fff; }
 .rotr-carta li.feito a { background: #6b5a3a; }
 .rotr-carta blockquote { margin: 8px 10px; padding: 6px 8px; border-left: 3px solid #8a6a2c; background: #fffaf0; color: #2b1f14; }

@@ -7,7 +7,7 @@ const PA = "pf2e-automations", DELE = { sword: "YsNqG4OocHoErbc9", spear: "lsICo
 /** O grupo da arma, se quem atacou tem a especialização em crítico dela. */
 export function grupoComEspec(m) {
   const w = m.item, a = m.actor, cs = a?.synthetics?.criticalSpecializations; if (!cs || !w?.group) return null; const op = new Set(m.flags?.pf2e?.context?.options ?? []);
-  try { return cs.standard.some(f => (f?.(w, op) ?? []).length || f?.(w, op)) ? w.group : null; } catch { return null; }
+  try { return cs.standard.some(f => f?.(w, op)?.length) ? w.group : null; } catch { return null; }
 }
 export const nomeGrupo = (g) => game.i18n.localize(CONFIG.PF2E.weaponGroups?.[g] ?? g);
 /** "carta", "arma", "ambos" ou null (falta escolher). */
@@ -24,8 +24,9 @@ export function ligarEspec(temEfeito) {
 export async function acertarEspec(c) {
   const e = escolhaDe(c), alvo = await fromUuid(c.alvo ?? ""), at = game.messages.get(c.de), g = c.grupoEspec; if (!alvo || !at || !e || !g) return; const danos = danosDe(c.de); if (!danos.length) return; // ainda não rolou: a marca sai (ou fica) na hora do dano
   const dele = DELE[g] ? alvo.itemTypes.effect.filter(x => x.sourceId === uuid(g) && x.system.context?.origin?.actor === c.atacante) : [], novo = dele.filter(x => (x._stats?.createdTime ?? 0) >= at.timestamp);
-  if (e === "carta") { if (novo.length) await alvo.deleteEmbeddedDocuments("Item", novo.map(x => x.id)); else if (!DELE[g] && game.modules.get(PA)?.active && !danos.at(-1).flags?.[MODULO]?.semEspec) ui.notifications.info(`Se o efeito da especialização (${nomeGrupo(g)}) já entrou no alvo, tire à mão.`); return; }
-  if (dele.length) return; const mod = game.modules.get(PA)?.active; if (!mod) return; const doc = DELE[g] ? await fromUuid(uuid(g)).catch(() => null) : null;
-  if (!doc) { if (danos.at(-1).flags?.[MODULO]?.semEspec) ui.notifications.info(`Aplique a especialização (${nomeGrupo(g)}) pela nota da rolagem de dano.`); return; }
+  const d = danos.at(-1), tirado = !!d.flags?.[MODULO]?.semEspec, marca = (v) => d.update({ [`flags.${MODULO}.semEspec`]: v }), mod = game.modules.get(PA)?.active;
+  if (e === "carta") { if (novo.length) { await alvo.deleteEmbeddedDocuments("Item", novo.map(x => x.id)); await marca(true); } else if (!DELE[g] && mod && !tirado) { await marca(true); ui.notifications.info(`Se o efeito da especialização (${nomeGrupo(g)}) já entrou no alvo, tire à mão.`); } return; }
+  if (!tirado || dele.length || !mod) return; await marca(false); const doc = DELE[g] ? await fromUuid(uuid(g)).catch(() => null) : null; // volta o que a carta tinha tirado
+  if (!doc) return ui.notifications.info(`Aplique a especialização (${nomeGrupo(g)}) pela nota da rolagem de dano.`);
   const src = doc.toObject(); delete src._id; src._stats = { ...src._stats, compendiumSource: uuid(g) }; src.system.context = { origin: { actor: c.atacante, token: at.token?.uuid ?? null, item: null, spellcasting: null, rollOptions: [] }, target: null, roll: null }; await alvo.createEmbeddedDocuments("Item", [src]);
 }

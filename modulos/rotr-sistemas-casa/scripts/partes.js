@@ -73,7 +73,7 @@ export const PARTES = [
     configs: [] },
   { id: "cartas", modulo: "regras-casa-combate", nome: "Cartas de crítico e falha crítica", icone: "fa-thumbs-up",
     dica: "No ataque crítico ou na falha crítica, um botão tira a carta do PF2e, já na parte certa para aquele ataque, e aplica no alvo ou em quem errou as condições, o sangramento e os efeitos, com o prazo. Dá para desfazer, trocar a parte e tirar outra.",
-    configs: ["cartasQuando", "cartasSo"] },
+    configs: ["cartasQuando", "cartasSo", "cartasMinimo", "cartasEspecializacao"] },
   { id: "acoes", modulo: "regras-casa-combate", nome: "Contador de ações", icone: "fa-stopwatch",
     dica: "Conta sozinho as ações, a reação e a penalidade por ataque múltiplo de cada um, pelo chat e pelo movimento, no rastreador de combate e no PF2e HUD. Botão direito desfaz e devolve o que foi gasto. Fica parado enquanto o PF2e Automated Action Tracker estiver ligado.",
     configs: ["acoesNoRastreador", "acoesNoHud", "acoesDesfazer", "acoesDevolver", "acoesCondicoes", "acoesSustentar", "acoesAvisaPassou", "acoesAvisaSobrou"],

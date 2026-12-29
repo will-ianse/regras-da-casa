@@ -37,7 +37,7 @@ test("troca só o dobro do crítico", () => {
   assert.equal(r.trocou, true); assert.equal(r.termo.operands[0].operands[0].number, 3); assert.equal(r.termo.operands[0].options.crit, 3); assert.equal(r.termo.operands[1].number, 7); assert.equal(t.operands[0].operands[0].number, 2); assert.equal(trocarFator({ number: 2 }, 3).trocou, false);
 });
 test("o que vem depois de Crit Effect concorre com a especialização da arma", () => {
-  const C = (id, n) => `@UUID[Compendium.pf2e.conditionitems.Item.${id}]{${n}}`, r = ler(`Triple damage. The target is ${C("a", "Fatigued")}. <strong>Crit Effect:</strong> The target is ${C("b", "Stunned 1")}.`, "H");
+  const C = (id, n) => `@UUID[Compendium.pf2e.conditionitems.Item.${id}]{${n}}`, r = R.ler(`Triple damage. The target is ${C("a", "Fatigued")}. <strong>Crit Effect:</strong> The target is ${C("b", "Stunned 1")}.`, "H");
   assert.equal(r.opcional, true); assert.equal(r.mult, 3); assert.deepEqual(r.acoes.map(a => !!a.esp), [false, true]);
-  assert.equal(ler(`Normal damage. The target is ${C("a", "Prone")}.`, "H").acoes[0].esp, undefined);
+  assert.equal(R.ler(`Normal damage. The target is ${C("a", "Prone")}.`, "H").acoes[0].esp, undefined);
 });
