@@ -2,6 +2,18 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.9.8",
+      "data": "29/12/2026",
+      "itens": [
+        "**Contagem de magias**: no alto da aba de magias, uma faixa diz se os espaços, os truques e as magias conhecidas estão certos para o nível, por classe e arquétipo. O botão \"Acertar os espaços\" ajusta todas as listas de uma vez, e a fonte divina leva as magias junto.",
+        "**Por fora**: na mesma tela dá para anotar espaço ou magia que veio de item, recompensa ou outro talento.",
+        "**Viagem na ficha do grupo**: com uma rota mostrada a todos, a ficha do grupo diz para onde vão, quanto falta, o terreno, o clima e se a comida dá.",
+        "**Símbolo do grupo no mapa**: pinos com a ponta no lugar exato, bandeira, escudo ou redondo, em quatro cores e três tamanhos. Fica na ficha do grupo, aba Viagem.",
+        "Some o aviso de conflito com o PF2e Commanderer ao abrir a mesa.",
+        "Atualize juntos: Base, Combate, Grupo e Durabilidade."
+      ]
+    },
+    {
       "versao": "1.9.7",
       "data": "29/12/2026",
       "itens": [
