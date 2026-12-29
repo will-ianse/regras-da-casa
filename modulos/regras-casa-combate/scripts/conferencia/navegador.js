@@ -15,19 +15,20 @@ function pintar(app) {
   const el = app.element, tab = app.tabs?.feat, ul = el?.querySelector('.browser-tab[data-tab-name="feat"] .result-list'); if (!ul || !tab) return; const caixa = ul.closest(".browser-tab"), a = personagem(), modo = game.settings.get(MODULO, "talentosModo");
   let b = caixa.querySelector(".rotr-filtro"); if (!b) { b = document.createElement("div"); b.className = "rotr-filtro"; (caixa.firstElementChild === ul ? caixa : caixa.firstElementChild).prepend(b); b.addEventListener("change", async (e) => { if (e.target.name === "quem") { ultimo = e.target.value; conta.a = null; } else await game.settings.set(MODULO, "talentosModo", e.target.value); ul.scrollTop = 0; pintar(app); }); }
   const chave = `${a?.id}|${modo}`; if (b.dataset.chave !== chave) { b.dataset.chave = chave; const quem = game.actors.filter(x => x.type === "character" && x.isOwner); b.innerHTML = `<label>Talentos para <select name="quem">${quem.map(x => `<option value="${x.id}" ${x === a ? "selected" : ""}>${h(x.name)}</option>`).join("")}</select></label><select name="modo" aria-label="Como mostrar">${Object.entries(MODOS).map(([k, n]) => `<option value="${k}" ${k === modo ? "selected" : ""}>${n}</option>`).join("")}</select>`; }
-  const limpo = !a || modo === "nada"; if (!limpo && conta.a !== a) conta = { a, d: dadosDe(a) }; const l = tab.results ?? []; let vistos = 0;
+  const limpo = !a || modo === "nada"; if (!limpo && conta.a !== a) conta = { a, d: dadosDe(a), m: new Map() }; const l = tab.results ?? []; let vistos = 0;
   [...ul.children].forEach((li, n) => {
-    const r = limpo || !l[n] ? null : avaliar(l[n].uuid, conta.d), some = r && modo !== "marcar" && (r.naoEscolha || r.t === "falta" || r.fora || (modo === "comum" && r.raro)); li.classList.toggle("rotr-some", !!some); if (!some) vistos++;
+    let r = null; if (!limpo && l[n]) { const u = l[n].uuid; if (!conta.m.has(u)) conta.m.set(u, avaliar(u, conta.d)); r = conta.m.get(u); } const some = r && modo !== "marcar" && (r.naoEscolha || r.t === "falta" || r.fora || (modo === "comum" && r.raro)); li.classList.toggle("rotr-some", !!some); if (!some) vistos++;
     let s = li.querySelector(":scope > .rotr-selo"); if (!r || r.naoEscolha) { s?.remove(); return; } if (!s) { s = document.createElement("i"); li.querySelector(".name")?.before(s); } s.className = `rotr-selo fa-solid ${SELO[r.t][0]} ${r.t}`; s.dataset.tooltip = r.dica;
   });
-  if (vistos < 30 && !limpo && tab.resultLimit < l.length) tab.resultLimit += 200; // com linhas escondidas, a lista não rolaria até carregar mais
+  // com linhas escondidas, a lista não rolaria até carregar mais; por nível, o que vem depois do nível do personagem não interessa
+  const o = tab.filterData?.order, acabou = o?.by === "level" && o.direction === "asc" && (l[ul.children.length - 1]?.level ?? 0) > (conta.d?.nivel ?? 0); if (vistos < 30 && !limpo && modo !== "marcar" && !acabou && tab.resultLimit < l.length) { tab.resultLimit += 200; return true; }
 }
 export function registrarNavegador() {
   game.settings.register(MODULO, "talentosModo", { name: "Lista de talentos: conferir pré-requisitos", hint: "No navegador de compêndios, marca ou esconde os talentos que o personagem ainda não pode pegar. Dá para mudar na própria lista.", scope: "client", config: true, type: String, choices: MODOS, default: "marcar" });
   Hooks.on("renderCharacterSheetPF2e", (app, html) => { const el = html instanceof HTMLElement ? html : html?.[0]; if (!app.actor?.isOwner) return; ultimo = app.actor.id; conta.a = null; el?.addEventListener("pointerdown", () => { if (ultimo !== app.actor.id) { ultimo = app.actor.id; conta.a = null; } }, { passive: true }); });
   for (const n of ["updateActor", "createItem", "updateItem", "deleteItem"]) Hooks.on(n, () => { conta.a = null; });
   Hooks.on("renderCompendiumBrowser", async (app) => {
-    await carregarNomes(); vigia?.disconnect(); const alvo = app.element; let marcado = false; const faz = () => { marcado = false; if (!app.rendered) return; vigia.disconnect(); try { pintar(app); } catch (e) { console.warn("rotr | lista de talentos", e); } vigia.observe(alvo, { childList: true, subtree: true }); };
+    await carregarNomes(); vigia?.disconnect(); const alvo = app.element; let marcado = false; const faz = () => { marcado = false; if (!app.rendered || !vigia) return; vigia.disconnect(); let mais = false; try { mais = pintar(app); } catch (e) { console.warn("rotr | lista de talentos", e); } vigia.observe(alvo, { childList: true, subtree: true }); if (mais) { marcado = true; setTimeout(faz, 30); } };
     vigia = new MutationObserver(() => { if (!marcado) { marcado = true; requestAnimationFrame(faz); } }); faz();
   });
   Hooks.on("closeCompendiumBrowser", () => { vigia?.disconnect(); vigia = null; });
