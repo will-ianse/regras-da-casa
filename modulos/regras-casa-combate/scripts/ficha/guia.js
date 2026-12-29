@@ -39,7 +39,7 @@ class Guia extends ApplicationV2 {
   _replaceHTML(r, c) { c.innerHTML = r; }
   _onFirstRender(c, o) {
     super._onFirstRender?.(c, o); this.element.addEventListener("click", async (ev) => {
-      const ir = ev.target.closest("[data-ir]"), ac = ev.target.closest("[data-acao]"); faz = ev.target.closest("[data-faz]"); if (faz) { if (this.fazendo) return; this.fazendo = true; try { await this.fazer(faz.dataset.faz); } catch (e) { console.error("rotr | guia das perícias", e); ui.notifications.error("Não deu certo. O erro está no console (F12)."); } finally { this.fazendo = false; } return; }
+      const ir = ev.target.closest("[data-ir]"), ac = ev.target.closest("[data-acao]"), faz = ev.target.closest("[data-faz]"); if (faz) { if (this.fazendo) return; this.fazendo = true; try { await this.fazer(faz.dataset.faz); } catch (e) { console.error("rotr | guia das perícias", e); ui.notifications.error("Não deu certo. O erro está no console (F12)."); } finally { this.fazendo = false; } return; }
       if (ev.target.closest("[data-volta]")) { const c = this.acao; this.acao = null; await this.render(); this.element.querySelector(`[data-acao="${c}"]`)?.focus(); return; }
       if (ir) { this.saber = null; this.acao = null; this.k = ir.dataset.ir; await this.render(); this.element.querySelector(`[data-ir="${this.k}"]`)?.focus(); this.element.querySelector("article").scrollTop = 0; }
       else if (ac) { this.acao = ac.dataset.acao; await this.render(); this.element.querySelector("article").scrollTop = 0; }
