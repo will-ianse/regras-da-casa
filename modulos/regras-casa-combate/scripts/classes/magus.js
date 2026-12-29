@@ -4,6 +4,7 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { cabeNoGolpe, recarrega, desfecho, tiposDaCascata } from "./regras.js";
 import { estado, valendo, combatenteDe, daVez } from "../acoes/contador.js";
 import { penalidade } from "../acoes/regras.js";
+import { rolarJuntos, marcarJuntos, salvou, PARTE } from "./juntos.js";
 const { ApplicationV2 } = foundry.applications.api, h = (t) => foundry.utils.escapeHTML(String(t ?? ""));
 const GASTO = "spellstrikeGasto", CASCATA = "Compendium.pf2e.feat-effects.Item.fsjO5oTKttsbpaKl";
 const acao = (a, slug) => a?.itemTypes?.action?.find(i => i.slug === slug) ?? null, ehMagus = (a) => a?.type === "character" && !!acao(a, "spellstrike");
@@ -54,10 +55,11 @@ async function golpear(a, { golpe, magia, vez }) {
   const castRank = magia.magia.computeCastRank?.(magia.rank) ?? magia.rank, cd = magia.entrada.statistic?.dc?.value ?? null, basico = !!magia.magia.system.defense?.save?.basic;
   const dados = { ator: a.uuid, golpe: golpe.slug, arma: golpe.item.id, vez, magia: magia.magia.uuid, castRank, alvo: alvo.document.uuid, cd, salva: s.ataque ? null : s.salva, basico, grau };
   const temDano = Object.keys(magia.magia.system.damage ?? {}).length > 0, b = [];
-  if (fim.golpe) b.push(`<button type="button" data-magus="golpe"><i class="fa-solid fa-sword"></i> Dano do golpe${grau === 3 ? " (crítico)" : ""}</button>`);
+  const vs = fim.magia && temDano ? variantes(magia.magia, golpe.item.isMelee) : [], juntos = fim.golpe && vs.length > 0 && (s.ataque || basico);
+  if (fim.golpe && !juntos) b.push(`<button type="button" data-magus="golpe"><i class="fa-solid fa-sword"></i> Dano do golpe${grau === 3 ? " (crítico)" : ""}</button>`);
   if (fim.salvamento) b.push(`<button type="button" data-magus="salva"><i class="fa-solid fa-shield-halved"></i> ${SALVA[s.salva] ?? h(s.salva)} do alvo${cd ? `, CD ${cd}` : ""}</button>`);
-  if (fim.magia && temDano) for (const v of variantes(magia.magia, golpe.item.isMelee)) b.push(`<button type="button" data-magus="magia" data-cast-rank="${castRank}"${v ? ` data-variante="${v._id}"` : ""}><i class="fa-solid fa-wand-sparkles"></i> Dano da magia${v?.name ? `: <span>${h(v.name)}</span>` : ""}</button>`);
-  const notas = [fim.texto, fim.dobro && temDano ? "Na hora de aplicar o dano da magia, use o botão de dobro." : "", fim.salvamento && basico && temDano ? "Salvamento básico: aplique o dano conforme o resultado." : "", magia.magia.area && fim.magia ? "A área não vale aqui: a magia afeta só este alvo." : ""].filter(Boolean);
+  for (const v of vs) b.push(`<button type="button" data-magus="${juntos ? "juntos" : "magia"}" data-cast-rank="${castRank}"${v ? ` data-variante="${v._id}"` : ""}><i class="fa-solid fa-wand-sparkles"></i> ${juntos ? `Dano do golpe e da magia${grau === 3 ? s.ataque ? " (crítico)" : " (golpe crítico)" : ""}` : "Dano da magia"}${v?.name ? `: <span>${h(v.name)}</span>` : ""}</button>`);
+  const notas = [fim.texto, juntos && fim.salvamento ? "Role primeiro o salvamento: a parte da magia entra no dano conforme o resultado." : fim.salvamento && basico && temDano ? "Salvamento básico: aplique o dano conforme o resultado." : "", magia.magia.area && fim.magia ? "A área não vale aqui: a magia afeta só este alvo." : ""].filter(Boolean);
   await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: a }), content: `<div class="rotr-magus-cartao"><h4><span>${h(item.name)}</span>: <span>${h(golpe.label)}</span> e <span>${h(magia.magia.name)}</span></h4><p><b>${GRAUS[grau] ?? "Resultado com o Mestre"}</b> em ${h(alvo.name)}.</p>${notas.map(n => `<p>${n}</p>`).join("")}${b.join("")}</div>`, flags: { [MODULO]: { magus: dados } } });
 }
 async function recarregar(a) {
@@ -76,7 +78,10 @@ async function noCartao(ev, m, d) {
     return t.saves[d.salva]?.roll({ dc: { value: d.cd, label: s?.name }, item: s, origin: a, token: alvo, traits: s ? [...s.traits] : [] });
   }
   if (!a.isOwner) return ui.notifications.warn("Este golpe não é seu."); const antes = [...game.user.targets].map(t => t.id); if (alvo?.object) canvas.tokens.setTargets?.([alvo.id]) ?? alvo.object.setTarget(true, { releaseOthers: true });
-  try { if (b.dataset.magus === "golpe") { const g = arma(a, d.golpe, d.arma); if (!g) return ui.notifications.warn("A arma do golpe não está mais na ficha."); await g[d.grau === 3 ? "critical" : "damage"]({ event: ev, target: alvo?.object, mapIncreases: d.vez }); } else { const s = await fromUuid(d.magia), v = b.dataset.variante; await (v ? s?.loadVariant({ castRank: d.castRank, overlayIds: [v] }) ?? s : s)?.rollDamage(ev); } }
+  try { if (b.dataset.magus === "juntos") {
+    const g = arma(a, d.golpe, d.arma), s = await fromUuid(d.magia); if (!g || !s) return ui.notifications.warn("A arma ou a magia não está mais na ficha."); const q = d.salva ? salvou(m, alvo?.actor, d.salva) : null; if (d.salva && q == null) return ui.notifications.warn("Falta o salvamento do alvo. Role antes, para a magia entrar com o valor certo.");
+    await rolarJuntos({ golpe: g, magia: s, castRank: d.castRank, variante: b.dataset.variante, alvo, vez: d.vez, evento: { ev, critico: d.grau === 3 }, ...(d.salva ? { parte: PARTE[q] } : { critico: d.grau === 3 }) });
+  } else if (b.dataset.magus === "golpe") { const g = arma(a, d.golpe, d.arma); if (!g) return ui.notifications.warn("A arma do golpe não está mais na ficha."); await g[d.grau === 3 ? "critical" : "damage"]({ event: ev, target: alvo?.object, mapIncreases: d.vez }); } else { const s = await fromUuid(d.magia), v = b.dataset.variante; await (v ? s?.loadVariant({ castRank: d.castRank, overlayIds: [v] }) ?? s : s)?.rollDamage(ev); } }
   finally { if (antes.length && antes[0] !== alvo?.id) canvas.tokens.setTargets?.(antes); }
 }
 
@@ -120,7 +125,7 @@ const reabrir = foundry.utils.debounce(() => { for (const j of abertas.values())
 export function registrarMagus() {
   Hooks.on("getActorSheetHeaderButtons", (f, botoes) => { if (ehMagus(f.actor) && f.actor.isOwner) botoes.unshift({ label: "Magus", class: "rotr-magus-abrir", icon: "fa-solid fa-wand-magic-sparkles", onclick: () => abrirMagus(f.actor) }); });
   Hooks.on("createChatMessage", (m) => { conjurou(m).catch(e => console.error("rotr | magus", e)); });
-  Hooks.on("renderChatMessageHTML", (m, el) => { const d = m.getFlag(MODULO, "magus"); if (d) for (const b of el.querySelectorAll("[data-magus]")) b.addEventListener("click", (e) => noCartao(e, m, d).catch(x => console.error("rotr | magus", x))); });
+  Hooks.on("renderChatMessageHTML", (m, el) => { marcarJuntos(m, el); const d = m.getFlag(MODULO, "magus"); if (d) for (const b of el.querySelectorAll("[data-magus]")) b.addEventListener("click", (e) => noCartao(e, m, d).catch(x => console.error("rotr | magus", x))); });
   for (const n of ["targetToken", "updateActor", "createItem", "updateItem", "deleteItem", "updateCombat"]) Hooks.on(n, () => { if (abertas.size) reabrir(); });
   // fora da luta sempre há tempo para recarregar
   Hooks.on("deleteCombat", (c) => { if (game.users.activeGM?.isSelf) for (const x of c.combatants) if (ehMagus(x.actor)) gasto(x.actor)?.delete(); });
