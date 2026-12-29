@@ -30,9 +30,10 @@ export function ler(html, lado) {
     .replace(/@Damage\[\s*([^\[\]]+?)\s*(?:\[([^\]]*)\])?\]/g, (_, f, tp = "") => { const l = tp.split(",").map(x => x.trim()).filter(Boolean), per = l.includes("persistent") || l.includes("bleed"); return ficha({ k: per ? "persist" : "dano", f, tipo: l.find(x => x !== "persistent") ?? null }); })
     .replace(/@Localize\[PF2E\.PersistentDamage\.Bleed1\.success\]/g, () => ficha({ k: "persist", f: "1", tipo: "bleed" })).replace(/@Check\[(\w+)([^\]]*)\](?:\{[^}]*\})?/g, (_, q) => ` \u00a7${q}\u00a7 `).replace(/\[\[[^\]]*\]\](?:\{([^}]*)\})?/g, (_, n) => n ?? "#")
     .replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\b(\d+d\d+|\d+) persistent (\w+) damage/gi, (_, f, tp) => ficha({ k: "persist", f, tipo: tp.toLowerCase() })).replace(/\s+/g, " ").trim();
-  const r = { mult: 2, opcional: /crit effect:/i.test(t), acoes: [], resto: false }; t = t.replace(/crit effect:\s*/gi, "");
+  const r = { mult: 2, opcional: /crit effect:/i.test(t), acoes: [], resto: false }; t = t.replace(/crit effect:\s*/gi, "\u00a4"); let esp = false; // o que vem depois de "Crit Effect:" concorre com a especialização da arma
   const frases = t.split(/(?<=[.!])\s+/).filter(Boolean); let anterior = false;
-  for (const s of frases) {
+  for (const bruta of frases) {
+    if (bruta.includes("\u00a4")) esp = true; const s = bruta.replace("\u00a4", "");
     const d = s.match(/^(normal|triple|double) damage\b(.*)$/i); let feito = false, corpo = s;
     if (d) { const so = !/^\s*(to|if|for)\b/i.test(d[2]); if (so) { r.mult = { normal: 1, double: 2, triple: 3 }[d[1].toLowerCase()]; feito = true; corpo = d[2]; if (/\w/.test(corpo.replace(/^\s*(and|\.)\s*/i, "")) && !/\u00ab/.test(corpo)) r.resto = true; } else r.resto = true; }
     if (/^both effects last until healed/i.test(s)) { for (const a of r.acoes) if (!DIRETAS.has(a.slug)) a.prazo = { curado: true }; continue; }
@@ -41,7 +42,7 @@ export function ler(html, lado) {
     const achados = [...corpo.matchAll(/\u00ab(\d+)\u00bb/g)];
     for (const m of achados) {
       const x = { ...fichas[Number(m[1])] }; if (x.k === "cond" && (SEM.has(x.slug) || /all creatures are|your enemies are|already\s*$/i.test(corpo.slice(0, m.index)))) { r.resto = true; continue; }
-      const a = { ...x, quem: dono(m.index), se: se || teste >= 0 && m.index > teste || anterior && /^if you/i.test(corpo) };
+      const a = { ...x, quem: dono(m.index), se: se || teste >= 0 && m.index > teste || anterior && /^if you/i.test(corpo), ...(esp ? { esp: true } : {}) };
       if (x.k === "cond") a.prazo = DIRETAS.has(x.slug) ? null : p; else if (x.k === "efeito") a.prazo = p?.fim ? p : null; r.acoes.push(a); feito = true;
     }
     if (teste >= 0) { anterior = true; r.teste = corpo.match(/\u00a7(fortitude|reflex|will)\u00a7/i)[1].toLowerCase(); if (!achados.length) r.resto = true; } else if (/\u00a7/.test(corpo)) r.resto = true;
