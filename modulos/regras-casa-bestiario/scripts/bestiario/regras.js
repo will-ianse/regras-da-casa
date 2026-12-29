@@ -57,6 +57,12 @@ export const GRAUS = ["Falha crítica", "Falha", "Sucesso", "Sucesso crítico"];
 /** Quantas informações é recomendado revelar pelo grau. */
 export const recomendado = (grau) => (grau >= 3 ? 2 : grau === 2 ? 1 : 0);
 
+/** O que o Explorar Vulnerabilidade do Taumaturgo ensina: sucesso, a maior fraqueza; crítico, tudo o que ela resiste, teme e ignora. */
+export function oQueExplorarEnsina(itens, grau) {
+  if (grau >= 3) return itens.filter(i => ["imu", "fraq", "res"].includes(i.bloco)); if (grau < 2) return [];
+  return itens.filter(i => i.bloco === "fraq").sort((a, b) => (b.valor ?? 0) - (a.valor ?? 0)).slice(0, 1);
+}
+
 export const BLOCOS = ["nome", "img", "nivel", "cab", "traco", "lado", "imu", "fraq", "res", "desl", "atr", "sent",
   "per", "atq", "atqd", "acao", "pass", "mag", "saber", "pedra", "familia"];
 

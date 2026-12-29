@@ -24,7 +24,7 @@ export const atorBase = (actor) => (actor && game.actors.get(actor.id)) ?? actor
 
 function iwr(lista, bloco, prefixo) {
   return (lista ?? []).map((x, ordem) => ({
-    k: `${prefixo}:${x.type}`, bloco, tipo: x.type, ordem,
+    k: `${prefixo}:${x.type}`, bloco, tipo: x.type, ordem, ...(x.value ? { valor: x.value } : {}),
     txt: maiuscula(x.label ?? `${rotulo("immunityTypes", x.type)}${x.value ? ` ${x.value}` : ""}`)
   }));
 }

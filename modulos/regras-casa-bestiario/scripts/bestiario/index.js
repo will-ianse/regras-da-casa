@@ -9,6 +9,7 @@ import { abrirBestiario, redesenharBestiario, escolherFormas, registrarFormas, e
 import { pedirTeste, aoRenderizarRK, aoCriarRolagem, testeFimDeCombate } from "./recordar.js";
 import { escolherInfos } from "./escolher.js";
 import { chaveDoAtor } from "./ficha.js";
+import { registrarTaumaturgoInit, registrarTaumaturgoReady } from "../pontes/taumaturgo.js";
 import { itemCabecalho } from "../../../rotr-sistemas-casa/scripts/cabecalho.js";
 
 const PARCIAIS = {
@@ -22,6 +23,7 @@ const PARCIAIS = {
 };
 
 export function registrarBestiarioInit() {
+  registrarTaumaturgoInit();
   registrarDadosBestiario(() => redesenharBestiario());
   if (!ligada("bestiario")) return;
   for (const [nome, t] of Object.entries(PARCIAIS)) Handlebars.registerPartial(nome, t);
@@ -33,6 +35,7 @@ export function registrarBestiarioInit() {
 }
 
 export function registrarBestiarioReady() {
+  registrarTaumaturgoReady();
   registrarSocketBestiario({ "bestiario-rk": (p) => pedirTeste(p.id) });
 
   // Combate começa: os NPCs visíveis entram como "Combatida"

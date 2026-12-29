@@ -97,6 +97,7 @@ export function faltam(log, a) {
 export function incluir(log, nova, { vez = true, reacaoDeGolpe = null } = {}) {
   let e = { ...nova }; const a = abertaDe(log);
   if (a && (vez || a.tipo === "reacao") && cabe(log, a, e)) return [...log, { ...e, dentro: a.id, custo: 0, tipo: a.tipo, ...(e.ataque && a.at.vezes ? { vezes: a.at.vezes } : {}) }];
+  const u0 = log.at(-1); if (e.cat === "pericia" && u0?.cat === "acao" && !u0.at && u0.slug === e.slug && u0.tipo === e.tipo) return [...log, { ...e, dentro: u0.id, custo: 0 }]; // o cartão da ação e, logo depois, o teste dela
   if (!vez && e.tipo === "acao") e = e.cat === "golpe" && reacaoDeGolpe ? { ...e, tipo: "reacao", custo: 1, nome: `${reacaoDeGolpe}: ${e.nome}` } : { ...e, tipo: "fora", custo: 0 };
   if (e.slug === "tumble-through" && ultima(log)?.cat === "mover") { const u = ultima(log); return [...log, { ...e, at: null, dentro: u.dentro ?? u.id, custo: 0 }]; } // o teste faz parte do andar que já começou
   if (e.tipo === "fora" || e.tipo === "reacao" && vez) return [...log, e];

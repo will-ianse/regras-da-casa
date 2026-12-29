@@ -16,6 +16,7 @@ import { registrarPericias } from "./ficha/pericias.js";
 import { registrarAjudaInit, registrarAjudaReady } from "./ajuda/index.js";
 import { registrarCartasInit, registrarCartasReady } from "./cartas/index.js";
 import { registrarAtravessar } from "./mapas/atravessar.js";
+import "./pontes/comandante.js";
 
 Hooks.once("init", () => {
   registrarParagonInit();

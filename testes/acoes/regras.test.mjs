@@ -78,3 +78,7 @@ test("Twin Feint são dois golpes; texto em português é reconhecido", () => {
   assert.equal(R.lerAtividade("<p><strong>Requirements</strong> You are wielding two melee weapons, each in a different hand.</p><hr /><p>Make one Strike with each of your two melee weapons, both against the same target.</p>").golpe, 2);
   assert.ok(R.emPortugues("<p>Faça um Golpe corpo a corpo.</p>") && R.emPortugues("<p>Você desfere um ataque</p>")); assert.ok(!R.emPortugues("<p>Make a melee Strike. It counts as two attacks.</p>"));
 });
+test("cartão da ação e o teste dela contam uma vez só", () => {
+  const c = { id: "c", cat: "acao", slug: "exploit-vulnerability", nome: "x", tipo: "acao", custo: 1, at: null }, p = { id: "p", cat: "pericia", slug: "exploit-vulnerability", nome: "x", tipo: "acao", custo: 1 };
+  let l = R.incluir(R.incluir([], c), p); assert.equal(R.gastas(l), 1); l = R.incluir(l, { ...p, id: "p2" }); assert.equal(R.gastas(l), 2);
+});

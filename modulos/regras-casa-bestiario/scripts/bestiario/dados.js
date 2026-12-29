@@ -176,6 +176,12 @@ export async function revelar(id, chaves, mostrar = true) {
   });
 }
 
+/** Mestre: grava itens já lidos da ficha da cena (o token pode ter fraqueza que a ficha original não tem). Devolve só os novos. */
+export const revelarItens = (id, itens) => gravar((cs) => {
+  const x = cs[id]; if (!x) return []; const novos = itens.filter(i => x.revelado[i.k]?.txt !== i.txt);
+  for (const i of novos) { if (!i.k.endsWith(":_nenhuma")) delete x.revelado[`${i.bloco}:_nenhuma`]; x.revelado[i.k] = i; } if (novos.length) x.atualizado = Date.now(); return novos;
+});
+
 export const removerEntrada = (id) => gravar((cs) => { delete cs[id]; });
 
 /** Nome e notas do grupo: o Mestre grava direto; o jogador pede pelo socket. */
