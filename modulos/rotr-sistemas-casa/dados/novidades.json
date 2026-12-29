@@ -2,6 +2,16 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.9.0",
+      "data": "29/12/2026",
+      "itens": [
+        "**Cartas de crítico e falha crítica**: no ataque crítico aparece o botão \"Tirar carta\". Ela já vem na parte certa para aquele ataque, e o Mestre aplica o efeito com um clique, com volta.",
+        "**Imagens leves**: PNG e JPG enviados ao Foundry viram WebP. O ícone da pena converte as imagens que o mundo já usa.",
+        "**Reinos Esquecidos**: os símbolos das divindades foram refeitos conforme a descrição de cada um.",
+        "Atualize juntos: Base, Combate, Oficina e Reinos Esquecidos."
+      ]
+    },
+    {
       "versao": "1.8.4",
       "data": "27/12/2026",
       "itens": [
