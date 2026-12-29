@@ -257,3 +257,5 @@ export function trechoEntre(rota, escala, mph, de, ate) {
   const n = {}, c = {}; let t = 0; for (const s of rota.segs) { const h = s.px * escala / (mph * s.fator), d = Math.min(ate, t + h) - Math.max(de, t); if (d > 0) { if (s.terreno) n[s.terreno] = (n[s.terreno] ?? 0) + d; c[s.tipo] = (c[s.tipo] ?? 0) + d; } t += h; if (t >= ate) break; }
   const m = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null; return { terreno: m(n), caminho: m(c) };
 }
+/** Quantas milhas da rota ficaram para trás em tantas horas de viagem. */
+export function caminhado(rota, escala, mph, horas) { let t = 0, m = 0; for (const s of rota.segs) { const mi = s.px * escala, h = mi / (mph * s.fator); if (t + h >= horas) return m + (h > 0 ? mi * (horas - t) / h : 0); t += h; m += mi; } return m; }

@@ -62,12 +62,10 @@ async function aplicarComAdamante(seguir, args) {
     if (solto) delete dano.materials;
   }
 }
+/** Troca direta na classe de base, sem o libWrapper: outros módulos (o Commanderer, por exemplo) também trocam direto, e com um na fila e outro
+ *  fora dela o libWrapper avisa de conflito a cada carregamento. Assim um chama o outro, sem aviso. */
 export function registrarAdamante() {
-  const classes = CONFIG.PF2E?.Actor?.documentClasses ?? {}, tipos = ["character", "npc", "familiar", "hazard", "vehicle"].filter(t => typeof classes[t]?.prototype?.applyDamage === "function");
-  if (game.modules.get("lib-wrapper")?.active && globalThis.libWrapper) {
-    try { for (const t of tipos) libWrapper.register(MOD, `CONFIG.PF2E.Actor.documentClasses.${t}.prototype.applyDamage`, function (seguir, args) { return aplicarComAdamante.call(this, seguir, args); }, "WRAPPER"); return; } catch (e) { console.warn(`${MOD} | libWrapper`, e); }
-  }
-  let p = classes.character?.prototype; while (p && !Object.hasOwn(p, "applyDamage")) p = Object.getPrototypeOf(p);
+  let p = CONFIG.PF2E?.Actor?.documentClasses?.character?.prototype; while (p && !Object.hasOwn(p, "applyDamage")) p = Object.getPrototypeOf(p);
   if (!p || p._rdurAdamante) return; p._rdurAdamante = true;
-  const original = p.applyDamage; p.applyDamage = function (args) { return aplicarComAdamante.call(this, (a) => original.call(this, a), args); };
+  const original = p.applyDamage; p.applyDamage = function (args, ...resto) { return aplicarComAdamante.call(this, (a) => original.call(this, a, ...resto), args); };
 }

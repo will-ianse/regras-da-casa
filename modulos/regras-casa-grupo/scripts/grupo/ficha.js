@@ -9,6 +9,8 @@ import { personagensDe, companheirosDe, salvarCompanheiros, cartaoPersonagem, ca
 import { trocarOrdem } from "./calculos.js";
 import { xpDaFicha, historico, aMao, subir, voltar } from "./xp.js";
 import { compartimentos, itensAgrupados, textoMoedas, cartasDoGrupo, viagem, conquistasDe, conquistasSeparadas, migrarConquistas, aflicoes, imprimirInventario, moedasComImagem, calculadora, atividadesDeFolga, folgaDoGrupo } from "./abas.js";
+import { viagensAtivas, irParaViagem, encerrarViagem } from "../viagem/ativa.js";
+import { simbolos, usarSimbolo, escolherImagem } from "./simbolo.js";
 import { moverItem, passarHeroi, definirVigilia, definirFolga, fichasDoGrupo } from "./acoes.js";
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
@@ -50,6 +52,8 @@ export class FichaGrupo extends HandlebarsApplicationMixin(foundry.applications.
       novaConquista: FichaGrupo.#novaConquista, editarConquista: FichaGrupo.#editarConquista, apagarConquista: FichaGrupo.#apagarConquista, moverConquista: FichaGrupo.#moverConquista,
       ampliar: FichaGrupo.#ampliar, rolar: FichaGrupo.#rolar, verPericias: FichaGrupo.#verPericias, grupoItens: FichaGrupo.#grupoItens,
       moverMembro: FichaGrupo.#moverMembro, tirarMembro: FichaGrupo.#tirarMembro, folgaFazer: FichaGrupo.#folgaFazer, avancarRelogio: FichaGrupo.#avancarRelogio,
+      verViagem: (ev, el) => irParaViagem(el.dataset.id), andarViagem: (ev, el) => irParaViagem(el.dataset.id, "dia"), encerrarViagem: (ev, el) => encerrarViagem(el.dataset.id),
+      simbolo: function (ev, el) { return usarSimbolo(this.actor, el.dataset.src); }, outroSimbolo: function () { return escolherImagem(this.actor); },
       xpMais: function () { return aMao(this.actor); }, xpNivel: function () { return subir(this.actor); }, xpVoltar: function () { return voltar(this.actor); }
     }
   };
@@ -73,7 +77,9 @@ export class FichaGrupo extends HandlebarsApplicationMixin(foundry.applications.
     const niveis = membros.map(a => Number(a.level) || 0);
     const api = game.modules.get(MODULO).api, harrower = ligada("harrow") && membros.some(m => api?.harrow?.harrowerDe?.(m)?.dedicacao || api?.harrow?.harrowerDe?.(m)?.ritual);
     const atalhos = [...(api?.barra?.lista?.() ?? []).map(x => ({ id: x.k, icone: x.icone.replace("fa-solid ", ""), nome: x.nome, soMestre: x.soMestre })), ...(harrower ? [{ id: "harrow", icone: "fa-diamond", nome: "Baralho Harrow" }] : [])].sort((a, b) => !!a.soMestre - !!b.soMestre);
+    const rotas = ["grupo", "viagem"].includes(this.aba) ? viagensAtivas() : [];
     const ctx = {
+      rotas,
       gm, xp: gm ? { ...xpDaFicha(party), dica: historico(party) || "Nada somado ainda" } : null, aba: this.aba, nome: party.name, img: party.img,
       nivelMedio: niveis.length ? Math.round(niveis.reduce((s, n) => s + n, 0) / niveis.length) : "—",
       nPersonagens: membros.length, nComp: companheirosDe(party).length, atalhos,
@@ -103,7 +109,7 @@ export class FichaGrupo extends HandlebarsApplicationMixin(foundry.applications.
         podeCom: gm || party.isOwner, donos: membros.map(a => ({ id: a.id, nome: a.name }))
       });
     } else if (this.aba === "viagem") {
-      ctx.viagem = viagem(party);
+      ctx.viagem = viagem(party); if (gm) ctx.simbolos = simbolos(party);
       ctx.calc = calculadora(party, this.calc, ctx.viagem.minimo);
     } else if (this.aba === "folga") {
       ctx.folga = folgaDoGrupo(party, await atividadesDeFolga());

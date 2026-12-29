@@ -39,6 +39,15 @@
   </nav>
 
   <section class="rg-corpo">
+  {{#each rotas}}
+  <article class="rg-rota {{#if chegou}}chegou{{/if}}">
+    <header><i class="fa-solid {{#if chegou}}fa-flag-checkered{{else}}fa-route{{/if}}"></i> <b>{{#if chegou}}Chegaram{{#if ate}} a {{ate}}{{/if}}{{else}}{{#if ate}}A caminho de {{ate}}{{else}}Em viagem{{/if}}{{/if}}</b>{{#if de}}<span>saindo de {{de}}</span>{{/if}}<small>{{mapa}}</small></header>
+    <div class="rg-rota-barra" role="img" aria-label="{{pct}}% do caminho"><i style="width:{{pct}}%"></i></div>
+    <p>{{#if chegou}}{{dist}} em {{dia}} dia(s). {{meio}}.{{else}}<b>Faltam {{falta}}</b> ({{restaTxt}}). Andaram {{andaram}} de {{dist}}{{#if dia}}, em {{dia}} dia(s){{/if}}. {{meio}}, {{horasDia}} h por dia.{{/if}}</p>
+    {{#unless chegou}}<p class="rg-rota-hoje">{{#if onde}}<span><i class="fa-solid fa-location-dot"></i> {{onde}}</span>{{/if}}{{#if clima}}<span><i class="fa-solid {{clima.icone}}"></i> {{clima.nome}}, {{clima.min}} a {{clima.max}} °C</span>{{/if}}{{#if faltaComida}}<span class="rg-rota-aviso"><i class="fa-solid fa-drumstick-bite"></i> Falta comida para {{faltaComida}} dia(s)</span>{{/if}}</p>{{/unless}}
+    <div class="rg-rota-botoes">{{#if podeVer}}<button type="button" data-action="verViagem" data-id="{{id}}"><i class="fa-solid fa-map-location-dot"></i> Ver no mapa</button>{{/if}}{{#if ../gm}}{{#if chegou}}<button type="button" data-action="encerrarViagem" data-id="{{id}}" data-tooltip="Tira a rota do mapa e daqui"><i class="fa-solid fa-check"></i> Encerrar a viagem</button>{{else}}<button type="button" data-action="andarViagem" data-id="{{id}}" data-tooltip="Abre o mapa e leva o token do grupo um dia adiante"><i class="fa-solid fa-campground"></i> Andar 1 dia</button>{{/if}}{{/if}}</div>
+  </article>
+  {{/each}}
   {{!-- ================= GRUPO ================= --}}
   {{#if (eq aba "grupo")}}
     <div class="rg-resumo">
@@ -183,6 +192,7 @@
         <div><span class="rg-rot">Velocidade de viagem</span><b>{{viagem.mph}} milhas/h</b> · {{viagem.milhasDia}} milhas/dia (~{{viagem.kmDia}} km) <small>pelo mais lento: {{viagem.lento}} ({{viagem.minimo}} pés)</small></div>
         <div><span class="rg-rot">Comida</span><b>{{viagem.comida.dias}}</b> dias de ração no grupo{{#if viagem.comida.porPessoa}} · {{viagem.comida.porPessoa}} dia(s) por pessoa{{/if}}</div>
       </div>
+      {{#if gm}}<div class="rg-simbolos"><span class="rg-rot">Símbolo no mapa</span>{{#each simbolos.lista}}<button type="button" class="{{#if usa}}ativo{{/if}}" data-action="simbolo" data-src="{{src}}" data-tooltip="{{nome}}" aria-label="{{nome}}" aria-pressed="{{#if usa}}true{{else}}false{{/if}}"><img src="{{src}}" alt=""></button>{{/each}}{{#if simbolos.outro}}{{#if simbolos.atual}}<span class="rg-simbolo-atual" data-tooltip="O de agora"><img src="{{simbolos.atual}}" alt="O de agora"></span>{{/if}}{{/if}}<button type="button" class="rg-simbolo-outro" data-action="outroSimbolo">Outra imagem</button></div>{{/if}}
       <h3 class="rg-sub"><i class="fa-solid fa-person-hiking"></i> Atividades de exploração</h3>
       <div class="rg-ativ">
         {{#each viagem.pessoas}}

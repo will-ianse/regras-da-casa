@@ -13,6 +13,7 @@ import { registrarParagonInit, sincronizarParagon } from "./casa/paragon.js";
 import { registrarHarrowInit, registrarHarrowReady } from "./harrow/index.js";
 import { registrarObstaculosInit, obstaculosDe, extra } from "./mapas/obstaculos.js";
 import { registrarPericias } from "./ficha/pericias.js";
+import { registrarMagias } from "./ficha/magias.js";
 import { registrarGuia, abrirGuia } from "./ficha/guia.js";
 import { registrarConferenciaInit, registrarConferenciaReady, abrirConferencia } from "./conferencia/index.js";
 import { registrarAjudaInit, registrarAjudaReady } from "./ajuda/index.js";
@@ -28,7 +29,7 @@ Hooks.once("init", () => {
   if (ligada("harrow")) registrarHarrowInit();
   if (ligada("obstaculos")) { registrarObstaculosInit(); registrarAtravessar(); }
   if (ligada("movimento")) { registrarReguaInit(); registrarDividirInit(); registrarGuardarInit(); registrarAcoesTurnoInit(); registrarCaminhoInit(); }
-  if (ligada("conferencia")) registrarConferenciaInit(); if (ligada("guiaPericias")) registrarGuia(); if (ligada("pericias")) registrarPericias(); if (ligada("ajuda")) registrarAjudaInit(); if (ligada("cartas")) registrarCartasInit();
+  if (ligada("conferencia")) registrarConferenciaInit(); if (ligada("guiaPericias")) registrarGuia(); if (ligada("pericias")) registrarPericias(); if (ligada("magias")) registrarMagias(); if (ligada("ajuda")) registrarAjudaInit(); if (ligada("cartas")) registrarCartasInit();
   if (ligada("hud")) registrarHudInit(); if (ligada("acoes")) registrarAcoesInit();
 });
 Hooks.once("setup", () => { if (ligada("hud")) registrarIconesSetup(); });

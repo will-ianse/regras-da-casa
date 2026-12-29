@@ -3,7 +3,7 @@
 // terrenos; todos traçam rotas e veem distância, tempo, dias e comida.
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { preparar, TERRENOS, CAMINHOS, calcularRota, resumo, pontoEm, milhasTxt, simplificar, tabelaDeTerrenos, jornada, paradas, trechoEntre, CLASSES, classeDe, deFabrica } from "./regras.js";
+import { preparar, TERRENOS, CAMINHOS, calcularRota, resumo, pontoEm, milhasTxt, simplificar, tabelaDeTerrenos, jornada, paradas, trechoEntre, caminhado, CLASSES, classeDe, deFabrica } from "./regras.js";
 import { abrirImprevistos, testar, rolarDia } from "./imprevistos.js";
 import { FREQ, PERIGO } from "./imprevistos-regras.js";
 import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
@@ -269,6 +269,12 @@ class Painel extends HandlebarsApplicationMixin(ApplicationV2) {
 }
 /** Tempo de viagem de uma distância em milhas, no passo escolhido no painel (ou no do grupo). */
 export function tempoDe(mi) { const p = painel ?? (parado ??= new Painel()), m = p.meio(); return m.mph > 0 ? p.tempo(mi / m.mph, m.horasDia) : ""; }
+/** Em que pé está a rota mostrada numa cena (serve sem o painel aberto): textos prontos para a ficha do grupo. */
+export function situacaoDa(s) {
+  const p = painel ?? (parado ??= new Painel()), r = rotaDe(s), resta = p.dias(r, r.andou), feitos = r.dias ?? Math.floor(r.andou / r.horasDia + 1e-6), chegou = r.andou >= r.horas - 0.01, feito = caminhado(r, r.escala, r.mph, r.andou), t = trechoEntre(r, r.escala, r.mph, r.andou, r.andou + 0.5), c = cal(), hoje = c?.clima(c.hoje()), party = game.actors.party, comida = party ? doGrupo(party).comida.porPessoa : 0;
+  return { de: r.de, ate: r.ate, meio: r.meio, chegou, dist: milhasTxt(r.milhas), andaram: milhasTxt(feito), restaTxt: milhasTxt(Math.max(0, r.milhas - feito)), falta: p.duracao(resta, r.horasDia), dia: feitos, proximo: feitos + 1, dias: feitos + resta.length, pct: Math.round(100 * Math.min(1, r.milhas ? feito / r.milhas : 1)), horasDia: r.horasDia,
+    onde: chegou ? "" : [t.caminho && t.caminho !== "fora" ? CAMINHOS[t.caminho]?.nome.toLowerCase() : "", t.terreno ? TERRENOS[t.terreno]?.nome.toLowerCase() : ""].filter(Boolean).join(", "), clima: hoje?.ceu ? { icone: c.CEUS[hoje.ceu]?.[1], nome: c.CEUS[hoje.ceu]?.[0], min: hoje.min, max: hoje.max } : null, faltaComida: chegou ? 0 : Math.max(0, resta.length - comida) };
+}
 let painel = null, parado = null;
 export const painelAberto = () => painel?.rendered ? painel : null;
 export function abrirViagem() {

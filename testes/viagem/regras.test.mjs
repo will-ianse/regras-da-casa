@@ -40,3 +40,4 @@ test("começa na bolinha da cidade, com nome escrito do lado", () => {
   const l = R.seguirLinha({ data, width: W, height: H }, [30, y0(30)], [460, y0(460)]); let pior = 0; for (const [x, y] of l) pior = Math.max(pior, Math.abs(y - y0(x))); assert.ok(pior < 7 && l.length > 8, `${pior} ${l.length}`);
 });
 test("sem linha nenhuma vai reto", () => { const data = new Uint8ClampedArray(200 * 200 * 4).fill(200); assert.equal(R.seguirLinha({ data, width: 200, height: 200 }, [10, 10], [190, 190]).length, 2); });
+test("quanto da rota já ficou para trás", async () => { const { caminhado } = await import("../../modulos/regras-casa-grupo/scripts/viagem/regras.js"); const r = { segs: [{ px: 100, fator: 1 }, { px: 100, fator: 0.5 }] }; assert.equal(caminhado(r, 0.1, 5, 2), 10); assert.equal(caminhado(r, 0.1, 5, 4), 15); assert.equal(caminhado(r, 0.1, 5, 99), 20); assert.equal(caminhado(r, 0.1, 5, 0), 0); });
