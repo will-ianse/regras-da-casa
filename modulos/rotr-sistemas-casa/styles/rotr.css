@@ -2777,3 +2777,5 @@ body.rotr-selecionando .chat-scroll > ol.chat-log > li { cursor: pointer; user-s
 .rotr-rapidas { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .rotr-rapidas li { display: flex; align-items: center; gap: 8px; padding: 4px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 4px; cursor: grab; }
 .rotr-rapidas img { flex: none; width: 32px; height: 32px; border: 0; object-fit: cover; cursor: pointer; } .rotr-rapidas h4 { flex: 1; min-width: 0; margin: 0; font-size: 14px; font-weight: 700; cursor: pointer; } .rotr-rapidas button { flex: none; width: auto; margin: 0; padding: 2px 10px; }
+
+.rotr-pacote-escondido { display: none !important; }

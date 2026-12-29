@@ -19,6 +19,7 @@ import { registrarCalendarioInit, registrarCalendarioReady } from "./calendario/
 import { registrarRegrasInit, registrarRegrasReady } from "./regras-mesa/index.js";
 import { registrarCopiaInit, registrarCopiaReady } from "./copia/index.js";
 import { usarAcaoRapida } from "./acao-rapida.js";
+import "./deuses-antigos.js";
 import { registrarDestaqueInit, registrarDestaqueReady } from "./destaque/index.js";
 
 Hooks.once("init", () => {
