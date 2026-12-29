@@ -17,7 +17,7 @@ function navegador() {
 /** O índice do Quick Insert é refeito de vez em quando: a troca vai na classe, uma vez só. */
 function buscaRapida() {
   const p = globalThis.QuickInsert?.searchLib && Object.getPrototypeOf(globalThis.QuickInsert.searchLib); if (typeof p?.search !== "function" || p._rotrDeuses) return; p._rotrDeuses = true; const antes = p.search;
-  p.search = function (texto, filtro, max) { const l = escondidos(); return l.length ? antes.call(this, texto, (i) => !deles(i?.uuid, l) && (!filtro || filtro(i)), max) : antes.call(this, texto, filtro, max); };
+  p.search = function (texto, filtro, max) { const l = escondidos(); return l.length ? antes.call(this, texto, (i) => !deles((i?.item ?? i)?.uuid, l) && (!filtro || filtro(i)), max) : antes.call(this, texto, filtro, max); };
 }
 function aba() { const el = ui.compendium?.element, l = escondidos(); for (const x of (el instanceof HTMLElement ? el : el?.[0])?.querySelectorAll(`[data-pack="${BENCAOS}"]`) ?? []) x.classList.toggle("rotr-pacote-escondido", l.includes(BENCAOS)); }
 
