@@ -22,5 +22,6 @@ function buscaRapida() {
 function aba() { const el = ui.compendium?.element, l = escondidos(); for (const x of (el instanceof HTMLElement ? el : el?.[0])?.querySelectorAll(`[data-pack="${BENCAOS}"]`) ?? []) x.classList.toggle("rotr-pacote-escondido", l.includes(BENCAOS)); }
 
 Hooks.once("ready", () => { navegador(); setTimeout(() => { buscaRapida(); aba(); }, 1500); });
-Hooks.on("renderSearchAppV2", buscaRapida); Hooks.on("renderCompendiumDirectory", () => { if (game.ready) aba(); });
+for (const h of ["QuickInsert:IndexCompleted", "renderSearchAppV2"]) Hooks.on(h, buscaRapida); // a lista dele só nasce depois da primeira abertura
+Hooks.on("renderCompendiumDirectory", () => { if (game.ready) aba(); });
 Hooks.on("updateSetting", (s) => { if (/\.esconder$/.test(s.key)) setTimeout(() => { const t = game.pf2e?.compendiumBrowser?.tabs?.feat; if (t?.isInitialized) t.isInitialized = false; aba(); }, 300); });
