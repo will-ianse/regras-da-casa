@@ -2,6 +2,14 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.9.6",
+      "data": "29/12/2026",
+      "itens": [
+        "**Guia das perícias**: na aba de proficiências da ficha, passe o mouse no nome da perícia para saber para que ela serve, e clique para abrir o guia: quando usar, o que dá para lembrar, que criaturas ela conhece e as ações, com e sem treino. Nos Saberes, clique no livrinho ao lado do nome.",
+        "Atualize juntos: Base e Combate."
+      ]
+    },
+    {
       "versao": "1.9.5",
       "data": "29/12/2026",
       "itens": [
