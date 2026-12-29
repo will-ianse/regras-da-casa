@@ -34,7 +34,7 @@ export async function rolarJuntos({ golpe, magia, castRank, variante, alvo, crit
   }, id = Hooks.on("preCreateChatMessage", pronto);
   try { await golpe[critico || evento.critico ? "critical" : "damage"]({ event: evento.ev, target: alvo?.object, mapIncreases: vez }); } finally { Hooks.off("preCreateChatMessage", id); }
 }
-const DIZ = { critico: "crítica também, já dobrada", 2: "em dobro: o alvo teve falha crítica no salvamento", 1: "inteira", 0.5: "pela metade: o alvo passou no salvamento", 0: "sem dano: o alvo teve sucesso crítico no salvamento" };
+const DIZ = { critico: "crítica também, multiplicada como o golpe", 2: "em dobro: o alvo teve falha crítica no salvamento", 1: "inteira", 0.5: "pela metade: o alvo passou no salvamento", 0: "sem dano: o alvo teve sucesso crítico no salvamento" };
 export function marcarJuntos(m, el) {
   const x = m.flags?.[MODULO]?.juntos; if (!x || m.isContentVisible === false) return; const p = document.createElement("p"); p.className = "rotr-fator";
   p.innerHTML = `<b>Golpe e magia juntos.</b> <span>${foundry.utils.escapeHTML(x.magia)}</span> entra ${DIZ[x.parte]}. Aplique com o botão Dano.`; const c = el.querySelector(".message-content") ?? el; c.prepend(p);
