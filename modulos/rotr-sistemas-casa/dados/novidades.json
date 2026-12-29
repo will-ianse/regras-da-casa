@@ -2,6 +2,14 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.9.3",
+      "data": "29/12/2026",
+      "itens": [
+        "**Cartas de crítico**: o dano normal e o triplo também saem certos na regra do PF2e de dobrar os dados, e nos botões do Assistente de Alvo do Toolbelt.",
+        "**Taumaturgo**: some o aviso \"Migrating\" preso do PF2e Exploit Vulnerability. Entre uma vez como Mestre e recarregue a página."
+      ]
+    },
+    {
       "versao": "1.9.2",
       "data": "29/12/2026",
       "itens": [
