@@ -97,6 +97,7 @@ export function fatorDaCarta(mult, cond, ctx, escolhido = null) {
 }
 /** Rola n vezes os dados de um termo ainda não dobrado (regra de dobrar os dados): 2d6 + 3 vira 4d6 + 2 × 3. */
 export function multiplicarDados(t, n, rolar) {
+  if (/\bsplash\b/.test(t?.options?.flavor ?? "")) return t; // dano de respingo não dobra no crítico
   if (Array.isArray(t?.results) && t.faces) { const r = [...t.results, ...Array.from({ length: t.results.length * (n - 1) }, () => ({ result: rolar(Number(t.faces)), active: true }))]; return { ...t, results: r, number: r.length, options: { ...(t.options ?? {}), flavor: [t.options?.flavor, "doubled"].filter(Boolean).join(",") } }; }
   if (t?.operands && ["+", "-"].includes(t.operator)) return { ...t, operands: t.operands.map(o => multiplicarDados(o, n, rolar)) };
   if (t?.term) return { ...t, term: multiplicarDados(t.term, n, rolar) };
