@@ -2,6 +2,19 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.9.2",
+      "data": "29/12/2026",
+      "itens": [
+        "**Cartas de crítico, dano certo**: a rolagem de dano crítico já sai normal, dobrada ou triplicada conforme a carta. Aplique sempre com o botão Dano. O botão Triplo do PF2e num crítico não dá mais seis vezes.",
+        "**Cartas de crítico, opções da mesa**: só com 20 ou 1 natural; nunca menos que o dobro; e a escolha entre o efeito da carta e a especialização da arma, inclusive com o PF2e Automations. Um ícone abre a carta inteira.",
+        "**Magus**: botão na ficha que faz o Spellstrike com uma rolagem só, junta o dano do golpe e da magia, cuida da recarga e da Arcane Cascade.",
+        "**Bardo**: a Martial Performance aumenta a duração do canto sozinha, uma vez por conjuração.",
+        "**Taumaturgo**: com o PF2e Exploit Vulnerability ligado, explorar a vulnerabilidade ensina a criatura ao bestiário do grupo, e a ficha ganha o botão Explorar.",
+        "**Comandante**: com o PF2e Commanderer ligado, a ficha ganha o botão Comandante, e as telas dele aparecem em português.",
+        "Atualize juntos: Base, Combate, Bestiário e Tradução."
+      ]
+    },
+    {
       "versao": "1.9.1",
       "data": "29/12/2026",
       "itens": [
