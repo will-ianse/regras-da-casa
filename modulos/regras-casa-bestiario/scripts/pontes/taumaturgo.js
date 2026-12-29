@@ -43,7 +43,7 @@ export function registrarTaumaturgoInit() {
 /** A conversão da versão 2.1 dele para no meio (aviso "Migrating… 0%" preso a cada entrada) quando há um Taumaturgo sem implementos guardados.
  *  Guarda neles a lista vazia, que é o que o próprio módulo faz ao abrir a ficha; na entrada seguinte a conversão termina. */
 async function soltarConversao() {
-  if (!outro() || !souGMAtivo() || !game.settings.settings.has(`${ID}.210-migration`) || game.settings.get(ID, "210-migration")) return;
+  if (!outro() || !game.user.isGM || !game.settings.settings.has(`${ID}.210-migration`) || game.settings.get(ID, "210-migration")) return;
   const l = game.actors.filter(a => a.type === "character" && (a.class?.slug === "thaumaturge" || a.rollOptions?.all?.["class:thaumaturge"]) && !a.flags?.[ID]?.selectedImplements); if (!l.length) return;
   for (const a of l) await a.update({ [`flags.${ID}.selectedImplements`]: {} }); ui.notifications.info(`Exploit Vulnerability: acertei ${l.map(a => a.name).join(", ")}, sem implementos registrados. O aviso "Migrating" some ao recarregar a página (F5).`);
 }
