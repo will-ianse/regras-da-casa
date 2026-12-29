@@ -2,6 +2,19 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.9.7",
+      "data": "29/12/2026",
+      "itens": [
+        "**Conferência de fichas**: quando o jogador pega algo incomum, de nível acima ou sem o pré-requisito, nada trava. O item entra marcado, ele é avisado para confirmar com o Mestre, e o Mestre aprova ou não numa lista só (casinha no topo da ficha, \"Conferir ficha\").",
+        "**Lista de talentos**: no navegador de compêndios, cada talento mostra se dá para pegar, se não dá ou se precisa do ok do Mestre, com o motivo. Dá para ver só os que servem.",
+        "**Guia das perícias**: clique numa ação para abrir a página dela, com as regras e os botões Rolar, Mandar no chat e Pedir ao Mestre.",
+        "**Runas**: as de propriedade aparecem como traços da arma e entram no nome do item, também quando ele tem nome próprio ou está em português. Dá para desligar por item ou para a mesa.",
+        "**Nome da lista de magias**: o lápis da lista ganhou o campo Nome.",
+        "**Deuses antigos**: com as divindades de Golarion escondidas, as bênçãos e maldições delas somem também do navegador e da busca rápida.",
+        "Atualize juntos: Base, Combate, Durabilidade, Oficina, Tradução e Reinos Esquecidos."
+      ]
+    },
+    {
       "versao": "1.9.6",
       "data": "29/12/2026",
       "itens": [
