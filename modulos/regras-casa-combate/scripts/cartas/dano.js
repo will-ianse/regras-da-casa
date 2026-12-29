@@ -27,13 +27,16 @@ async function mostrarDados(extras, todos) {
 }
 const imune = (m) => !!m.target?.actor?.system?.attributes?.immunities?.some?.(i => i.type === "critical-hits");
 function montar(m, orig, antes, fator, dobrado, titulo) {
+  const g = fator === 3 && !imune(m) ? m.flags?.[MODULO]?.triplo : null; if (g) return { rolls: g.rolls, content: g.content, extras: [], fator: { f: 3, antes, titulo, aviso: "", dobrado } }; // já foi triplo antes: os mesmos dados
   const extras = []; let nova = null, aviso = ""; if (fator === 3 && imune(m)) aviso = "imune"; else { nova = refazer(orig, fator, dobrado, extras); if (!nova && !(fator === 1 && !dobrado)) aviso = "mao"; }
   return { rolls: nova ? [JSON.stringify(nova.toJSON()), ...antes.rolls.slice(1)] : antes.rolls, content: nova ? String(nova.total) : antes.content, extras, fator: { f: fator, antes, titulo, aviso, dobrado } };
 }
+/** Guarda os dados do triplo na mensagem: trocar para o dobro e voltar não rola de novo. */
+const guardar = (x) => x.fator.f === 3 && !x.fator.aviso ? { [`flags.${MODULO}.triplo`]: { rolls: x.rolls, content: x.content } } : {};
 /** A carta já saiu quando o dano é rolado: ele nasce com a conta certa, e os dados 3D mostram todos. */
 export function anteciparFator(m, fator, titulo) {
   if (![1, 3].includes(fator) || m.flags?.[MODULO]?.fator) return; const antes = { rolls: [...m._source.rolls], content: m._source.content }, x = montar(m, m.rolls[0], antes, fator, jaDobrado(m), titulo);
-  m.updateSource({ rolls: x.rolls, content: x.content, [`flags.${MODULO}.fator`]: x.fator });
+  m.updateSource({ rolls: x.rolls, content: x.content, [`flags.${MODULO}.fator`]: x.fator, ...guardar(x) });
 }
 /** Deixa o dano com o fator pedido (1, 2 ou 3). Só o Mestre ativo. */
 export async function porFator(m, fator, titulo = "") {
@@ -41,7 +44,7 @@ export async function porFator(m, fator, titulo = "") {
   const volta = antigo ? { rolls: antigo.antes.rolls, content: antigo.antes.content } : null, D = m.rolls[0].constructor;
   if (fator === 2) { await m.update({ ...volta, [`flags.${MODULO}.fator`]: foundry.data.operators.ForcedDeletion.create() }); return true; }
   const antes = volta ?? { rolls: [...m._source.rolls], content: m._source.content }, x = montar(m, D.fromJSON(antes.rolls[0]), antes, fator, dobrado, titulo);
-  await m.update({ rolls: x.rolls, content: x.content, [`flags.${MODULO}.fator`]: foundry.data.operators.ForcedReplacement.create(x.fator) }); mostrarDados(x.extras, !m.whisper.length && !m.blind).catch(() => {});
+  await m.update({ rolls: x.rolls, content: x.content, [`flags.${MODULO}.fator`]: foundry.data.operators.ForcedReplacement.create(x.fator), ...guardar(x) }); mostrarDados(x.extras, !m.whisper.length && !m.blind).catch(() => {});
   const l = game.messages.contents, i = l.indexOf(m), orgm = m.flags?.pf2e?.origin?.uuid; // já aplicado com o valor antigo?
   if (l.slice(i + 1).some(x => ctx(x).type === "damage-taken" && x.flags.pf2e.origin?.uuid === orgm && !x.flags.pf2e.appliedDamage?.isReverted)) ui.notifications.warn("Este dano já tinha sido aplicado com o valor antigo. Desfaça no cartão do dano recebido e aplique de novo.");
   return true;
