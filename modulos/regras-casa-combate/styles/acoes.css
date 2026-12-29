@@ -39,3 +39,9 @@
 .rotr-carta footer [data-rc=outra] { flex: 0 0 34px; }
 .rotr-carta footer select { flex: 1; min-width: 0; background: #fffaf0; color: #2b1f14; border: 1px solid #8a6a2c; }
 .rotr-carta-tirar { margin-top: 6px; width: 100%; }
+
+/* Ajudante do magus */
+.rotr-magus .rm { display: flex; flex-direction: column; gap: 10px; } .rotr-magus .rm section { display: flex; flex-direction: column; gap: 6px; } .rotr-magus .rm h3 { margin: 0; font-size: 16px; }
+.rotr-magus .rm label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; } .rotr-magus .rm select { width: 100%; } .rotr-magus .rm p { margin: 0; } .rotr-magus .rm-nota { font-size: 12px; opacity: .8; } .rotr-magus .rm-gasto { font-weight: 600; }
+.rotr-magus .rm-l { display: flex; flex-wrap: wrap; gap: 6px; } .rotr-magus .rm-l button { flex: 1 1 auto; width: auto; } .rotr-magus .rm-forte { font-weight: 700; min-height: 34px; }
+.rotr-magus .action-glyph, .rotr-magus-cartao .action-glyph { font-family: "Pathfinder2eActions", sans-serif; font-weight: 400; } .rotr-magus-cartao { display: flex; flex-direction: column; gap: 4px; } .rotr-magus-cartao :is(h4, p) { margin: 0; }

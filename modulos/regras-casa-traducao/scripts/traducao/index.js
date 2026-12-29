@@ -3,6 +3,7 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { itemCabecalho } from "../../../rotr-sistemas-casa/scripts/cabecalho.js";
 import { GLOSSARIO } from "./regras.js";
 import { carregar, ligarTela, redesenharTudo, quantas, emPortugues, mostrando, nomeNaTela } from "./dados.js";
+import { traduzirOutros } from "./outros.js";
 import { traduzirCompendios, abrirTradutor, traduzirDoc, corrigir, atualizarJanela } from "./janela.js";
 
 class Menu extends foundry.applications.api.ApplicationV2 { async render() { abrirTradutor(); return this; } }
@@ -26,4 +27,4 @@ async function oferecerIdioma() {
   const M = game.modules.get("regras-casa-traducao"); if (emPortugues() || !quantas().textos || game.settings.get(MODULO, "traducaoPerguntou") || !M?.languages?.size) return; await game.settings.set(MODULO, "traducaoPerguntou", true);
   if (await foundry.applications.api.DialogV2.confirm({ window: { title: "Ficha em português?" }, rejectClose: false, content: "<p>A ficha, os traços e os botões do Pathfinder também podem ficar em português neste navegador. A página recarrega.</p><p>Para voltar: Configurar opções, Idioma.</p>" })) { await game.settings.set("core", "language", "pt-BR"); location.reload(); }
 }
-export async function registrarTraducaoReady() { ligarTela(); await carregar(); oferecerIdioma(); return { nome: (n) => mostrando() ? nomeNaTela(n) ?? n : n, abrir: abrirTradutor, traduzir: traduzirDoc, corrigir, compendios: traduzirCompendios }; }
+export async function registrarTraducaoReady() { ligarTela(); await carregar(); oferecerIdioma(); await traduzirOutros().catch(e => console.warn("rotr | outros módulos", e)); return { nome: (n) => mostrando() ? nomeNaTela(n) ?? n : n, abrir: abrirTradutor, traduzir: traduzirDoc, corrigir, compendios: traduzirCompendios }; }

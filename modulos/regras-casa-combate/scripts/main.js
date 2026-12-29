@@ -17,6 +17,8 @@ import { registrarAjudaInit, registrarAjudaReady } from "./ajuda/index.js";
 import { registrarCartasInit, registrarCartasReady } from "./cartas/index.js";
 import { registrarAtravessar } from "./mapas/atravessar.js";
 import "./pontes/comandante.js";
+import { registrarBardo } from "./classes/bardo.js";
+import { registrarMagus, abrirMagus } from "./classes/magus.js";
 
 Hooks.once("init", () => {
   registrarParagonInit();
@@ -29,6 +31,7 @@ Hooks.once("init", () => {
 Hooks.once("setup", () => { if (ligada("hud")) registrarIconesSetup(); });
 Hooks.once("ready", () => {
   const api = game.modules.get(MODULO).api;
+  if (ligada("classes")) { registrarBardo(); registrarMagus(); api.classes = { abrirMagus }; }
   sincronizarParagon().catch(e => console.error("rotr | paragon", e));
   if (ligada("acoes")) api.acoes = registrarAcoesReady();
   if (ligada("hud")) api.hud = registrarHudReady();

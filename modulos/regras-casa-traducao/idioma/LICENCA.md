@@ -12,3 +12,6 @@ This product is licensed under the ORC License located at the Library of Congres
 Termos ajustados e lacunas completadas por Ianse, para os módulos Regras da Casa.
 
 **Reserved Material.** Marcas e nomes próprios da Paizo Inc. Este módulo é gratuito, feito por fã, e não é um produto oficial da Paizo.
+
+## pf2e-commanderer.json
+Tradução nossa das frases da tela do módulo **PF2e Commanderer**, de Roi Horowitz (https://github.com/roi007leaf/pf2e-commanderer, licença GPL-3.0). Este arquivo segue a mesma licença, GPL-3.0. O módulo dele não vem junto nem é alterado: quem quiser usar instala o original.

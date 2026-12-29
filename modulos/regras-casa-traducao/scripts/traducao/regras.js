@@ -306,3 +306,15 @@ export function porPartes(t, nome) {
   if (t === "touch") return "toque"; const d = t.match(/^(\d+) (feet|ft\.?|foot)$/); if (d) return `${d[1]} pés`;
   const m = t.match(/^(.{3,60}?) \(([^()]{2,40})\)$/), a = m && nome(m[1]); return a ? `${a} (${nome(m[2]) ?? m[2]})` : null;
 }
+
+// ---- telas de outros módulos --------------------------------------------------------------
+/** Dicionário { "frase com {}": "tradução com {}" } pronto para procurar: as exatas e os moldes, do mais específico ao mais geral. */
+export function montarFrases(d) {
+  const exatas = new Map(), moldes = []; for (const [a, b] of Object.entries(d)) if (a.includes("{}")) moldes.push({ re: new RegExp(`^${a.split("{}").map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(.+?)")}$`), b, n: a.length - 2 * (a.split("{}").length - 1) }); else exatas.set(a, b);
+  return { exatas, moldes: moldes.sort((x, y) => y.n - x.n) };
+}
+export function dizer({ exatas, moldes }, t) {
+  const x = exatas.get(t); if (x) return x; if (t.length > 400) return null;
+  for (const { re, b, n } of moldes) { if (n < 4 && !/\d|[A-Z]/.test(t)) continue; const m = re.exec(t); if (m) { let i = 1; return b.replace(/\{\}/g, () => { const v = m[i++]; return exatas.get(v) ?? v; }); } }
+  return null;
+}
