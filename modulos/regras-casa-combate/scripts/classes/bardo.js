@@ -17,7 +17,7 @@ async function ver(m) {
   const vai = aEstender(lidos, quem.uuid, { semDono: !outro }); if (!vai.length) return;
   // quem já aumentou esta conjuração (outro aliado com o mesmo canto) não aumenta de novo
   for (const { e, valor } of vai) await e.update({ "system.duration.value": valor + 1, [`flags.${MODULO}.${FEZ}`]: true });
-  const nomes = [...new Set(vai.map(v => v.e.name.replace(/^[^:]+:\s*/, "")))].join(", ");
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: quem }), content: `<p><i class="fa-solid fa-music"></i> <b>${foundry.utils.escapeHTML(quem.itemTypes.feat.find(x => x.slug === "martial-performance").name)}</b>: ${foundry.utils.escapeHTML(nomes)} dura mais 1 rodada.</p>` });
+  const nomes = [...new Set(vai.map(v => v.e.name.replace(/^[^:]+:\s*/, "")))].map(n => `<span>${foundry.utils.escapeHTML(n)}</span>`).join(", ");
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: quem }), content: `<p><i class="fa-solid fa-music"></i> <b>${foundry.utils.escapeHTML(quem.itemTypes.feat.find(x => x.slug === "martial-performance").name)}</b>: ${nomes} dura mais 1 rodada.</p>` });
 }
 export function registrarBardo() { Hooks.on("createChatMessage", (m) => { ver(m).catch(e => console.error("rotr | Martial Performance", e)); }); }

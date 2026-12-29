@@ -29,6 +29,9 @@ async function magias(a, serve) {
 /** Ataques já feitos neste turno, quando o contador de ações está ligado. */
 function ataques(a) { const t = a.getActiveTokens(true, true)[0], c = valendo() && t ? combatenteDe(t.id, a.id) : null; return c && daVez(c) ? Math.min(2, penalidade(estado(c).log).ataques) : 0; }
 
+/** As versões da magia (Ignition de perto e de longe). No golpe corpo a corpo, vale a de perto se ela existir. */
+function variantes(s, perto) { if (!s.hasVariants) return [null]; const l = [...s.overlays.contents], m = perto && l.find(v => /melee|corpo a corpo/i.test(v.name ?? "")); return m ? [m] : l; }
+
 // ---- a magia do turno (para a Arcane Cascade) ------------------------------------------------
 const ultima = new Map(), agora = () => game.combat?.started ? `${game.combat.id}.${game.combat.round}.${game.combat.turn}` : null;
 const doTurno = (a) => { const u = ultima.get(a.uuid); return u && (u.turno ? u.turno === agora() : !agora() && Date.now() - u.t < 60000) ? u.tipos : []; };
@@ -53,9 +56,9 @@ async function golpear(a, { golpe, magia, vez }) {
   const temDano = Object.keys(magia.magia.system.damage ?? {}).length > 0, b = [];
   if (fim.golpe) b.push(`<button type="button" data-magus="golpe"><i class="fa-solid fa-sword"></i> Dano do golpe${grau === 3 ? " (crítico)" : ""}</button>`);
   if (fim.salvamento) b.push(`<button type="button" data-magus="salva"><i class="fa-solid fa-shield-halved"></i> ${SALVA[s.salva] ?? h(s.salva)} do alvo${cd ? `, CD ${cd}` : ""}</button>`);
-  if (fim.magia && temDano) b.push(`<button type="button" data-magus="magia" data-cast-rank="${castRank}"><i class="fa-solid fa-wand-sparkles"></i> Dano da magia</button>`);
+  if (fim.magia && temDano) for (const v of variantes(magia.magia, golpe.item.isMelee)) b.push(`<button type="button" data-magus="magia" data-cast-rank="${castRank}"${v ? ` data-variante="${v._id}"` : ""}><i class="fa-solid fa-wand-sparkles"></i> Dano da magia${v?.name ? `: <span>${h(v.name)}</span>` : ""}</button>`);
   const notas = [fim.texto, fim.dobro && temDano ? "Na hora de aplicar o dano da magia, use o botão de dobro." : "", fim.salvamento && basico && temDano ? "Salvamento básico: aplique o dano conforme o resultado." : "", magia.magia.area && fim.magia ? "A área não vale aqui: a magia afeta só este alvo." : ""].filter(Boolean);
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: a }), content: `<div class="rotr-magus-cartao"><h4>${h(item.name)}: ${h(golpe.label)} e ${h(magia.magia.name)}</h4><p><b>${GRAUS[grau] ?? "Resultado com o Mestre"}</b> em ${h(alvo.name)}.</p>${notas.map(n => `<p>${n}</p>`).join("")}${b.join("")}</div>`, flags: { [MODULO]: { magus: dados } } });
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: a }), content: `<div class="rotr-magus-cartao"><h4><span>${h(item.name)}</span>: <span>${h(golpe.label)}</span> e <span>${h(magia.magia.name)}</span></h4><p><b>${GRAUS[grau] ?? "Resultado com o Mestre"}</b> em ${h(alvo.name)}.</p>${notas.map(n => `<p>${n}</p>`).join("")}${b.join("")}</div>`, flags: { [MODULO]: { magus: dados } } });
 }
 async function recarregar(a) {
   const e = gasto(a); if (!e) return; await e.delete();
@@ -73,7 +76,7 @@ async function noCartao(ev, m, d) {
     return t.saves[d.salva]?.roll({ dc: { value: d.cd, label: s?.name }, item: s, origin: a, token: alvo, traits: s ? [...s.traits] : [] });
   }
   if (!a.isOwner) return ui.notifications.warn("Este golpe não é seu."); const antes = [...game.user.targets].map(t => t.id); if (alvo?.object) canvas.tokens.setTargets?.([alvo.id]) ?? alvo.object.setTarget(true, { releaseOthers: true });
-  try { if (b.dataset.magus === "golpe") { const g = arma(a, d.golpe, d.arma); if (!g) return ui.notifications.warn("A arma do golpe não está mais na ficha."); await g[d.grau === 3 ? "critical" : "damage"]({ event: ev, target: alvo?.object, mapIncreases: d.vez }); } else await (await fromUuid(d.magia))?.rollDamage(ev); }
+  try { if (b.dataset.magus === "golpe") { const g = arma(a, d.golpe, d.arma); if (!g) return ui.notifications.warn("A arma do golpe não está mais na ficha."); await g[d.grau === 3 ? "critical" : "damage"]({ event: ev, target: alvo?.object, mapIncreases: d.vez }); } else { const s = await fromUuid(d.magia), v = b.dataset.variante; await (v ? s?.loadVariant({ castRank: d.castRank, overlayIds: [v] }) ?? s : s)?.rollDamage(ev); } }
   finally { if (antes.length && antes[0] !== alvo?.id) canvas.tokens.setTargets?.(antes); }
 }
 
@@ -85,12 +88,12 @@ class Magus extends ApplicationV2 {
   get title() { return `Magus: ${this.actor.name}`; }
   async _renderHTML() {
     const a = this.actor, g = golpes(a), m = await magias(a, cabeNoGolpe), cf = await magias(a, recarrega), n = acao(a, "spellstrike").name, usado = gasto(a), arc = acao(a, "arcane-cascade"), nela = cascata(a), alvo = game.user.targets.size === 1 ? game.user.targets.first() : null, vez = this.sel.vez ?? ataques(a);
-    this.lista = { g, m, cf }; const o = (v, t, on) => `<option value="${h(v)}" ${on ? "selected" : ""}>${h(t)}</option>`, tipos = tiposDaCascata(doTurno(a), Object.keys(CONFIG.PF2E.damageTypes));
-    const nomeM = (x) => `${x.magia.name}${x.truque ? "" : x.foco ? " (foco)" : ` (${x.rank}º ranque${x.vezes > 1 ? `, ${x.vezes} usos` : ""})`}: ${x.magia.isAttack ? "usa a rolagem do golpe" : `salvamento de ${SALVA[x.magia.system.defense?.save?.statistic] ?? ""}`}`;
+    this.lista = { g, m, cf }; const o = (v, t, on) => `<option value="${h(v)}" ${on ? "selected" : ""}>${[].concat(t).map(h).join("<!-- -->")}</option>`, tipos = tiposDaCascata(doTurno(a), Object.keys(CONFIG.PF2E.damageTypes));
+    const nomeM = (x) => [x.magia.name, `${x.truque ? "" : x.foco ? " (foco)" : ` (${x.rank}º ranque${x.vezes > 1 ? `, ${x.vezes} usos` : ""})`}: ${x.magia.isAttack ? "usa a rolagem do golpe" : `salvamento de ${SALVA[x.magia.system.defense?.save?.statistic] ?? ""}`}`]; // nome num pedaço só dele: o módulo de Tradução troca nomes inteiros
     return `<div class="rm"><section><h3>${h(n)} <span class="action-glyph">2</span></h3>
       ${usado ? `<p class="rm-gasto">Já foi usado. Recarregue com 1 ação${cf.length ? " ou conjurando uma magia de confluência" : ""}.</p><div class="rm-l"><button type="button" data-faz="recarregar"><i class="fa-solid fa-rotate"></i> Recarregar <span class="action-glyph">1</span></button></div>`
       : !g.length ? `<p>Nenhuma arma pronta. Empunhe a arma na ficha.</p>` : !m.length ? `<p>Nenhuma magia disponível que sirva: precisa ser de 1 ou 2 ações, com ataque ou salvamento.</p>`
-      : `<label>Arma<select name="golpe">${g.map((s, i) => o(i, `${s.label} (${s.variants[vez]?.label ?? ""})`, i === this.sel.golpe)).join("")}</select></label><label>Magia<select name="magia">${m.map(x => o(x.k, nomeM(x), x.k === this.sel.magia)).join("")}</select></label>
+      : `<label>Arma<select name="golpe">${g.map((s, i) => o(i, [s.label, ` (${s.variants[vez]?.label ?? ""})`], i === this.sel.golpe)).join("")}</select></label><label>Magia<select name="magia">${m.map(x => o(x.k, nomeM(x), x.k === this.sel.magia)).join("")}</select></label>
         <label>Ataques que você já fez neste turno<select name="vez">${["Nenhum", "Um", "Dois ou mais"].map((t, i) => o(i, t, i === vez)).join("")}</select></label>
         <button type="button" class="rm-forte" data-faz="golpear"><i class="fa-solid fa-wand-magic-sparkles"></i> ${alvo ? `Golpear ${h(alvo.name)}` : "Marque um alvo e golpeie"}</button><p class="rm-nota">Gasta a magia mesmo se errar e conta como dois ataques.</p>`}</section>
       ${cf.length ? `<section><h3>Magias de confluência</h3><div class="rm-l">${cf.map((x, i) => `<button type="button" data-faz="confluir" data-i="${i}">${h(x.magia.name)} <span class="action-glyph">${h(parseInt(x.magia.system.time.value))}</span></button>`).join("")}</div></section>` : ""}

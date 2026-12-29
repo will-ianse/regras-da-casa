@@ -1,16 +1,16 @@
 // Tradução — telas de módulos de outros autores que só têm inglês no código. Nada deles é alterado:
 // a frase em inglês é trocada na tela, a partir de idioma/<id do módulo>.json ({ "frase": "tradução" }, com {} no lugar do que varia).
-import { emPortugues, mostrando } from "./dados.js";
+import { emPortugues, mostrando, nomeNaTela } from "./dados.js";
 import { montarFrases, dizer } from "./regras.js";
 
 const MODULOS = { "pf2e-commanderer": { telas: ".pf2e-commanderer, .pf2e-commanderer-dialog, .commanderer-card, .commanderer-settings, .commander-banner-recovery-dialog", solto: "[class*=commander-token-hud], [data-commanderer-banner-remove], [data-commanderer-banner-drop], [data-commanderer-banner-pickup]" } };
 const ATRIBUTOS = ["data-tooltip", "title", "aria-label", "placeholder"], limpa = (t) => t.replace(/\s+/g, " ").trim();
 let frases = null, telas = "", solto = "";
-const pt = (t) => (frases ? dizer(frases, limpa(t)) : null);
+const pt = (t) => (frases ? dizer(frases, limpa(t), nomeNaTela) : null);
 function atributos(el) { for (const a of ATRIBUTOS) { const v = el.getAttribute?.(a), x = v && pt(v); if (x) el.setAttribute(a, x); } }
 function trocar(raiz) {
   const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), l = []; let n; while ((n = w.nextNode())) { if (n.nodeValue.trim() && !n.parentElement.closest(".commanderer-description, script, style, textarea")) l.push(n); }
-  for (const x of l) { const t = pt(x.nodeValue); if (t) x.nodeValue = x.nodeValue.replace(/^(\s*)[\s\S]*?(\s*)$/, (_, a, b) => a + t + b); } atributos(raiz); for (const e of raiz.querySelectorAll(ATRIBUTOS.map(a => `[${a}]`).join(","))) atributos(e);
+  for (const x of l) { const t = (x.parentElement.previousElementSibling?.tagName === "STRONG" && frases.exatas.get(`strong+${x.nodeValue.trim()}`)) || pt(x.nodeValue); /* "strong+": o rótulo de um número */ if (t) x.nodeValue = x.nodeValue.replace(/^(\s*)[\s\S]*?(\s*)$/, (_, a, b) => a + t + b); } atributos(raiz); for (const e of raiz.querySelectorAll(ATRIBUTOS.map(a => `[${a}]`).join(","))) atributos(e);
 }
 function olhar(html) {
   const el = html instanceof HTMLElement ? html : html?.[0]; if (!frases || !mostrando() || !el?.querySelectorAll) return;

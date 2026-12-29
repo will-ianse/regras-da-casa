@@ -313,8 +313,9 @@ export function montarFrases(d) {
   const exatas = new Map(), moldes = []; for (const [a, b] of Object.entries(d)) if (a.includes("{}")) moldes.push({ re: new RegExp(`^${a.split("{}").map(p => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("(.+?)")}$`), b, n: a.length - 2 * (a.split("{}").length - 1) }); else exatas.set(a, b);
   return { exatas, moldes: moldes.sort((x, y) => y.n - x.n) };
 }
-export function dizer({ exatas, moldes }, t) {
+/** nome: como se chama em português o que preenche a lacuna (tática, talento…), se souber. */
+export function dizer({ exatas, moldes }, t, nome = () => null) {
   const x = exatas.get(t); if (x) return x; if (t.length > 400) return null;
-  for (const { re, b, n } of moldes) { if (n < 4 && !/\d|[A-Z]/.test(t)) continue; const m = re.exec(t); if (m) { let i = 1; return b.replace(/\{\}/g, () => { const v = m[i++]; return exatas.get(v) ?? v; }); } }
+  for (const { re, b, n } of moldes) { if (n < 4 && !/\d|[A-Z]/.test(t)) continue; const m = re.exec(t); if (m) { let i = 1; return b.replace(/\{\}/g, () => { const v = m[i++]; return exatas.get(v) ?? nome(v) ?? v; }); } }
   return null;
 }

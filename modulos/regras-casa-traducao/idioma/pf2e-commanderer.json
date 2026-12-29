@@ -250,7 +250,6 @@
  "Maneuver": "Manobra",
  "Strike": "Golpe",
  "Melee Strike": "Golpe corpo a corpo",
- "Strike {}": "Golpe {}",
  "Shove": "Empurrar",
  "Reposition": "Reposicionar",
  "Trip": "Derrubar",
@@ -416,5 +415,12 @@
  "Target any required creatures, then choose an action. Follow its prompts to finish.": "Marque as criaturas, se precisar, e escolha a ação.",
  "{}: in progress. Complete the open dialog to continue.": "{}: em andamento. Termine a janela aberta.",
  "{}: completed.": "{}: feito.",
- "{}: cancelled. Review any steps already completed.": "{}: cancelado. Confira o que já tinha sido feito."
+ "{}: cancelled. Review any steps already completed.": "{}: cancelado. Confira o que já tinha sido feito.",
+ "strong+Prepared": "Preparadas",
+ "Resolved — {}": "Resolvido: {}",
+ "Critical Failure — {}": "Falha crítica: {}",
+ "Failure — {}": "Falha: {}",
+ "Success — {}": "Sucesso: {}",
+ "Critical Success — {}": "Sucesso crítico: {}",
+ "Result — {}": "Resultado: {}"
 }
