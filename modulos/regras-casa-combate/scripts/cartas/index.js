@@ -5,7 +5,8 @@
 // Quem sorteia, aplica e desfaz é sempre o Mestre ativo.
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { PARTES_H, PARTES_F, NOMES_PARTES, parteDe, partesDaCarta, ler, comCD, descrever, prazoTexto, tirar, duracao } from "./regras.js";
+import { PARTES_H, PARTES_F, NOMES_PARTES, parteDe, partesDaCarta, ler, comCD, descrever, prazoTexto, tirar, duracao, condicaoDoTriplo, fatorDaCarta } from "./regras.js";
+import { ehDano, ataqueDe, danosDe, porFator, marcar, ligarTriplo } from "./dano.js";
 
 const SOCKET = `module.${MODULO}`, TOTAL = 53, h = (t) => foundry.utils.escapeHTML(String(t ?? "")), cfg = (k) => game.settings.get(MODULO, k), ATAQUES = new Set(["attack-roll", "spell-attack-roll"]);
 const mestre = () => !!game.users.activeGM?.isSelf;
@@ -15,27 +16,35 @@ const nomeCond = (s) => game.pf2e.ConditionManager.getCondition(s)?.name ?? s;
 const ladoDe = (m) => { const c = m.flags?.pf2e?.context; return ATAQUES.has(c?.type) ? { criticalSuccess: "H", criticalFailure: "F" }[c.outcome] ?? null : null; };
 
 // ---- sortear -------------------------------------------------------------------------------
-async function carta(lado, n) {
+async function naColecao(lado, n) {
   const p = game.packs.get("pf2e.criticaldeck"); if (!p) throw new Error("não achei as cartas no compêndio do PF2e."); const re = new RegExp(`${lado === "H" ? "Hit" : "Fumble"} Deck #${n}$`, "i"), i = (await p.getIndex()).find(x => re.test(x.originalName ?? x.name)); if (!i) throw new Error(`não achei a carta ${n}.`);
-  return partesDaCarta((await p.getDocument(i._id)).pages.contents[0]?._source.text.content ?? "");
+  return { p, id: i._id };
 }
+async function carta(lado, n) { const { p, id } = await naColecao(lado, n); return partesDaCarta((await p.getDocument(id)).pages.contents[0]?._source.text.content ?? ""); }
+/** Abre a carta inteira, com as quatro partes, como está no compêndio do PF2e. */
+async function abrirInteira(c) { const { p, id } = await naColecao(c.lado, c.n); (await p.getDocument(id)).sheet.render(true); }
 function doAtaque(m) {
-  const c = m.flags?.pf2e?.context ?? {}, item = m.item, tipos = [item?.system?.damage?.damageType, ...Object.values(item?.system?.damageRolls ?? {}).map(d => d.damageType)].filter(Boolean), traits = item?.system?.traits?.value ?? [];
+  const c = m.flags?.pf2e?.context ?? {}, item = m.item, tipos = [item?.system?.damage?.damageType, ...Object.values(item?.system?.damageRolls ?? {}).map(d => d.damageType), ...(item?.type === "spell" ? Object.values(item.system.damage ?? {}).map(d => d?.type) : [])].filter(Boolean), traits = item?.system?.traits?.value ?? [];
   const at = m.actor, alvo = m.target?.actor ?? null, magia = c.type === "spell-attack-roll" || item?.type === "spell";
   const cd = magia ? item?.spellcasting?.statistic?.dc?.value ?? at?.system?.attributes?.spellDC?.value : at?.classDC?.dc?.value ?? at?.system?.attributes?.classDC?.value;
-  return { atacante: at?.uuid ?? null, alvo: alvo?.uuid ?? null, tipos, cd: Number(cd) || porNivel(at?.level ?? 0), escolha: { opcoes: [...(c.options ?? [])], tipos, tipo: c.type, magia, distancia: item?.type === "melee" ? !!item.isRanged : null, desarmado: traits.includes("unarmed") } };
+  return { atacante: at?.uuid ?? null, alvo: alvo?.uuid ?? null, tipos, cd: Number(cd) || porNivel(at?.level ?? 0), distancia: (c.options ?? []).some(o => ["item:ranged", "item:thrown", "ranged", "thrown"].includes(o)) || (item?.type === "melee" && !!item.isRanged), escolha: { opcoes: [...(c.options ?? [])], tipos, tipo: c.type, magia, distancia: item?.type === "melee" ? !!item.isRanged : null, desarmado: traits.includes("unarmed") } };
 }
 /** CD por nível (GM Core), para criatura sem CD de classe. */
 const porNivel = (n) => [14, 15, 16, 18, 19, 20, 22, 23, 24, 26, 27, 28, 30, 31, 32, 34, 35, 36, 38, 39, 40, 42, 44, 46, 48, 50][Math.max(0, Math.min(25, n))];
 async function sortear(m, lado) {
   const u = foundry.utils.deepClone(cfg("cartasUsadas") ?? {}), t = tirar(TOTAL, u[lado] ?? []); u[lado] = t.usadas; await game.settings.set(MODULO, "cartasUsadas", u);
   const a = doAtaque(m), parte = parteDe(lado, a.escolha), x = (await carta(lado, t.carta))[parte]; if (!x) throw new Error("não entendi o texto desta carta.");
-  return { lado, n: t.carta, parte, html: x.html, titulo: x.titulo, cd: a.cd, atacante: a.atacante, alvo: a.alvo, tipos: a.tipos, de: m.id, feitos: {} };
+  return { lado, n: t.carta, parte, html: x.html, titulo: x.titulo, cd: a.cd, atacante: a.atacante, alvo: a.alvo, tipos: a.tipos, distancia: a.distancia, de: m.id, feitos: {} };
 }
 const texto = (c) => `<p><b>${c.lado === "H" ? "Carta de crítico" : "Carta de falha crítica"}:</b> ${h(c.titulo)}</p>`;
 
 // ---- aplicar e desfazer --------------------------------------------------------------------------
-const linhas = (c) => { const r = ler(c.html, c.lado); return r; };
+function linhas(c) {
+  const r = ler(c.html, c.lado); if (c.lado !== "H") return r; const cond = condicaoDoTriplo(c.html), alvo = cond?.tracos ? fromUuidSync(c.alvo ?? "") : null;
+  const f = fatorDaCarta(r.mult, cond, { tracos: alvo?.system?.traits?.value ?? null, distancia: c.distancia, tipos: c.tipos }, c.fator ?? null); if (cond && f.cumpre) for (const a of r.acoes) a.se = false; return { ...r, ...f };
+}
+/** Passa o dano já rolado para o fator da carta (ou de volta ao dobro). */
+async function acertarDano(c, fator = linhas(c).fator) { if (c?.lado === "H" && c.de) for (const d of danosDe(c.de)) await porFator(d, fator, c.titulo); }
 async function porCondicao(ator, a) {
   const tem = ator.itemTypes.condition.find(x => x.slug === a.slug && !x.isLocked), antes = tem?.value ?? null;
   if (tem && a.slug !== "wounded" && (antes == null || antes >= (a.valor ?? 1))) return []; // já está igual ou pior
@@ -74,24 +83,26 @@ async function executar(p, quem) {
   const m = game.messages.get(p.msg); if (!m) return;
   if (p.tipo === "carta-tirar") { if (!(quem?.isGM || quem && m.author?.id === quem.id) || !["H", "F"].includes(p.lado)) return; const c = await sortear(m, p.lado); return ChatMessage.create({ speaker: m.speaker, whisper: [...m.whisper], blind: m.blind, content: texto(c), flags: { [MODULO]: { carta: c } } }); }
   if (!quem?.isGM) return; const c = m.flags[MODULO]?.carta; if (!c) return;
+  if (p.tipo === "carta-fator") return [1, 2, 3].includes(p.f) ? m.update({ [`flags.${MODULO}.carta.fator`]: p.f }) : null;
   if (p.tipo === "carta-aplicar") return aplicar(m, p.quais); if (p.tipo === "carta-desfazer") return desfazer(m, p.i);
   if (Object.keys(c.feitos ?? {}).length) return ui.notifications.warn("Desfaça o que já foi aplicado antes de trocar a carta.");
-  if (p.tipo === "carta-parte") { const x = (await carta(c.lado, c.n))[p.parte]; if (x) return m.update({ content: texto({ ...c, ...x }), [`flags.${MODULO}.carta`]: { parte: p.parte, html: x.html, titulo: x.titulo } }); }
-  if (p.tipo === "carta-outra") { const o = game.messages.get(c.de); if (!o) return ui.notifications.warn("A rolagem do ataque foi apagada."); const n = await sortear(o, c.lado); return m.update({ content: texto(n), [`flags.${MODULO}.carta`]: n }); }
+  if (p.tipo === "carta-parte") { const x = (await carta(c.lado, c.n))[p.parte]; if (x) return m.update({ content: texto({ ...c, ...x }), [`flags.${MODULO}.carta`]: { parte: p.parte, html: x.html, titulo: x.titulo, fator: null } }); }
+  if (p.tipo === "carta-outra") { const o = game.messages.get(c.de); if (!o) return ui.notifications.warn("A rolagem do ataque foi apagada."); const n = await sortear(o, c.lado); return m.update({ content: texto(n), [`flags.${MODULO}.carta`]: { ...n, fator: null } }); }
 }
 
 // ---- cartão no chat ------------------------------------------------------------------------------------
-const DANO = { 1: ["Dano normal", "Role o dano comum, sem dobrar."], 2: ["Dano dobrado", "O crítico de sempre."], 3: ["Dano triplo", "Role o dano comum e, no cartão, clique com o botão direito: Aplicar dano triplo."] };
+const DANO = { 1: "Dano normal", 2: "Dano dobrado", 3: "Dano triplo" };
 async function desenhar(m, el) {
-  const c = m.flags?.[MODULO]?.carta; if (!c || m.isContentVisible === false) return; const alvo = el.querySelector(".message-content"); if (!alvo) return; const r = linhas(c), gm = game.user.isGM, feitos = c.feitos ?? {}, H = c.lado === "H";
-  const d = document.createElement("section"); d.className = `rotr-carta ${H ? "critico" : "falha"}`; const [dn, dd] = DANO[r.mult], nome = (q) => q === "alvo" ? "Alvo" : "Atacante";
+  const c = m.flags?.[MODULO]?.carta; if (!c || m.isContentVisible === false) return; const alvo = el.querySelector(".message-content"); if (!alvo) return; const r = linhas(c), gm = game.user.isGM, feitos = c.feitos ?? {}, H = c.lado === "H", inteira = !!game.packs.get("pf2e.criticaldeck")?.visible;
+  const d = document.createElement("section"); d.className = `rotr-carta ${H ? "critico" : "falha"}`; const nome = (q) => q === "alvo" ? "Alvo" : "Atacante";
   const linha = (a, i) => `<li class="${feitos[i] ? "feito" : ""}"><span><b>${nome(a.quem)}:</b> ${h(descrever(a, nomeCond))}${a.se ? ` <em>só se o texto mandar</em>` : ""}</span>${gm ? feitos[i] ? `<a data-rc="desfazer" data-i="${i}" data-tooltip="Desfazer" aria-label="Desfazer"><i class="fa-solid fa-rotate-left"></i></a>` : `<a data-rc="um" data-i="${i}" data-tooltip="Aplicar só isto" aria-label="Aplicar só isto"><i class="fa-solid fa-check"></i></a>` : ""}</li>`;
   const certos = r.acoes.map((a, i) => i).filter(i => !r.acoes[i].se && !feitos[i]), partes = H ? PARTES_H : PARTES_F, TE = foundry.applications.ux.TextEditor.implementation;
-  d.innerHTML = `<header><i class="fa-solid ${H ? "fa-thumbs-up" : "fa-thumbs-down"}"></i><div><h4>${h(c.titulo)}</h4><small>${H ? "Carta de crítico" : "Carta de falha crítica"} ${c.n} · ${NOMES_PARTES[c.parte]}</small></div></header>
-    ${H ? `<p class="rc-dano" data-tooltip="${dd}"><b>${dn}</b></p>` : ""}${r.acoes.length ? `<ul>${r.acoes.map(linha).join("")}</ul>` : ""}<blockquote></blockquote>${r.opcional ? `<p class="rc-nota">Efeito de crítico: o atacante escolhe entre este e a especialização em crítico da arma.</p>` : ""}${r.resto && gm ? `<p class="rc-nota"><i class="fa-solid fa-hand-point-up"></i> Parte do texto fica por conta do Mestre.</p>` : ""}
+  d.innerHTML = `<header><i class="fa-solid ${H ? "fa-thumbs-up" : "fa-thumbs-down"}"></i><div><h4>${h(c.titulo)}</h4><small>${H ? "Carta de crítico" : "Carta de falha crítica"} ${c.n} · ${NOMES_PARTES[c.parte]}</small></div>${inteira ? `<a data-rc="inteira" data-tooltip="Abrir a carta inteira" aria-label="Abrir a carta inteira"><i class="fa-solid fa-up-right-from-square"></i></a>` : ""}</header>
+    ${!H ? "" : gm ? `<div class="rc-dano" role="group" aria-label="Dano da carta">${[1, 2, 3].map(f => `<button type="button" data-rc="fator" data-f="${f}" class="${f === r.fator ? "on" : ""}" aria-pressed="${f === r.fator}">${{ 1: "Normal", 2: "Dobro", 3: "Triplo" }[f]}</button>`).join("")}</div><p class="rc-nota">${r.sabe ? r.fator === 2 ? "Dano crítico de sempre." : "O dano crítico deste ataque já sai com a conta certa. Aplique com o botão Dano." : "Não sei se a condição da carta vale aqui. Leia e escolha."}</p>` : `<p class="rc-dano"><b>${DANO[r.fator]}</b></p>`}${r.acoes.length ? `<ul>${r.acoes.map(linha).join("")}</ul>` : ""}<blockquote></blockquote>${r.opcional ? `<p class="rc-nota">Efeito de crítico: o atacante escolhe entre este e a especialização em crítico da arma.</p>` : ""}${r.resto && gm ? `<p class="rc-nota"><i class="fa-solid fa-hand-point-up"></i> Parte do texto fica por conta do Mestre.</p>` : ""}
     ${gm ? `<footer>${certos.length ? `<button type="button" data-rc="tudo"><i class="fa-solid fa-check-double"></i> Aplicar</button>` : ""}<select aria-label="Parte da carta" data-tooltip="Trocar a parte da carta">${partes.map(p => `<option value="${p}" ${p === c.parte ? "selected" : ""}>${NOMES_PARTES[p]}</option>`).join("")}</select><button type="button" data-rc="outra" data-tooltip="Tirar outra carta" aria-label="Tirar outra carta"><i class="fa-solid fa-shuffle"></i></button></footer>` : ""}`;
   alvo.replaceChildren(d); d.querySelector("blockquote").innerHTML = await TE.enrichHTML(comCD(c.html, c.cd), { rollData: {} });
-  if (!gm) return; d.addEventListener("click", (e) => { const b = e.target.closest("[data-rc]"); if (!b) return; e.preventDefault(); e.stopPropagation(); const i = Number(b.dataset.i), t = b.dataset.rc; enviar({ msg: m.id, ...(t === "tudo" ? { tipo: "carta-aplicar", quais: certos } : t === "um" ? { tipo: "carta-aplicar", quais: [i] } : t === "desfazer" ? { tipo: "carta-desfazer", i } : { tipo: "carta-outra" }) }); });
+  d.querySelector("[data-rc=inteira]")?.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); abrirInteira(c).catch(erro); });
+  if (!gm) return; d.addEventListener("click", (e) => { const b = e.target.closest("[data-rc]"); if (!b) return; e.preventDefault(); e.stopPropagation(); const i = Number(b.dataset.i), t = b.dataset.rc; if (t === "inteira") return; enviar({ msg: m.id, ...(t === "tudo" ? { tipo: "carta-aplicar", quais: certos } : t === "um" ? { tipo: "carta-aplicar", quais: [i] } : t === "fator" ? { tipo: "carta-fator", f: Number(b.dataset.f) } : t === "desfazer" ? { tipo: "carta-desfazer", i } : { tipo: "carta-outra" }) }); });
   d.querySelector("select").addEventListener("change", (e) => enviar({ tipo: "carta-parte", msg: m.id, parte: e.target.value }));
 }
 /** No ataque crítico: o botão de tirar a carta. */
@@ -108,11 +119,16 @@ export function registrarCartasInit() {
   r("cartasQuando", { name: "Cartas de crítico: quando tirar", hint: "Num ataque com acerto crítico ou falha crítica. Usa as cartas que já vêm no PF2e. Deixe desligada a opção do PF2e que saca a carta sozinha, para não saírem duas.", type: String, choices: { botao: "Com um botão no cartão do ataque", sempre: "Sozinha, em todo crítico" }, default: "botao" });
   r("cartasSo", { name: "Cartas de crítico: em quais", hint: "Só para as que saem sozinhas.", type: String, choices: { todos: "Todo crítico e toda falha crítica", natural: "Só com 20 ou 1 natural no dado" }, default: "todos" });
   r("cartasUsadas", { config: false, type: Object, default: {} });
-  Hooks.on("renderChatMessageHTML", (m, el) => { try { desenhar(m, el).catch(e => console.error("rotr | carta", e)); botao(m, el); } catch (e) { console.error("rotr | carta", e); } });
+  Hooks.on("renderChatMessageHTML", (m, el) => { try { desenhar(m, el).catch(e => console.error("rotr | carta", e)); botao(m, el); marcar(m, el); } catch (e) { console.error("rotr | carta", e); } });
+  // a carta e o dano podem sair em qualquer ordem
+  Hooks.on("createChatMessage", (m) => { if (!mestre()) return; const c = m.flags?.[MODULO]?.carta; if (c) return acertarDano(c).catch(erro); if (!ehDano(m)) return; const a = ataqueDe(m), k = a && game.messages.contents.findLast(x => x.flags?.[MODULO]?.carta?.de === a.id)?.flags[MODULO].carta; if (k) acertarDano(k).catch(erro); });
+  Hooks.on("updateChatMessage", (m, d) => { const c = m.flags?.[MODULO]?.carta; if (mestre() && c && foundry.utils.hasProperty(d, `flags.${MODULO}.carta`) && !d.flags[MODULO].carta.feitos) acertarDano(c).catch(erro); });
+  Hooks.on("deleteChatMessage", (m) => { const c = m.flags?.[MODULO]?.carta; if (mestre() && c) acertarDano(c, 2).catch(erro); });
   Hooks.on("createChatMessage", (m) => { if (mestre() && cfg("cartasQuando") === "sempre" && vale(m) && !m.flags?.pf2e?.context?.isReroll) executar({ tipo: "carta-tirar", msg: m.id, lado: ladoDe(m) }, game.user).catch(erro); });
 }
 export function registrarCartasReady() {
   game.socket.on(SOCKET, (p, id) => { if (mestre() && String(p?.tipo).startsWith("carta-")) executar(p, game.users.get(id)).catch(erro); });
+  ligarTriplo();
   // os dedos do próprio PF2e (opção "botões de cartas") passam a tirar a nossa carta
   document.addEventListener("click", (e) => { const b = e.target.closest?.(".dmgBtn-container button"), i = b?.querySelector(".fa-thumbs-up, .fa-thumbs-down"), id = b?.closest("[data-message-id]")?.dataset.messageId; if (!i || !id) return; e.preventDefault(); e.stopImmediatePropagation(); enviar({ tipo: "carta-tirar", msg: id, lado: i.classList.contains("fa-thumbs-up") ? "H" : "F" }); }, true);
   return { tirar: (id, lado) => enviar({ tipo: "carta-tirar", msg: id, lado }) };

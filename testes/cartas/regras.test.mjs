@@ -24,3 +24,15 @@ test("carta em partes, CD, monte e prazo", () => {
   let u = []; const v = new Set(); for (let i = 0; i < 53; i++) { const t = R.tirar(53, u); u = t.usadas; v.add(t.carta); } assert.equal(v.size, 53); const t = R.tirar(53, u); assert.equal(t.usadas.length, 2); assert.notEqual(t.carta, u.at(-1));
   assert.equal(R.duracao({ fim: "alvo" }, { vez: 20, alvo: 12 }).value, 0); assert.equal(R.duracao({ fim: "alvo" }, { vez: 12, alvo: 20 }).value, 1); assert.equal(R.duracao({ curado: true }).unit, "unlimited");
 });
+
+import { condicaoDoTriplo, fatorDaCarta, trocarFator } from "../../modulos/regras-casa-combate/scripts/cartas/regras.js";
+test("triplo com condição", () => {
+  assert.deepEqual(condicaoDoTriplo("<p>Triple damage to animals, beasts, and fey. Double damage to all other creatures.</p>"), { tracos: ["animal", "beast", "fey"] });
+  assert.deepEqual(condicaoDoTriplo("Triple damage if the attack was ranged or thrown attack. Double"), { distancia: true }); assert.deepEqual(condicaoDoTriplo("If this is a fire bomb or spell, the target takes triple damage and x."), { tipos: ["fire"] });
+  assert.deepEqual(condicaoDoTriplo("If the bomb or spell deals acid, cold, electricity, fire or sonic damage, it deals triple damage."), { tipos: ["acid", "cold", "electricity", "fire", "sonic"] }); assert.equal(condicaoDoTriplo("Triple damage. The target is prone."), null);
+  const c = { tracos: ["fey"] }; assert.equal(fatorDaCarta(2, c, { tracos: ["fey"] }).fator, 3); assert.equal(fatorDaCarta(2, c, { tracos: ["human"] }).fator, 2); assert.equal(fatorDaCarta(2, c, { tracos: null }).sabe, false); assert.equal(fatorDaCarta(3, null, {}).fator, 3); assert.equal(fatorDaCarta(3, null, {}, 1).fator, 1); assert.equal(fatorDaCarta(2, { distancia: true }, { distancia: true }).fator, 3);
+});
+test("troca só o dobro do crítico", () => {
+  const t = { operator: "+", operands: [{ operator: "*", operands: [{ number: 2 }, { term: { x: 1 } }], options: { crit: 2 } }, { number: 7 }] }, r = trocarFator(t, 3);
+  assert.equal(r.trocou, true); assert.equal(r.termo.operands[0].operands[0].number, 3); assert.equal(r.termo.operands[0].options.crit, 3); assert.equal(r.termo.operands[1].number, 7); assert.equal(t.operands[0].operands[0].number, 2); assert.equal(trocarFator({ number: 2 }, 3).trocou, false);
+});

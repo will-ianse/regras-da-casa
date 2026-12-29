@@ -24,6 +24,9 @@
 .rotr-carta header h4 { margin: 0; font-size: 16px; line-height: 1.2; color: #fff; }
 .rotr-carta header small { color: #f3ead7; }
 .rotr-carta .rc-dano { margin: 8px 10px 0; }
+.rotr-carta div.rc-dano { display: flex; gap: 0; border: 1px solid #8a6a2c; border-radius: 5px; overflow: hidden; } .rotr-carta div.rc-dano button { flex: 1; width: auto; margin: 0; border: 0; border-radius: 0; background: #fffaf0; color: #2b1f14; min-height: 28px; } .rotr-carta div.rc-dano button + button { border-left: 1px solid #8a6a2c; } .rotr-carta div.rc-dano button.on { background: #2f5d3a; color: #fff; font-weight: 700; } .rotr-carta div.rc-dano + .rc-nota { margin-top: 4px; }
+.rotr-carta header > div { flex: 1; min-width: 0; } .rotr-carta header [data-rc=inteira] { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 4px; color: #fff; background: #ffffff26; }
+.rotr-fator { margin: 0 0 6px; padding: 5px 8px; border-left: 3px solid #8a6a2c; background: #f6eed9; color: #2b1f14; font-size: 13px; }
 .rotr-carta ul { margin: 6px 10px 0; padding: 0; list-style: none; }
 .rotr-carta li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid #d8c69c; }
 .rotr-carta li.feito span { opacity: .6; text-decoration: line-through; }

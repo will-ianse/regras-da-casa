@@ -77,3 +77,28 @@ export function duracao(p, { vez = null, alvo = null } = {}) {
   if (p.fim === "alvo") return { value: vez != null && alvo != null && alvo < vez ? 0 : 1, unit: "rounds", expiry: "turn-end", sustained: false };
   if (p.fim) return { value: 1, unit: "rounds", expiry: "turn-end", sustained: false }; return { value: p.n, unit: p.u, expiry: "turn-start", sustained: false };
 }
+
+// ---- normal, dobro ou triplo -------------------------------------------------------------------------
+const lista = (t) => t.replace(/\b(and|or)\b/g, ",").split(",").map(x => x.trim().toLowerCase()).filter(Boolean);
+/** Triplo com condição: { tracos: [] } do alvo, { distancia: true } do ataque ou { tipos: [] } de dano. null se a carta não tem. */
+export function condicaoDoTriplo(html) {
+  const t = String(html).replace(/@\w+\[[^\]]*\](\{([^}]*)\})?/g, "$2").replace(/<[^>]+>/g, " ").replace(/\s+/g, " "); let m;
+  if (/triple damage if the attack was ranged or thrown/i.test(t)) return { distancia: true };
+  if ((m = /triple damage to ([^.]+)\./i.exec(t))) return { tracos: lista(m[1]).map(x => x.replace(/s$/, "")) };
+  if ((m = /if this is an? (\w+) bomb or spell[^.]*triple damage/i.exec(t))) return { tipos: [m[1].toLowerCase()] };
+  if ((m = /if the bomb or spell deals ([^.]+?) damage, it deals triple/i.exec(t))) return { tipos: lista(m[1]) }; return null;
+}
+/** ctx: { tracos, distancia, tipos } do ataque (null quando não se sabe). → { fator: 1|2|3, sabe } ; escolhido: o que o Mestre marcou à mão. */
+export function fatorDaCarta(mult, cond, ctx, escolhido = null) {
+  if (escolhido) return { fator: escolhido, sabe: true }; if (!cond) return { fator: mult, sabe: true };
+  const v = cond.distancia ? ctx.distancia ?? null : cond.tracos ? ctx.tracos && cond.tracos.some(x => ctx.tracos.includes(x)) : ctx.tipos?.length ? cond.tipos.some(x => ctx.tipos.includes(x)) : null;
+  return v == null ? { fator: 2, sabe: false } : { fator: v ? 3 : 2, sabe: true, cumpre: v };
+}
+/** Troca o "2 ×" do crítico por outro fator num termo da rolagem do PF2e (dado em JSON). O que o crítico não dobra (Deadly, estilhaço) fica como está. */
+export function trocarFator(termo, fator) {
+  let n = 0; const anda = (t) => {
+    if (!t || typeof t !== "object") return t; if (Array.isArray(t)) return t.map(anda); const o = { ...t };
+    if (o.operator === "*" && o.operands?.[0]?.number === 2) { n++; o.operands = [{ ...o.operands[0], number: fator }, o.operands[1]]; o.options = { ...(o.options ?? {}) }; if (fator > 1) o.options.crit = fator; else delete o.options.crit; return o; }
+    if (o.operands) o.operands = o.operands.map(anda); if (o.term) o.term = anda(o.term); return o;
+  }; return { termo: anda(termo), trocou: n > 0 };
+}

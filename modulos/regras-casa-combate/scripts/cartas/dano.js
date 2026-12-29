@@ -1,0 +1,47 @@
+// Cartas de crítico — o dano rolado já sai normal, dobrado ou triplicado, conforme a carta.
+// A rolagem de crítico do PF2e já vem com "2 ×". O botão Triplo em cima dela daria seis vezes; aqui o "2 ×" vira "3 ×" (ou "1 ×").
+//  mensagem de dano.flags["rotr-sistemas-casa"].fator = { f, antes: { rolls, content }, titulo, aviso }
+import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
+import { trocarFator } from "./regras.js";
+const ctx = (m) => m.flags?.pf2e?.context ?? {}, ATAQUES = new Set(["attack-roll", "spell-attack-roll"]);
+const mesmo = (a, b) => (a.flags?.pf2e?.origin?.uuid ?? 0) === (b.flags?.pf2e?.origin?.uuid ?? 1) && (a.actor?.uuid ?? a.speaker?.actor) === (b.actor?.uuid ?? b.speaker?.actor);
+export const ehDano = (m) => ctx(m).type === "damage-roll" && !!m.rolls?.[0]?.instances;
+/** O ataque de onde veio este dano: o último da mesma arma (ou magia), da mesma ficha. */
+export const ataqueDe = (d) => { const l = game.messages.contents, i = l.indexOf(d); for (let k = (i < 0 ? l.length : i) - 1; k >= 0; k--) if (ATAQUES.has(ctx(l[k]).type) && mesmo(l[k], d)) return l[k]; return null; };
+export const danosDe = (id) => { const l = game.messages.contents, i = l.findIndex(m => m.id === id); return i < 0 ? [] : l.slice(i + 1).filter(d => ehDano(d) && ataqueDe(d)?.id === id); };
+const jaDobrado = (m) => ctx(m).outcome === "criticalSuccess" && /(^|[^\d.])2 \* /.test(m.rolls?.[0]?.formula ?? "");
+export const eraDobrado = (m) => { const a = m.flags?.[MODULO]?.fator?.antes; return a ? !!m.flags[MODULO].fator.dobrado : jaDobrado(m); };
+
+/** Rolagem nova com os mesmos dados e outro fator. null quando não dá (regra de dobrar os dados, dano fixo). */
+function refazer(roll, fator, dobrado) {
+  if (!dobrado) return fator === 3 ? roll.alter(3, 0) : null; let trocou = false;
+  const inst = roll.instances.map(i => { const x = trocarFator(i.head.toJSON(), fator); trocou ||= x.trocou; const T = i.head.constructor; return i.constructor.fromTerms([T.fromData(x.termo)], foundry.utils.deepClone(i.options)); });
+  if (!trocou) return null; return roll.constructor.fromTerms([roll.terms[0].constructor.fromRolls(inst)], foundry.utils.deepClone(roll.options));
+}
+const imune = (m) => !!m.target?.actor?.system?.attributes?.immunities?.some?.(i => i.type === "critical-hits");
+/** Deixa o dano com o fator pedido (1, 2 ou 3). Só o Mestre ativo. */
+export async function porFator(m, fator, titulo = "") {
+  const antigo = m.flags?.[MODULO]?.fator ?? null, dobrado = eraDobrado(m), base = dobrado ? 2 : 1; if (antigo ? antigo.f === fator && antigo.titulo === titulo : fator === 2) return false;
+  const volta = antigo ? { rolls: antigo.antes.rolls, content: antigo.antes.content } : null, D = m.rolls[0].constructor;
+  if (fator === 2) { await m.update({ ...volta, [`flags.${MODULO}.fator`]: foundry.data.operators.ForcedDeletion.create() }); return true; }
+  const antes = volta ?? { rolls: [...m._source.rolls], content: m._source.content }, orig = D.fromJSON(antes.rolls[0]);
+  let nova = null, aviso = ""; if (fator === 3 && imune(m)) aviso = "imune"; else { nova = refazer(orig, fator, dobrado); if (!nova && !(fator === 1 && base === 1)) aviso = "mao"; }
+  await m.update({ rolls: nova ? [JSON.stringify(nova.toJSON()), ...antes.rolls.slice(1)] : antes.rolls, content: nova ? String(nova.total) : antes.content, [`flags.${MODULO}.fator`]: foundry.data.operators.ForcedReplacement.create({ f: fator, antes, titulo, aviso, dobrado }) });
+  const l = game.messages.contents, i = l.indexOf(m), orgm = m.flags?.pf2e?.origin?.uuid; // já aplicado com o valor antigo?
+  if (l.slice(i + 1).some(x => ctx(x).type === "damage-taken" && x.flags.pf2e.origin?.uuid === orgm && !x.flags.pf2e.appliedDamage?.isReverted)) ui.notifications.warn("Este dano já tinha sido aplicado com o valor antigo. Desfaça no cartão do dano recebido e aplique de novo.");
+  return true;
+}
+const NOME = { 1: "Dano normal", 3: "Dano triplo" };
+export function marcar(m, el) {
+  const x = m.flags?.[MODULO]?.fator; if (!x || m.isContentVisible === false) return; const p = document.createElement("p"); p.className = "rotr-fator";
+  p.innerHTML = `<b>${NOME[x.f]}</b>${x.titulo ? ` pela carta <span>${foundry.utils.escapeHTML(x.titulo)}</span>` : ""}. ${x.aviso === "imune" ? "O alvo é imune a crítico: aplique com Dano, sem multiplicar." : x.aviso === "mao" ? "Não consegui refazer esta rolagem: acerte o valor à mão." : "Já está no total: aplique com o botão Dano."}`;
+  const c = el.querySelector(".message-content") ?? el; c.prepend(p); if (x.aviso !== "mao") for (const b of c.querySelectorAll("[data-action=applyDamage]:is([data-multiplier='2'], [data-multiplier='3'])")) b.hidden = true;
+}
+/** Botão Triplo do PF2e num crítico já dobrado: passa a rolagem para o triplo certo e aplica. */
+export function ligarTriplo() {
+  document.addEventListener("click", async (e) => {
+    const b = e.target.closest?.("[data-action=applyDamage][data-multiplier='3']"), id = b?.closest("[data-message-id]")?.dataset.messageId, m = id && game.messages.get(id); if (!m || !game.user.isGM || !ehDano(m) || !jaDobrado(m) || m.flags?.[MODULO]?.fator) return;
+    e.preventDefault(); e.stopImmediatePropagation(); const onde = b.closest("#chat, .chat-log, #chat-popout, #chat-notifications") ?? document;
+    if (!await porFator(m, 3)) return; await new Promise(r => setTimeout(r, 250)); [...onde.querySelectorAll(`[data-message-id="${id}"] [data-action=applyDamage][data-multiplier='1']`)].at(-1)?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: e.shiftKey }));
+  }, true);
+}
