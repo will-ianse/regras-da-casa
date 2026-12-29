@@ -8,6 +8,7 @@ import { ligada } from "../../../rotr-sistemas-casa/scripts/partes.js";
 import { souGMAtivo, acharPorChave, registrarEncontro, revelarItens } from "../bestiario/dados.js";
 import { fichaDoAtor, chaveDoAtor } from "../bestiario/ficha.js";
 import { oQueExplorarEnsina, nomeVisivel } from "../bestiario/regras.js";
+import { acaoRapida } from "../../../rotr-sistemas-casa/scripts/acao-rapida.js";
 import { anunciar } from "../bestiario/recordar.js";
 
 const ID = "pf2e-thaum-vuln", SLUG = "exploit-vulnerability", h = (s) => foundry.utils.escapeHTML(String(s ?? ""));
@@ -48,6 +49,8 @@ async function soltarConversao() {
   for (const a of l) await a.update({ [`flags.${ID}.selectedImplements`]: {} }); ui.notifications.info(`Exploit Vulnerability: acertei ${l.map(a => a.name).join(", ")}, sem implementos registrados. O aviso "Migrating" some ao recarregar a página (F5).`);
 }
 export function registrarTaumaturgoReady() {
+  const achar = (a) => a?.itemTypes?.action?.find(i => i.slug === SLUG);
+  acaoRapida({ id: "explorar", nome: (a) => achar(a)?.name ?? "Explorar Vulnerabilidade", img: (a) => achar(a)?.img, botao: "Explorar", dica: "Marque a criatura como alvo antes.", vale: (a) => outro() && !!game.pf2eThaumVuln?.exploitVuln && !!achar(a), abrir: (a) => explorar(a, achar(a)) });
   soltarConversao().catch(e => console.warn("rotr | taumaturgo", e));
   Hooks.on("createChatMessage", (m) => { if (!ehExplorar(m)) return; if (souGMAtivo()) aprender(m).catch(e => console.error("rotr | taumaturgo", e)); });
   Hooks.on("renderChatMessageHTML", (m, el) => { el.querySelector("[data-rotr-ensinar]")?.addEventListener("click", async (ev) => { ev.preventDefault(); const x = m.flags[MODULO]?.explorou; if (!x || !game.user.isGM) return; ev.currentTarget.disabled = true; const n = await revelarItens(x.id, x.itens); if (n?.length) await anunciar(x.id, n, x.quem); else ui.notifications.info("O grupo já sabia disso."); }); });

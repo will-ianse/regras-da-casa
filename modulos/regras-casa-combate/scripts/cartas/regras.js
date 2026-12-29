@@ -95,6 +95,13 @@ export function fatorDaCarta(mult, cond, ctx, escolhido = null) {
   const v = cond.distancia ? ctx.distancia ?? null : cond.tracos ? ctx.tracos && cond.tracos.some(x => ctx.tracos.includes(x)) : ctx.tipos?.length ? cond.tipos.some(x => ctx.tipos.includes(x)) : null;
   return v == null ? { fator: 2, sabe: false } : { fator: v ? 3 : 2, sabe: true, cumpre: v };
 }
+/** Rola n vezes os dados de um termo ainda não dobrado (regra de dobrar os dados): 2d6 + 3 vira 4d6 + 2 × 3. */
+export function multiplicarDados(t, n, rolar) {
+  if (Array.isArray(t?.results) && t.faces) { const r = [...t.results, ...Array.from({ length: t.results.length * (n - 1) }, () => ({ result: rolar(Number(t.faces)), active: true }))]; return { ...t, results: r, number: r.length, options: { ...(t.options ?? {}), flavor: [t.options?.flavor, "doubled"].filter(Boolean).join(",") } }; }
+  if (t?.operands && ["+", "-"].includes(t.operator)) return { ...t, operands: t.operands.map(o => multiplicarDados(o, n, rolar)) };
+  if (t?.term) return { ...t, term: multiplicarDados(t.term, n, rolar) };
+  return { class: "ArithmeticExpression", operator: "*", operands: [{ class: "NumericTerm", number: n, evaluated: true }, t], options: { crit: n }, evaluated: true };
+}
 /** Troca o "2 ×" do crítico por outro fator num termo da rolagem do PF2e (dado em JSON). O que o crítico não dobra (Deadly, estilhaço) fica como está.
  *  Na regra de dobrar os dados, os dados vêm marcados como "doubled": ×1 fica com a primeira metade, ×3 rola mais uma parte com rolar(faces). */
 export function trocarFator(termo, fator, rolar = (f) => 1 + Math.floor(Math.random() * f)) {

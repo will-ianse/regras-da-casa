@@ -1,5 +1,6 @@
 // Magus — Spellstrike num clique (golpe e magia com a mesma rolagem), recarga e Arcane Cascade.
 // Quem rola é a própria ficha: o golpe, a magia, o dano e o salvamento são os do PF2e.
+import { acaoRapida } from "../../../rotr-sistemas-casa/scripts/acao-rapida.js";
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { cabeNoGolpe, recarrega, desfecho, tiposDaCascata } from "./regras.js";
 import { estado, valendo, combatenteDe, daVez } from "../acoes/contador.js";
@@ -136,6 +137,7 @@ export function abrirMagus(a) { if (!ehMagus(a) || !a.isOwner) return null; let 
 
 const reabrir = foundry.utils.debounce(() => { for (const j of abertas.values()) if (j.rendered && !j.fazendo) j.render(); }, 150);
 export function registrarMagus() {
+  acaoRapida({ id: "magus", nome: (a) => acao(a, "spellstrike")?.name ?? "Spellstrike", img: (a) => acao(a, "spellstrike")?.img, dica: "Golpe e magia juntos, recarga e Arcane Cascade.", vale: ehMagus, abrir: abrirMagus });
   Hooks.on("getActorSheetHeaderButtons", (f, botoes) => { if (ehMagus(f.actor) && f.actor.isOwner) botoes.unshift({ label: "Magus", class: "rotr-magus-abrir", icon: "fa-solid fa-wand-magic-sparkles", onclick: () => abrirMagus(f.actor) }); });
   Hooks.on("createChatMessage", (m) => { conjurou(m).catch(e => console.error("rotr | magus", e)); });
   Hooks.on("renderChatMessageHTML", (m, el) => { marcarJuntos(m, el); desenhar(m, el); }); ligarNovaRolagem();

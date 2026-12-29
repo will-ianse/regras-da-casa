@@ -27,7 +27,7 @@
         "id": "rotr-sistemas-casa",
         "type": "module",
         "compatibility": {
-          "minimum": "1.9.2"
+          "minimum": "1.9.5"
         }
       }
     ]

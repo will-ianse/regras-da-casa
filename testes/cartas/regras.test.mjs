@@ -47,3 +47,8 @@ test("regra de dobrar os dados: metade no normal, mais uma parte no triplo", () 
   assert.deepEqual(a[0].operands[0].results.map(x => x.result), [1, 2, 3, 4, 5, 5]); assert.equal(a[0].operands[0].number, 6); assert.equal(a[0].operands[1].operands[0].number, 3); assert.equal(a[1].number, 1);
   assert.deepEqual(b[0].operands[0].results.map(x => x.result), [1, 2]); assert.equal(b[0].operands[0].options.flavor, undefined); assert.equal(b[0].operands[1].operands[0].number, 1); assert.equal(t.operands[0].operands[0].number, 4);
 });
+test("dobrar os dados de uma magia", () => {
+  const t = { class: "ArithmeticExpression", operator: "+", operands: [{ class: "Die", faces: 6, number: 2, results: [{ result: 1 }, { result: 2 }] }, { class: "NumericTerm", number: 3 }] }, r = R.multiplicarDados(t, 2, () => 6);
+  assert.deepEqual(r.operands[0].results.map(x => x.result), [1, 2, 6, 6]); assert.equal(r.operands[0].number, 4); assert.equal(r.operands[0].options.flavor, "doubled"); assert.equal(r.operands[1].operands[0].number, 2);
+  assert.equal(trocarFator(r, 3, () => 5).termo.operands[0].results.length, 6);
+});

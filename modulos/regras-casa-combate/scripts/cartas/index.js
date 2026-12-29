@@ -6,8 +6,8 @@
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { PARTES_H, PARTES_F, NOMES_PARTES, parteDe, partesDaCarta, ler, comCD, descrever, prazoTexto, tirar, duracao, condicaoDoTriplo, fatorDaCarta } from "./regras.js";
-import { grupoComEspec, nomeGrupo, escolhaDe, ligarEspec, acertarEspec } from "./espec.js";
-import { ehDano, ataqueDe, danosDe, porFator, marcar, ligarTriplo } from "./dano.js";
+import { cartaDoAtaque, grupoComEspec, nomeGrupo, escolhaDe, ligarEspec, acertarEspec } from "./espec.js";
+import { ehDano, ataqueDe, danosDe, porFator, marcar, ligarTriplo, anteciparFator } from "./dano.js";
 
 const SOCKET = `module.${MODULO}`, TOTAL = 53, h = (t) => foundry.utils.escapeHTML(String(t ?? "")), cfg = (k) => game.settings.get(MODULO, k), ATAQUES = new Set(["attack-roll", "spell-attack-roll"]);
 const mestre = () => !!game.users.activeGM?.isSelf;
@@ -80,6 +80,9 @@ async function desfazer(m, i) {
   for (const k of Object.keys(feitos)) if (k === String(i) || junto && feitos[k].some(x => x.u === junto)) delete feitos[k]; // um efeito pode juntar várias linhas
   await m.update({ [`flags.${MODULO}.carta.feitos`]: foundry.data.operators.ForcedReplacement.create(feitos) });
 }
+/** Antes de a mensagem de dano nascer. O Spellstrike chama depois de juntar a magia (esperar). */
+export const espera = { juntos: false };
+export function anteciparCarta(m) { if (!ehDano(m)) return; const c = cartaDoAtaque(ataqueDe(m)?.id); if (c?.lado === "H") anteciparFator(m, linhas(c).fator, c.titulo); }
 /** Depois de sair ou mudar uma carta: o dano rolado e o efeito da arma no alvo. */
 async function acertarTudo(c) { await acertarDano(c); if (linhas(c).opcional) await acertarEspec(c); }
 async function executar(p, quem) {
@@ -131,6 +134,7 @@ export function registrarCartasInit() {
   r("cartasEspecializacao", { name: "Cartas de crítico e a especialização da arma", hint: "Quando a carta traz um \"Crit Effect\" e o atacante tem a especialização em crítico da arma (o desprevenido da espada, por exemplo). Pela regra, vale um dos dois, à escolha dele. Com o PF2e Automations ligado, o efeito da arma é impedido ou retirado quando vale o da carta.", type: String, choices: { escolher: "O atacante escolhe no cartão", carta: "Vale sempre o da carta", arma: "Vale sempre o da arma", ambos: "Valem os dois" }, default: "escolher" });
   r("cartasUsadas", { config: false, type: Object, default: {} });
   Hooks.on("renderChatMessageHTML", (m, el) => { try { desenhar(m, el).catch(e => console.error("rotr | carta", e)); botao(m, el); marcar(m, el); } catch (e) { console.error("rotr | carta", e); } });
+  Hooks.on("preCreateChatMessage", (m) => { if (!espera.juntos) try { anteciparCarta(m); } catch (e) { console.error("rotr | carta", e); } });
   ligarEspec((c) => linhas(c).opcional);
   // a carta e o dano podem sair em qualquer ordem
   Hooks.on("createChatMessage", (m) => { if (!mestre()) return; const c = m.flags?.[MODULO]?.carta; if (c) return acertarTudo(c).catch(erro); if (!ehDano(m)) return; const a = ataqueDe(m), k = a && game.messages.contents.findLast(x => x.flags?.[MODULO]?.carta?.de === a.id)?.flags[MODULO].carta; if (k) acertarDano(k).catch(erro); });

@@ -2,7 +2,7 @@
 // A rolagem de crítico do PF2e já vem com "2 ×". O botão Triplo em cima dela daria seis vezes; aqui o "2 ×" vira "3 ×" (ou "1 ×").
 //  mensagem de dano.flags["rotr-sistemas-casa"].fator = { f, antes: { rolls, content }, titulo, aviso }
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { trocarFator } from "./regras.js";
+import { trocarFator, multiplicarDados } from "./regras.js";
 const ctx = (m) => m.flags?.pf2e?.context ?? {}, ATAQUES = new Set(["attack-roll", "spell-attack-roll"]);
 const mesmo = (a, b) => (a.flags?.pf2e?.origin?.uuid ?? 0) === (b.flags?.pf2e?.origin?.uuid ?? 1) && (a.actor?.uuid ?? a.speaker?.actor) === (b.actor?.uuid ?? b.speaker?.actor);
 export const ehDano = (m) => ctx(m).type === "damage-roll" && !!m.rolls?.[0]?.instances;
@@ -12,21 +12,36 @@ export const danosDe = (id) => { const l = game.messages.contents, i = l.findInd
 const jaDobrado = (m) => ctx(m).outcome === "criticalSuccess" && (/(^|[^\d.])2 \* /.test(m.rolls?.[0]?.formula ?? "") || !!m.rolls?.[0]?.dice?.some(d => /\bdoubled\b/.test(d.flavor ?? ""))); // "2 ×" ou, na regra de dobrar os dados, os dados marcados
 export const eraDobrado = (m) => { const a = m.flags?.[MODULO]?.fator?.antes; return a ? !!m.flags[MODULO].fator.dobrado : jaDobrado(m); };
 
-/** Rolagem nova com os mesmos dados e outro fator. null quando não dá. */
-function refazer(roll, fator, dobrado) {
-  if (!dobrado) return fator === 3 ? roll.alter(3, 0) : null; let trocou = false;
-  const inst = roll.instances.map(i => { const x = trocarFator(i.head.toJSON(), fator, (f) => Math.ceil((1 - CONFIG.Dice.randomUniform()) * f) || 1); trocou ||= x.trocou; const T = i.head.constructor; return i.constructor.fromTerms([T.fromData(x.termo)], foundry.utils.deepClone(i.options)); });
+export const dadosDobram = () => game.settings.get("pf2e", "critRule") === "doubledice", dado = (f) => Math.ceil((1 - CONFIG.Dice.randomUniform()) * f) || 1;
+/** Rolagem nova com os mesmos dados e outro fator. null quando não dá. extras: os dados a mais que foram rolados, [faces, valor]. */
+function refazer(roll, fator, dobrado, extras = []) {
+  const rolar = (f) => { const v = dado(f); extras.push([f, v]); return v; };
+  if (!dobrado && (fator !== 3 || !dadosDobram())) return fator === 3 ? roll.alter(3, 0) : null; let trocou = !dobrado;
+  const inst = roll.instances.map(i => { const x = dobrado ? trocarFator(i.head.toJSON(), fator, rolar) : { termo: multiplicarDados(i.head.toJSON(), fator, rolar) }; trocou ||= x.trocou; const T = CONFIG.Dice.termTypes[x.termo.class] ?? i.head.constructor; return i.constructor.fromTerms([T.fromData(x.termo)], foundry.utils.deepClone(i.options)); });
   if (!trocou) return null; return roll.constructor.fromTerms([roll.terms[0].constructor.fromRolls(inst)], foundry.utils.deepClone(roll.options));
 }
+/** Dados 3D na tela para os que entraram depois da rolagem. */
+async function mostrarDados(extras) {
+  if (!extras.length || !game.dice3d?.showForRoll) return; const por = Map.groupBy ? Map.groupBy(extras, x => x[0]) : extras.reduce((m, x) => m.set(x[0], [...(m.get(x[0]) ?? []), x]), new Map());
+  for (const [f, l] of por) { const r = await new Roll(`${l.length}d${f}`).evaluate(); r.dice[0].results.forEach((x, i) => { x.result = l[i][1]; }); game.dice3d.showForRoll(r, game.user, true); }
+}
 const imune = (m) => !!m.target?.actor?.system?.attributes?.immunities?.some?.(i => i.type === "critical-hits");
+function montar(m, orig, antes, fator, dobrado, titulo) {
+  const extras = []; let nova = null, aviso = ""; if (fator === 3 && imune(m)) aviso = "imune"; else { nova = refazer(orig, fator, dobrado, extras); if (!nova && !(fator === 1 && !dobrado)) aviso = "mao"; }
+  return { rolls: nova ? [JSON.stringify(nova.toJSON()), ...antes.rolls.slice(1)] : antes.rolls, content: nova ? String(nova.total) : antes.content, extras, fator: { f: fator, antes, titulo, aviso, dobrado } };
+}
+/** A carta já saiu quando o dano é rolado: ele nasce com a conta certa, e os dados 3D mostram todos. */
+export function anteciparFator(m, fator, titulo) {
+  if (![1, 3].includes(fator) || m.flags?.[MODULO]?.fator) return; const antes = { rolls: [...m._source.rolls], content: m._source.content }, x = montar(m, m.rolls[0], antes, fator, jaDobrado(m), titulo);
+  m.updateSource({ rolls: x.rolls, content: x.content, [`flags.${MODULO}.fator`]: x.fator });
+}
 /** Deixa o dano com o fator pedido (1, 2 ou 3). Só o Mestre ativo. */
 export async function porFator(m, fator, titulo = "") {
-  const antigo = m.flags?.[MODULO]?.fator ?? null, dobrado = eraDobrado(m), base = dobrado ? 2 : 1; if (antigo ? antigo.f === fator && antigo.titulo === titulo : fator === 2) return false;
+  const antigo = m.flags?.[MODULO]?.fator ?? null, dobrado = eraDobrado(m); if (antigo ? antigo.f === fator && antigo.titulo === titulo : fator === 2) return false;
   const volta = antigo ? { rolls: antigo.antes.rolls, content: antigo.antes.content } : null, D = m.rolls[0].constructor;
   if (fator === 2) { await m.update({ ...volta, [`flags.${MODULO}.fator`]: foundry.data.operators.ForcedDeletion.create() }); return true; }
-  const antes = volta ?? { rolls: [...m._source.rolls], content: m._source.content }, orig = D.fromJSON(antes.rolls[0]);
-  let nova = null, aviso = ""; if (fator === 3 && imune(m)) aviso = "imune"; else { nova = refazer(orig, fator, dobrado); if (!nova && !(fator === 1 && base === 1)) aviso = "mao"; }
-  await m.update({ rolls: nova ? [JSON.stringify(nova.toJSON()), ...antes.rolls.slice(1)] : antes.rolls, content: nova ? String(nova.total) : antes.content, [`flags.${MODULO}.fator`]: foundry.data.operators.ForcedReplacement.create({ f: fator, antes, titulo, aviso, dobrado }) });
+  const antes = volta ?? { rolls: [...m._source.rolls], content: m._source.content }, x = montar(m, D.fromJSON(antes.rolls[0]), antes, fator, dobrado, titulo);
+  await m.update({ rolls: x.rolls, content: x.content, [`flags.${MODULO}.fator`]: foundry.data.operators.ForcedReplacement.create(x.fator) }); mostrarDados(x.extras).catch(() => {});
   const l = game.messages.contents, i = l.indexOf(m), orgm = m.flags?.pf2e?.origin?.uuid; // já aplicado com o valor antigo?
   if (l.slice(i + 1).some(x => ctx(x).type === "damage-taken" && x.flags.pf2e.origin?.uuid === orgm && !x.flags.pf2e.appliedDamage?.isReverted)) ui.notifications.warn("Este dano já tinha sido aplicado com o valor antigo. Desfaça no cartão do dano recebido e aplique de novo.");
   return true;

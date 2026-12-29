@@ -2772,3 +2772,8 @@ body.rotr-selecionando .chat-scroll > ol.chat-log > li { cursor: pointer; user-s
 .rotr-mundo .rm2-topo { display: grid; grid-template-columns: 1fr auto auto; gap: 6px; margin-bottom: 6px; } .rotr-mundo .rm2-topo button { width: auto; white-space: nowrap; }
 .rotr-mundo .rm2-lista { max-height: 46vh; overflow-y: auto; padding: 4px 8px; border: 1px solid; border-radius: 4px; } .rotr-mundo .rm2-lista summary { padding: 4px 0; font-weight: bold; cursor: pointer; }
 .rotr-mundo .rm2-lista label { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; min-height: 26px; } .rotr-mundo .rm2-lista label[hidden], .rotr-mundo .rm2-lista details[hidden] { display: none; } .rotr-mundo .rm2-lista em { font-size: 12px; }
+
+/* Ações com janela própria, no começo dos ataques da ficha */
+.rotr-rapidas { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.rotr-rapidas li { display: flex; align-items: center; gap: 8px; padding: 4px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 4px; cursor: grab; }
+.rotr-rapidas img { flex: none; width: 32px; height: 32px; border: 0; object-fit: cover; cursor: pointer; } .rotr-rapidas h4 { flex: 1; min-width: 0; margin: 0; font-size: 14px; font-weight: 700; cursor: pointer; } .rotr-rapidas button { flex: none; width: auto; margin: 0; padding: 2px 10px; }

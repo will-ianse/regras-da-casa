@@ -18,6 +18,7 @@ import { registrarSelecaoReady } from "./chat/selecionar.js";
 import { registrarCalendarioInit, registrarCalendarioReady } from "./calendario/index.js";
 import { registrarRegrasInit, registrarRegrasReady } from "./regras-mesa/index.js";
 import { registrarCopiaInit, registrarCopiaReady } from "./copia/index.js";
+import { usarAcaoRapida } from "./acao-rapida.js";
 import { registrarDestaqueInit, registrarDestaqueReady } from "./destaque/index.js";
 
 Hooks.once("init", () => {
@@ -31,7 +32,7 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", () => {
-  const api = game.modules.get(MODULO).api = { partes: { escolher: escolherPartes, ligada }, recarregarTodos, zoom: { abrir: abrirImagem }, guiaIA: { abrir: abrirGuiaIA } };
+  const api = game.modules.get(MODULO).api = { partes: { escolher: escolherPartes, ligada }, recarregarTodos, zoom: { abrir: abrirImagem }, guiaIA: { abrir: abrirGuiaIA }, acaoRapida: usarAcaoRapida };
   registrarSocketZoom(); registrarMestresReady();
   sincronizarNovidades().catch(e => console.warn("rotr | novidades", e));
   if (ligada("registro")) api.registro = registrarRegistroReady();
