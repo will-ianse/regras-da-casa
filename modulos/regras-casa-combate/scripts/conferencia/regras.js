@@ -31,6 +31,12 @@ export function conferir(texto, d) {
   const e = t.split(/;\s*|,\s+(?:and\s+)?|\s+and\s+/i); if (e.length > 1) { const r = e.map(x => um(x.trim(), d)); if (!r.every(x => x === "ver")) return soma(r, true); } return inteiro;
 }
 
+const GRAU_PT = { trained: "treinado", expert: "especialista", master: "mestre", legendary: "lendário" }, NOME_PT = { acrobatics: "Acrobacia", arcana: "Arcanismo", athletics: "Atletismo", crafting: "Manufatura", deception: "Enganação", diplomacy: "Diplomacia", intimidation: "Intimidação", medicine: "Medicina", nature: "Natureza", occultism: "Ocultismo", performance: "Atuação", religion: "Religião", society: "Sociedade", stealth: "Furtividade", survival: "Sobrevivência", thievery: "Ladroagem", perception: "Percepção", strength: "Força", dexterity: "Destreza", constitution: "Constituição", intelligence: "Inteligência", wisdom: "Sabedoria", charisma: "Carisma" };
+/** O pré-requisito em português, quando é de perícia, atributo ou um nome já traduzido. nome = tradutor de nomes (ou nada). */
+export function emPt(t, nome = null) {
+  const inteiro = nome?.(t); if (inteiro && inteiro !== t) return inteiro; const x = t.replace(/\b(trained|expert|master|legendary) in\b/gi, (_, g) => `${GRAU_PT[g.toLowerCase()]} em`).replace(new RegExp(`\\b(${Object.keys(NOME_PT).join("|")})\\b`, "gi"), (g) => NOME_PT[g.toLowerCase()]);
+  return x === t && !/^[^ ]+ \+?\d+$/.test(t) && !t.split(/ or /i).every(p => nome?.(p.trim()) && nome(p.trim()) !== p.trim()) ? t : (x === t ? t.split(/ or /i).map(p => nome?.(p.trim()) ?? p).join(" ou ") : x.replace(/,? or /gi, " ou ").replace(/,? and /gi, " e "));
+}
 export const RARO = { uncommon: "Incomum", rare: "Raro", unique: "Único" };
 /**
  * O que há para conferir num item. i = { raridade, nivel, categoria, tracos, prereqs: [texto], livre }.
@@ -39,7 +45,7 @@ export const RARO = { uncommon: "Incomum", rare: "Raro", unique: "Único" };
 export function analisar(i, d) {
   const motivos = [], ver = []; if (RARO[i.raridade] && !i.livre) motivos.push({ t: "raro", x: RARO[i.raridade] });
   if (Number.isFinite(i.nivel) && i.nivel > d.nivel) motivos.push({ t: "nivel", x: `É de nível ${i.nivel}, e o personagem é de nível ${d.nivel}` });
-  for (const p of i.prereqs ?? []) { const r = conferir(p, d); if (r === "falta") motivos.push({ t: "falta", x: `Falta: ${p}` }); else if (r === "ver") ver.push(p); }
+  for (const p of i.prereqs ?? []) { const r = conferir(p, d); if (r === "falta") motivos.push({ t: "falta", x: `Falta: ${emPt(p, d.nome)}` }); else if (r === "ver") ver.push(emPt(p, d.nome)); }
   const tr = i.tracos ?? []; if (i.categoria === "class" && d.classes?.size && !tr.includes("archetype") && !tr.some(t => d.classes.has(t))) ver.push("é de outra classe");
   if (i.categoria === "ancestry" && d.ancestral?.size && !tr.some(t => d.ancestral.has(t)) && tr.some(t => d.tracosAncestrais?.has(t))) ver.push("é de outra ancestralidade"); return { motivos, ver };
 }

@@ -3,11 +3,12 @@ import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { analisar } from "./regras.js";
 import { carregarNomes, dadosDe, paraConta } from "./index.js";
 const h = (t) => foundry.utils.escapeHTML(String(t ?? "")), MODOS = { marcar: "Mostrar tudo, com marca", pode: "Só o que dá para pegar", comum: "Só o que dá para pegar e é comum", nada: "Desligado" }, FORA = /^é de outra /;
-let ultimo = null, vigia = null, conta = { a: null, d: null };
+// o resto (características de classe, dádivas, maldições) vem sozinho ou do Mestre: não é escolha do jogador
+const ESCOLHA = new Set(["class", "ancestry", "skill", "general", "bonus", "calling"]); let ultimo = null, vigia = null, conta = { a: null, d: null };
 const personagem = () => [ultimo && game.actors.get(ultimo), game.user.character].find(a => a?.type === "character" && a.isOwner) ?? null;
 const SELO = { falta: ["fa-circle-xmark", "Não dá"], raro: ["fa-hourglass-half", "Precisa do ok do Mestre"], ver: ["fa-circle-question", "Confira"], ok: ["fa-circle-check", "Dá para pegar"] };
 function avaliar(uuid, d) {
-  const e = fromUuidSync(uuid); if (!e?.system) return null; const r = analisar({ ...paraConta({ type: "feat", system: e.system }, uuid) }, d), t = r.motivos.some(m => m.t !== "raro") ? "falta" : r.motivos.length ? "raro" : r.ver.length ? "ver" : "ok";
+  const e = fromUuidSync(uuid); if (!e?.system) return null; if (!ESCOLHA.has(e.system.category)) return { naoEscolha: true }; const r = analisar({ ...paraConta({ type: "feat", system: e.system }, uuid) }, d), t = r.motivos.some(m => m.t !== "raro") ? "falta" : r.motivos.length ? "raro" : r.ver.length ? "ver" : "ok";
   return { t, fora: r.ver.some(x => FORA.test(x)), raro: r.motivos.some(m => m.t === "raro"), dica: `<b>${SELO[t][1]}</b>${[...r.motivos.map(m => m.x), ...r.ver.map(x => `Confira: ${x}`)].map(x => `<br>${h(x)}`).join("")}` };
 }
 function pintar(app) {
@@ -16,8 +17,8 @@ function pintar(app) {
   const chave = `${a?.id}|${modo}`; if (b.dataset.chave !== chave) { b.dataset.chave = chave; const quem = game.actors.filter(x => x.type === "character" && x.isOwner); b.innerHTML = `<label>Talentos para <select name="quem">${quem.map(x => `<option value="${x.id}" ${x === a ? "selected" : ""}>${h(x.name)}</option>`).join("")}</select></label><select name="modo" aria-label="Como mostrar">${Object.entries(MODOS).map(([k, n]) => `<option value="${k}" ${k === modo ? "selected" : ""}>${n}</option>`).join("")}</select>`; }
   const limpo = !a || modo === "nada"; if (!limpo && conta.a !== a) conta = { a, d: dadosDe(a) }; const l = tab.results ?? []; let vistos = 0;
   [...ul.children].forEach((li, n) => {
-    const r = limpo || !l[n] ? null : avaliar(l[n].uuid, conta.d), some = r && modo !== "marcar" && (r.t === "falta" || r.fora || (modo === "comum" && r.raro)); li.classList.toggle("rotr-some", !!some); if (!some) vistos++;
-    let s = li.querySelector(":scope > .rotr-selo"); if (!r) { s?.remove(); return; } if (!s) { s = document.createElement("i"); li.querySelector(".name")?.before(s); } s.className = `rotr-selo fa-solid ${SELO[r.t][0]} ${r.t}`; s.dataset.tooltip = r.dica;
+    const r = limpo || !l[n] ? null : avaliar(l[n].uuid, conta.d), some = r && modo !== "marcar" && (r.naoEscolha || r.t === "falta" || r.fora || (modo === "comum" && r.raro)); li.classList.toggle("rotr-some", !!some); if (!some) vistos++;
+    let s = li.querySelector(":scope > .rotr-selo"); if (!r || r.naoEscolha) { s?.remove(); return; } if (!s) { s = document.createElement("i"); li.querySelector(".name")?.before(s); } s.className = `rotr-selo fa-solid ${SELO[r.t][0]} ${r.t}`; s.dataset.tooltip = r.dica;
   });
   if (vistos < 30 && !limpo && tab.resultLimit < l.length) tab.resultLimit += 200; // com linhas escondidas, a lista não rolaria até carregar mais
 }

@@ -15,11 +15,11 @@ export function dadosDe(a) {
   const pericias = {}, tem = new Set(), classes = new Set(); for (const [k, s] of Object.entries(a.skills ?? {})) { pericias[norma(k)] = s.rank ?? 0; if (s.label) pericias[norma(s.label)] = s.rank ?? 0; }
   for (const i of a.items) if ([...FICHA, "deity", "action", "campaignFeature"].includes(i.type)) { tem.add(norma(i._source.name)); if (i.slug) tem.add(norma(i.slug)); if (i.type === "class" && i.slug) classes.add(i.slug); }
   const outros = { perception: a.perception?.rank ?? 0 }; for (const [k, s] of Object.entries(a.saves ?? {})) outros[k] = s.rank ?? 0;
-  return { nivel: a.level, pericias, outros, atributos: Object.fromEntries(Object.entries(a.abilities ?? {}).map(([k, v]) => [k, v.mod])), tem, conhecidos, classes, ancestral: new Set(a.system.traits?.value ?? []), tracosAncestrais: new Set(Object.keys(CONFIG.PF2E.ancestryTraits ?? {})), conjura: a.itemTypes.spellcastingEntry.some(e => !e.isFocusPool), foco: (a.system.resources?.focus?.max ?? 0) > 0 };
+  return { nome: game.modules.get(MODULO)?.api?.traducao?.nome ?? null, nivel: a.level, pericias, outros, atributos: Object.fromEntries(Object.entries(a.abilities ?? {}).map(([k, v]) => [k, v.mod])), tem, conhecidos, classes, ancestral: new Set(a.system.traits?.value ?? []), tracosAncestrais: new Set(Object.keys(CONFIG.PF2E.ancestryTraits ?? {})), conjura: a.itemTypes.spellcastingEntry.some(e => !e.isFocusPool), foco: (a.system.resources?.focus?.max ?? 0) > 0 };
 }
 /** O que as contas pedem de um item, na ficha ou no índice do compêndio. */
 export function paraConta(i, uuid = origem(i)) {
-  const s = i.system ?? {}, l = cfg("conferenciaLiberados"), foco = i.type === "spell" && (s.traits?.value ?? []).includes("focus");
+  const s = i.system ?? {}, l = cfg("conferenciaLiberados"), foco = i.type === "spell" && (i.isFocusSpell || i.spellcasting?.isFocusPool || (s.traits?.value ?? []).some(t => ["focus", "composition", "hex"].includes(t))); // magia de foco é sempre "incomum" e vem da classe
   return { raridade: foco ? "common" : i._source?.system?.traits?.rarity ?? s.traits?.rarity ?? "common", livre: !!(uuid && l[uuid]), nivel: i.type === "feat" ? Number(s.level?.value ?? 0) : undefined, categoria: i.type === "feat" ? s.category : null, tracos: s.traits?.value ?? [], prereqs: (s.prerequisites?.value ?? []).map(p => p?.value).filter(Boolean) };
 }
 function interessa(i) {

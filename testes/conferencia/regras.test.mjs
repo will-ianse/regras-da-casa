@@ -10,3 +10,5 @@ test("motivos: raridade, nível e outra classe", () => {
   assert.deepEqual(analisar({ raridade: "uncommon", nivel: 1, livre: true, tracos: [], prereqs: [] }, d), { motivos: [], ver: [] });
   assert.deepEqual(analisar({ raridade: "common", nivel: 1, categoria: "ancestry", tracos: ["elf"], prereqs: [] }, d).ver, ["é de outra ancestralidade"]);
 });
+test("pré-requisito em português", async () => { const { emPt } = await import("../../modulos/regras-casa-combate/scripts/conferencia/regras.js"); const n = (x) => ({ "Power Attack": "Ataque Poderoso", "Rogue Dedication": "Dedicação de Ladino" })[x] ?? x;
+  assert.equal(emPt("legendary in Athletics", n), "lendário em Atletismo"); assert.equal(emPt("trained in Arcana, Nature, or Religion", n), "treinado em Arcanismo, Natureza ou Religião"); assert.equal(emPt("Strength +3", n), "Força +3"); assert.equal(emPt("Power Attack", n), "Ataque Poderoso"); assert.equal(emPt("Rogue Dedication or Power Attack", n), "Dedicação de Ladino ou Ataque Poderoso"); assert.equal(emPt("you aren't unholy", n), "you aren't unholy"); });
