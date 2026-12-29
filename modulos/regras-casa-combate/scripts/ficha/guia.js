@@ -32,10 +32,10 @@ export const abrirGuia = (k, ator, saber) => (janela ??= new Guia()).mostrar(k, 
 function por(app, el) {
   const a = app.actor, aba = a?.type === "character" && el?.querySelector('.tab[data-tab="proficiencies"]'); if (!aba) return; const saberes = [...aba.querySelectorAll(".lores-list li[data-statistic]")];
   for (const li of aba.querySelectorAll(".proficiencies-list li[data-statistic]")) {
-    const s = li.dataset.statistic, k = saberes.includes(li) ? "lore" : s, nome = li.querySelector(".name"); if (!PERICIAS[k] || !nome || li.querySelector(".rotr-guia-abre")) continue;
-    const b = document.createElement("a"); b.className = "rotr-guia-abre"; b.setAttribute("role", "button"); b.setAttribute("aria-label", "Para que serve"); b.dataset.tooltip = `${h(resumo(k))}<br><em>Clique para ver tudo.</em>`; b.innerHTML = `<i class="fa-solid fa-book-open"></i>`;
-    const abre = (e) => { e.preventDefault(); e.stopPropagation(); abrirGuia(k, a, k === "lore" ? s : null); }; b.addEventListener("click", abre);
-    if (nome.tagName === "INPUT") nome.after(b); else { nome.append(b); nome.classList.add("rotr-guia-nome"); nome.dataset.tooltip = b.dataset.tooltip; delete b.dataset.tooltip; nome.addEventListener("click", abre); }
+    const s = li.dataset.statistic, k = saberes.includes(li) ? "lore" : s, nome = li.querySelector(".name"); if (!PERICIAS[k] || !nome || li.querySelector(".rotr-guia-abre, .rotr-guia-nome")) continue;
+    let b = nome; if (nome.tagName === "INPUT") { b = document.createElement("a"); b.className = "rotr-guia-abre"; b.setAttribute("aria-label", "Para que serve"); b.innerHTML = `<i class="fa-solid fa-book-open"></i>`; nome.after(b); } else nome.classList.add("rotr-guia-nome"); // o nome do Saber é um campo de texto: ganha um livrinho ao lado
+    b.setAttribute("role", "button"); b.tabIndex = 0; b.dataset.tooltip = `${h(resumo(k))}<br><em>Clique para ver tudo.</em>`; const abre = (e) => { e.preventDefault(); e.stopPropagation(); abrirGuia(k, a, k === "lore" ? s : null); };
+    b.addEventListener("click", abre); b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") abre(e); });
   }
 }
 export function registrarGuia() { Hooks.on("renderCharacterSheetPF2e", (app, html) => { try { por(app, html instanceof HTMLElement ? html : html?.[0]); } catch (e) { console.warn("rotr | guia das perícias", e); } }); }
