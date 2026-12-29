@@ -7,7 +7,7 @@
 //    fora: { [id]: { lista, nome, r, q, t } }   o que veio de outro lugar }
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
-import { CLASSES, EXTRAS, VARIAM, daClasse, dasAparicoes, doArquetipo, doLivro, fonteDivina, daEscola, concedidas, arquetipos, esperado, comparar, porNivel, casar, somar, vazio, topo } from "./magias-regras.js";
+import { CLASSES, EXTRAS, VARIAM, daClasse, dasAparicoes, doArquetipo, doLivro, fonteDivina, daEscola, concedidas, arquetipos, esperado, comparar, levarFonte, mudouDeRanque, porNivel, casar, somar, vazio, topo } from "./magias-regras.js";
 
 const emPt = (n) => game.modules.get(MODULO)?.api?.traducao?.nome?.(n) ?? n, h = (t) => foundry.utils.escapeHTML(String(t ?? ""));
 const RANQUE = (r) => r ? `${r}º` : "Truques", doRanque = (r, n) => r ? `de ${r}º ranque` : n === 1 ? "truque" : "truques";
@@ -54,19 +54,31 @@ function lista(e, l, o, fora) {
   const tem = vazio().map((_, r) => e.system.slots[`slot${r}`]?.max ?? 0), magias = [...(e.spells ?? [])].filter(s => !s.isFocusSpell && !s.isRitual), esp = l.tipo === "spontaneous", flex = !!e.system.prepared.flexible;
   const conhece = vazio(); for (const s of magias) conhece[s.isCantrip ? 0 : Math.min(10, s.rank)]++;
   const r = { id: l.id, nome: l.nome, tipo: l.tipo, origem: o, fora, flex }; if (!o) return r;
-  const cabe = esperado({ espacos: o.espacos, magias: esp ? o.magias ?? null : null }, fora); r.cabe = cabe; r.espacos = comparar(tem, cabe.espacos, esp ? 1 : 0);
+  const cabe = esperado({ espacos: o.espacos, magias: esp ? o.magias ?? null : null }, fora); r.cabe = cabe; r.espacos = { ...comparar(tem, cabe.espacos, esp ? 1 : 0), de: tem };
   if (esp && cabe.magias) r.magias = comparar(conhece, cabe.magias);
   if (esp) { const com = new Set(magias.filter(s => !s.isCantrip && s.system.location?.signature).map(s => s.rank)); r.semAssinatura = o.id === "classe" && e.actor.level >= 3 ? cabe.espacos.map((n, k) => k && k < 10 && n && conhece[k] && !com.has(k) ? k : 0).filter(Boolean) : []; }
-  if (!esp) { r.vazios = flex ? 0 : tem.reduce((s, n, k) => s + (k || true ? (e.system.slots[`slot${k}`]?.prepared ?? []).slice(0, n).filter(p => !p?.id).length : 0), 0); if (o.livro) r.livro = { ...o.livro, temT: conhece[0], temM: conhece.slice(1).reduce((x, y) => x + y, 0) }; if (flex) r.colecao = { tem: magias.filter(s => !s.isCantrip && s.system.location?.signature).length, cabe: cabe.espacos.slice(1).reduce((x, y) => x + y, 0) }; }
+  if (!esp) { r.vazios = flex ? 0 : tem.reduce((s, n, k) => s + ((e.system.slots[`slot${k}`]?.prepared ?? []).slice(0, n).filter(p => !p?.id).length), 0); if (o.livro) r.livro = { ...o.livro, temT: conhece[0], temM: conhece.slice(1).reduce((x, y) => x + y, 0) }; if (flex) r.colecao = { tem: magias.filter(s => !s.isCantrip && s.system.location?.signature).length, cabe: cabe.espacos.slice(1).reduce((x, y) => x + y, 0) }; }
   return r;
 }
 
-/** Põe na lista os espaços que o nível dá. Os novos já entram cheios. */
-async function acertar(a, id) {
-  const l = dadosDe(a).listas.find(x => x.id === id), e = a.items.get(id); if (!l?.cabe || !e) return; const menos = l.espacos.linhas.filter(x => x.estado === "passou"), up = {};
-  if (menos.length && !await foundry.applications.api.DialogV2.confirm({ window: { title: "Acertar os espaços" }, rejectClose: false, content: `<p>A lista <b>${h(l.nome)}</b> tem espaços a mais: ${menos.map(x => `${RANQUE(x.r)}, de ${x.tem} para ${x.cabe}`).join("; ")}.</p><p>Tirar o que passou? Se eles vieram de um item ou talento, cancele e anote em “por fora”.</p>` })) return;
-  for (const x of l.espacos.linhas) if (x.estado !== "certo") { up[`system.slots.slot${x.r}.max`] = x.cabe; const v = e.system.slots[`slot${x.r}`]?.value ?? 0; up[`system.slots.slot${x.r}.value`] = Math.max(0, Math.min(x.cabe, v + Math.max(0, x.cabe - x.tem))); }
-  await e.update(up); ui.notifications.info(`Espaços de ${l.nome} acertados para o nível ${a.level}.`);
+const precisa = (l) => !!l.cabe && l.espacos.linhas.some(x => x.estado !== "certo");
+/** O que gravar numa lista para ela ficar com os espaços do nível. Os novos já entram cheios; o que estava preparado continua. */
+function mudancas(a, l) {
+  const e = a.items.get(l.id), up = { _id: l.id }, bruto = (r) => { const p = e._source.system.slots[`slot${r}`]?.prepared; return Array.isArray(p) ? p : Object.values(p ?? {}); };
+  const cura = l.origem.id === "fonte" ? levarFonte(vazio().map((_, r) => bruto(r)), l.cabe.espacos, e.spells?.find?.(s => !s.isCantrip)?.id ?? null) : null;
+  for (const x of l.espacos.linhas) {
+    if (x.estado === "certo") continue; const k = `system.slots.slot${x.r}`, v = e.system.slots[`slot${x.r}`]?.value ?? 0; up[`${k}.max`] = x.cabe; up[`${k}.value`] = Math.max(0, Math.min(x.cabe, v + Math.max(0, x.cabe - x.tem)));
+    if (cura) up[`${k}.prepared`] = cura[x.r]; else if (l.tipo === "prepared") up[`${k}.prepared`] = Array.from({ length: l.flex && x.r ? 0 : x.cabe }, (_, i) => bruto(x.r).filter(p => p?.id)[i] ?? { id: null, expended: false });
+  }
+  return up;
+}
+/** Acerta todas as listas de uma vez. Só pergunta quando algum espaço vai sumir de verdade. */
+async function acertar(a) {
+  const ls = dadosDe(a).listas.filter(precisa); if (!ls.length) return;
+  const menos = ls.filter(l => l.espacos.passou && !mudouDeRanque(l.espacos.de, l.cabe.espacos)).map(l => `<li><b>${h(l.nome)}</b>: ${l.espacos.linhas.filter(x => x.estado === "passou").map(x => `${x.r ? `${x.r}º ranque` : "truques"}, de ${x.tem} para ${x.cabe}`).join("; ")}</li>`);
+  if (menos.length && !await foundry.applications.api.DialogV2.confirm({ window: { title: "Acertar os espaços" }, rejectClose: false, content: `<p>Há espaços a mais nestas listas:</p><ul>${menos.join("")}</ul><p>Tirar o que passou? Se vieram de um item ou talento, cancele e anote em “Por fora”.</p>` })) return;
+  await a.updateEmbeddedDocuments("Item", ls.map(l => mudancas(a, l)));
+  const faltam = dadosDe(a).listas.reduce((s, l) => s + (l.vazios || 0), 0); ui.notifications.info(`Espaços de magia acertados para o nível ${a.level}: ${ls.map(l => l.nome).join(", ")}.${faltam ? ` Falta preparar magia em ${faltam} ${faltam === 1 ? "espaço" : "espaços"}.` : ""}`);
 }
 async function anotar(a, l) {
   const r = await foundry.applications.api.DialogV2.prompt({ window: { title: "Magia ou espaço por fora" }, rejectClose: false, content: `<p>Para o que veio de um item, de uma recompensa ou de um talento que eu não conheço. Um número negativo tira.</p>
@@ -77,7 +89,7 @@ async function anotar(a, l) {
 }
 
 // ---- desenho -----------------------------------------------------------------------------------
-const placar = (nome, c, dica) => `<div class="rp-placar ${c.passou ? "passou" : c.falta ? "falta" : "certo"}"${dica ? ` data-tooltip="${h(dica)}"` : ""}><span>${nome}</span><b>${c.tem} de ${c.cabe}</b><small>${[c.falta && `${c.falta === 1 ? "falta" : "faltam"} ${c.falta}`, c.passou && `${c.passou} a mais`].filter(Boolean).join(", ") || "certo"}</small></div>`;
+const placar = (nome, c, dica) => `<div class="rp-placar ${c.aviso ? "falta" : c.passou ? "passou" : c.falta ? "falta" : "certo"}"${dica ? ` data-tooltip="${h(dica)}"` : ""}><span>${nome}</span><b>${c.tem} de ${c.cabe}</b><small>${[c.falta && `${c.falta === 1 ? "falta" : "faltam"} ${c.falta}`, c.passou && `${c.passou} a mais`].filter(Boolean).join(", ") || c.aviso || "certo"}</small></div>`;
 const parte = (c, so) => { const l = c.linhas.filter(so); return { tem: l.reduce((s, x) => s + x.tem, 0), cabe: l.reduce((s, x) => s + x.cabe, 0), falta: l.reduce((s, x) => s + Math.max(0, x.cabe - x.tem), 0), passou: l.reduce((s, x) => s + Math.max(0, x.tem - x.cabe), 0) }; };
 function tabela(l) {
   const linhas = [["Espaços", l.espacos], ["Magias", l.magias]].filter(([, c]) => c), rs = [...new Set(linhas.flatMap(([, c]) => c.linhas.map(x => x.r)))].sort((a, b) => a - b); if (!rs.length) return "";
@@ -86,17 +98,18 @@ function tabela(l) {
 function listaHtml(l, d, aberto) {
   const escolhas = `<label class="rmg-origem"><span>De onde vem</span><select data-mg-origem="${l.id}" ${aberto ? "" : "disabled"}>${d.origens.map(o => `<option value="${o.id}" ${o.id === l.origem?.id ? "selected" : ""}>${h(o.nome)}</option>`).join("")}<option value="nada" ${l.origem ? "" : "selected"}>Não contar</option></select></label>`;
   const topoL = `<div class="rmg-cabeca"><b>${h(l.nome)}</b><em>${TIPO[l.tipo]}${l.flex ? ", flexível" : ""}</em>${escolhas}</div>`; if (!l.origem) return `<div class="rmg-lista">${topoL}</div>`;
-  const esp = l.tipo === "spontaneous", placares = [placar("Espaços por dia", parte(l.espacos, x => x.r > 0)), placar("Truques", esp && l.magias ? parte(l.magias, x => !x.r) : parte(l.espacos, x => !x.r)), esp && l.magias && placar("Magias conhecidas", parte(l.magias, x => x.r > 0), "Quantas magias a lista tem em cada ranque, sem os truques."),
+  const esp = l.tipo === "spontaneous", placares = [placar("Espaços por dia", mudouDeRanque(l.espacos.de, l.cabe.espacos) ? { ...parte(l.espacos, x => x.r > 0), passou: 0, falta: 0, aviso: "mudam de ranque" } : parte(l.espacos, x => x.r > 0)), placar("Truques", esp && l.magias ? parte(l.magias, x => !x.r) : parte(l.espacos, x => !x.r)), esp && l.magias && placar("Magias conhecidas", parte(l.magias, x => x.r > 0), "Quantas magias a lista tem em cada ranque, sem os truques."),
     l.livro && `<div class="rp-placar ${l.livro.temM < l.livro.magias || l.livro.temT < l.livro.truques ? "falta" : "certo"}" data-tooltip="O mínimo do nível: ${l.livro.truques} truques e ${l.livro.magias} magias. Aprender Magia põe mais, então passar é normal."><span>${d.classe === "witch" ? "Com o familiar" : d.classe === "necromancer" ? "No réquiem" : "No livro"}</span><b>${l.livro.temM} de ${l.livro.magias}</b><small>${[l.livro.temM < l.livro.magias && `faltam ${l.livro.magias - l.livro.temM}`, l.livro.temT < l.livro.truques && `faltam ${l.livro.truques - l.livro.temT} truques`].filter(Boolean).join(", ") || "certo"}</small></div>`,
     l.colecao && `<div class="rp-placar ${l.colecao.tem < l.colecao.cabe ? "falta" : l.colecao.tem > l.colecao.cabe ? "passou" : "certo"}"><span>Coleção do dia</span><b>${l.colecao.tem} de ${l.colecao.cabe}</b><small>${l.colecao.tem < l.colecao.cabe ? `faltam ${l.colecao.cabe - l.colecao.tem}` : l.colecao.tem > l.colecao.cabe ? `${l.colecao.tem - l.colecao.cabe} a mais` : "certo"}</small></div>`].filter(Boolean);
-  const notas = [l.vazios ? `${l.vazios} ${l.vazios === 1 ? "espaço está" : "espaços estão"} sem magia preparada.` : "", l.semAssinatura?.length ? `Sem magia de assinatura: ${l.semAssinatura.map(r => `${r}º`).join(", ")} ranque.` : ""].filter(Boolean).join(" "), mexe = l.espacos.falta || l.espacos.passou;
+  const mudou = mudouDeRanque(l.espacos.de, l.cabe.espacos), notas = [mudou ? `Neste nível, os espaços ${mudou[1] > mudou[0] ? "sobem" : "descem"} do ${mudou[0]}º para o ${mudou[1]}º ranque. O botão leva as magias junto.` : "", l.vazios ? `${l.vazios} ${l.vazios === 1 ? "espaço está" : "espaços estão"} sem magia preparada.` : "", l.semAssinatura?.length ? `Sem magia de assinatura: ${l.semAssinatura.map(r => `${r}º`).join(", ")} ranque.` : ""].filter(Boolean).join(" ");
   return `<div class="rmg-lista">${topoL}<div class="rp-placares">${placares.join("")}</div>${tabela(l)}${notas ? `<p class="rp-nota">${notas}</p>` : ""}${l.fora.map(x => `<p class="rmg-fora"><span>${h(x.nome || "Por fora")}: ${x.q > 0 ? "+" : ""}${x.q} ${x.r ? `${x.t === "magia" ? "magia" : x.t === "espaco" ? "espaço" : "espaço e magia"} de ${x.r}º ranque` : doRanque(0, Math.abs(x.q))}</span>${aberto ? `<a data-mg-tirar="${x.id}" role="button" tabindex="0" aria-label="Tirar" data-tooltip="Tirar"><i class="fa-solid fa-xmark"></i></a>` : ""}</p>`).join("")}
-    ${aberto ? `<div class="rmg-botoes">${mexe ? `<button type="button" data-mg-acertar="${l.id}" data-tooltip="Põe na ficha os espaços do nível, já com o que está marcado abaixo"><i class="fa-solid fa-wand-magic-sparkles"></i> Acertar os espaços</button>` : ""}<button type="button" data-mg-fora="${l.id}" data-tooltip="Espaço ou magia que veio de item, recompensa ou outro talento"><i class="fa-solid fa-plus"></i> Por fora</button></div>` : ""}</div>`;
+    ${aberto ? `<div class="rmg-botoes"><button type="button" data-mg-fora="${l.id}" data-tooltip="Espaço ou magia que veio de item, recompensa ou outro talento"><i class="fa-solid fa-plus"></i> Por fora</button></div>` : ""}</div>`;
 }
 function painel(a, pode) {
   const d = dadosDe(a), aberto = a.isOwner && pode; if (!d.origens.length && !d.listas.length) return ""; const ganhos = CLASSES[d.classe] ? porNivel(d.classe, Math.min(20, d.nivel + 1), { flexivel: d.flexivel, dedicacaoFlexivel: d.dedicacaoFlexivel }) : [], esp = CLASSES[d.classe]?.tipo === "spontaneous";
   const frase = (g) => [g.espacos.length ? g.espacos.map(([r, n]) => r ? `${n} ${esp ? (n === 1 ? "espaço e magia" : "espaços e magias") : n === 1 ? "espaço" : "espaços"} de ${r}º ranque` : `${n} ${doRanque(0, n)}`).join(", ") : "nenhum espaço novo", g.livro && d.classe !== "witch" ? "2 magias novas no livro" : g.livro ? "2 magias novas com o familiar" : ""].filter(Boolean).join("; ");
-  return `${d.listas.map(l => listaHtml(l, d, aberto)).join("")}${d.faltamListas.length ? `<p class="rp-nota"><b>Sem lista na ficha:</b> ${h(d.faltamListas.map(o => o.nome).join(", "))}. Crie a lista de magias (${d.faltamListas.map(o => TIPO[o.tipo]).filter((x, i, l) => l.indexOf(x) === i).join(" ou ")}) no fim desta aba, ou diga acima qual já é.</p>` : ""}
+  const mexe = d.listas.filter(precisa).length;
+  return `${aberto && mexe ? `<div class="rmg-botoes rmg-geral"><button type="button" data-mg-acertar data-tooltip="Põe nas listas os espaços do nível, já com o que está marcado abaixo. O que está preparado continua."><i class="fa-solid fa-wand-magic-sparkles"></i> Acertar os espaços${mexe > 1 ? ` das ${mexe} listas` : ""}</button></div>` : ""}${d.listas.map(l => listaHtml(l, d, aberto)).join("")}${d.faltamListas.length ? `<p class="rp-nota"><b>Sem lista na ficha:</b> ${h(d.faltamListas.map(o => o.nome).join(", "))}. Crie a lista de magias (${d.faltamListas.map(o => TIPO[o.tipo]).filter((x, i, l) => l.indexOf(x) === i).join(" ou ")}) no fim desta aba, ou diga acima qual já é.</p>` : ""}
     ${d.somas.length ? `<div class="rp-extra"><p class="rp-nota">Já entrou na conta</p>${d.somas.map(s => `<label class="rp-fonte ${s.ligada ? "on" : ""}"><input type="checkbox" data-mg-soma="${s.id}" ${s.ligada ? "checked" : ""} ${aberto ? "" : "disabled"}><span>${h(s.txt)}</span></label>`).join("")}</div>` : ""}
     ${d.avisos.length ? `<p class="rp-nota"><i class="fa-solid fa-circle-info"></i> ${h(d.avisos.join(" "))}</p>` : ""}
     ${ganhos.length ? `<details class="rmg-ganhos" ${ganhosAbertos ? "open" : ""}><summary>O que a classe dá em cada nível</summary><ol>${ganhos.map(g => `<li class="${g.nivel > d.nivel ? "vem" : ""}"><b>Nível ${g.nivel}${g.nivel > d.nivel ? " (próximo)" : ""}</b> ${frase(g)}</li>`).join("")}</ol></details>` : ""}`;
@@ -111,7 +124,7 @@ function por(app, el) {
   caixa.addEventListener("change", (e) => { const t = e.target, f = guardado(a); e.stopPropagation(); if (t.dataset.mgOrigem) return void gravar(a, { listas: { ...f.listas, [t.dataset.mgOrigem]: t.value } }).catch(erro); if (t.dataset.mgSoma) { const sem = { ...f.sem }; if (t.checked) delete sem[t.dataset.mgSoma]; else sem[t.dataset.mgSoma] = true; gravar(a, { sem }).catch(erro); } });
   const clique = async (e) => {
     const b = (s) => e.target.closest(s); if (b("[data-mg-abre]")) { await game.settings.set(MODULO, "magiasAberto", !game.settings.get(MODULO, "magiasAberto")); return app.render(); }
-    let x; if ((x = b("[data-mg-acertar]"))) return acertar(a, x.dataset.mgAcertar); if ((x = b("[data-mg-fora]"))) return anotar(a, dadosDe(a).listas.find(l => l.id === x.dataset.mgFora)); if ((x = b("[data-mg-tirar]"))) { const fora = { ...guardado(a).fora }; delete fora[x.dataset.mgTirar]; return gravar(a, { fora }); }
+    let x; if (b("[data-mg-acertar]")) return acertar(a); if ((x = b("[data-mg-fora]"))) return anotar(a, dadosDe(a).listas.find(l => l.id === x.dataset.mgFora)); if ((x = b("[data-mg-tirar]"))) { const fora = { ...guardado(a).fora }; delete fora[x.dataset.mgTirar]; return gravar(a, { fora }); }
   };
   caixa.addEventListener("click", (e) => { if (e.target.closest("[data-mg-abre], button, a")) { e.stopPropagation(); clique(e).catch(erro); } }); caixa.addEventListener("keydown", (e) => { if (["Enter", " "].includes(e.key) && e.target.matches("[role=button]")) { e.preventDefault(); clique(e).catch(erro); } });
 }

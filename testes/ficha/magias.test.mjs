@@ -1,5 +1,5 @@
 import test from "node:test"; import assert from "node:assert/strict";
-import { daClasse, dasAparicoes, doArquetipo, doLivro, concedidas, truquesDaDedicacao, arquetipos, esperado, comparar, porNivel, casar, fonteDivina, daEscola, EXTRAS, topo } from "../../modulos/regras-casa-combate/scripts/ficha/magias-regras.js";
+import { daClasse, dasAparicoes, doArquetipo, doLivro, concedidas, truquesDaDedicacao, arquetipos, esperado, comparar, porNivel, casar, fonteDivina, daEscola, EXTRAS, topo, levarFonte, mudouDeRanque } from "../../modulos/regras-casa-combate/scripts/ficha/magias-regras.js";
 const t = (v) => v.join(" ").replace(/( 0)+$/, "");
 test("tabelas das classes, nível a nível", () => {
   assert.equal(t(daClasse("bard", 1)), "5 2"); assert.equal(t(daClasse("bard", 7)), "5 3 3 3 2"); assert.equal(t(daClasse("wizard", 18)), "5 3 3 3 3 3 3 3 3 3"); assert.equal(t(daClasse("cleric", 20)), "5 3 3 3 3 3 3 3 3 3 1");
@@ -28,4 +28,9 @@ test("casar as listas da ficha com a origem", () => {
   const o = [{ id: "classe", tipo: "prepared", trad: "divine" }, { id: "fonte", tipo: "prepared", trad: "divine", nomes: ["font", "fonte"], soPeloNome: true }], l = [{ id: "a", nome: "Divine Prepared Spells", tipo: "prepared", trad: "divine", soma: 8 }, { id: "b", nome: "Healing Font (Heal)", tipo: "prepared", trad: "divine", soma: 4 }];
   assert.deepEqual(casar(l, o), { b: "fonte", a: "classe" }); assert.deepEqual(casar([l[0]], o), { a: "classe" }); assert.deepEqual(casar(l, o, { a: "nada" }), { a: "nada", b: "fonte" });
   assert.deepEqual(casar([{ id: "x", nome: "Arcane", tipo: "prepared", trad: "arcane", soma: 7 }, { id: "y", nome: "Divine", tipo: "prepared", trad: "divine", soma: 2 }], [{ id: "classe", tipo: "prepared", trad: "arcane" }, { id: "arq:cleric", tipo: "prepared", trad: "divine" }]), { x: "classe", y: "arq:cleric" });
+});
+test("fonte divina sobe de ranque com as magias", () => {
+  const h = (expended = false) => ({ id: "heal", expended }), cabe3 = [0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0], v = levarFonte([[], [h(true), h(), h(), h()], []], cabe3, "heal"); assert.equal(v[1].length, 0); assert.deepEqual(v[2].map(p => [p.id, p.expended]), [["heal", true], ["heal", false], ["heal", false], ["heal", false]]);
+  assert.equal(levarFonte([[], [h(), h(), h(), h()]], fonteDivina(5), "heal")[3].filter(p => p.id === "heal").length, 5); assert.equal(levarFonte([[], [{ id: null }]], cabe3, "heal")[2][3].id, "heal");
+  assert.deepEqual(mudouDeRanque([0, 4, 0], [0, 0, 4]), [1, 2]); assert.equal(mudouDeRanque([5, 3, 0], [5, 3, 2]), null); assert.equal(mudouDeRanque([0, 4], [0, 4]), null);
 });

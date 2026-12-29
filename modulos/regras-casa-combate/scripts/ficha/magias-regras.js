@@ -110,3 +110,11 @@ export function casar(listas, origens, fixas = {}) {
   }
   for (const l of listas) if (livre(l)) r[l.id] = "nada"; return r;
 }
+/** A fonte divina mudou de ranque (ou de tamanho): os espaços já preparados vão juntos. Só cabe Heal ou Harm, então os vazios se enchem com a mesma magia.
+ *  preparados: [[{ id, expended }]] por ranque, como está gravado; cabe: espaços por ranque; magia: id da magia da fonte. */
+export function levarFonte(preparados, cabe, magia = null) {
+  const fila = preparados.flat().filter(p => p?.id).map(p => ({ id: p.id, expended: !!p.expended })), padrao = magia ?? fila[0]?.id ?? null;
+  return cabe.map((n, r) => r ? Array.from({ length: n }, () => fila.shift() ?? { id: padrao, expended: false }) : []);
+}
+/** "4 espaços sobem do 1º para o 2º ranque": a lista só mudou de lugar, não ganhou nem perdeu. */
+export function mudouDeRanque(tem, cabe) { const a = tem.findIndex((n, r) => r && n), b = cabe.findIndex((n, r) => r && n), so = (l) => l.filter((n, r) => r && n).length === 1; return a > 0 && b > 0 && a !== b && so(tem) && so(cabe) ? [a, b] : null; }
