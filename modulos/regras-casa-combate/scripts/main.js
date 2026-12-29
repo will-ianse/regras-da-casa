@@ -19,6 +19,7 @@ import { registrarAjudaInit, registrarAjudaReady } from "./ajuda/index.js";
 import { registrarCartasInit, registrarCartasReady } from "./cartas/index.js";
 import { registrarAtravessar } from "./mapas/atravessar.js";
 import "./pontes/comandante.js";
+import "./ficha/nome-magias.js";
 import { registrarBardo } from "./classes/bardo.js";
 import { registrarMagus, abrirMagus } from "./classes/magus.js";
 
