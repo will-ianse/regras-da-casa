@@ -10,7 +10,7 @@ import { trocarOrdem } from "./calculos.js";
 import { xpDaFicha, historico, aMao, subir, voltar } from "./xp.js";
 import { compartimentos, itensAgrupados, textoMoedas, cartasDoGrupo, viagem, conquistasDe, conquistasSeparadas, migrarConquistas, aflicoes, imprimirInventario, moedasComImagem, calculadora, atividadesDeFolga, folgaDoGrupo } from "./abas.js";
 import { viagensAtivas, irParaViagem, encerrarViagem } from "../viagem/ativa.js";
-import { simbolos, usarSimbolo, escolherImagem } from "./simbolo.js";
+import { simbolos, usarSimbolo, tamanhoDoSimbolo, escolherImagem } from "./simbolo.js";
 import { moverItem, passarHeroi, definirVigilia, definirFolga, fichasDoGrupo } from "./acoes.js";
 
 const { HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
@@ -53,7 +53,7 @@ export class FichaGrupo extends HandlebarsApplicationMixin(foundry.applications.
       ampliar: FichaGrupo.#ampliar, rolar: FichaGrupo.#rolar, verPericias: FichaGrupo.#verPericias, grupoItens: FichaGrupo.#grupoItens,
       moverMembro: FichaGrupo.#moverMembro, tirarMembro: FichaGrupo.#tirarMembro, folgaFazer: FichaGrupo.#folgaFazer, avancarRelogio: FichaGrupo.#avancarRelogio,
       verViagem: (ev, el) => irParaViagem(el.dataset.id), andarViagem: (ev, el) => irParaViagem(el.dataset.id, "dia"), encerrarViagem: (ev, el) => encerrarViagem(el.dataset.id),
-      simbolo: function (ev, el) { return usarSimbolo(this.actor, el.dataset.src); }, outroSimbolo: function () { return escolherImagem(this.actor); },
+      simbolo: function (ev, el) { return usarSimbolo(this.actor, el.dataset.src); }, simboloTamanho: function (ev, el) { return tamanhoDoSimbolo(this.actor, el.dataset.tamanho); }, outroSimbolo: function () { return escolherImagem(this.actor); },
       xpMais: function () { return aMao(this.actor); }, xpNivel: function () { return subir(this.actor); }, xpVoltar: function () { return voltar(this.actor); }
     }
   };

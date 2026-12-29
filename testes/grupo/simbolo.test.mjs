@@ -1,0 +1,4 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { existsSync } from "node:fs";
+import { achar, caminho, ajuste, MODELOS, CORES, PONTA } from "../../modulos/regras-casa-grupo/scripts/grupo/simbolo-regras.js";
+test("todos os modelos e cores têm arquivo e são reconhecidos", () => { for (const m in MODELOS) for (const c in CORES) { const p = caminho(m, c); assert.ok(existsSync(p.replace("modules/", "modulos/")), p); assert.deepEqual([achar(p).modelo, achar(p).cor], [m, c]); } assert.equal(achar("assets/x.webp"), null); });
+test("o pino prende pela ponta, o redondo pelo meio", () => { const a = ajuste(caminho("escudo", "roxo"), "grande"); assert.deepEqual([a.anchorY, a.scaleX], [PONTA, 2.2]); assert.equal(achar(a.src, a.scaleX).tamanho, "grande"); const b = ajuste(caminho("redondo", "azul"), "grande"); assert.deepEqual([b.anchorY, b.scaleX], [0.5, 1]); assert.equal(ajuste("assets/x.webp").anchorY, 0.5); });
