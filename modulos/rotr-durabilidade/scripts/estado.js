@@ -5,6 +5,7 @@
 // =============================================================================
 
 import { porTraco } from "./tracos.js";
+import { porRunas } from "./runas-tracos.js";
 import { MOD, TIPOS, ehGMAtivo, config } from "./constantes.js";
 import { calcular, ler, gerenciado, ehRobusto, pvNoSistema, estadoDe, durezaNoEstado, ehQuebrado } from "./calculo.js";
 import { ocultarMaterialDoPreco, aplicarMaterialNoPreco } from "./sistema.js";
@@ -135,6 +136,7 @@ function fimDoDerivado(item) {
   } else {
     ajustarQuebrado(item);
   }
+  porRunas(item);
 }
 
 function descritorHerdado(proto, nome) {

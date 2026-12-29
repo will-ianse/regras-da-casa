@@ -65,6 +65,11 @@ function registrarOpcoes() {
     hint: "Na ficha de arma e armadura, a lista de runas de propriedade mostra só as runas cuja fórmula o dono do item conhece (as já gravadas sempre aparecem). A lista já vem ordenada por nível.",
     scope: "world", config: true, type: Boolean, default: false
   });
+  game.settings.register(MOD, "runasComoTracos", {
+    name: "Runas de propriedade como traços",
+    hint: "A arma e a armadura mostram cada runa de propriedade junto dos traços, na ficha, no inventário e no chat, com o que ela faz ao passar o mouse. Nada é gravado no item.",
+    scope: "world", config: true, type: Boolean, default: true, onChange: () => recalcular()
+  });
   game.settings.register(MOD, "diarioAuto", {
     name: "Atualizar o diário de regras sozinho",
     hint: "Quando uma configuração do módulo muda, as páginas geradas do diário se atualizam (só se o diário já existir).",

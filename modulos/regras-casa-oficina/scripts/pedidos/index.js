@@ -2,7 +2,8 @@
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { abrirPedidos, redesenhar } from "./janela.js";
 import { registrarFicha } from "./ficha.js";
-import { ouvir } from "./mesa.js";
+import { ouvir, mandarAcao, rolarAcao } from "./mesa.js";
+import { acoesDe } from "./catalogo.js";
 import { abrirPedir, podePedir, ouvirJogador } from "./jogador.js";
 export function registrarPedidosInit() {
   game.settings.register(MODULO, "pedidosSalvos", { scope: "world", config: false, type: Array, default: [] });
@@ -11,4 +12,4 @@ export function registrarPedidosInit() {
   Hooks.on("getSceneControlButtons", (c) => { const g = c.tokens; if (g?.tools && game.user.isGM) g.tools.rotrPedidos = { name: "rotrPedidos", title: "Central de pedidos (ações, testes, condições)", icon: "fa-solid fa-hand-point-up", button: true, visible: true, order: Object.keys(g.tools).length + 1, onChange: () => abrirPedidos() }; else if (g?.tools && podePedir()) g.tools.rotrPedidos = { name: "rotrPedidos", title: "Pedir uma ação ao Mestre", icon: "fa-solid fa-hand-point-up", button: true, visible: true, order: Object.keys(g.tools).length + 1, onChange: () => abrirPedir() }; });
   registrarFicha(); ouvir(redesenhar); ouvirJogador();
 }
-export const registrarPedidosReady = () => ({ abrir: (aba) => game.user.isGM ? abrirPedidos(aba) : abrirPedir() });
+export const registrarPedidosReady = () => ({ abrir: (aba) => game.user.isGM ? abrirPedidos(aba) : abrirPedir(), acoesDe, mandar: mandarAcao, rolar: rolarAcao, podePedir, pedir: abrirPedir });

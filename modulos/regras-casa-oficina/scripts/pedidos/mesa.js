@@ -38,14 +38,23 @@ export function previaCD(cd, defesas = DEFESAS) {
   if (cd.modo === "alvo") { const t = [...game.user.targets][0]?.document; return t?.actor ? ["fortitude", "reflex", "will", "perception"].map(k => [k, estatistica(t.actor, k)]).filter(x => x[1]).map(([k, s]) => `${defesas[k]} ${s.dc?.value ?? 10 + (s.mod ?? 0)}`).join(" · ") : ""; } return "";
 }
 
+/** Cartão com a regra e o botão de rolar, posto pelo dono do personagem (Guia das perícias). A CD é a do alvo marcado, ou a da regra. */
+export async function mandarAcao(ator, { stat, acao }) {
+  if (!ator?.isOwner) return null; const c = resolverCD({ modo: acao.defesa && game.user.targets.size === 1 ? "alvo" : "nada" }, acao), texto = await regraDe(acao.slug), m = acao.secreto ? "cego" : "publico";
+  return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: ator }), content: cartao({ titulo: acao.nome, sub: `${h(estatistica(ator, stat)?.label ?? DEFESAS[stat] ?? stat)}${acao.secreto ? " · o resultado é secreto" : ""}`, texto, aberto: true }), flags: { [MODULO]: { pedido: { stat, slug: acao.slug, variante: acao.variante ?? null, nome: acao.nome, modo: m, cd: c, mostrarCD: false, quem: [quemE(ator)] } } } });
+}
+/** Rola a ação sem cartão antes. */
+export const rolarAcao = (ator, { stat, acao }) => rolarCom({ stat, slug: acao.slug, variante: acao.variante ?? null, nome: acao.nome, modo: acao.secreto ? "cego" : "publico", mostrarCD: false, cd: resolverCD({ modo: acao.defesa && game.user.targets.size === 1 ? "alvo" : "nada" }, acao) }, ator, null);
+const quemE = (a) => ({ uuid: a.uuid, actor: a.id, token: a.isToken, nome: a.token?.name ?? a.name });
+const cartao = ({ titulo, sub, texto, aberto = false }) => `<div class="rotr-pedido"><h3>${h(titulo)}</h3><p class="pd-sub">${sub}</p><div class="pd-botoes" data-rotr-pedido></div>${texto ? `<details${aberto ? " open" : ""}><summary>Regra da ação</summary>${texto}</details>` : ""}</div>`;
 export async function pedir({ stat, acao = null, nome, quem, modo, cd, mostrarCD = false, regra = false }) {
   if (!game.user.isGM) return; if (!quem.length) return ui.notifications.warn("Escolha para quem é o pedido: o grupo ou os tokens selecionados.");
   const m = modoFinal(modo, acao?.secreto), c = resolverCD(cd, acao), titulo = nome ?? acao?.nome ?? DEFESAS[stat] ?? stat, texto = regra && acao ? await regraDe(acao.slug) : "";
   const donos = game.users.filter(u => !u.isGM && quem.some(a => a.testUserPermission(u, "OWNER"))).map(u => u.id);
   return ChatMessage.create({
     speaker: { alias: "Mestre" }, whisper: m === "publico" && donos.length ? [] : [...new Set([...mestres(), ...donos])],
-    content: `<div class="rotr-pedido"><h3>${h(titulo)}</h3><p class="pd-sub">${acao ? `${h(DEFESAS[stat] ?? stat)} · ` : ""}${MODOS[m][0].toLowerCase()}${mostrarCD && c ? ` · <b>CD ${c.valor}</b>` : ""}</p><div class="pd-botoes" data-rotr-pedido></div>${texto ? `<details><summary>Regra da ação</summary>${texto}</details>` : ""}</div>`,
-    flags: { [MODULO]: { pedido: { stat, slug: acao?.slug ?? null, variante: acao?.variante ?? null, nome: titulo, modo: m, cd: c, mostrarCD, quem: quem.map(a => ({ uuid: a.uuid, actor: a.id, token: a.isToken, nome: a.token?.name ?? a.name })) } } }
+    content: cartao({ titulo, sub: `${acao ? `${h(DEFESAS[stat] ?? stat)} · ` : ""}${MODOS[m][0].toLowerCase()}${mostrarCD && c ? ` · <b>CD ${c.valor}</b>` : ""}`, texto }),
+    flags: { [MODULO]: { pedido: { stat, slug: acao?.slug ?? null, variante: acao?.variante ?? null, nome: titulo, modo: m, cd: c, mostrarCD, quem: quem.map(quemE) } } }
   });
 }
 export const pedidoDe = (msg) => msg?.getFlag(MODULO, "pedido") ?? null;
@@ -58,13 +67,14 @@ export function resultados(msg) {
 // ---- Rolar ------------------------------------------------------------------------------------
 let esperando = null;
 /** Rola o teste do pedido com este ator. direto: sem a caixa de opções. */
-export async function rolarPedido(msg, ator, direto = false) {
-  const p = pedidoDe(msg); if (!p || !ator || !(ator.isOwner || game.user.isGM)) return; const op = opcao(msg.id), dc = p.cd ? { value: p.cd.valor, visible: !!p.mostrarCD } : null, s = estatistica(ator, p.stat);
+export async function rolarPedido(msg, ator, direto = false) { const p = pedidoDe(msg); if (p) return rolarCom(p, ator, opcao(msg.id), direto); }
+async function rolarCom(p, ator, op, direto = false) {
+  if (!ator || !(ator.isOwner || game.user.isGM)) return; const ops = op ? [op] : [], dc = p.cd ? { value: p.cd.valor, visible: !!p.mostrarCD } : null, s = estatistica(ator, p.stat);
   if (!s) return ui.notifications.warn(`${ator.name} não tem ${DEFESAS[p.stat] ?? p.stat}.`); if (esperando) return; esperando = { ator: ator.id, op, modo: p.modo };
   const ev = direto ? new MouseEvent("click", { shiftKey: !!game.user.settings?.showCheckDialogs }) : undefined, act = p.slug && game.pf2e.actions.get(p.slug), alvo = p.cd?.alvo ? fromUuidSync(p.cd.alvo)?.object : null;
   try {
-    if (act?.use && !["escape", "grab-an-edge"].includes(p.slug)) await act.use({ actors: [ator], statistic: p.stat, ...(p.variante ? { variant: p.variante } : {}), ...(dc ? { difficultyClass: dc } : {}), rollOptions: [op], ...(alvo ? { target: alvo } : {}), event: ev });
-    else await s.roll({ dc, title: p.slug ? p.nome : undefined, extraRollOptions: [op, ...(p.slug ? [`action:${p.slug}`] : [])], ...(alvo ? { target: alvo.actor } : {}), ...(direto ? { skipDialog: true } : {}) });
+    if (act?.use && !["escape", "grab-an-edge"].includes(p.slug)) await act.use({ actors: [ator], statistic: p.stat, ...(p.variante ? { variant: p.variante } : {}), ...(dc ? { difficultyClass: dc } : {}), rollOptions: ops, ...(alvo ? { target: alvo } : {}), event: ev });
+    else await s.roll({ dc, title: p.slug ? p.nome : undefined, extraRollOptions: [...ops, ...(p.slug ? [`action:${p.slug}`] : [])], ...(alvo ? { target: alvo.actor } : {}), ...(direto ? { skipDialog: true } : {}) });
   } finally { esperando = null; }
 }
 /** Quem vê o resultado é o que o Mestre pediu, e não a escolha do chat de cada um. */

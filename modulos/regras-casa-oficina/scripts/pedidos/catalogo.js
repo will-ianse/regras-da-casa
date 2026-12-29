@@ -30,6 +30,12 @@ export const nomeDaAcao = (x, en) => en ? `${x.en}${x.variante ? ` (${x.variante
 export const chaveDe = (stat, x) => `${stat}:${x.slug}${x.variante ? `:${x.variante}` : ""}`;
 export const TODAS = new Map(Object.entries(ACOES).flatMap(([stat, l]) => l.map(x => [chaveDe(stat, x), { ...x, stat }])));
 
+/** As formas de fazer uma ação com esta perícia (Criar Distração tem três). Fora do catálogo, serve a de outra perícia ou só o nome. */
+export function acoesDe(stat, slug, nome = null) {
+  slug = slug === "disable-a-device" ? "disable-device" : slug; const l = (ACOES[stat] ?? []).filter(x => x.slug === slug); if (l.length) return l;
+  const outra = Object.values(ACOES).flat().find(x => x.slug === slug); return [outra ?? { slug, nome: nome ?? emIngles(slug), en: emIngles(slug), custo: "", defesa: null, secreto: false, variante: null, cd: null }];
+}
+
 /** [slug, nome, tem valor] */
 export const CONDICOES = [["frightened", "Amedrontado", 1], ["sickened", "Enjoado", 1], ["off-guard", "Desprevenido"], ["prone", "Caído"], ["grabbed", "Agarrado"], ["restrained", "Contido"], ["immobilized", "Imobilizado"], ["slowed", "Lento", 1], ["stunned", "Atordoado", 1], ["quickened", "Acelerado"], ["clumsy", "Desajeitado", 1], ["enfeebled", "Enfraquecido", 1], ["stupefied", "Estupefato", 1], ["drained", "Drenado", 1], ["doomed", "Condenado", 1], ["dying", "Morrendo", 1], ["wounded", "Ferido", 1], ["unconscious", "Inconsciente"], ["blinded", "Cego"], ["dazzled", "Ofuscado"], ["deafened", "Surdo"], ["concealed", "Encoberto"], ["hidden", "Escondido"], ["undetected", "Não detectado"], ["invisible", "Invisível"], ["confused", "Confuso"], ["controlled", "Controlado"], ["fascinated", "Fascinado"], ["fleeing", "Fugindo"], ["paralyzed", "Paralisado"], ["petrified", "Petrificado"], ["fatigued", "Fatigado"], ["encumbered", "Sobrecarregado"], ["persistent-damage", "Dano persistente"]];
 
