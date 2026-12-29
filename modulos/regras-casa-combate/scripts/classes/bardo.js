@@ -13,7 +13,7 @@ async function ver(m) {
   const alvo = await fromUuid(f.appliedDamage.uuid); if (!alvo || !quem.isEnemyOf(alvo)) return;
   const cena = alvo.token?.parent ?? alvo.getActiveTokens(true, true)[0]?.parent ?? canvas.scene, l = efeitos(quem, cena), dele = !!game.modules.get("pf2e-bard-helper")?.active;
   const outro = [...(cena?.tokens ?? [])].some(t => t.actor && t.actor !== quem && t.actor.class?.slug === "bard"); // sem saber de quem é o canto, só vale com um bardo na cena
-  const lidos = l.map(e => ({ e, slug: e.slug, origem: e.system.context?.origin?.actor ?? null, valor: e.system.duration.value, unidade: e.system.duration.unit, vencido: e.isExpired, jaFoi: !!e.getFlag(MODULO, FEZ) || (dele && Object.values(e.flags ?? {}).some(x => x?.stamped)) }));
+  const lidos = l.map(e => ({ e, slug: e.slug, origem: e.system.context?.origin?.actor ?? null, valor: e.system.duration.value, unidade: e.system.duration.unit, vencido: e.isExpired, jaFoi: !!e.getFlag(MODULO, FEZ) || !!e.flags?.["pf2e-automations"]?.extendedMartialPerformance || (dele && Object.values(e.flags ?? {}).some(x => x?.stamped)) }));
   const vai = aEstender(lidos, quem.uuid, { semDono: !outro }); if (!vai.length) return;
   // quem já aumentou esta conjuração (outro aliado com o mesmo canto) não aumenta de novo
   for (const { e, valor } of vai) await e.update({ "system.duration.value": valor + 1, [`flags.${MODULO}.${FEZ}`]: true });
