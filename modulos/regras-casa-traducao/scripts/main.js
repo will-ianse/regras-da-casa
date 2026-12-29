@@ -8,4 +8,4 @@ import { registrarTraducaoInit, registrarTraducaoReady } from "./traducao/index.
 
 publicar("traducao/gemini.js", gemini);
 Hooks.once("init", () => { if (ligada("traducao")) registrarTraducaoInit(); });
-Hooks.once("ready", async () => { if (ligada("traducao")) game.modules.get(MODULO).api.traducao = await registrarTraducaoReady(); });
+Hooks.once("ready", async () => { if (ligada("traducao")) game.modules.get(MODULO).api.traducao = await registrarTraducaoReady(); Hooks.callAll("rotrTraducaoMudou"); });

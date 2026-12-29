@@ -122,6 +122,6 @@ function ligarBuscaListas() {
   }; P._matchSearchEntries._rotr = true;
 }
 export function redesenharTudo() {
-  zerarNavegador();
+  zerarNavegador(); Hooks.callAll("rotrTraducaoMudou");
   for (const a of Object.values(ui.windows ?? {})) if (a.actor || a.item || a.document) a.render(false); for (const a of foundry.applications.instances.values()) if (a.document && a.rendered) a.render(); ui.chat?.render?.({ force: true });
 }
