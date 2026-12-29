@@ -38,5 +38,5 @@ const DIZ = { critico: "crítica também, multiplicada como o golpe", 2: "em dob
 export function marcarJuntos(m, el) {
   const x = m.flags?.[MODULO]?.juntos; if (!x || m.isContentVisible === false) return; const p = document.createElement("p"); p.className = "rotr-fator";
   p.innerHTML = `<b>Golpe e magia juntos.</b> <span>${foundry.utils.escapeHTML(x.magia)}</span> entra ${DIZ[x.parte]}. Aplique com o botão Dano.`; const c = el.querySelector(".message-content") ?? el; c.prepend(p);
-  for (const b of c.querySelectorAll("[data-action=applyDamage]:is([data-multiplier='2'], [data-multiplier='3'])")) b.hidden = true;
+  el.classList.add("rotr-so-dano");
 }

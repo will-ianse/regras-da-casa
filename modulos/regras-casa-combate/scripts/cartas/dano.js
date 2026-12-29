@@ -35,13 +35,13 @@ const NOME = { 1: "Dano normal", 3: "Dano triplo" };
 export function marcar(m, el) {
   const x = m.flags?.[MODULO]?.fator; if (!x || m.isContentVisible === false) return; const p = document.createElement("p"); p.className = "rotr-fator";
   p.innerHTML = `<b>${NOME[x.f]}</b>${x.titulo ? ` pela carta <span>${foundry.utils.escapeHTML(x.titulo)}</span>` : ""}. ${x.aviso === "imune" ? "O alvo é imune a crítico: aplique com Dano, sem multiplicar." : x.aviso === "mao" ? "Não consegui refazer esta rolagem: acerte o valor à mão." : "Já está no total: aplique com o botão Dano."}`;
-  const c = el.querySelector(".message-content") ?? el; c.prepend(p); if (x.aviso !== "mao") for (const b of c.querySelectorAll("[data-action=applyDamage]:is([data-multiplier='2'], [data-multiplier='3'])")) b.hidden = true;
+  const c = el.querySelector(".message-content") ?? el; c.prepend(p); if (x.aviso !== "mao") el.classList.add("rotr-so-dano"); // o CSS esconde Dobro e Triplo, também os do Assistente de Alvo do Toolbelt
 }
 /** Botão Triplo do PF2e num crítico já dobrado: passa a rolagem para o triplo certo e aplica. */
 export function ligarTriplo() {
   document.addEventListener("click", async (e) => {
-    const b = e.target.closest?.("[data-action=applyDamage][data-multiplier='3']"), id = b?.closest("[data-message-id]")?.dataset.messageId, m = id && game.messages.get(id); if (!m || !game.user.isGM || !ehDano(m) || !jaDobrado(m) || m.flags?.[MODULO]?.fator) return;
-    e.preventDefault(); e.stopImmediatePropagation(); const onde = b.closest("#chat, .chat-log, #chat-popout, #chat-notifications") ?? document;
-    if (!await porFator(m, 3)) return; await new Promise(r => setTimeout(r, 250)); [...onde.querySelectorAll(`[data-message-id="${id}"] [data-action=applyDamage][data-multiplier='1']`)].at(-1)?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: e.shiftKey }));
+    const b = e.target.closest?.("[data-action$=applyDamage][data-multiplier='3']"), id = b?.closest("[data-message-id]")?.dataset.messageId, m = id && game.messages.get(id); if (!m || !game.user.isGM || !ehDano(m) || !jaDobrado(m) || m.flags?.[MODULO]?.fator) return;
+    e.preventDefault(); e.stopImmediatePropagation(); const acao = b.dataset.action, seletor = (n) => `[data-message-id="${id}"] [data-action="${acao}"][data-multiplier='${n}']`, onde = b.closest("#chat, .chat-log, #chat-popout, #chat-notifications") ?? document, qual = [...onde.querySelectorAll(seletor(3))].indexOf(b); // no Toolbelt há um por alvo
+    if (!await porFator(m, 3)) return; await new Promise(r => setTimeout(r, 600)); [...onde.querySelectorAll(seletor(1))].at(qual)?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, shiftKey: e.shiftKey }));
   }, true);
 }
