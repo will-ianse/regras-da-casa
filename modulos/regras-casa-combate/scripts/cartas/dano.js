@@ -21,9 +21,9 @@ function refazer(roll, fator, dobrado, extras = []) {
   if (!trocou) return null; return roll.constructor.fromTerms([roll.terms[0].constructor.fromRolls(inst)], foundry.utils.deepClone(roll.options));
 }
 /** Dados 3D na tela para os que entraram depois da rolagem. */
-async function mostrarDados(extras) {
+async function mostrarDados(extras, todos) {
   if (!extras.length || !game.dice3d?.showForRoll) return; const por = Map.groupBy ? Map.groupBy(extras, x => x[0]) : extras.reduce((m, x) => m.set(x[0], [...(m.get(x[0]) ?? []), x]), new Map());
-  for (const [f, l] of por) { const r = await new Roll(`${l.length}d${f}`).evaluate(); r.dice[0].results.forEach((x, i) => { x.result = l[i][1]; }); game.dice3d.showForRoll(r, game.user, true); }
+  for (const [f, l] of por) { const r = await new Roll(`${l.length}d${f}`).evaluate(); r.dice[0].results.forEach((x, i) => { x.result = l[i][1]; }); game.dice3d.showForRoll(r, game.user, todos); }
 }
 const imune = (m) => !!m.target?.actor?.system?.attributes?.immunities?.some?.(i => i.type === "critical-hits");
 function montar(m, orig, antes, fator, dobrado, titulo) {
@@ -41,7 +41,7 @@ export async function porFator(m, fator, titulo = "") {
   const volta = antigo ? { rolls: antigo.antes.rolls, content: antigo.antes.content } : null, D = m.rolls[0].constructor;
   if (fator === 2) { await m.update({ ...volta, [`flags.${MODULO}.fator`]: foundry.data.operators.ForcedDeletion.create() }); return true; }
   const antes = volta ?? { rolls: [...m._source.rolls], content: m._source.content }, x = montar(m, D.fromJSON(antes.rolls[0]), antes, fator, dobrado, titulo);
-  await m.update({ rolls: x.rolls, content: x.content, [`flags.${MODULO}.fator`]: foundry.data.operators.ForcedReplacement.create(x.fator) }); mostrarDados(x.extras).catch(() => {});
+  await m.update({ rolls: x.rolls, content: x.content, [`flags.${MODULO}.fator`]: foundry.data.operators.ForcedReplacement.create(x.fator) }); mostrarDados(x.extras, !m.whisper.length && !m.blind).catch(() => {});
   const l = game.messages.contents, i = l.indexOf(m), orgm = m.flags?.pf2e?.origin?.uuid; // já aplicado com o valor antigo?
   if (l.slice(i + 1).some(x => ctx(x).type === "damage-taken" && x.flags.pf2e.origin?.uuid === orgm && !x.flags.pf2e.appliedDamage?.isReverted)) ui.notifications.warn("Este dano já tinha sido aplicado com o valor antigo. Desfaça no cartão do dano recebido e aplique de novo.");
   return true;
