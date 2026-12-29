@@ -45,29 +45,42 @@ async function conjurou(m) {
 }
 
 // ---- fazer ------------------------------------------------------------------------------------
+/** Uma mensagem só: a rolagem do ataque leva a magia junto (flag "magus"); os botões certos saem no desenho dela, conforme o resultado. */
 async function golpear(a, { golpe, magia, vez }) {
   const alvo = game.user.targets.size === 1 ? game.user.targets.first() : null; if (!alvo?.actor) return ui.notifications.warn("Marque um alvo só (tecla T) antes do golpe.");
-  const item = acao(a, "spellstrike"), v = golpe.variants[vez] ?? golpe.variants[0], s = ler(magia.magia), antes = await item.toMessage();
-  const r = await v.roll({ target: alvo }); if (!r) { await antes?.delete?.(); return; } // cancelou a rolagem
-  const grau = r.degreeOfSuccess ?? r.options?.degreeOfSuccess ?? null, fim = desfecho(grau, s);
-  await magia.entrada.cast(magia.magia, { rank: magia.rank, ...(magia.vaga !== undefined ? { slotId: magia.vaga } : {}) });
+  const item = acao(a, "spellstrike"), v = golpe.variants[vez] ?? golpe.variants[0], s = magia.magia, l = ler(s), variam = Object.keys(s.system.damage ?? {}).length ? variantes(s, golpe.item.isMelee).map(x => x ? { id: x._id, nome: x.name ?? "" } : { id: "", nome: "" }) : [];
+  const dados = { ator: a.uuid, golpe: golpe.slug, arma: golpe.item.id, nomeGolpe: golpe.label, vez, acao: item.name, magia: s.uuid, nomeMagia: s.name, castRank: s.computeCastRank?.(magia.rank) ?? magia.rank, alvo: alvo.document.uuid, nomeAlvo: alvo.name, cd: magia.entrada.statistic?.dc?.value ?? null, ataque: !!l.ataque, salva: l.ataque ? null : l.salva, basico: !!s.system.defense?.save?.basic, area: !!s.area, variam };
+  const marca = Hooks.on("preCreateChatMessage", (m) => { const p = m.flags?.pf2e; if (p?.context?.type !== "attack-roll" || p.origin?.uuid !== golpe.item.uuid) return; Hooks.off("preCreateChatMessage", marca); m.updateSource({ [`flags.${MODULO}.magus`]: dados }); });
+  let r; try { r = await v.roll({ target: alvo }); } finally { Hooks.off("preCreateChatMessage", marca); } if (!r) return; // cancelou a rolagem
+  await magia.entrada.cast(s, { rank: magia.rank, message: false, ...(magia.vaga !== undefined ? { slotId: magia.vaga } : {}) }); ultima.set(a.uuid, { tipos: tiposDe(s), turno: agora(), t: Date.now() });
   if (!gasto(a)) await a.createEmbeddedDocuments("Item", [{ type: "effect", name: `${item.name} gasto`, img: item.img, system: { slug: "spellstrike-gasto", description: { value: "<p>Para usar de novo: 1 ação para recarregar, ou conjurar uma magia de confluência (conflux) de 1 ação ou mais.</p>" }, duration: { value: -1, unit: "unlimited", expiry: null, sustained: false }, tokenIcon: { show: true } }, flags: { [MODULO]: { [GASTO]: true } } }]);
-  const castRank = magia.magia.computeCastRank?.(magia.rank) ?? magia.rank, cd = magia.entrada.statistic?.dc?.value ?? null, basico = !!magia.magia.system.defense?.save?.basic;
-  const dados = { ator: a.uuid, golpe: golpe.slug, arma: golpe.item.id, vez, magia: magia.magia.uuid, castRank, alvo: alvo.document.uuid, cd, salva: s.ataque ? null : s.salva, basico, grau };
-  const temDano = Object.keys(magia.magia.system.damage ?? {}).length > 0, b = [];
-  const vs = fim.magia && temDano ? variantes(magia.magia, golpe.item.isMelee) : [], juntos = fim.golpe && vs.length > 0 && (s.ataque || basico);
-  if (fim.golpe && !juntos) b.push(`<button type="button" data-magus="golpe"><i class="fa-solid fa-sword"></i> Dano do golpe${grau === 3 ? " (crítico)" : ""}</button>`);
-  if (fim.salvamento) b.push(`<button type="button" data-magus="salva"><i class="fa-solid fa-shield-halved"></i> ${SALVA[s.salva] ?? h(s.salva)} do alvo${cd ? `, CD ${cd}` : ""}</button>`);
-  for (const v of vs) b.push(`<button type="button" data-magus="${juntos ? "juntos" : "magia"}" data-cast-rank="${castRank}"${v ? ` data-variante="${v._id}"` : ""}><i class="fa-solid fa-wand-sparkles"></i> ${juntos ? `Dano do golpe e da magia${grau === 3 ? s.ataque ? " (crítico)" : " (golpe crítico)" : ""}` : "Dano da magia"}${v?.name ? `: <span>${h(v.name)}</span>` : ""}</button>`);
-  const notas = [fim.texto, juntos && fim.salvamento ? "Role primeiro o salvamento: a parte da magia entra no dano conforme o resultado." : fim.salvamento && basico && temDano ? "Salvamento básico: aplique o dano conforme o resultado." : "", magia.magia.area && fim.magia ? "A área não vale aqui: a magia afeta só este alvo." : ""].filter(Boolean);
-  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: a }), content: `<div class="rotr-magus-cartao"><h4><span>${h(item.name)}</span>: <span>${h(golpe.label)}</span> e <span>${h(magia.magia.name)}</span></h4><p><b>${GRAUS[grau] ?? "Resultado com o Mestre"}</b> em ${h(alvo.name)}.</p>${notas.map(n => `<p>${n}</p>`).join("")}${b.join("")}</div>`, flags: { [MODULO]: { magus: dados } } });
+}
+/** Grau do golpe agora: muda com ponto heroico e com a Ajuda. */
+const grauDe = (m) => { const g = ["criticalFailure", "failure", "success", "criticalSuccess"].indexOf(m.flags?.pf2e?.context?.outcome); return g < 0 ? null : g; };
+function desenhar(m, el) {
+  const d = m.getFlag(MODULO, "magus"); if (!d || m.isContentVisible === false) return; const onde = el.querySelector(".message-content"); if (!onde) return;
+  onde.querySelectorAll("[data-action=strike-damage], [data-action=strike-critical]").forEach(b => { b.style.display = "none"; }); // os do golpe sozinho confundem: aqui só entra o que vale
+  const grau = grauDe(m), fim = desfecho(grau, { ataque: d.ataque, salva: d.salva }), vs = fim.magia ? d.variam ?? [] : [], juntos = fim.golpe && vs.length > 0 && (d.ataque || d.basico), b = [], bt = (q, icone, t, x = "") => b.push(`<button type="button" data-magus="${q}"${x}><i class="fa-solid ${icone}"></i> ${t}</button>`);
+  if (fim.salvamento) bt("salva", "fa-shield-halved", `${SALVA[d.salva] ?? h(d.salva)} do alvo${d.cd ? `, CD ${d.cd}` : ""}`);
+  if (fim.golpe && !juntos) bt("golpe", "fa-sword", `Dano do golpe${grau === 3 ? " (crítico)" : ""}`);
+  for (const v of vs) bt(juntos ? "juntos" : "magia", "fa-wand-sparkles", `${juntos ? `Dano do golpe e da magia${grau === 3 ? d.ataque ? " (crítico)" : " (golpe crítico)" : ""}` : "Dano da magia"}${v.nome && vs.length > 1 ? `: <span>${h(v.nome)}</span>` : ""}`, ` data-cast-rank="${d.castRank}"${v.id ? ` data-variante="${v.id}"` : ""}`);
+  const notas = [fim.texto || "Sem resultado à vista: o Mestre diz se acertou.", juntos && fim.salvamento ? "Role primeiro o salvamento." : "", d.area && fim.magia ? "A área não vale: a magia afeta só este alvo." : ""].filter(Boolean).join(" ");
+  const c = document.createElement("section"); c.className = "rotr-magus-cartao"; c.innerHTML = `<p><b>${h(d.acao)}</b> com <a class="content-link" draggable="true" data-link data-uuid="${h(d.magia)}" data-type="Item"><i class="fa-solid fa-wand-sparkles"></i><span>${h(d.nomeMagia)}</span></a></p><p>${notas}</p>${b.join("")}`; onde.append(c);
+  for (const x of c.querySelectorAll("[data-magus]")) x.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); noCartao(e, m, { ...d, grau }).catch(err => console.error("rotr | magus", err)); });
+}
+/** Ponto heroico: o PF2e apaga a mensagem e cria outra; a magia vai junto. */
+const apagadas = new Map();
+function ligarNovaRolagem() {
+  Hooks.on("deleteChatMessage", (m) => { const d = m.flags?.[MODULO]?.magus; if (d) apagadas.set(m.flags.pf2e?.origin?.uuid, { d, t: Date.now() }); });
+  Hooks.on("preCreateChatMessage", (m) => { const p = m.flags?.pf2e; if (p?.context?.type !== "attack-roll" || !p.context.isReroll || m.flags?.[MODULO]?.magus) return; const g = apagadas.get(p.origin?.uuid); if (g && Date.now() - g.t < 10000) m.updateSource({ [`flags.${MODULO}.magus`]: g.d }); });
 }
 async function recarregar(a) {
   const e = gasto(a); if (!e) return; await e.delete();
   await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: a }), content: `<p><strong>Recarregar ${h(acao(a, "spellstrike").name)}</strong> <span class="action-glyph">1</span></p>` });
 }
 async function entrarCascata(a, tipo) {
-  const item = acao(a, "arcane-cascade"); await item.toMessage(); await cascata(a)?.delete(); const ef = (await fromUuid(CASCATA)).toObject(); ef._stats = { ...ef._stats, compendiumSource: CASCATA };
+  const item = acao(a, "arcane-cascade"); // mensagem nossa, sem o cartão da ação: com ele, o PF2e Automations põe a postura de novo e pergunta o dano outra vez
+  await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: a }), content: `<p><strong>${h(item.name)}</strong> <span class="action-glyph">1</span> +dano de ${h(tipoDano(tipo).toLowerCase())}</p>` }); await a.deleteEmbeddedDocuments("Item", a.itemTypes.effect.filter(e => e.slug === "stance-arcane-cascade").map(e => e.id)); const ef = (await fromUuid(CASCATA)).toObject(); ef._stats = { ...ef._stats, compendiumSource: CASCATA };
   const c = ef.system.rules.find(r => r.key === "ChoiceSet"); if (c) c.selection = tipo; await a.createEmbeddedDocuments("Item", [ef]);
 }
 /** Botões do cartão. */
@@ -102,7 +115,7 @@ class Magus extends ApplicationV2 {
         <label>Ataques que você já fez neste turno<select name="vez">${["Nenhum", "Um", "Dois ou mais"].map((t, i) => o(i, t, i === vez)).join("")}</select></label>
         <button type="button" class="rm-forte" data-faz="golpear"><i class="fa-solid fa-wand-magic-sparkles"></i> ${alvo ? `Golpear ${h(alvo.name)}` : "Marque um alvo e golpeie"}</button><p class="rm-nota">Gasta a magia mesmo se errar e conta como dois ataques.</p>`}</section>
       ${cf.length ? `<section><h3>Magias de confluência</h3><div class="rm-l">${cf.map((x, i) => `<button type="button" data-faz="confluir" data-i="${i}">${h(x.magia.name)} <span class="action-glyph">${h(parseInt(x.magia.system.time.value))}</span></button>`).join("")}</div></section>` : ""}
-      ${arc ? `<section><h3>${h(arc.name)} <span class="action-glyph">1</span></h3><label>Dano a mais<select name="tipo">${tipos.map(t => o(t, tipoDano(t), tipos.length > 1 && t === tipos[1])).join("")}</select></label><div class="rm-l"><button type="button" data-faz="cascata">${nela ? "Entrar de novo" : "Entrar na postura"}</button>${nela ? `<button type="button" data-faz="sair">Sair da postura</button>` : ""}</div><p class="rm-nota">${nela ? "Você está na postura. " : ""}Os tipos vêm da magia que você conjurou neste turno.</p></section>` : ""}</div>`;
+      ${arc ? `<section><h3>${h(arc.name)} <span class="action-glyph">1</span></h3><label>Tipo do dano a mais (+1)<select name="tipo">${tipos.map(t => o(t, tipoDano(t), tipos.length > 1 && t === tipos[1])).join("")}</select></label><div class="rm-l"><button type="button" data-faz="cascata">${nela ? "Entrar de novo" : "Entrar na postura"}</button>${nela ? `<button type="button" data-faz="sair">Sair da postura</button>` : ""}</div><p class="rm-nota">${nela ? "Você está na postura. " : ""}Força vale sempre; os outros são os da magia que você conjurou neste turno.</p></section>` : ""}</div>`;
   }
   _replaceHTML(r, c) { c.innerHTML = r; }
   _onFirstRender(c, o) {
@@ -125,7 +138,7 @@ const reabrir = foundry.utils.debounce(() => { for (const j of abertas.values())
 export function registrarMagus() {
   Hooks.on("getActorSheetHeaderButtons", (f, botoes) => { if (ehMagus(f.actor) && f.actor.isOwner) botoes.unshift({ label: "Magus", class: "rotr-magus-abrir", icon: "fa-solid fa-wand-magic-sparkles", onclick: () => abrirMagus(f.actor) }); });
   Hooks.on("createChatMessage", (m) => { conjurou(m).catch(e => console.error("rotr | magus", e)); });
-  Hooks.on("renderChatMessageHTML", (m, el) => { marcarJuntos(m, el); const d = m.getFlag(MODULO, "magus"); if (d) for (const b of el.querySelectorAll("[data-magus]")) b.addEventListener("click", (e) => noCartao(e, m, d).catch(x => console.error("rotr | magus", x))); });
+  Hooks.on("renderChatMessageHTML", (m, el) => { marcarJuntos(m, el); desenhar(m, el); }); ligarNovaRolagem();
   for (const n of ["targetToken", "updateActor", "createItem", "updateItem", "deleteItem", "updateCombat"]) Hooks.on(n, () => { if (abertas.size) reabrir(); });
   // fora da luta sempre há tempo para recarregar
   Hooks.on("deleteCombat", (c) => { if (game.users.activeGM?.isSelf) for (const x of c.combatants) if (ehMagus(x.actor)) gasto(x.actor)?.delete(); });

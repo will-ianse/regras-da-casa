@@ -51,6 +51,7 @@ export function lerMensagem(m, item) {
   const refeito = !!c.isReroll, heroi = op.includes("check:reroll:hero-points"), r = (e) => ({ k: "acao", refeito, heroi, e: { ...base, ...e } });
   if (tipo === "attack-roll" || tipo === "spell-attack-roll") {
     if (item?.type === "spell" || c.action === "cast-a-spell") return { k: "ataque-magia", refeito, heroi, item: uuid };
+    if (m.spellstrike) return r({ cat: "golpe", slug: "spellstrike", nome: m.spellstrike, tipo: "acao", custo: 2, ataque: item?.agil || op.includes("item:trait:agile") ? "agil" : "normal", vezes: 2 }); // golpe e magia numa mensagem só
     const g = tipoDoItem(item?.type === "action" ? item : null) ?? { tipo: "acao", custo: 1 }; return r({ cat: "golpe", slug: c.action || "strike", nome: item?.nome ?? limpo(c.title) ?? "Golpe", ...g, ataque: item?.agil || op.includes("item:trait:agile") ? "agil" : "normal" });
   }
   if (tipo === "skill-check" || tipo === "perception-check") {

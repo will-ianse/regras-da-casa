@@ -17,3 +17,8 @@ test("desfecho pelo grau do golpe", () => {
   assert.equal(desfecho(3, { ataque: true }).dobro, true); assert.equal(desfecho(1, { ataque: true }).magia, false); assert.deepEqual([0, 1, 2, 3].map(g => desfecho(g, { salva: "reflex" }).salvamento), [false, true, true, true]); assert.equal(desfecho(1, { salva: "will" }).golpe, false); assert.equal(desfecho(3, { salva: "will" }).dobro, undefined);
   assert.deepEqual(tiposDaCascata(["fire", "healing", "force"], ["fire", "force"]), ["force", "fire"]);
 });
+import { lerMensagem, penalidade } from "../../modulos/regras-casa-combate/scripts/acoes/regras.js";
+test("Spellstrike numa mensagem só: 2 ações e dois ataques", () => {
+  const x = lerMensagem({ flavor: "", content: "", pf2e: { context: { type: "attack-roll", options: [] } }, spellstrike: "Spellstrike" }, { type: "weapon", uuid: "a" });
+  assert.equal(x.e.custo, 2); assert.equal(x.e.vezes, 2); assert.equal(penalidade([x.e]).normal, -10);
+});

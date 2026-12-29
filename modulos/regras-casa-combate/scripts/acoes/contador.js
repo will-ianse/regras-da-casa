@@ -65,7 +65,7 @@ function reacaoDeGolpe(c, e) {
 }
 const apagadas = new Map(); // combatente → { e, onde, t }: a nova rolagem apaga a mensagem antes de criar a outra
 async function aoCriar(m) {
-  if (!mestre() || !valendo() || !lutas().length) return; if (faltaOriginal(m.item)) await buscarOriginais([m.item]); const item = resumo(m), lido = lerMensagem({ flavor: m.flavor, content: m.content, pf2e: m.flags?.pf2e, tracos: (m.flags?.pf2e?.context?.traits ?? []).map(t => t?.name ?? t), semAcao: !!m.flags?.[MODULO]?.semAcao }, item); if (!lido) return;
+  if (!mestre() || !valendo() || !lutas().length) return; if (faltaOriginal(m.item)) await buscarOriginais([m.item]); const item = resumo(m), lido = lerMensagem({ flavor: m.flavor, content: m.content, pf2e: m.flags?.pf2e, tracos: (m.flags?.pf2e?.context?.traits ?? []).map(t => t?.name ?? t), semAcao: !!m.flags?.[MODULO]?.semAcao, spellstrike: m.flags?.[MODULO]?.magus?.acao ?? null }, item); if (!lido) return;
   if (lido.k === "aplicado") { // o dano aplicado fica ligado ao último golpe ou magia com esse item
     const cs = lutas().flatMap(c => [...c.combatants]), achou = cs.map(c => ({ c, e: estado(c).log.findLast(e => e.item && e.item === lido.item) })).filter(x => x.e).sort((a, b) => b.e.t - a.e.t)[0]; if (!achou) return;
     return mudar(achou.c, (s) => { const e = s.log.find(x => x.id === achou.e.id); if (!e) return; (e.danos ??= []).push(m.id); return s; });

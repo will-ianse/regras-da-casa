@@ -50,3 +50,4 @@
 .rotr-magus .action-glyph, .rotr-magus-cartao .action-glyph { font-family: "Pathfinder2eActions", sans-serif; font-weight: 400; } .rotr-magus-cartao { display: flex; flex-direction: column; gap: 4px; } .rotr-magus-cartao :is(h4, p) { margin: 0; }
 
 .rotr-so-dano [data-action$=applyDamage]:is([data-multiplier="2"], [data-multiplier="3"]) { display: none !important; }
+.rotr-magus-cartao { margin-top: 6px; padding-top: 6px; border-top: 1px solid #8a6a2c66; } .rotr-magus-cartao button { width: 100%; }
