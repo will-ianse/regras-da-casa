@@ -74,5 +74,6 @@ export const PERICIAS = {
   thievery: { atributo: "Destreza", oque: "Mãos leves: bolsos, fechaduras e armadilhas.", quando: ["Abrir um baú trancado.", "Desarmar uma armadilha.", "Tirar a chave do cinto do carcereiro."], sem: ["palm", "steal"], com: ["disable", "lock"] },
   lore: { atributo: "Inteligência", oque: "Um conhecimento bem específico: uma cidade, um ofício, um tipo de criatura. É estreito, mas dentro do assunto vale mais que as outras perícias.", quando: ["Lembrar de algo sobre o assunto do Saber.", "Trabalhar no ofício nos dias livres."], assuntos: "só o tema do próprio Saber", criaturas: [], nota: "Quando o Saber combina com o assunto, o Mestre costuma baixar a CD.", sem: ["recall"], com: ["earn"] },
 };
+export const TRACOS = { aberration: "Aberração", animal: "Animal", astral: "Astral", beast: "Fera", celestial: "Celestial", construct: "Constructo", dragon: "Dragão", dream: "Sonho", elemental: "Elemental", ethereal: "Etéreo", fey: "Fada", fiend: "Ínfero", fungus: "Fungo", humanoid: "Humanoide", monitor: "Monitor", ooze: "Limo", plant: "Planta", shade: "Sombra", spirit: "Espírito", time: "Tempo", undead: "Morto-vivo" };
 /** Texto curto para quando o mouse passa por cima. */
 export const resumo = (k) => { const p = PERICIAS[k]; return p ? `${p.oque} (${p.atributo})` : ""; };

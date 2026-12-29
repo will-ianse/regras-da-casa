@@ -1,10 +1,9 @@
 // Guia das perícias — passar o mouse no nome mostra o resumo; clicar abre a janela com tudo o que a perícia faz.
-import { ACOES, PERICIAS, resumo } from "./guia-textos.js";
+import { ACOES, PERICIAS, TRACOS, resumo } from "./guia-textos.js";
 const { ApplicationV2 } = foundry.applications.api, h = (t) => foundry.utils.escapeHTML(String(t ?? ""));
 const GRAUS = ["Não treinado", "Treinado", "Especialista", "Mestre", "Lendário"], uuid = (k) => `Compendium.pf2e.actionspf2e.Item.${ACOES[k][0]}`;
 const CUSTO = { 1: ["1", "1 ação"], 2: ["2", "2 ações"], E: ["", "Exploração"], D: ["", "Tempo livre"], "": ["", ""] };
 const nomeDe = (k) => k === "lore" ? "Saber" : game.i18n.localize(CONFIG.PF2E.skills[k]?.label ?? k), lista = () => Object.keys(PERICIAS).filter(k => k === "lore" || CONFIG.PF2E.skills[k]).sort((a, b) => (a === "lore") - (b === "lore") || nomeDe(a).localeCompare(nomeDe(b)));
-const traco = (t) => game.i18n.localize(CONFIG.PF2E.creatureTraits[t] ?? t);
 
 class Guia extends ApplicationV2 {
   static DEFAULT_OPTIONS = { id: "rotr-guia-pericias", classes: ["rotr-guia-pericias"], window: { title: "Guia das perícias", icon: "fa-solid fa-book-open", resizable: true }, position: { width: 720, height: 620 } };
@@ -16,7 +15,7 @@ class Guia extends ApplicationV2 {
     return `<nav aria-label="Perícias">${lista().map(x => { const s = a?.skills?.[x]; return `<button type="button" data-ir="${x}" class="${x === k ? "on" : ""}" aria-pressed="${x === k}"><span>${h(nomeDe(x))}</span>${s ? `<b>${s.mod >= 0 ? "+" : ""}${s.mod}</b>` : ""}</button>`; }).join("")}</nav>
       <article><header><h2>${h(e && k === "lore" ? e.label : nomeDe(k))}</h2><p>${p.atributo}${e ? ` · ${h(a.name)}: <b>${GRAUS[e.rank] ?? ""}</b>, ${e.mod >= 0 ? "+" : ""}${e.mod}` : ""}</p></header>
       <p class="gp-oque">${h(p.oque)}</p><h3>Quando usar</h3><ul class="gp-quando">${p.quando.map(t => `<li>${h(t)}</li>`).join("")}</ul>
-      ${p.assuntos ? `<h3>O que dá para lembrar</h3><p>Assuntos: ${h(p.assuntos)}.</p>${p.criaturas.length ? `<p>Criaturas: ${p.criaturas.map(t => `<span class="gp-traco">${h(traco(t))}</span>`).join(" ")}</p>` : ""}` : ""}
+      ${p.assuntos ? `<h3>O que dá para lembrar</h3><p>Assuntos: ${h(p.assuntos)}.</p>${p.criaturas.length ? `<p>Criaturas: ${p.criaturas.map(t => `<span class="gp-traco">${h(TRACOS[t] ?? t)}</span>`).join(" ")}</p>` : ""}` : ""}
       ${bloco("O que qualquer um pode fazer", p.sem)}${bloco("Só quem é treinado", p.com, true)}${p.nota ? `<p class="gp-nota">${h(p.nota)}</p>` : ""}<p class="gp-nota">São os usos mais comuns. Tem outra ideia? Proponha ao Mestre.</p></article>`;
   }
   _replaceHTML(r, c) { c.innerHTML = r; }

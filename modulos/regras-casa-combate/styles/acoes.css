@@ -53,8 +53,8 @@
 .rotr-magus-cartao { margin-top: 6px; padding-top: 6px; border-top: 1px solid #8a6a2c66; } .rotr-magus-cartao button { width: 100%; }
 
 /* Guia das perícias */
-.rotr-guia-nome { cursor: pointer; } .rotr-guia-abre { margin-left: 6px; font-size: 11px; opacity: .55; } .rotr-guia-nome:hover .rotr-guia-abre, .rotr-guia-abre:hover, .rotr-guia-abre:focus-visible { opacity: 1; }
-.rotr-guia-pericias .window-content { display: flex; gap: 0; padding: 0; overflow: hidden; background: #f6eed9; color: #2b1f14; }
+.rotr-guia-nome { cursor: pointer; white-space: nowrap; } .rotr-guia-abre { margin-left: 4px; font-size: 10px; opacity: .55; } .rotr-guia-nome:hover .rotr-guia-abre, .rotr-guia-abre:hover, .rotr-guia-abre:focus-visible { opacity: 1; }
+.rotr-guia-pericias .window-content { display: flex; flex-direction: row; gap: 0; padding: 0; overflow: hidden; background: #f6eed9; color: #2b1f14; }
 .rotr-guia-pericias nav { flex: 0 0 180px; overflow-y: auto; padding: 8px; background: #2f3a4a; display: flex; flex-direction: column; gap: 2px; }
 .rotr-guia-pericias nav button { flex: none; display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 30px; margin: 0; padding: 2px 8px; border: 0; border-radius: 4px; background: transparent; color: #f3ead7; font-size: 14px; text-align: left; } .rotr-guia-pericias nav button:hover { background: #ffffff1f; } .rotr-guia-pericias nav button.on { background: #f6eed9; color: #2b1f14; font-weight: 700; }
 .rotr-guia-pericias article { flex: 1; min-width: 0; overflow-y: auto; padding: 14px 18px; font-size: 14px; line-height: 1.45; } .rotr-guia-pericias :is(h2, h3) { margin: 0; border: 0; color: #5c1f1a; } .rotr-guia-pericias h2 { font-size: 24px; } .rotr-guia-pericias h3 { margin-top: 14px; font-size: 16px; } .rotr-guia-pericias h3 small { color: #7a4b00; font-weight: 400; }
