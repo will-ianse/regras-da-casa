@@ -95,10 +95,15 @@ export function fatorDaCarta(mult, cond, ctx, escolhido = null) {
   const v = cond.distancia ? ctx.distancia ?? null : cond.tracos ? ctx.tracos && cond.tracos.some(x => ctx.tracos.includes(x)) : ctx.tipos?.length ? cond.tipos.some(x => ctx.tipos.includes(x)) : null;
   return v == null ? { fator: 2, sabe: false } : { fator: v ? 3 : 2, sabe: true, cumpre: v };
 }
-/** Troca o "2 ×" do crítico por outro fator num termo da rolagem do PF2e (dado em JSON). O que o crítico não dobra (Deadly, estilhaço) fica como está. */
-export function trocarFator(termo, fator) {
+/** Troca o "2 ×" do crítico por outro fator num termo da rolagem do PF2e (dado em JSON). O que o crítico não dobra (Deadly, estilhaço) fica como está.
+ *  Na regra de dobrar os dados, os dados vêm marcados como "doubled": ×1 fica com a primeira metade, ×3 rola mais uma parte com rolar(faces). */
+export function trocarFator(termo, fator, rolar = (f) => 1 + Math.floor(Math.random() * f)) {
   let n = 0; const anda = (t) => {
     if (!t || typeof t !== "object") return t; if (Array.isArray(t)) return t.map(anda); const o = { ...t };
+    if (o.faces && Array.isArray(o.results) && /\bdoubled\b/.test(o.options?.flavor ?? "")) {
+      n++; const k = Math.ceil(o.results.length / 2), mais = fator === 3 ? Array.from({ length: k }, () => ({ result: rolar(Number(o.faces)), active: true })) : [];
+      o.results = fator === 1 ? o.results.slice(0, k) : [...o.results, ...mais]; o.number = o.results.length; if (fator === 1) { o.options = { ...o.options }; delete o.options.flavor; } return o;
+    }
     if (o.operator === "*" && o.operands?.[0]?.number === 2) { n++; o.operands = [{ ...o.operands[0], number: fator }, o.operands[1]]; o.options = { ...(o.options ?? {}) }; if (fator > 1) o.options.crit = fator; else delete o.options.crit; return o; }
     if (o.operands) o.operands = o.operands.map(anda); if (o.term) o.term = anda(o.term); return o;
   }; return { termo: anda(termo), trocou: n > 0 };

@@ -41,3 +41,9 @@ test("o que vem depois de Crit Effect concorre com a especialização da arma", 
   assert.equal(r.opcional, true); assert.equal(r.mult, 3); assert.deepEqual(r.acoes.map(a => !!a.esp), [false, true]);
   assert.equal(R.ler(`Normal damage. The target is ${C("a", "Prone")}.`, "H").acoes[0].esp, undefined);
 });
+test("regra de dobrar os dados: metade no normal, mais uma parte no triplo", () => {
+  const t = { operator: "+", operands: [{ operator: "+", operands: [{ faces: 8, number: 4, results: [1, 2, 3, 4].map(x => ({ result: x })), options: { flavor: "doubled" } }, { operator: "*", operands: [{ number: 2 }, { number: 4 }] }] }, { faces: 10, number: 1, results: [{ result: 9 }], options: {} }] };
+  const a = trocarFator(t, 3, () => 5).termo.operands, b = trocarFator(t, 1).termo.operands;
+  assert.deepEqual(a[0].operands[0].results.map(x => x.result), [1, 2, 3, 4, 5, 5]); assert.equal(a[0].operands[0].number, 6); assert.equal(a[0].operands[1].operands[0].number, 3); assert.equal(a[1].number, 1);
+  assert.deepEqual(b[0].operands[0].results.map(x => x.result), [1, 2]); assert.equal(b[0].operands[0].options.flavor, undefined); assert.equal(b[0].operands[1].operands[0].number, 1); assert.equal(t.operands[0].operands[0].number, 4);
+});

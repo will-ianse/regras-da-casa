@@ -9,13 +9,13 @@ export const ehDano = (m) => ctx(m).type === "damage-roll" && !!m.rolls?.[0]?.in
 /** O ataque de onde veio este dano: o último da mesma arma (ou magia), da mesma ficha. */
 export const ataqueDe = (d) => { const l = game.messages.contents, i = l.indexOf(d); for (let k = (i < 0 ? l.length : i) - 1; k >= 0; k--) if (ATAQUES.has(ctx(l[k]).type) && mesmo(l[k], d)) return l[k]; return null; };
 export const danosDe = (id) => { const l = game.messages.contents, i = l.findIndex(m => m.id === id); return i < 0 ? [] : l.slice(i + 1).filter(d => ehDano(d) && ataqueDe(d)?.id === id); };
-const jaDobrado = (m) => ctx(m).outcome === "criticalSuccess" && /(^|[^\d.])2 \* /.test(m.rolls?.[0]?.formula ?? "");
+const jaDobrado = (m) => ctx(m).outcome === "criticalSuccess" && (/(^|[^\d.])2 \* /.test(m.rolls?.[0]?.formula ?? "") || !!m.rolls?.[0]?.dice?.some(d => /\bdoubled\b/.test(d.flavor ?? ""))); // "2 ×" ou, na regra de dobrar os dados, os dados marcados
 export const eraDobrado = (m) => { const a = m.flags?.[MODULO]?.fator?.antes; return a ? !!m.flags[MODULO].fator.dobrado : jaDobrado(m); };
 
-/** Rolagem nova com os mesmos dados e outro fator. null quando não dá (regra de dobrar os dados, dano fixo). */
+/** Rolagem nova com os mesmos dados e outro fator. null quando não dá. */
 function refazer(roll, fator, dobrado) {
   if (!dobrado) return fator === 3 ? roll.alter(3, 0) : null; let trocou = false;
-  const inst = roll.instances.map(i => { const x = trocarFator(i.head.toJSON(), fator); trocou ||= x.trocou; const T = i.head.constructor; return i.constructor.fromTerms([T.fromData(x.termo)], foundry.utils.deepClone(i.options)); });
+  const inst = roll.instances.map(i => { const x = trocarFator(i.head.toJSON(), fator, (f) => Math.ceil((1 - CONFIG.Dice.randomUniform()) * f) || 1); trocou ||= x.trocou; const T = i.head.constructor; return i.constructor.fromTerms([T.fromData(x.termo)], foundry.utils.deepClone(i.options)); });
   if (!trocou) return null; return roll.constructor.fromTerms([roll.terms[0].constructor.fromRolls(inst)], foundry.utils.deepClone(roll.options));
 }
 const imune = (m) => !!m.target?.actor?.system?.attributes?.immunities?.some?.(i => i.type === "critical-hits");
