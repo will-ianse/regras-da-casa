@@ -6,15 +6,18 @@
     <select data-filtro="panteao"><option value="">Todos os panteões</option>{{#each panteoes}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>
     <select data-filtro="dominio"><option value="">Qualquer domínio</option>{{#each dominios}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>
     <select data-filtro="lado">{{#each lados}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>
+    {{#if gm}}<button type="button" data-action="nova"><i class="fa-solid fa-plus"></i> Nova divindade</button>{{/if}}
   </div>
   <div class="re-corpo">
     <section class="re-grade">
-      {{#each grupos}}<div class="re-grupo"><h3>{{nome}}</h3><div class="re-deuses">{{#each deuses}}<a class="re-deus {{#if sel}}sel{{/if}}" data-action="ver" data-id="{{id}}" {{#if fora}}hidden{{/if}}><img src="{{img}}" alt="" loading="lazy"><b>{{nome}}</b><small>{{titulo}}</small></a>{{/each}}</div></div>{{/each}}
+      {{#each grupos}}<div class="re-grupo"><h3>{{nome}}</h3><div class="re-deuses">{{#each deuses}}<a class="re-deus {{#if sel}}sel{{/if}}" data-action="ver" data-id="{{id}}" {{#if fora}}hidden{{/if}}><img src="{{img}}" alt="" loading="lazy"><b>{{nome}}{{#if escondida}} <i class="fa-solid fa-eye-slash" data-tooltip="Escondida dos jogadores"></i>{{/if}}</b><small>{{titulo}}</small></a>{{/each}}</div></div>{{/each}}
       <p class="re-vazio" hidden>Nenhuma divindade com esses filtros.</p>
     </section>
-    <aside class="re-detalhe">
-      {{#if d}}
-      <header><img src="{{d.img}}" alt=""><h2>{{d.nome}}</h2><p>{{d.titulo}}</p><small>{{d.panteaoNome}} · {{d.grau}} · {{d.tendencia}}</small></header>
+    <aside class="re-detalhe {{#if edita}}re-editando{{/if}}">
+      {{#if edita}}<h2 class="re-ed-titulo">{{edita.titulo}}</h2><div class="re-editor"></div>
+      <footer class="re-ed-pe"><button type="button" class="re-principal" data-action="guardar"><i class="fa-solid fa-check"></i> Guardar</button><button type="button" data-action="cancelar">Cancelar</button>{{#if edita.nova}}{{#if edita.meu}}<button type="button" data-action="original"><i class="fa-solid fa-trash"></i> Apagar</button>{{/if}}{{else}}{{#if edita.meu}}<button type="button" data-action="original"><i class="fa-solid fa-rotate-left"></i> Voltar ao original</button>{{/if}}{{/if}}</footer>
+      {{else}}{{#if d}}
+      <header>{{#if gm}}<button type="button" class="re-editar" data-action="editar"><i class="fa-solid fa-pen"></i> Editar</button>{{/if}}<img src="{{d.img}}" alt=""><h2>{{d.nome}}</h2><p>{{d.titulo}}</p><small>{{d.panteaoNome}} · {{d.grau}} · {{d.tendencia}}</small></header>
       <p class="re-texto">{{d.texto}}</p>
       <dl><dt>Áreas</dt><dd>{{d.areas}}</dd><dt>Éditos</dt><dd>{{d.editos}}</dd><dt>Anátemas</dt><dd>{{d.anatemas}}</dd><dt>Símbolo</dt><dd>{{d.simbolo}}</dd><dt>Animal e cores</dt><dd>{{d.animal}}; {{d.cores}}</dd></dl>
       <h4>Na ficha</h4>
@@ -24,6 +27,7 @@
         <dt>Magias de clérigo</dt><dd>{{#each d.magiasL}}<a data-action="magia" data-uuid="{{uuid}}">{{grau}}º: {{nome}}</a>{{/each}}</dd>
         {{#if d.extras.bencaos.length}}<dt>Bênçãos</dt><dd>{{#each d.extras.bencaos}}<a data-action="magia" data-uuid="{{uuid}}">{{nome}}</a>{{/each}}</dd>{{/if}}
         {{#if d.extras.maldicoes.length}}<dt>Maldições</dt><dd>{{#each d.extras.maldicoes}}<a data-action="magia" data-uuid="{{uuid}}">{{nome}}</a>{{/each}}</dd>{{/if}}</dl>
+      {{#if d.mais}}<div class="re-texto">{{{d.mais}}}</div>{{/if}}
       {{#if d.nota}}<div class="re-nota"><b><i class="fa-solid fa-circle-info"></i> Para o jogador</b><p>{{d.nota}}</p></div>{{/if}}
       <footer>
         {{#if gente.length}}{{#if umSo}}<input type="hidden" name="quem" value="{{gente.0.id}}">{{else}}<select name="quem">{{#each gente}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>{{/if}}
@@ -32,7 +36,7 @@
         {{#if d.extras.avatar}}<button type="button" data-action="magia" data-uuid="{{d.extras.avatar}}"><i class="fa-solid fa-user-secret"></i> Abrir o avatar</button>{{/if}}
         {{#if tem}}<small>{{quem}} segue {{tem}}.</small>{{/if}}
       </footer>
-      {{else}}<div class="re-convite"><i class="fa-solid fa-compass"></i><p>Escolha um emblema para ler sobre a divindade.</p></div>{{/if}}
+      {{else}}<div class="re-convite"><i class="fa-solid fa-compass"></i><p>Escolha um emblema para ler sobre a divindade.</p></div>{{/if}}{{/if}}
     </aside>
   </div>
   {{/if}}
@@ -43,26 +47,34 @@
       {{#each grupos}}<div class="re-grupo"><h3>{{nome}}</h3><div class="re-povos">{{#each povos}}<a class="re-povo {{#if sel}}sel{{/if}}" data-action="verPovo" data-id="{{id}}"><b>{{nome}}</b><small>{{onde}}</small></a>{{/each}}</div></div>{{/each}}
       <p class="re-vazio" hidden>Nenhum povo com essa busca.</p>
     </section>
-    <aside class="re-detalhe">
-      {{#if p}}
-      <header><h2>{{p.nome}}</h2><small>{{p.grupoNome}}</small></header>
+    <aside class="re-detalhe {{#if edita}}re-editando{{/if}}">
+      {{#if edita}}<h2 class="re-ed-titulo">{{edita.titulo}}</h2><div class="re-editor"></div>
+      <footer class="re-ed-pe"><button type="button" class="re-principal" data-action="guardar"><i class="fa-solid fa-check"></i> Guardar</button><button type="button" data-action="cancelar">Cancelar</button>{{#if edita.nova}}{{#if edita.meu}}<button type="button" data-action="original"><i class="fa-solid fa-trash"></i> Apagar</button>{{/if}}{{else}}{{#if edita.meu}}<button type="button" data-action="original"><i class="fa-solid fa-rotate-left"></i> Voltar ao original</button>{{/if}}{{/if}}</footer>
+      {{else}}{{#if p}}
+      <header>{{#if gm}}<button type="button" class="re-editar" data-action="editar"><i class="fa-solid fa-pen"></i> Editar</button>{{/if}}<h2>{{p.nome}}</h2><small>{{p.grupoNome}}</small></header>
       <p class="re-texto">{{p.texto}}</p>
       <dl><dt>Onde vivem</dt><dd>{{p.onde}}</dd><dt>Línguas</dt><dd>{{p.linguas}}</dd>{{#if p.idade}}<dt>Idade</dt><dd>{{p.idade}}</dd>{{/if}}<dt>Nomes</dt><dd>{{p.nomes}}</dd></dl>
       <h4>Na ficha</h4><p>{{p.regra}}.</p>
+      {{#if p.mais}}<div class="re-texto">{{{p.mais}}}</div>{{/if}}
       {{#if p.nota}}<div class="re-nota"><b><i class="fa-solid fa-circle-info"></i> Para o jogador</b><p>{{p.nota}}</p></div>{{/if}}
       <footer>
         {{#if gente.length}}{{#if umSo}}<input type="hidden" name="quem" value="{{gente.0.id}}">{{else}}<select name="quem">{{#each gente}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nome}}</option>{{/each}}</select>{{/if}}
         <button type="button" class="re-principal" data-action="darPovo" {{#unless p.tem}}disabled{{/unless}}><i class="fa-solid fa-user-plus"></i> Pôr na ficha{{#if umSo}} de {{quem}}{{/if}}</button>{{/if}}
         <button type="button" data-action="fichaPovo" {{#unless p.tem}}disabled{{/unless}}><i class="fa-solid fa-scroll"></i> Abrir o item</button>
       </footer>
-      {{else}}<div class="re-convite"><i class="fa-solid fa-people-group"></i><p>Escolha um povo para ler sobre ele.</p></div>{{/if}}
+      {{else}}<div class="re-convite"><i class="fa-solid fa-people-group"></i><p>Escolha um povo para ler sobre ele.</p></div>{{/if}}{{/if}}
     </aside>
   </div>
   {{/if}}
   {{#if na_linguas}}
   <div class="re-folha">
     {{#if gm}}{{#unless aplicadas}}<p class="re-aviso">Estas línguas ainda não estão ligadas nas fichas. Ligue na aba Ajustes.</p>{{/unless}}{{/if}}
-    {{#each linguas}}<h3>{{titulo}}</h3><table><thead><tr><th>Língua</th><th>Alfabeto</th><th>Quem fala</th></tr></thead><tbody>{{#each linguas}}<tr><td><b>{{nome}}</b></td><td>{{escrita}}</td><td>{{onde}}</td></tr>{{/each}}</tbody></table>{{/each}}
+    <details class="re-saiba"><summary>Comum, Chondatano, Illuskano: qual a diferença?</summary>
+      <p>São línguas separadas, e não dialetos do Comum. O <b>Comum</b> é a língua do comércio: nasceu de um Chondatano simplificado, misturado pelos mercadores, e quase todo mundo em Faerûn fala como segunda língua. Serve para comprar, vender e pedir socorro.</p>
+      <p>As outras são a língua de casa, de cada região. O <b>Chondatano</b> é a de Cormyr, Sembia, dos Vales e de Águas Profundas, e quem fala Comum reconhece muita coisa. O <b>Illuskano</b> é a do Norte bravo, de Luskan às ilhas Moonshae. O <b>Damarano</b> vai do Mar da Lua a Thesk. O <b>Alzhedo</b>, de Calimshan, veio dos gênios que mandaram lá, e não se parece com nenhuma delas.</p>
+      <p>Na mesa: com o Comum, a pessoa se vira em qualquer cidade. Com a língua da região ela lê a carta de família, entende a piada, passa por gente dali e ouve o que os outros acham que ela não entende. Dialetos do Comum existem, como o calant da Costa da Espada, e não pedem língua nova.</p></details>
+    {{#if gm}}<p>Desmarcada, a língua sai da lista de escolha das fichas. Quem já fala não perde. <button type="button" data-action="linguasPadrao">Voltar ao que o módulo sugere</button></p>{{/if}}
+    {{#each linguas}}<h3>{{titulo}}</h3><table><thead><tr>{{#if @root.gm}}<th class="re-cx">Na lista</th>{{/if}}<th>Língua</th><th>Raridade</th><th>Alfabeto</th><th>Quem fala</th></tr></thead><tbody>{{#each linguas}}<tr class="{{#if fora}}re-fora{{/if}}">{{#if @root.gm}}<td class="re-cx"><input type="checkbox" data-lingua="{{id}}" {{#unless fora}}checked{{/unless}} {{#if travada}}disabled{{/if}} aria-label="{{nome}} na lista"></td>{{/if}}<td><b>{{nome}}</b></td><td>{{rar}}</td><td>{{escrita}}</td><td>{{onde}}</td></tr>{{/each}}</tbody></table>{{/each}}
   </div>
   {{/if}}
   {{#if na_ajustes}}
@@ -74,14 +86,15 @@
       {{#unless registradas}}<p class="re-aviso">O PF2e ainda não leu as línguas novas. Recarregue o jogo (F5) antes de aplicar.</p>{{/unless}}
     </section>
     <section><h3><i class="fa-solid fa-sun"></i> Divindades</h3>
-      <p>{{nDeuses}} de {{total}} no compêndio "Divindades de Faerûn". O que você mudar à mão numa delas não é trocado pelas atualizações.</p>
+      <p>{{nDeuses}} de {{total}} no compêndio "Divindades de Faerûn". Para mudar uma, abra a página dela e use Editar. As suas mudanças continuam depois das atualizações, e dá para voltar ao original.</p>
       <p>As de Golarion estão {{#if esconder}}escondidas{{else}}à mostra{{/if}}. {{#if pasta}}Símbolos seus: {{pasta}}.{{else}}Os emblemas são os do módulo; dá para apontar uma pasta com imagens suas nos ajustes.{{/if}}</p>
       <p><b>Magias que cada divindade dá ao clérigo</b></p>
       <p><label><input type="radio" name="magias" value="pf2e" {{#unless nove}}checked{{/unless}}> Três, como no Pathfinder 2e</label><br><label><input type="radio" name="magias" value="nove" {{#if nove}}checked{{/if}}> Uma por círculo, do 1º ao 9º, como no D&amp;D 3.5</label></p>
       <button type="button" data-action="deuses">Refazer o compêndio</button> <button type="button" data-action="ajustes">Abrir os ajustes do jogo</button>
     </section>
     <section><h3><i class="fa-solid fa-people-group"></i> Povos</h3>
-      <p>{{nPovos}} povos no compêndio "Povos de Faerûn", com as regras do PF2e e o nome dos Reinos. Eles aparecem na lupa de ancestralidade e de herança da ficha, junto com os do sistema.</p>
+      <p>{{nPovos}} povos no compêndio "Povos de Faerûn", com as regras do PF2e e o nome dos Reinos. Eles aparecem na lupa de ancestralidade e de herança da ficha. {{#if racas}}As raças que só existem em Golarion e as repetidas estão escondidas.{{else}}As raças de Golarion estão à mostra.{{/if}}</p>
+      <button type="button" class="re-principal" data-action="racas">Escolher as raças da lista</button>
       <button type="button" data-action="povos">Refazer o compêndio</button>
     </section>
     <section><h3><i class="fa-solid fa-book"></i> Livros de história</h3>

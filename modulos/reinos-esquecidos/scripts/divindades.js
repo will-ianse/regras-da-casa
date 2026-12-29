@@ -25,7 +25,7 @@ export async function sincronizarDivindades({ forcar = false } = {}) {
   const faltam = Object.values(PANTEOES).filter(n => !p.folders.some(f => f.name === n));
   if (faltam.length) await Pasta.createDocuments(faltam.map(name => ({ name, type: "Item", sorting: "a" })), { pack: p.collection });
   const pastas = Object.fromEntries(Object.entries(PANTEOES).map(([k, n]) => [k, p.folders.find(f => f.name === n)?.id ?? null]));
-  const existe = new Map((await p.getDocuments()).map(d => [deus(d), d])), imgs = await simbolos(), criar = [], mudar = [];
+  const minhas = ajuste("meus")?.deuses ?? {}, existe = new Map((await p.getDocuments()).map(d => [deus(d), d])), imgs = await simbolos(), criar = [], mudar = []; for (const k of Object.keys(minhas)) if (minhas[k].img) delete imgs[k]; // a imagem que o Mestre escolheu no guia vale mais
   for (const d of D.divindades) {
     const dados = dadosDivindade(d, { img: imgs[d.id], versao: D.versaoDivindades, nove: nove() }), ja = existe.get(d.id);
     if (!ja) criar.push({ ...dados, folder: pastas[d.panteao] });
