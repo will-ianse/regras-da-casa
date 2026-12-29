@@ -40,7 +40,15 @@ async function explorar(ator, item) {
 export function registrarTaumaturgoInit() {
   game.settings.register(MODULO, "taumaturgoEnsina", { name: "Taumaturgo: Explorar Vulnerabilidade ensina ao bestiário", hint: "No sucesso, a maior fraqueza da criatura. No crítico, todas as fraquezas, resistências e imunidades.", scope: "world", config: true, type: String, choices: { grupo: "Conta ao grupo na hora", mestre: "Pergunta ao Mestre antes", nada: "Não" }, default: "grupo" });
 }
+/** A conversão da versão 2.1 dele para no meio (aviso "Migrating… 0%" preso a cada entrada) quando há um Taumaturgo sem implementos guardados.
+ *  Guarda neles a lista vazia, que é o que o próprio módulo faz ao abrir a ficha; na entrada seguinte a conversão termina. */
+async function soltarConversao() {
+  if (!outro() || !souGMAtivo() || !game.settings.settings.has(`${ID}.210-migration`) || game.settings.get(ID, "210-migration")) return;
+  const l = game.actors.filter(a => a.type === "character" && (a.class?.slug === "thaumaturge" || a.rollOptions?.all?.["class:thaumaturge"]) && !a.flags?.[ID]?.selectedImplements); if (!l.length) return;
+  for (const a of l) await a.update({ [`flags.${ID}.selectedImplements`]: {} }); ui.notifications.info(`Exploit Vulnerability: acertei ${l.map(a => a.name).join(", ")}, sem implementos registrados. O aviso "Migrating" some ao recarregar a página (F5).`);
+}
 export function registrarTaumaturgoReady() {
+  soltarConversao().catch(e => console.warn("rotr | taumaturgo", e));
   Hooks.on("createChatMessage", (m) => { if (!ehExplorar(m)) return; if (souGMAtivo()) aprender(m).catch(e => console.error("rotr | taumaturgo", e)); });
   Hooks.on("renderChatMessageHTML", (m, el) => { el.querySelector("[data-rotr-ensinar]")?.addEventListener("click", async (ev) => { ev.preventDefault(); const x = m.flags[MODULO]?.explorou; if (!x || !game.user.isGM) return; ev.currentTarget.disabled = true; const n = await revelarItens(x.id, x.itens); if (n?.length) await anunciar(x.id, n, x.quem); else ui.notifications.info("O grupo já sabia disso."); }); });
   Hooks.on("renderCharacterSheetPF2e", (ficha, html) => {
