@@ -19,7 +19,8 @@ export function alvos(usuarios, eu) {
 /** Os alvos que combinam com o que foi digitado depois do @: começo do nome primeiro, quem está na mesa na frente. */
 export function sugerir(lista, busca, max = 8) {
   const b = limpo(busca), peso = (a) => { const n = [a.nome, a.sub, ...a.nomes].map(limpo); return !b || n.some(x => x.startsWith(b)) ? 0 : n.some(x => x.split(/\s+/).some(p => p.startsWith(b))) ? 1 : n.some(x => x.includes(b)) ? 2 : 9; };
-  return lista.map((a, i) => ({ a, i, p: peso(a) })).filter(x => x.p < 9).sort((x, y) => x.p - y.p || (y.a.ativo ? 1 : 0) - (x.a.ativo ? 1 : 0) || x.i - y.i).slice(0, max).map(x => x.a);
+  const l = lista.map((a, i) => ({ a, i, p: peso(a) })), corte = l.some(x => x.p < 2) ? 2 : 9; // no meio da palavra só quando nada começa assim
+  return l.filter(x => x.p < corte).sort((x, y) => x.p - y.p || (y.a.ativo ? 1 : 0) - (x.a.ativo ? 1 : 0) || x.i - y.i).slice(0, max).map(x => x.a);
 }
 /** O pedaço "@bus" que está sendo digitado logo antes do cursor, ou null. "@UUID[…" e "@Check[…" do sistema não contam. */
 export function digitando(antes) { const m = /(?:^|[\s(>"'“])@([^@\[\]{}<>\n]{0,30})$/u.exec(antes); return m && !/\s\s$/.test(m[1]) && m[1].split(/\s+/).length < 5 ? m[1] : null; }

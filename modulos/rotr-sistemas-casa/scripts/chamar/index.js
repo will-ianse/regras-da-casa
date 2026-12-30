@@ -12,6 +12,7 @@ export function registrarChamarInit() {
   game.settings.register(MODULO, "chamarSom", { name: "Chamar com @: volume do som", hint: "Som de quando alguém chama você, e mais baixo quando seu personagem é atacado ou afetado. Zero desliga.", scope: "client", config: true, type: Number, range: { min: 0, max: 100, step: 5 }, default: 60 });
   game.settings.register(MODULO, "chamarCombate", { name: "Chamar com @: seu personagem foi atacado ou afetado", hint: "Aviso na sua tela quando seu personagem é atacado, leva dano ou ganha uma condição ou efeito de outra pessoa.", scope: "client", config: true, type: String, default: "completo", choices: { completo: "Aviso, borda da tela e som", borda: "Só a borda da tela", nada: "Não avisar" } });
 }
+const semImagem = (el) => el.querySelectorAll("img").forEach(i => i.addEventListener("error", () => { if (!i.src.endsWith("mystery-man.svg")) i.src = "icons/svg/mystery-man.svg"; })), traduzir = (n) => game.modules.get(MODULO).api?.traducao?.nome?.(n) ?? n;
 const usuarios = () => game.users.map(u => ({ id: u.id, nome: u.name, mestre: u.isGM, ativo: u.active, personagem: u.character?.name ?? null, img: (u.isGM ? null : u.character?.img) ?? u.avatar }));
 const lista = (eu = null) => alvos(usuarios(), eu);
 
@@ -57,8 +58,9 @@ function piscar(tipo) { clearTimeout(tBorda); borda?.remove(); borda = Object.as
 let titulo = null, tTitulo = 0;
 function noTitulo(quem) {
   if (document.hasFocus()) return; titulo ??= document.title; clearInterval(tTitulo); let v = false; tTitulo = setInterval(() => { document.title = (v = !v) ? `● ${quem} chamou você` : titulo; }, 900);
-  window.addEventListener("focus", () => { clearInterval(tTitulo); if (titulo !== null) document.title = titulo; titulo = null; }, { once: true });
+  window.addEventListener("focus", tituloVolta, { once: true });
 }
+function tituloVolta() { clearInterval(tTitulo); if (titulo !== null) document.title = titulo; titulo = null; }
 
 // ---- os avisos ----------------------------------------------------------------------------------------
 let area = null; const naArea = () => { if (!area?.isConnected) { area = Object.assign(document.createElement("div"), { className: "rotr-chamar-area" }); area.setAttribute("aria-live", "assertive"); document.body.append(area); } return area; };
@@ -72,15 +74,15 @@ function responder(nome) {
 export function avisarChamado({ quem, img, texto, msg, resposta }) {
   const d = document.createElement("section"); d.className = "rotr-chamar chamado";
   d.innerHTML = `<img src="${esc(img || "icons/svg/mystery-man.svg")}" alt=""><div><h3><i class="fa-solid fa-bell"></i> ${esc(quem)} chamou você</h3>${texto ? `<p>${esc(texto.length > 220 ? `${texto.slice(0, 220)}…` : texto)}</p>` : ""}<footer>${msg ? `<button type="button" data-c="ver">Ver no chat</button>` : ""}${resposta ? `<button type="button" data-c="responder">Responder</button>` : ""}<button type="button" data-c="ok">Já vi</button></footer></div>`;
-  const some = () => { clearTimeout(t); d.classList.add("saindo"); setTimeout(() => d.remove(), 250); }, t = setTimeout(some, 30000);
-  d.addEventListener("click", (ev) => { const c = ev.target.closest("[data-c]")?.dataset.c; if (!c) return; if (c === "ver") verNoChat(msg); if (c === "responder") responder(resposta); some(); });
+  semImagem(d); const some = () => { clearTimeout(t); d.classList.add("saindo"); setTimeout(() => d.remove(), 250); }, t = setTimeout(some, 30000);
+  d.addEventListener("click", (ev) => { const c = ev.target.closest("[data-c]")?.dataset.c; if (!c) return; tituloVolta(); if (c === "ver") verNoChat(msg); if (c === "responder") responder(resposta); some(); });
   const l = naArea(); [...l.querySelectorAll(".chamado")].slice(0, -2).forEach(x => x.remove()); l.prepend(d); piscar("chamado"); tocar([880, 1318.5], 1); noTitulo(quem);
 }
 let combate = null, tCombate = 0;
 /** Aviso de combate: as linhas seguidas entram no mesmo quadro. */
 function avisarCombate(linha, { img, bom = false, msg = null } = {}) {
   const modo = ler("chamarCombate"); if (modo === "nada" || !linha) return; piscar(bom ? "bom" : "ataque"); if (modo === "borda") return; tocar(bom ? [660, 990] : [330, 247], 0.45);
-  if (!combate?.isConnected) { combate = Object.assign(document.createElement("section"), { className: "rotr-chamar combate" }); combate.innerHTML = `<img alt=""><ul></ul>`; combate.addEventListener("click", () => { const m = combate.dataset.msg; if (m) verNoChat(m); combate.remove(); }); naArea().append(combate); }
+  if (!combate?.isConnected) { combate = Object.assign(document.createElement("section"), { className: "rotr-chamar combate" }); combate.innerHTML = `<img alt=""><ul></ul>`; semImagem(combate); combate.addEventListener("click", () => { const m = combate.dataset.msg; if (m) verNoChat(m); combate.remove(); }); naArea().append(combate); }
   combate.querySelector("img").src = img || "icons/svg/mystery-man.svg"; if (msg) combate.dataset.msg = msg; const ul = combate.querySelector("ul"); ul.insertAdjacentHTML("beforeend", `<li class="${bom ? "bom" : ""}">${esc(linha)}</li>`); while (ul.children.length > 4) ul.firstChild.remove();
   clearTimeout(tCombate); tCombate = setTimeout(() => combate?.remove(), 6000);
 }
@@ -88,7 +90,7 @@ function avisarCombate(linha, { img, bom = false, msg = null } = {}) {
 // ---- de onde vêm ----------------------------------------------------------------------------------------
 const minha = (a) => !!a && !game.user.isGM && ehMinha({ meu: game.user.character?.id === a.id, dono: a.isOwner && a.hasPlayerOwner && !["party", "loot"].includes(a.type), deOutro: game.users.some(u => u.id !== game.user.id && u.character?.id === a.id) });
 const voce = (a) => game.user.character?.id === a.id ? "você" : a.name;
-const nomeDe = (m) => { const t = m.token; return t && t.playersCanSeeName === false && !t.isOwner ? "Alguém" : m.alias || m.author?.name || "Alguém"; };
+const nomeDe = (m) => { const t = m.token; return t && game.pf2e?.settings?.tokens?.nameVisibility && t.playersCanSeeName === false && !t.isOwner ? "Alguém" : m.alias || m.author?.name || "Alguém"; };
 const entende = (m) => { const l = m.flags?.polyglot?.language; if (!l || !game.modules.get("polyglot")?.active) return true; try { return !!game.polyglot.isLanguageknownOrUnderstood(l); } catch { return false; } };
 function aoCriar(m) {
   if (!m.isAuthor) return; const c = m.flags?.pf2e?.context;
@@ -102,10 +104,10 @@ function aoChegar(m) {
   if (c?.type === "damage-taken") { const d = m.flags.pf2e.appliedDamage, a = d && fromUuidSync(d.uuid); if (!minha(a)) return; const v = mudouVida(d); if (v.vida || v.escudo) avisarCombate(frase({ t: "dano", voce: voce(a), ...v }), { img: a.img, bom: v.cura, msg: m.id }); return; }
   if (m.isAuthor) return;
   if (["attack-roll", "spell-attack-roll"].includes(c?.type)) { const a = m.target?.actor; if (minha(a) && a.uuid !== m.actor?.uuid) avisarCombate(frase({ t: "ataque", quem: nomeDe(m), voce: voce(a) }), { img, msg: m.id }); return; }
-  for (const u of x?.alvos ?? []) { const a = fromUuidSync(u); if (minha(a) && a.uuid !== m.actor?.uuid) avisarCombate(frase({ t: "uso", quem: nomeDe(m), nome: m.item?.name ?? "algo", voce: voce(a) }), { img, msg: m.id }); }
+  for (const u of x?.alvos ?? []) { const a = fromUuidSync(u); if (minha(a) && a.uuid !== m.actor?.uuid) avisarCombate(frase({ t: "uso", quem: nomeDe(m), nome: m.item?.name ? traduzir(m.item.name) : "algo", voce: voce(a) }), { img, msg: m.id }); }
 }
 let fila = [];
-const soltar = foundry.utils.debounce(() => { const l = fila; fila = []; const vindos = new Set(l.map(i => i.id)); for (const i of l) { if (!i.actor?.items.has(i.id) || (i.type === "condition" && l.some(o => o !== i && o.type === "condition" && vindos.has(i.flags?.pf2e?.grantedBy?.id)))) continue; avisarCombate(frase({ t: "efeito", nome: i.isIdentified === false ? "um efeito desconhecido" : i.name, voce: voce(i.actor) }), { img: i.img }); } }, 350);
+const soltar = foundry.utils.debounce(() => { const l = fila; fila = []; const vindos = new Set(l.map(i => i.id)); for (const i of l) { if (!i.actor?.items.has(i.id) || (i.type === "condition" && l.some(o => o !== i && o.type === "condition" && vindos.has(i.flags?.pf2e?.grantedBy?.id)))) continue; avisarCombate(frase({ t: "efeito", nome: i.isIdentified === false ? "um efeito desconhecido" : traduzir(i.name), voce: voce(i.actor) }), { img: i.img }); } }, 350);
 /** Condição ou efeito posto por outra pessoa. Auras ficam de fora: entrariam a cada passo. */
 function aoGanhar(i, _op, quem) {
   if (quem === game.user.id || game.user.isGM || !["condition", "effect", "affliction"].includes(i.type) || i.flags?.pf2e?.aura || i.system?.context?.origin?.actor === i.actor?.uuid || i.system?.tokenIcon?.show === false && i.type === "effect" || !minha(i.actor)) return;
