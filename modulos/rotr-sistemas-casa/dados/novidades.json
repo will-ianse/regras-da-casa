@@ -2,6 +2,18 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.9.9",
+      "data": "30/12/2026",
+      "itens": [
+        "**Chamar com @**: digite @ no chat e escolha um jogador, o Mestre ou Todos. Quem foi chamado recebe um aviso grande com a mensagem, a borda da tela pisca e toca um sino.",
+        "**Seu personagem em perigo**: o jogador também é avisado quando o personagem dele é atacado, vira alvo de magia, leva dano ou ganha uma condição ou efeito. Cada um ajusta o volume e os avisos nas configurações.",
+        "**Crítico de magia de ataque**: o dano já sai dobrado, na regra da mesa, e combina com as cartas de crítico. Magia com salvamento não muda.",
+        "**Magias por nível**: a Contagem de magias mostra o que foi escolhido em cada nível. Apagar uma magia antiga e pôr outra do mesmo ranque fica anotado como a troca do nível.",
+        "**Livro do Polímata Esotérico e da Evolução Arcana**: o repertório entra sozinho, as outras magias entram arrastando do compêndio, e a magia do dia sai no descanso.",
+        "Atualize juntos: Base e Combate."
+      ]
+    },
+    {
       "versao": "1.9.8",
       "data": "29/12/2026",
       "itens": [
