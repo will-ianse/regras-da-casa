@@ -14,3 +14,8 @@ test("assinatura: o Mestre fala como ele mesmo, NPC leva ficha e token", () => {
 test("o que é fala, gesto e o que fica com o Foundry", () => {
   for (const [t, r] of [["<p>oi</p>", "fala"], ["/ic oi", "fala"], ["<p>/em sorri</p>", "gesto"], ["/me sorri", "gesto"], ["/r 1d6", null], ["/w Daika oi", null], ["/ooc oi", null], ["/emboscada", null]]) assert.equal(tipoDeFala(t), r, t);
 });
+test("língua da fala: a escolhida enquanto a pessoa souber, senão Comum", async () => {
+  const { linguaDaFala: f } = await import("../../modulos/rotr-sistemas-casa/scripts/voz/regras.js"), sabe = (...l) => (x) => l.includes(x);
+  assert.equal(f({ escolhida: null, comum: "common", sabe: sabe("adlet", "common") }), "common"); assert.equal(f({ escolhida: "elven", comum: "common", sabe: sabe("elven", "common") }), "elven");
+  assert.equal(f({ escolhida: "elven", comum: "common", sabe: sabe("common") }), "common"); assert.equal(f({ escolhida: null, comum: "common", sabe: sabe("goblin") }), null);
+});

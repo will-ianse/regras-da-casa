@@ -7,6 +7,7 @@
 import { MODULO } from "../essencia/config.js";
 import { ligada } from "../partes.js";
 import { opcoes, assinatura, tipoDeFala } from "./regras.js";
+import { registrarLingua } from "./lingua.js";
 
 const esc = (s) => foundry.utils.escapeHTML(String(s ?? "")), ler = (k) => game.settings.get(MODULO, k);
 const valendo = () => ligada("voz") && !game.modules.get("speak-as")?.active;
@@ -65,6 +66,7 @@ function aoCriar(m, _d, op) {
   m.updateSource({ speaker: p.a, ...(p.tipo === "gesto" ? {} : { style: p.q ? E.IC : E.OOC }) }); op.chatBubble = !!p.q?.token;
 }
 export function registrarVozReady() {
+  registrarLingua();
   if (!valendo()) return { escolher: () => {}, quem: () => null };
   Hooks.on("chatMessage", aoDigitar); Hooks.on("preCreateChatMessage", aoCriar); const jaja = foundry.utils.debounce(encaixar, 30); for (const h of ["renderChatInput", "renderChatLog", "changeSidebarTab", "collapseSidebar", "closeChatLog"]) Hooks.on(h, jaja);
   for (const h of ["canvasReady", "updateToken", "updateActor", "deleteToken", "deleteActor", "updateUser"]) Hooks.on(h, foundry.utils.debounce(() => pintar(), 150));

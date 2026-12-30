@@ -53,7 +53,7 @@ export const PARTES = [
     dica: "Ctrl + clique do meio destaca um pedaço da tela para os outros (abre a ficha/diário se precisar). Substitui o Remote Highlight UI.",
     configs: ["destaqueReceber", "destaqueTecla", "destaquePermissao", "destaqueAbrir"] },
   { id: "voz", modulo: "rotr-sistemas-casa", nome: "Quem fala no chat", icone: "fa-comment-dots",
-    dica: "Uma barra em cima da caixa do chat mostra e escolhe quem fala no que você digita. O Mestre começa sempre como ele mesmo, mesmo com um token selecionado, e a barra muda de cor quando fala como outro. Ações e rolagens das fichas não são mexidas. Substitui o Speak As; fica parada enquanto ele estiver ligado. No Cautious Gamemaster's Pack, deixe o \"GM Speaker mode\" em Default: o modo \"Always out-of-character\" apaga de quem foi cada ação.",
+    dica: "Uma barra em cima da caixa do chat mostra e escolhe quem fala no que você digita. O Mestre começa sempre como ele mesmo, mesmo com um token selecionado, e a barra muda de cor quando fala como outro. Ações e rolagens das fichas não são mexidas. Substitui o Speak As; fica parada enquanto ele estiver ligado. Com o Polyglot ligado, a fala começa em Comum e volta para ele. No Cautious Gamemaster's Pack, deixe o \"GM Speaker mode\" em Default: o modo \"Always out-of-character\" apaga de quem foi cada ação.",
     configs: ["vozVolta"] },
   { id: "chamar", modulo: "rotr-sistemas-casa", nome: "Chamar com @", icone: "fa-at",
     dica: "Digite @ no chat e escolha um jogador, o Mestre ou todos: quem foi chamado recebe um aviso grande, a borda da tela pisca e toca um som. O jogador também é avisado quando o personagem dele é atacado, leva dano ou ganha uma condição ou efeito. Cada um ajusta o som e os avisos nas configurações.",

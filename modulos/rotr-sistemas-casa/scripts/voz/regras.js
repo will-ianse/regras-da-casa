@@ -25,3 +25,5 @@ export function tipoDeFala(texto) {
   const t = String(texto ?? "").replace(/<[^>]+>/g, " ").trim(), c = /^\/(\w+)(?=\s|$)/.exec(t)?.[1]?.toLowerCase();
   return !t.startsWith("/") ? "fala" : c === "ic" ? "fala" : ["em", "emote", "me"].includes(c) ? "gesto" : null;
 }
+/** Em que língua a pessoa fala: a que ela escolheu, se ainda a sabe; senão o Comum; null quando não sabe nem o Comum (fica como o Polyglot pôs). */
+export const linguaDaFala = ({ escolhida, comum, sabe }) => escolhida && sabe(escolhida) ? escolhida : sabe(comum) ? comum : null;
