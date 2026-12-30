@@ -15,11 +15,11 @@ const daClasse = (d) => d.listas.find(l => l.origem?.id === "classe" && l.tipo =
 const ficha = (s) => ({ uuid: s.sourceId ?? s._stats?.compendiumSource ?? s.uuid, nome: s.name, slug: simples(s).slug, r: s.isCantrip ? 0 : s.baseRank ?? s.system.level.value, img: s.img });
 /** O livro inteiro: o que está gravado mais o que está no repertório agora. */
 function livroDe(a, d) { const g = guardado(a).livro, tem = new Set(g.map(x => x.slug)); return [...g, ...(daClasse(d)?.magiasDaFicha ?? []).map(ficha).filter(x => !tem.has(x.slug) && tem.add(x.slug)).map(x => ({ ...x, minha: true }))].sort((x, y) => x.r - y.r || pt(x.nome).localeCompare(pt(y.nome))); }
-let aberto = false, ranque = {};
+let aberto = false;
 export function livroHtml(a, d, pode) {
   const t = talento(a), l = daClasse(d); if (!t || !l) return ""; const livro = livroDe(a, d), dia = guardado(a).dia, meu = new Set(l.magiasDaFicha.map(s => simples(s).slug)), max = topo(a.level), escolha = livro.filter(x => x.r <= max), trad = LIVROS[t.slug].trad;
   const grupos = [...new Set(livro.map(x => x.r))].map(r => `<li><b>${r ? `${r}º ranque` : "Truques"}</b><div>${livro.filter(x => x.r === r).map(x => `<span class="rmg-magia ${meu.has(x.slug) ? "tem" : ""}"><a data-mg-ver="${h(x.uuid)}">${h(pt(x.nome))}</a>${pode && !meu.has(x.slug) ? ` <a data-mg-livro-tira="${h(x.slug)}" role="button" tabindex="0" data-tooltip="Tirar do livro" aria-label="Tirar do livro"><i class="fa-solid fa-xmark"></i></a>` : ""}</span>`).join(" ")}</div></li>`).join("");
-  const rs = dia ? "" : `<select data-mg-dia-r aria-label="Ranque">${Array.from({ length: max }, (_, i) => `<option value="${i + 1}" ${ranque[a.id] === i + 1 ? "selected" : ""}>${i + 1}º ranque</option>`).join("")}</select>`;
+  const rs = dia ? "" : `<select data-mg-dia-r aria-label="Ranque" data-tooltip="Só vale para magia fora do repertório"><option value="0">no ranque dela</option>${Array.from({ length: max }, (_, i) => `<option value="${i + 1}">no ${i + 1}º ranque</option>`).join("")}</select><button type="button" data-mg-dia-usa>Usar hoje</button>`;
   return `<div class="rmg-livro" data-mg-solta><div class="rmg-dia"><i class="fa-solid fa-book-open"></i> <b>${h(pt(t.name))}</b> ${dia ? `<span>Hoje: <b>${h(pt(dia.nome))}</b>${dia.tipo === "assinatura" ? ", como magia de assinatura" : `, no repertório até descansar`}</span>${pode ? `<button type="button" data-mg-dia-tira>Trocar</button>` : ""}`
     : pode ? `<label>Magia do dia <select data-mg-dia><option value="">Escolher…</option>${escolha.map(x => `<option value="${h(x.slug)}">${x.r ? `${x.r}º` : "Truque"} · ${h(pt(x.nome))}${meu.has(x.slug) ? " (assinatura)" : ""}</option>`).join("")}</select></label>${rs}` : `<span>Magia do dia: nenhuma</span>`}</div>
     <details class="rmg-ganhos rmg-livro-lista" ${aberto ? "open" : ""}><summary>O livro: ${livro.length} ${livro.length === 1 ? "magia" : "magias"}</summary><ol>${grupos}</ol><p class="rp-nota">O repertório entra de graça. ${pode ? `Para pôr outra, arraste a magia ${TRAD[trad]} do compêndio para cá e faça Aprender Magia (${LIVROS[t.slug].pericia}).` : ""}</p></details></div>`;
@@ -49,8 +49,10 @@ export async function limparDia(a) {
   const dia = guardado(a).dia, extras = a.items.filter(i => i.type === "spell" && ehDoDia(i)).map(i => i.id); if (!dia && !extras.length) return false;
   const s = dia?.tipo === "assinatura" ? a.items.get(dia.id) : null; if (s) await s.update({ "system.location.signature": false }); if (extras.length) await a.deleteEmbeddedDocuments("Item", extras); await gravar(a, { dia: null }); return true;
 }
-export function mudaLivro(a, d, t) { if (t.dataset.mgDiaR !== undefined) { ranque[a.id] = Number(t.value); return Promise.resolve(); } if (t.dataset.mgDia === undefined) return null; return t.value ? escolher(a, d, t.value, ranque[a.id]) : Promise.resolve(); }
-export function cliqueLivro(a, _d, e) {
+/** Escolher na caixa ainda não muda nada: quem confirma é o botão. */
+export function mudaLivro(_a, _d, t) { return t.dataset.mgDiaR !== undefined || t.dataset.mgDia !== undefined ? Promise.resolve() : null; }
+export function cliqueLivro(a, d, e) {
+  if (e.target.closest("[data-mg-dia-usa]")) { const q = e.target.closest(".rmg-dia"), v = q.querySelector("[data-mg-dia]").value; return v ? escolher(a, d, v, q.querySelector("[data-mg-dia-r]").value) : Promise.resolve(ui.notifications.info("Escolha a magia do dia primeiro.")); }
   const v = e.target.closest("[data-mg-ver]")?.dataset.mgVer, t = e.target.closest("[data-mg-livro-tira]")?.dataset.mgLivroTira; if (v) return fromUuid(v).then(i => i?.sheet.render(true)); if (t) return gravar(a, { livro: guardado(a).livro.filter(x => x.slug !== t) }); if (e.target.closest("[data-mg-dia-tira]")) return limparDia(a); return null;
 }
 /** O que está no repertório fica guardado no livro: se sair numa troca, continua lá. */
