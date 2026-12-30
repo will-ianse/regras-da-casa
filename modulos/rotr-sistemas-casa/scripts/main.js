@@ -11,6 +11,7 @@ import { registrarNovidades, sincronizarNovidades } from "./casa/novidades.js";
 import { registrarMestresInit, registrarMestresReady } from "./casa/mestres.js";
 import { registrarRegistroInit, registrarRegistroReady } from "./registro/index.js";
 import { registrarVozInit, registrarVozReady } from "./voz/index.js";
+import { registrarChamarInit, registrarChamarReady } from "./chamar/index.js";
 import { registrarBarraInit, registrarBarraReady } from "./barra/index.js";
 import { registrarGuiaIA, abrirGuiaIA } from "./guia-ia/janela.js";
 import { registrarOlharInit } from "./olhar/index.js";
@@ -27,6 +28,7 @@ Hooks.once("init", () => {
   if (ligada("registro")) registrarRegistroInit();
   if (ligada("destaque")) registrarDestaqueInit();
   if (ligada("voz")) registrarVozInit();
+  if (ligada("chamar")) registrarChamarInit();
   if (ligada("calendario")) registrarCalendarioInit();
   if (ligada("olhar")) registrarOlharInit();
   registrarMorto(); registrarTema();
@@ -39,6 +41,7 @@ Hooks.once("ready", () => {
   if (ligada("registro")) api.registro = registrarRegistroReady();
   if (ligada("destaque")) api.destaque = registrarDestaqueReady();
   if (ligada("voz")) api.voz = registrarVozReady();
+  if (ligada("chamar")) api.chamar = registrarChamarReady();
   if (ligada("calendario")) api.calendario = registrarCalendarioReady();
   if (ligada("calendario") || ligada("viagem")) api.regras = registrarRegrasReady();
   api.copia = registrarCopiaReady();
