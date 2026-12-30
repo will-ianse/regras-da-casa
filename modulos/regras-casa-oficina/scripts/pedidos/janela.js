@@ -2,6 +2,7 @@
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { ACOES, PERICIAS, SALVAMENTOS, DEFESAS, CONDICOES, MODOS, AJUSTES, GRAUS, TODAS, chaveDe, conta, emIngles, nomeDaAcao } from "./catalogo.js";
 import { previaCD, resolverCD, doGrupo, selecionados, bonus, regraDe, pedir, pedidos, pedidoDe, resultados, rolarPedido, rolarNPCs, lembrar, valorDe, mudarCondicao, tirarCondicao, danoPersistente, aplicarAosQueFalharam } from "./mesa.js";
+import { percepcaoDoGrupo, botaoPercepcao, arrastar } from "./percepcao.js";
 const { ApplicationV2, DialogV2 } = foundry.applications.api, h = (t) => foundry.utils.escapeHTML(String(t ?? "")), sinal = (n) => `${n >= 0 ? "+" : ""}${n}`, limpo = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const GLIFO = { 1: "A", 2: "D", 3: "T", r: "R" }, glifo = (c) => c ? `<span class="action-glyph">${GLIFO[c]}</span>` : "";
 const salvo = () => { try { return JSON.parse(localStorage.getItem("rotr.pedidos") ?? "{}"); } catch { return {}; } };
@@ -18,7 +19,7 @@ class Central extends ApplicationV2 {
 
   async _renderHTML() {
     const ab = [["acoes", "fa-person-running", "Ações"], ["testes", "fa-dice-d20", "Testes e salvamentos"], ["condicoes", "fa-skull-crossbones", "Condições"], ["placar", "fa-list-check", "Placar"]];
-    return `<div class="pd ${this.o.en ? "rotr-original" : ""}"><nav class="pd-abas">${ab.map(([id, i, n]) => `<a data-faz="aba" data-id="${id}" class="${this.aba === id ? "ativa" : ""}"><i class="fa-solid ${i}"></i> ${n}</a>`).join("")}<a data-faz="lingua" class="pd-lingua ${this.o.en ? "on" : ""}" data-tooltip="Mostrar os nomes das ações, perícias e condições ${this.o.en ? "em português" : "em inglês"}"><i class="fa-solid fa-language"></i> ${this.o.en ? "EN" : "PT"}</a></nav>${this.aba === "placar" ? "" : this.topo()}<div class="pd-corpo">${await this[`_${this.aba}`]()}</div></div>`;
+    return `<div class="pd ${this.o.en ? "rotr-original" : ""}"><nav class="pd-abas">${ab.map(([id, i, n]) => `<a data-faz="aba" data-id="${id}" class="${this.aba === id ? "ativa" : ""}"><i class="fa-solid ${i}"></i> ${n}</a>`).join("")}${botaoPercepcao}<a data-faz="lingua" class="pd-lingua ${this.o.en ? "on" : ""}" data-tooltip="Mostrar os nomes das ações, perícias e condições ${this.o.en ? "em português" : "em inglês"}"><i class="fa-solid fa-language"></i> ${this.o.en ? "EN" : "PT"}</a></nav>${this.aba === "placar" ? "" : this.topo()}<div class="pd-corpo">${await this[`_${this.aba}`]()}</div></div>`;
   }
   topo() {
     const l = this.todos(), cd = this.o.cd, pede = this.aba !== "condicoes", alvo = [...game.user.targets][0];
@@ -61,6 +62,7 @@ class Central extends ApplicationV2 {
   _onFirstRender(c, o) {
     super._onFirstRender?.(c, o); const el = this.element;
     el.addEventListener("click", (e) => { const b = e.target.closest("[data-faz]"); if (b) { e.preventDefault(); this.fazer(b, false); } });
+    el.addEventListener("dragstart", arrastar);
     el.addEventListener("contextmenu", (e) => { const b = e.target.closest("[data-faz=pedir], [data-faz=teste]"); if (b) { e.preventDefault(); this.fazer(b, true); } });
     el.addEventListener("input", (e) => { if (e.target.name === "busca") { this.busca = e.target.value; this.filtrar(); } });
     el.addEventListener("change", (e) => {
@@ -83,7 +85,8 @@ class Central extends ApplicationV2 {
     if (f === "regra") { this.regraAberta = !id || this.regraAberta === id ? null : id; return this.render(); }
     if (this.ocupado) return; this.ocupado = true;
     try {
-      if (f === "pedir") await this.mandar(TODAS.get(id).stat, TODAS.get(id), direito);
+      if (f === "percepcao") await percepcaoDoGrupo();
+      else if (f === "pedir") await this.mandar(TODAS.get(id).stat, TODAS.get(id), direito);
       else if (f === "teste") await this.mandar(id, null, direito, b.dataset.nome ? { nome: b.dataset.nome } : {});
       else if (f === "fav") { const l = new Set(game.user.getFlag(MODULO, "pedidosFav") ?? []); l.has(id) ? l.delete(id) : l.add(id); await game.user.setFlag(MODULO, "pedidosFav", [...l]); }
       else if (f === "salvarPedido") await this.salvar(); else if (f === "tirarSalvo") await game.settings.set(MODULO, "pedidosSalvos", game.settings.get(MODULO, "pedidosSalvos").filter(s => s.id !== id));

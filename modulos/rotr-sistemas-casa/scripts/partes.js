@@ -100,7 +100,7 @@ export const PARTES = [
     dica: "PV, moedas, itens, condições, talentos e características, nível e mensagens apagadas em linhas finas entre as mensagens do chat, sem criar mensagens. Substitui o Nik's Tiny Change Logs.",
     configs: ["registroMostrar", "registroJogadores", "registroNpcs", "registroDias"] },
   { id: "pedidos", modulo: "regras-casa-oficina", nome: "Central de pedidos", icone: "fa-hand-point-up",
-    dica: "O Mestre pede ações, testes e salvamentos ao grupo ou aos tokens selecionados, em público, privado ou cego, com a regra junto; põe e tira condições e vê num placar quem já rolou. Os jogadores também podem pedir uma ação, e o Mestre aceita ou recusa.",
+    dica: "O Mestre pede ações, testes e salvamentos ao grupo ou aos tokens selecionados, em público, privado ou cego, com a regra junto; põe e tira condições e vê num placar quem já rolou. O botão do olho rola a Percepção do grupo na hora, em segredo, e pode ser arrastado para a barra de macros. Os jogadores também podem pedir uma ação, e o Mestre aceita ou recusa.",
     configs: ["pedidosJogador", "pedidosNaFicha"],
     sai: "a janela de pedidos, o atalho na ficha e os pedidos dos jogadores." },
   { id: "encontros", modulo: "regras-casa-oficina", nome: "Construtor de encontros (Mestre)", icone: "fa-chess-knight",
