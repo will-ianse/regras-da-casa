@@ -26,6 +26,7 @@ import { registrarBardo } from "./classes/bardo.js";
 import { registrarMagus, abrirMagus } from "./classes/magus.js";
 
 Hooks.once("init", () => {
+  if (ligada("criticoMagia")) registrarMagiaCritica(); // antes das cartas: elas partem do dano já dobrado
   registrarParagonInit();
   if (ligada("harrow")) registrarHarrowInit();
   if (ligada("obstaculos")) { registrarObstaculosInit(); registrarAtravessar(); }
@@ -45,7 +46,6 @@ Hooks.once("ready", () => {
   if (ligada("harrow")) api.harrow = registrarHarrowReady();
   if (ligada("obstaculos")) api.mapas = { ...(api.mapas ?? {}), obstaculos: () => obstaculosDe(canvas.scene), custoExtra: extra };
   if (ligada("ajuda")) api.ajuda = registrarAjudaReady();
-  if (ligada("criticoMagia")) registrarMagiaCritica(); // antes das cartas: elas partem do dano já dobrado
   if (ligada("cartas")) api.cartas = registrarCartasReady();
   if (ligada("deslocamentos")) registrarDeslocamentos();
   if (ligada("movimento")) { api.movimento = apiMovimento; registrarLembrete(); garantirAcoesTurno().catch(e => console.warn("rotr | ações da casa", e)); }

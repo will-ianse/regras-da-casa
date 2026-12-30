@@ -83,7 +83,7 @@ let combate = null, tCombate = 0;
 function avisarCombate(linha, { img, bom = false, msg = null } = {}) {
   const modo = ler("chamarCombate"); if (modo === "nada" || !linha) return; piscar(bom ? "bom" : "ataque"); if (modo === "borda") return; tocar(bom ? [660, 990] : [330, 247], 0.45);
   if (!combate?.isConnected) { combate = Object.assign(document.createElement("section"), { className: "rotr-chamar combate" }); combate.innerHTML = `<img alt=""><ul></ul>`; semImagem(combate); combate.addEventListener("click", () => { const m = combate.dataset.msg; if (m) verNoChat(m); combate.remove(); }); naArea().append(combate); }
-  combate.querySelector("img").src = img || "icons/svg/mystery-man.svg"; if (msg) combate.dataset.msg = msg; const ul = combate.querySelector("ul"); ul.insertAdjacentHTML("beforeend", `<li class="${bom ? "bom" : ""}">${esc(linha)}</li>`); while (ul.children.length > 4) ul.firstChild.remove();
+  combate.querySelector("img").src = img || "icons/svg/mystery-man.svg"; if (msg) combate.dataset.msg = msg; const ul = combate.querySelector("ul"), u = ul.lastElementChild; if (u?.dataset.l === linha) { u.dataset.n = Number(u.dataset.n) + 1; u.textContent = `${linha} (${u.dataset.n}×)`; } else ul.insertAdjacentHTML("beforeend", `<li class="${bom ? "bom" : ""}" data-n="1" data-l="${esc(linha)}">${esc(linha)}</li>`); while (ul.children.length > 4) ul.firstChild.remove();
   clearTimeout(tCombate); tCombate = setTimeout(() => combate?.remove(), 6000);
 }
 
