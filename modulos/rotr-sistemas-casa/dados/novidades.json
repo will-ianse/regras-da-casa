@@ -2,6 +2,15 @@
   "titulo": "As Regras da Casa — Novidades",
   "versoes": [
     {
+      "versao": "1.9.10",
+      "data": "30/12/2026",
+      "itens": [
+        "**Percepção do grupo**: um botão com um olho, no alto da Central de pedidos, rola a Percepção de todos na hora e em segredo, sem dados na tela. O Mestre vê o dado, o bônus e o total de cada um, sempre na ordem da ficha do grupo. Dá para arrastar o botão para a barra de macros.",
+        "**Polyglot**: com ele ligado, a fala no chat começa em Comum e volta para Comum sozinha. Quem escolhe outra língua continua nela enquanto o personagem a souber.",
+        "Atualize juntos: Base e Oficina."
+      ]
+    },
+    {
       "versao": "1.9.9",
       "data": "30/12/2026",
       "itens": [
