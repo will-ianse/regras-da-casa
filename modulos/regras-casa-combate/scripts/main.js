@@ -18,6 +18,7 @@ import { registrarGuia, abrirGuia } from "./ficha/guia.js";
 import { registrarConferenciaInit, registrarConferenciaReady, abrirConferencia } from "./conferencia/index.js";
 import { registrarAjudaInit, registrarAjudaReady } from "./ajuda/index.js";
 import { registrarCartasInit, registrarCartasReady } from "./cartas/index.js";
+import { registrarMagiaCritica } from "./cartas/magia-critica.js";
 import { registrarAtravessar } from "./mapas/atravessar.js";
 import "./pontes/comandante.js";
 import "./ficha/nome-magias.js";
@@ -44,6 +45,7 @@ Hooks.once("ready", () => {
   if (ligada("harrow")) api.harrow = registrarHarrowReady();
   if (ligada("obstaculos")) api.mapas = { ...(api.mapas ?? {}), obstaculos: () => obstaculosDe(canvas.scene), custoExtra: extra };
   if (ligada("ajuda")) api.ajuda = registrarAjudaReady();
+  if (ligada("criticoMagia")) registrarMagiaCritica(); // antes das cartas: elas partem do dano já dobrado
   if (ligada("cartas")) api.cartas = registrarCartasReady();
   if (ligada("deslocamentos")) registrarDeslocamentos();
   if (ligada("movimento")) { api.movimento = apiMovimento; registrarLembrete(); garantirAcoesTurno().catch(e => console.warn("rotr | ações da casa", e)); }

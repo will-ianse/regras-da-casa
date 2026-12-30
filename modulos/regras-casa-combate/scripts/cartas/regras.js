@@ -116,3 +116,12 @@ export function trocarFator(termo, fator, rolar = (f) => 1 + Math.floor(Math.ran
     if (o.operands) o.operands = o.operands.map(anda); if (o.term) o.term = anda(o.term); return o;
   }; return { termo: anda(termo), trocou: n > 0 };
 }
+
+// ---- crítico de magia de ataque ------------------------------------------------------------------------
+/** O dano desta magia dobra no crítico do ataque? Só magia de ataque, sem salvamento, que ainda não saiu como crítico. */
+export const valeCriticoDaMagia = ({ tracos, salva, grau }) => (tracos ?? []).includes("attack") && !salva && !["criticalSuccess", "criticalFailure"].includes(grau);
+/** O ataque de onde veio este dano: o último da mesma magia e da mesma ficha, de preferência contra o mesmo alvo. */
+export function ataqueDaMagia(mensagens, dano) {
+  const l = mensagens.filter(m => m.id !== dano.id && ["spell-attack-roll", "attack-roll"].includes(m.tipo) && m.magia && m.magia === dano.magia && m.quem === dano.quem).reverse();
+  return (dano.alvo && l.find(m => m.alvo === dano.alvo)) || l.find(m => !dano.alvo || !m.alvo) || null;
+}
