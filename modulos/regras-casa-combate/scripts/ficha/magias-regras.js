@@ -118,3 +118,41 @@ export function levarFonte(preparados, cabe, magia = null) {
 }
 /** "4 espaços sobem do 1º para o 2º ranque": a lista só mudou de lugar, não ganhou nem perdeu. */
 export function mudouDeRanque(tem, cabe) { const a = tem.findIndex((n, r) => r && n), b = cabe.findIndex((n, r) => r && n), so = (l) => l.filter((n, r) => r && n).length === 1; return a > 0 && b > 0 && a !== b && so(tem) && so(cabe) ? [a, b] : null; }
+
+// ---- magias por nível -------------------------------------------------------------------------------------
+/** As vagas de cada nível a partir do total conhecido em cada um: totais[n-1] = vetor do nível n. */
+export function vagasPorNivel(totais) { const v = []; let antes = vazio(); totais.forEach((t, i) => { t.forEach((n, r) => { for (let k = antes[r]; k < n; k++) v.push({ nivel: i + 1, r }); }); antes = t.map((n, r) => Math.max(n, antes[r])); }); return v; }
+/** As vagas de um livro: truques no nível 1 e, em cada nível, magias de qualquer ranque até o que o nível abre. livros[n-1] = { truques, magias }. */
+export function vagasDoLivro(livros) { const v = []; let t = 0, m = 0; livros.forEach((l, i) => { for (; t < l.truques; t++) v.push({ nivel: i + 1, r: 0 }); for (; m < l.magias; m++) v.push({ nivel: i + 1, r: null, ate: topo(i + 1) }); }); return v; }
+const serve = (v, r) => v.r === null ? r > 0 && r <= v.ate : v.r === r;
+/** Põe cada magia numa vaga. magias: [{ id, r }]; quando: { [id]: nível escolhido }. Quem tem nível marcado senta primeiro. */
+export function distribuir(vagas, magias, quando = {}) {
+  const l = vagas.map(v => ({ ...v, id: null })), sobra = [], ordem = (x, y) => x.r - y.r, com = magias.filter(m => quando[m.id]), sem = magias.filter(m => !quando[m.id]);
+  for (const m of com.sort(ordem)) { const v = l.find(v => !v.id && v.nivel === quando[m.id] && serve(v, m.r)); if (v) v.id = m.id; else sem.push(m); }
+  for (const m of sem.sort(ordem)) { const v = l.find(v => !v.id && serve(v, m.r)); if (v) v.id = m.id; else sobra.push(m.id); }
+  return { vagas: l, sobra };
+}
+export const nivelDe = (d) => Object.fromEntries(d.vagas.filter(v => v.id).map(v => [v.id, v.nivel]));
+/** Em quais níveis esta magia poderia ter sido escolhida. */
+export const niveisPossiveis = (vagas, r) => [...new Set(vagas.filter(v => serve(v, r)).map(v => v.nivel))];
+/** Passa uma magia para outro nível; quem estava na vaga dela troca de lugar. */
+export function mudarNivel(d, id, r, nivel) {
+  const q = nivelDe(d), de = q[id], alvo = d.vagas.filter(v => v.nivel === nivel && serve(v, r)); if (!alvo.length || de === nivel) return q;
+  if (alvo.every(v => v.id)) { const x = alvo.at(-1).id; if (de) q[x] = de; else delete q[x]; } q[id] = nivel; return q;
+}
+/** O que muda no registro quando magias saem e entram no repertório: a que entra no lugar de uma antiga, do mesmo ranque, é a troca do nível.
+ *  est = { quando, saidas: { [id]: { nome, slug, r, quando, nivel } }, trocas: { [id da nova]: { nivel, r, saiu, entrou } } }; lista = as magias de agora; sairam = as que saíram; entraram = ids das novas. */
+export function anotarTrocas(est, { vagas, lista, sairam = [], entraram = [], nivel, livro = false }) {
+  const novas = new Set(entraram), antes = distribuir(vagas, [...sairam, ...lista.filter(m => !novas.has(m.id))], est.quando), q = nivelDe(antes), saidas = { ...est.saidas }, trocas = { ...est.trocas };
+  for (const s of sairam) { const n = q[s.id]; delete q[s.id]; const t = trocas[s.id]; delete trocas[s.id]; if (livro || !n || nivel < 2) continue; if (t?.nivel === nivel) saidas[s.id] = { nome: t.saiu, slug: t.slug ?? null, r: s.r, quando: n, nivel }; else if (n < nivel) saidas[s.id] = { nome: s.nome, slug: s.slug, r: s.r, quando: n, nivel }; }
+  const chegam = lista.filter(m => novas.has(m.id) || antes.sobra.includes(m.id));
+  for (const e of chegam) {
+    const l = Object.entries(saidas).filter(([, s]) => s.r === e.r), a = l.find(([, s]) => s.slug && s.slug === e.slug) ?? l[0]; if (!a) continue; const [id, s] = a; delete saidas[id]; q[e.id] = s.quando;
+    if (s.slug !== e.slug || !s.slug) trocas[e.id] = { nivel, r: e.r, saiu: s.nome, slug: s.slug, entrou: e.nome };
+  }
+  return { quando: nivelDe(distribuir(vagas, lista, q)), saidas, trocas };
+}
+/** Aprender Magia (Player Core): preço em po e CD comum por ranque; truque conta como 1º. */
+export const APRENDER = [[2, 15], [2, 15], [6, 18], [16, 20], [36, 23], [70, 26], [140, 28], [300, 31], [650, 34], [1500, 36], [7000, 41]];
+/** Talentos que dão um livro de magias a quem tem repertório. */
+export const LIVROS = { "esoteric-polymath": { trad: "occult", pericia: "Ocultismo" }, "arcane-evolution": { trad: "arcane", pericia: "Arcanismo" } };

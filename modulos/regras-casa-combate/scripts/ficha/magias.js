@@ -4,33 +4,46 @@
 //  ator.flags["rotr-sistemas-casa"].magias = {
 //    listas: { [id da lista]: origem ("classe", "fonte", "aparicoes", "arq:<nome>", "nada") },
 //    sem: { [slug]: true }            talentos que o jogador desmarcou,
-//    fora: { [id]: { lista, nome, r, q, t } }   o que veio de outro lugar }
+//    fora: { [id]: { lista, nome, r, q, t } }   o que veio de outro lugar,
+//    quando, saidas, trocas           o nível de cada magia e as trocas (magias-nivel.js),
+//    livro, dia                       o livro do Polímata Esotérico (magias-livro.js) }
 // =============================================================================
 import { MODULO } from "../../../rotr-sistemas-casa/scripts/essencia/config.js";
 import { CLASSES, EXTRAS, VARIAM, daClasse, dasAparicoes, doArquetipo, doLivro, fonteDivina, daEscola, concedidas, arquetipos, esperado, comparar, levarFonte, mudouDeRanque, porNivel, casar, somar, vazio, topo } from "./magias-regras.js";
+import { niveisHtml, cliqueNivel, mudaNivel, registrarNiveis } from "./magias-nivel.js";
+import { livroHtml, ligarLivro, cliqueLivro, mudaLivro, registrarLivro, ehDoDia } from "./magias-livro.js";
 
 const emPt = (n) => game.modules.get(MODULO)?.api?.traducao?.nome?.(n) ?? n, h = (t) => foundry.utils.escapeHTML(String(t ?? ""));
 const RANQUE = (r) => r ? `${r}º` : "Truques", doRanque = (r, n) => r ? `de ${r}º ranque` : n === 1 ? "truque" : "truques";
-const guardado = (a) => { const f = a.getFlag(MODULO, "magias") ?? {}; return { listas: f.listas ?? {}, sem: f.sem ?? {}, fora: f.fora ?? {} }; };
-const gravar = (a, m) => a.update({ [`flags.${MODULO}.magias`]: foundry.data.operators.ForcedReplacement.create({ ...guardado(a), ...m }) });
+export const guardado = (a) => { const f = a.getFlag(MODULO, "magias") ?? {}; return { ...f, listas: f.listas ?? {}, sem: f.sem ?? {}, fora: f.fora ?? {}, quando: f.quando ?? {}, saidas: f.saidas ?? {}, trocas: f.trocas ?? {}, livro: f.livro ?? [], dia: f.dia ?? null }; };
+export const gravar = (a, m) => a.update({ [`flags.${MODULO}.magias`]: foundry.data.operators.ForcedReplacement.create({ ...guardado(a), ...m }) });
 const TIPO = { prepared: "preparada", spontaneous: "espontânea" };
+
+/** A conta da classe num nível: espaços, magias conhecidas e o mínimo do livro. O que já entrou vai para soma e avisos. */
+function daFicha(c, nivel, itens, soma, avisos) {
+  const tem = new Map(itens.map(i => [i.slug, i])), nome = (i) => emPt(i.name);
+  const op = { flexivel: tem.has("flexible-spell-preparation"), dedicacaoFlexivel: tem.has("flexible-spellcaster-dedication") }, k = CLASSES[c]; let e = daClasse(c, nivel, op), m = k.tipo === "spontaneous" ? [...e] : null;
+  if (m && m[10]) m[10] = 2; if (op.flexivel) avisos.push("Conjurador Flexível: menos espaços e menos truques.");
+  const escola = c === "wizard" ? itens.find(i => /^school-of-/.test(i.slug ?? "")) : null, unificada = escola?.slug === "school-of-unified-magical-theory";
+  if (escola && !unificada && soma("escola", `${nome(escola)}: 1 truque e 1 espaço a mais por ranque`, {})) e = somar(e, daEscola(nivel));
+  const musa = c === "bard" ? itens.find(i => i.system.traits?.otherTags?.includes("bard-muse")) : null; if (musa && soma("musa", `${nome(musa)}: a magia da musa`, {})) m[1]++;
+  const de = { oracle: "oracle-mystery", psychic: "psychic-conscious-mind" }[c], dom = de && itens.find(i => i.system.traits?.otherTags?.includes(de) || /Granted Spells/i.test(i.system.description?.value ?? "") && !["mystery", "conscious-mind"].includes(i.slug));
+  if (dom && soma("dom", `${nome(dom)}: as magias que vêm junto`, {})) m = somar(m, concedidas(dom.system.description?.value, nivel)); if (c === "psychic" && soma("psi", "Truques psi: 3", {})) m[0] += 3;
+  for (const [s, x] of Object.entries(EXTRAS)) { const i = tem.get(s); if (!i) continue; const de = x.e?.(nivel), dm = x.m?.(nivel), txt = resumoDe(de ?? dm, de ? "espaço" : "magia"); if (!soma(s, `${nome(i)}: ${txt}`, {})) continue; if (de) e = somar(e, de); if (dm && m) m = somar(m, dm); }
+  for (const [s, t] of Object.entries(VARIAM)) if (tem.has(s)) avisos.push(`${nome(tem.get(s))} ${t}.`);
+  const licoes = itens.filter(i => ["basic-lesson", "greater-lesson", "major-lesson"].includes(i.slug)).length;
+  return { e, m, livro: doLivro(c, nivel, { escola: !!escola && !unificada, unificada, licoes }) };
+}
+const pego = (i) => i.system.level?.taken ?? 1;
+/** A mesma conta em cada nível, de 1 ao atual, com os talentos que o personagem já tinha em cada um. */
+export function nivelANivel(a) { const c = a.class?.slug, f = guardado(a), itens = a.items.filter(i => ["feat", "heritage"].includes(i.type)); if (!CLASSES[c]) return []; return Array.from({ length: a.level }, (_, i) => daFicha(c, i + 1, i + 1 === a.level ? itens : itens.filter(x => pego(x) <= i + 1), (id) => !f.sem[id], [])); }
 
 /** Tudo de uma vez: as origens que o personagem tem, as listas da ficha e a comparação. */
 export function dadosDe(a) {
   const f = guardado(a), nivel = a.level, c = a.class?.slug, itens = a.items.filter(i => ["feat", "heritage"].includes(i.type)), tem = new Map(itens.map(i => [i.slug, i])), nome = (i) => emPt(i.name), origens = [], somas = [], avisos = [];
   const soma = (id, txt, o) => { const x = { id, txt, ligada: !f.sem[id], ...o }; somas.push(x); return x.ligada; };
   if (CLASSES[c]) {
-    const op = { flexivel: tem.has("flexible-spell-preparation"), dedicacaoFlexivel: tem.has("flexible-spellcaster-dedication") }, k = CLASSES[c]; let e = daClasse(c, nivel, op), m = k.tipo === "spontaneous" ? [...e] : null;
-    if (m && m[10]) m[10] = 2; if (op.flexivel) avisos.push("Conjurador Flexível: menos espaços e menos truques.");
-    const escola = c === "wizard" ? itens.find(i => /^school-of-/.test(i.slug ?? "")) : null, unificada = escola?.slug === "school-of-unified-magical-theory";
-    if (escola && !unificada && soma("escola", `${nome(escola)}: 1 truque e 1 espaço a mais por ranque`, {})) e = somar(e, daEscola(nivel));
-    const musa = c === "bard" ? itens.find(i => i.system.traits?.otherTags?.includes("bard-muse")) : null; if (musa && soma("musa", `${nome(musa)}: a magia da musa`, {})) m[1]++;
-    const de = { oracle: "oracle-mystery", psychic: "psychic-conscious-mind" }[c], dom = de && itens.find(i => i.system.traits?.otherTags?.includes(de) || /Granted Spells/i.test(i.system.description?.value ?? "") && !["mystery", "conscious-mind"].includes(i.slug));
-    if (dom && soma("dom", `${nome(dom)}: as magias que vêm junto`, {})) m = somar(m, concedidas(dom.system.description?.value, nivel)); if (c === "psychic" && soma("psi", "Truques psi: 3", {})) m[0] += 3;
-    for (const [s, x] of Object.entries(EXTRAS)) { const i = tem.get(s); if (!i) continue; const de = x.e?.(nivel), dm = x.m?.(nivel), txt = resumoDe(de ?? dm, de ? "espaço" : "magia"); if (!soma(s, `${nome(i)}: ${txt}`, {})) continue; if (de) e = somar(e, de); if (dm && m) m = somar(m, dm); }
-    for (const [s, t] of Object.entries(VARIAM)) if (tem.has(s)) avisos.push(`${nome(tem.get(s))} ${t}.`);
-    const licoes = itens.filter(i => ["basic-lesson", "greater-lesson", "major-lesson"].includes(i.slug)).length;
-    const o = { id: "classe", nome: emPt(a.class.name), tipo: k.tipo, trad: k.trad ?? null, espacos: e, magias: m, livro: doLivro(c, nivel, { escola: !!escola && !unificada, unificada, licoes }) }; origens.push(o);
+    const k = CLASSES[c], { e, m, livro } = daFicha(c, nivel, itens, soma, avisos), o = { id: "classe", nome: emPt(a.class.name), tipo: k.tipo, trad: k.trad ?? null, espacos: e, magias: m, livro }; origens.push(o);
     if (c === "animist") { const v = dasAparicoes(nivel); origens.unshift({ id: "aparicoes", nome: "Aparições", tipo: "spontaneous", trad: "divine", nomes: ["apparition", "apari"], espacos: v, magias: null }); }
     if (c === "cleric" && tem.has("divine-font")) origens.unshift({ id: "fonte", nome: "Fonte divina", tipo: "prepared", trad: "divine", nomes: ["font", "fonte", "heal", "harm", "cura"], soPeloNome: true, espacos: fonteDivina(nivel), magias: null });
   }
@@ -51,9 +64,9 @@ function resumoDe(v, coisa) { const l = v.map((n, r) => [r, n]).filter(([, n]) =
 
 /** Uma lista da ficha diante da origem dela. */
 function lista(e, l, o, fora) {
-  const tem = vazio().map((_, r) => e.system.slots[`slot${r}`]?.max ?? 0), magias = [...(e.spells ?? [])].filter(s => !s.isFocusSpell && !s.isRitual), esp = l.tipo === "spontaneous", flex = !!e.system.prepared.flexible;
+  const tem = vazio().map((_, r) => e.system.slots[`slot${r}`]?.max ?? 0), magias = [...(e.spells ?? [])].filter(s => !s.isFocusSpell && !s.isRitual && !ehDoDia(s)), esp = l.tipo === "spontaneous", flex = !!e.system.prepared.flexible;
   const conhece = vazio(); for (const s of magias) conhece[s.isCantrip ? 0 : Math.min(10, s.rank)]++;
-  const r = { id: l.id, nome: l.nome, tipo: l.tipo, origem: o, fora, flex }; if (!o) return r;
+  const r = { id: l.id, nome: l.nome, tipo: l.tipo, origem: o, fora, flex, magiasDaFicha: magias }; if (!o) return r;
   const cabe = esperado({ espacos: o.espacos, magias: esp ? o.magias ?? null : null }, fora); r.cabe = cabe; r.espacos = { ...comparar(tem, cabe.espacos, esp ? 1 : 0), de: tem };
   if (esp && cabe.magias) r.magias = comparar(conhece, cabe.magias);
   if (esp) { const com = new Set(magias.filter(s => !s.isCantrip && s.system.location?.signature).map(s => s.rank)); r.semAssinatura = o.id === "classe" && e.actor.level >= 3 ? cabe.espacos.map((n, k) => k && k < 10 && n && conhece[k] && !com.has(k) ? k : 0).filter(Boolean) : []; }
@@ -115,7 +128,8 @@ function painel(a, d, pode) {
   return `${d.listas.map(l => listaHtml(l, d, aberto)).join("")}${d.faltamListas.length ? `<p class="rp-nota"><b>Sem lista na ficha:</b> ${h(d.faltamListas.map(o => o.nome).join(", "))}. Crie a lista de magias (${d.faltamListas.map(o => TIPO[o.tipo]).filter((x, i, l) => l.indexOf(x) === i).join(" ou ")}) no fim desta aba, ou diga acima qual já é.</p>` : ""}
     ${d.somas.length ? `<div class="rp-extra"><p class="rp-nota">Já entrou na conta</p>${d.somas.map(s => `<label class="rp-fonte ${s.ligada ? "on" : ""}"><input type="checkbox" data-mg-soma="${s.id}" ${s.ligada ? "checked" : ""} ${aberto ? "" : "disabled"}><span>${h(s.txt)}</span></label>`).join("")}</div>` : ""}
     ${d.avisos.length ? `<p class="rp-nota"><i class="fa-solid fa-circle-info"></i> ${h(d.avisos.join(" "))}</p>` : ""}
-    ${ganhos.length ? `<details class="rmg-ganhos" ${ganhosAbertos ? "open" : ""}><summary>O que a classe dá em cada nível</summary><ol>${ganhos.map(g => `<li class="${g.nivel > d.nivel ? "vem" : ""}"><b>Nível ${g.nivel}${g.nivel > d.nivel ? " (próximo)" : ""}</b> ${frase(g)}</li>`).join("")}</ol></details>` : ""}`;
+    ${niveisHtml(a, d, aberto)}${livroHtml(a, d, aberto)}
+    ${ganhos.length ? `<details class="rmg-ganhos" data-mg-ganhos ${ganhosAbertos ? "open" : ""}><summary>O que a classe dá em cada nível</summary><ol>${ganhos.map(g => `<li class="${g.nivel > d.nivel ? "vem" : ""}"><b>Nível ${g.nivel}${g.nivel > d.nivel ? " (próximo)" : ""}</b> ${frase(g)}</li>`).join("")}</ol></details>` : ""}`;
 }
 let ganhosAbertos = false;
 function por(app, el) {
@@ -123,16 +137,16 @@ function por(app, el) {
   aba.querySelectorAll(":scope > .rotr-magias").forEach(x => x.remove()); const d = dadosDe(a); if (!d.origens.length && !d.listas.length) return;
   const caixa = document.createElement("section"), aberto = game.settings.get(MODULO, "magiasAberto"), mexe = a.isOwner && app.isEditable ? d.listas.filter(precisa).length : 0; caixa.className = `rotr-pericias rotr-magias${aberto ? "" : " fechado"}`;
   caixa.innerHTML = `<div class="rmg-topo"><div class="rp-titulo" data-mg-abre role="button" tabindex="0" aria-expanded="${aberto}"><i class="fa-solid ${aberto ? "fa-chevron-down" : "fa-chevron-right"}"></i> Contagem de magias</div>${etiquetas(d)}${mexe ? `<button type="button" data-mg-acertar data-tooltip="Põe na ficha os espaços do nível, em todas as listas. O que está preparado continua."><i class="fa-solid fa-wand-magic-sparkles"></i> Acertar os espaços</button>` : ""}</div>${aberto ? painel(a, d, app.isEditable) : ""}`; aba.prepend(caixa);
-  const erro = (x) => console.error("rotr | magias", x); caixa.querySelector(".rmg-ganhos")?.addEventListener("toggle", (e) => { ganhosAbertos = e.target.open; });
-  caixa.addEventListener("change", (e) => { const t = e.target, f = guardado(a); e.stopPropagation(); if (t.dataset.mgOrigem) return void gravar(a, { listas: { ...f.listas, [t.dataset.mgOrigem]: t.value } }).catch(erro); if (t.dataset.mgSoma) { const sem = { ...f.sem }; if (t.checked) delete sem[t.dataset.mgSoma]; else sem[t.dataset.mgSoma] = true; gravar(a, { sem }).catch(erro); } });
+  const erro = (x) => console.error("rotr | magias", x); caixa.querySelector("[data-mg-ganhos]")?.addEventListener("toggle", (e) => { ganhosAbertos = e.target.open; });
+  caixa.addEventListener("change", (e) => { const t = e.target, f = guardado(a); e.stopPropagation(); const feito = mudaNivel(a, d, t) ?? mudaLivro(a, d, t); if (feito) return void feito.catch(erro); if (t.dataset.mgOrigem) return void gravar(a, { listas: { ...f.listas, [t.dataset.mgOrigem]: t.value } }).catch(erro); if (t.dataset.mgSoma) { const sem = { ...f.sem }; if (t.checked) delete sem[t.dataset.mgSoma]; else sem[t.dataset.mgSoma] = true; gravar(a, { sem }).catch(erro); } });
   const clique = async (e) => {
     const b = (s) => e.target.closest(s); if (b("[data-mg-abre]")) { await game.settings.set(MODULO, "magiasAberto", !game.settings.get(MODULO, "magiasAberto")); return app.render(); }
-    let x; if (b("[data-mg-acertar]")) return acertar(a); if ((x = b("[data-mg-fora]"))) return anotar(a, dadosDe(a).listas.find(l => l.id === x.dataset.mgFora)); if ((x = b("[data-mg-tirar]"))) { const fora = { ...guardado(a).fora }; delete fora[x.dataset.mgTirar]; return gravar(a, { fora }); }
+    let x = cliqueNivel(a, e) ?? cliqueLivro(a, d, e); if (x) return x; if (b("[data-mg-acertar]")) return acertar(a); if ((x = b("[data-mg-fora]"))) return anotar(a, dadosDe(a).listas.find(l => l.id === x.dataset.mgFora)); if ((x = b("[data-mg-tirar]"))) { const fora = { ...guardado(a).fora }; delete fora[x.dataset.mgTirar]; return gravar(a, { fora }); }
   };
-  caixa.addEventListener("click", (e) => { if (e.target.closest("[data-mg-abre], button, a")) { e.stopPropagation(); clique(e).catch(erro); } }); caixa.addEventListener("keydown", (e) => { if (["Enter", " "].includes(e.key) && e.target.matches("[role=button]")) { e.preventDefault(); clique(e).catch(erro); } });
+  ligarLivro(a, d, caixa); caixa.addEventListener("click", (e) => { if (e.target.closest("[data-mg-abre], button, a")) { e.stopPropagation(); clique(e).catch(erro); } }); caixa.addEventListener("keydown", (e) => { if (["Enter", " "].includes(e.key) && e.target.matches("[role=button]")) { e.preventDefault(); clique(e).catch(erro); } });
 }
 export function registrarMagias() {
-  const refaz = () => { for (const a of game.actors) if (a.type === "character") a.render(false); };
+  registrarNiveis(); registrarLivro(); const refaz = () => { for (const a of game.actors) if (a.type === "character") a.render(false); };
   game.settings.register(MODULO, "magiasNaFicha", { name: "Contagem de magias na ficha", hint: "No alto da aba de magias: quantos espaços, truques e magias conhecidas cabem no nível, o que falta e o que passou.", scope: "client", config: true, type: Boolean, default: true, onChange: refaz });
   game.settings.register(MODULO, "magiasAberto", { scope: "client", config: false, type: Boolean, default: false });
   Hooks.on("renderCharacterSheetPF2e", (app, html) => { try { por(app, html instanceof HTMLElement ? html : html?.[0]); } catch (e) { console.warn("rotr | contagem de magias", e); } });
