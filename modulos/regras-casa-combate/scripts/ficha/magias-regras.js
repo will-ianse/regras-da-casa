@@ -127,9 +127,9 @@ export function vagasDoLivro(livros) { const v = []; let t = 0, m = 0; livros.fo
 const serve = (v, r) => v.r === null ? r > 0 && r <= v.ate : v.r === r;
 /** Põe cada magia numa vaga. magias: [{ id, r }]; quando: { [id]: nível escolhido }. Quem tem nível marcado senta primeiro. */
 export function distribuir(vagas, magias, quando = {}) {
-  const l = vagas.map(v => ({ ...v, id: null })), sobra = [], ordem = (x, y) => x.r - y.r, com = magias.filter(m => quando[m.id]), sem = magias.filter(m => !quando[m.id]);
-  for (const m of com.sort(ordem)) { const v = l.find(v => !v.id && v.nivel === quando[m.id] && serve(v, m.r)); if (v) v.id = m.id; else sem.push(m); }
-  for (const m of sem.sort(ordem)) { const v = l.find(v => !v.id && serve(v, m.r)); if (v) v.id = m.id; else sobra.push(m.id); }
+  const l = vagas.map(v => ({ ...v, id: null })), sobra = [], ordem = (x, y) => x.r - y.r, senta = (m, v) => { if (v) v.id = m.id; return !!v; }, sentou = new Set();
+  for (const m of magias.filter(m => quando[m.id]).sort(ordem)) if (senta(m, l.find(v => !v.id && v.nivel === quando[m.id] && serve(v, m.r)))) sentou.add(m.id);
+  for (const m of magias.filter(m => !sentou.has(m.id)).sort(ordem)) if (!senta(m, l.find(v => !v.id && serve(v, m.r)))) sobra.push(m.id);
   return { vagas: l, sobra };
 }
 export const nivelDe = (d) => Object.fromEntries(d.vagas.filter(v => v.id).map(v => [v.id, v.nivel]));
